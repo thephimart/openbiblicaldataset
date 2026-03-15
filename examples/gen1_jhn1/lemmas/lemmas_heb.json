@@ -1,0 +1,8365 @@
+[
+  {
+    "lemma_id": "lemma.heb.b",
+    "language_id": "heb",
+    "surface": "בְּ",
+    "transliteration": "b",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.heb.reshiyth.H7225",
+    "language_id": "heb",
+    "surface": "רֵאשִׁית",
+    "transliteration": "reshiyth",
+    "gloss": [
+      "beginning",
+      "chief",
+      "first",
+      "principal thing"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "beginning",
+        "chief(-est)",
+        "first(-fruits, part, time)",
+        "principal thing"
+      ],
+      "expanded": [
+        "beginning",
+        "chief",
+        "chief-est",
+        "first",
+        "first-fruits",
+        "first-part",
+        "first-time",
+        "principal thing"
+      ]
+    },
+    "strongs_id": "H7225"
+  },
+  {
+    "lemma_id": "lemma.heb.bara.H1254",
+    "language_id": "heb",
+    "surface": "בָּרָא",
+    "transliteration": "bara",
+    "gloss": [
+      "choose",
+      "create",
+      "cut down",
+      "dispatch",
+      "do",
+      "make"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "choose",
+        "create (creator)",
+        "cut down",
+        "dispatch",
+        "do",
+        "make (fat)"
+      ],
+      "expanded": [
+        "choose",
+        "create",
+        "create-creator",
+        "cut down",
+        "dispatch",
+        "do",
+        "make",
+        "make-fat"
+      ]
+    },
+    "strongs_id": "H1254"
+  },
+  {
+    "lemma_id": "lemma.heb.elohiym.H430",
+    "language_id": "heb",
+    "surface": "אֱלֹהִים",
+    "transliteration": "elohiym",
+    "gloss": [
+      "angels",
+      "exceeding",
+      "God",
+      "(very) great",
+      "judges",
+      "mighty"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "angels",
+        "exceeding",
+        "god (gods)(-dess, -ly)",
+        "(very) great",
+        "judges",
+        "mighty"
+      ],
+      "expanded": [
+        "angels",
+        "exceeding",
+        "god",
+        "god-gods",
+        "(very) great",
+        "judges",
+        "mighty"
+      ]
+    },
+    "strongs_id": "H430"
+  },
+  {
+    "lemma_id": "lemma.heb.eth.H853",
+    "language_id": "heb",
+    "surface": "אֵת",
+    "transliteration": "eth",
+    "gloss": [
+      "as such unrepresented in English)"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "as such unrepresented in english)"
+      ],
+      "expanded": [
+        "as such unrepresented in english)"
+      ]
+    },
+    "strongs_id": "H853"
+  },
+  {
+    "lemma_id": "lemma.heb.d",
+    "language_id": "heb",
+    "surface": "הַ",
+    "transliteration": "d",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.heb.shamayim.H8064",
+    "language_id": "heb",
+    "surface": "שָּׁמַיִם",
+    "transliteration": "shamayim",
+    "gloss": [
+      "air",
+      "astrologer",
+      "heaven"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "air",
+        "astrologer",
+        "heaven(-s)"
+      ],
+      "expanded": [
+        "air",
+        "astrologer",
+        "heaven",
+        "heaven-s"
+      ]
+    },
+    "strongs_id": "H8064"
+  },
+  {
+    "lemma_id": "lemma.heb.c",
+    "language_id": "heb",
+    "surface": "וְ",
+    "transliteration": "c",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.heb.d.2",
+    "language_id": "heb",
+    "surface": "הָ",
+    "transliteration": "d",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.heb.erets.H776",
+    "language_id": "heb",
+    "surface": "אָֽרֶץ",
+    "transliteration": "erets",
+    "gloss": [
+      "common",
+      "country",
+      "earth",
+      "field",
+      "ground",
+      "land",
+      "natins",
+      "way",
+      "+ wilderness",
+      "world"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "common",
+        "country",
+        "earth",
+        "field",
+        "ground",
+        "land",
+        "natins",
+        "way",
+        "+ wilderness",
+        "world"
+      ],
+      "expanded": [
+        "common",
+        "country",
+        "earth",
+        "field",
+        "ground",
+        "land",
+        "natins",
+        "way",
+        "+ wilderness",
+        "world"
+      ]
+    },
+    "strongs_id": "H776"
+  },
+  {
+    "lemma_id": "lemma.heb.erets.H776.2",
+    "language_id": "heb",
+    "surface": "אָרֶץ",
+    "transliteration": "erets",
+    "gloss": [
+      "common",
+      "country",
+      "earth",
+      "field",
+      "ground",
+      "land",
+      "natins",
+      "way",
+      "+ wilderness",
+      "world"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "common",
+        "country",
+        "earth",
+        "field",
+        "ground",
+        "land",
+        "natins",
+        "way",
+        "+ wilderness",
+        "world"
+      ],
+      "expanded": [
+        "common",
+        "country",
+        "earth",
+        "field",
+        "ground",
+        "land",
+        "natins",
+        "way",
+        "+ wilderness",
+        "world"
+      ]
+    },
+    "strongs_id": "H776"
+  },
+  {
+    "lemma_id": "lemma.heb.hayah.H1961",
+    "language_id": "heb",
+    "surface": "הָיְתָה",
+    "transliteration": "hayah",
+    "gloss": [
+      "beacon",
+      "altogether",
+      "be",
+      "accomplished",
+      "committed",
+      "like), break, cause, come"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "beacon",
+        "altogether",
+        "be(-come)",
+        "accomplished",
+        "committed",
+        "like), break, cause, come (to pass), do, faint, fall, + follow, happen, x have, last, pertain, quit (one-)self, require, x use"
+      ],
+      "expanded": [
+        "beacon",
+        "altogether",
+        "be",
+        "be-come",
+        "accomplished",
+        "committed",
+        "like), break, cause, come",
+        "like), break, cause, come-to pass"
+      ]
+    },
+    "strongs_id": "H1961"
+  },
+  {
+    "lemma_id": "lemma.heb.tohuw.H8414",
+    "language_id": "heb",
+    "surface": "תֹהוּ",
+    "transliteration": "tohuw",
+    "gloss": [
+      "confusion",
+      "empty place",
+      "without form",
+      "nothing",
+      "(thing of) nought",
+      "vain",
+      "vanity",
+      "waste",
+      "wilderness"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "confusion",
+        "empty place",
+        "without form",
+        "nothing",
+        "(thing of) nought",
+        "vain",
+        "vanity",
+        "waste",
+        "wilderness"
+      ],
+      "expanded": [
+        "confusion",
+        "empty place",
+        "without form",
+        "nothing",
+        "(thing of) nought",
+        "vain",
+        "vanity",
+        "waste",
+        "wilderness"
+      ]
+    },
+    "strongs_id": "H8414"
+  },
+  {
+    "lemma_id": "lemma.heb.c.2",
+    "language_id": "heb",
+    "surface": "וָ",
+    "transliteration": "c",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.heb.bohuw.H922",
+    "language_id": "heb",
+    "surface": "בֹהוּ",
+    "transliteration": "bohuw",
+    "gloss": [
+      "emptiness",
+      "void"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "emptiness",
+        "void"
+      ],
+      "expanded": [
+        "emptiness",
+        "void"
+      ]
+    },
+    "strongs_id": "H922"
+  },
+  {
+    "lemma_id": "lemma.heb.choshek.H2822",
+    "language_id": "heb",
+    "surface": "חֹשֶׁךְ",
+    "transliteration": "choshek",
+    "gloss": [
+      "dark",
+      "night",
+      "obscurity"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "dark(-ness)",
+        "night",
+        "obscurity"
+      ],
+      "expanded": [
+        "dark",
+        "dark-ness",
+        "night",
+        "obscurity"
+      ]
+    },
+    "strongs_id": "H2822"
+  },
+  {
+    "lemma_id": "lemma.heb.al.H5921",
+    "language_id": "heb",
+    "surface": "עַל",
+    "transliteration": "al",
+    "gloss": [
+      "above",
+      "according\n to",
+      "after",
+      "(as) against",
+      "among",
+      "and",
+      "as",
+      "at",
+      "because\n of",
+      "beside",
+      "between",
+      "beyond the time",
+      "both\n and",
+      "by",
+      "had the charge of",
+      "concerning for",
+      "in",
+      "(forth, out) of",
+      "(from) (off)",
+      "(up-)on",
+      "over",
+      "than",
+      "through",
+      "to",
+      "touching",
+      "with"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "above",
+        "according to(-ly)",
+        "after",
+        "(as) against",
+        "among",
+        "and",
+        "as",
+        "at",
+        "because of",
+        "beside (the rest of)",
+        "between",
+        "beyond the time",
+        "both and",
+        "by (reason of)",
+        "had the charge of",
+        "concerning for",
+        "in (that)",
+        "(forth, out) of",
+        "(from) (off)",
+        "(up-)on",
+        "over",
+        "than",
+        "through(-out)",
+        "to",
+        "touching",
+        "with"
+      ],
+      "expanded": [
+        "above",
+        "according\n to",
+        "according\n to-ly",
+        "after",
+        "(as) against",
+        "among",
+        "and",
+        "as",
+        "at",
+        "because\n of",
+        "beside",
+        "beside-the rest of",
+        "between",
+        "beyond the time",
+        "both\n and",
+        "by",
+        "by-reason of",
+        "had the charge of",
+        "concerning for",
+        "in",
+        "in-that",
+        "(forth, out) of",
+        "(from) (off)",
+        "(up-)on",
+        "over",
+        "than",
+        "through",
+        "through-out",
+        "to",
+        "touching",
+        "with"
+      ]
+    },
+    "strongs_id": "H5921"
+  },
+  {
+    "lemma_id": "lemma.heb.paniym.H6440",
+    "language_id": "heb",
+    "surface": "פְּנֵי",
+    "transliteration": "paniym",
+    "gloss": [
+      "accept",
+      "a-",
+      "against",
+      "anger",
+      "as",
+      "at",
+      "+ battle",
+      "+ because",
+      "+ beseech",
+      "countenance",
+      "edge",
+      "+ employ",
+      "endure",
+      "+ enquire",
+      "face",
+      "favour",
+      "fear of",
+      "for",
+      "forefront",
+      "form",
+      "from",
+      "front",
+      "heaviness",
+      "him",
+      "+\n honourable",
+      "+ impudent",
+      "+ in",
+      "it",
+      "look",
+      "me",
+      "+\n meet",
+      "more than",
+      "mouth",
+      "of",
+      "off",
+      "(of) old (time)",
+      "on",
+      "open",
+      "+ out of",
+      "over against",
+      "the partial",
+      "person",
+      "+ please",
+      "presence",
+      "propect",
+      "was purposed",
+      "by reason of",
+      "+ regard",
+      "right\n forth",
+      "+ serve",
+      "shewbread",
+      "sight",
+      "state",
+      "straight",
+      "+ street",
+      "thee",
+      "them",
+      "through",
+      "till",
+      "time",
+      "(un-)to(-ward)",
+      "+ upon",
+      "upside",
+      "with",
+      "ye",
+      "you"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "accept",
+        "a-(be- )fore(-time)",
+        "against",
+        "anger",
+        "as (long as)",
+        "at",
+        "+ battle",
+        "+ because (of)",
+        "+ beseech",
+        "countenance",
+        "edge",
+        "+ employ",
+        "endure",
+        "+ enquire",
+        "face",
+        "favour",
+        "fear of",
+        "for",
+        "forefront(-part)",
+        "form(-er time, -ward)",
+        "from",
+        "front",
+        "heaviness",
+        "him(-self)",
+        "+ honourable",
+        "+ impudent",
+        "+ in",
+        "it",
+        "look(-eth) (- s)",
+        "me",
+        "+ meet",
+        "more than",
+        "mouth",
+        "of",
+        "off",
+        "(of) old (time)",
+        "on",
+        "open",
+        "+ out of",
+        "over against",
+        "the partial",
+        "person",
+        "+ please",
+        "presence",
+        "propect",
+        "was purposed",
+        "by reason of",
+        "+ regard",
+        "right forth",
+        "+ serve",
+        "shewbread",
+        "sight",
+        "state",
+        "straight",
+        "+ street",
+        "thee",
+        "them(-selves)",
+        "through (+ - out)",
+        "till",
+        "time(-s) past",
+        "(un-)to(-ward)",
+        "+ upon",
+        "upside (+ down)",
+        "with(- in, + -stand)",
+        "ye",
+        "you"
+      ],
+      "expanded": [
+        "accept",
+        "a-be",
+        "against",
+        "anger",
+        "as",
+        "as-long as",
+        "at",
+        "+ battle",
+        "+ because",
+        "+ because-of",
+        "+ beseech",
+        "countenance",
+        "edge",
+        "+ employ",
+        "endure",
+        "+ enquire",
+        "face",
+        "favour",
+        "fear of",
+        "for",
+        "forefront",
+        "forefront-part",
+        "form",
+        "form-er\n time",
+        "form-ward",
+        "from",
+        "front",
+        "heaviness",
+        "him",
+        "him-self",
+        "+\n honourable",
+        "+ impudent",
+        "+ in",
+        "it",
+        "look",
+        "look-eth",
+        "me",
+        "+\n meet",
+        "more than",
+        "mouth",
+        "of",
+        "off",
+        "(of) old (time)",
+        "on",
+        "open",
+        "+ out of",
+        "over against",
+        "the partial",
+        "person",
+        "+ please",
+        "presence",
+        "propect",
+        "was purposed",
+        "by reason of",
+        "+ regard",
+        "right\n forth",
+        "+ serve",
+        "shewbread",
+        "sight",
+        "state",
+        "straight",
+        "+ street",
+        "thee",
+        "them",
+        "them-selves",
+        "through",
+        "through-+ - out",
+        "till",
+        "time",
+        "time-s",
+        "(un-)to(-ward)",
+        "+ upon",
+        "upside",
+        "upside-+ down",
+        "with",
+        "with-in",
+        "with-+ -stand",
+        "ye",
+        "you"
+      ]
+    },
+    "strongs_id": "H6440"
+  },
+  {
+    "lemma_id": "lemma.heb.thowm.H8415",
+    "language_id": "heb",
+    "surface": "תְהוֹם",
+    "transliteration": "thowm",
+    "gloss": [
+      "deep",
+      "depth"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "deep (place)",
+        "depth"
+      ],
+      "expanded": [
+        "deep",
+        "deep-place",
+        "depth"
+      ]
+    },
+    "strongs_id": "H8415"
+  },
+  {
+    "lemma_id": "lemma.heb.ruwach.H7307",
+    "language_id": "heb",
+    "surface": "רוּחַ",
+    "transliteration": "ruwach",
+    "gloss": [
+      "air",
+      "anger",
+      "blast",
+      "breath",
+      "cool",
+      "courage",
+      "mind",
+      "quarter",
+      "side",
+      "spirit",
+      "tempest",
+      "vain",
+      "((whirl-))wind(-y)"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "air",
+        "anger",
+        "blast",
+        "breath",
+        "cool",
+        "courage",
+        "mind",
+        "quarter",
+        "side",
+        "spirit((-ual))",
+        "tempest",
+        "vain",
+        "((whirl-))wind(-y)"
+      ],
+      "expanded": [
+        "air",
+        "anger",
+        "blast",
+        "breath",
+        "cool",
+        "courage",
+        "mind",
+        "quarter",
+        "side",
+        "spirit",
+        "spirit-(-ual",
+        "tempest",
+        "vain",
+        "((whirl-))wind(-y)"
+      ]
+    },
+    "strongs_id": "H7307"
+  },
+  {
+    "lemma_id": "lemma.heb.rachaph.H7363",
+    "language_id": "heb",
+    "surface": "מְרַחֶפֶת",
+    "transliteration": "rachaph",
+    "gloss": [
+      "flutter",
+      "move",
+      "shake"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "flutter",
+        "move",
+        "shake"
+      ],
+      "expanded": [
+        "flutter",
+        "move",
+        "shake"
+      ]
+    },
+    "strongs_id": "H7363"
+  },
+  {
+    "lemma_id": "lemma.heb.mayim.H4325",
+    "language_id": "heb",
+    "surface": "מָּֽיִם",
+    "transliteration": "mayim",
+    "gloss": [
+      "piss",
+      "wasting",
+      "water"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "piss",
+        "wasting",
+        "water(-ing, (-course, -flood, -spring))"
+      ],
+      "expanded": [
+        "piss",
+        "wasting",
+        "water",
+        "water-ing",
+        "water-(-course",
+        "water-flood",
+        "water-spring"
+      ]
+    },
+    "strongs_id": "H4325"
+  },
+  {
+    "lemma_id": "lemma.heb.c.3",
+    "language_id": "heb",
+    "surface": "וַ",
+    "transliteration": "c",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.heb.amar.H559",
+    "language_id": "heb",
+    "surface": "יֹּאמֶר",
+    "transliteration": "amar",
+    "gloss": [
+      "answer",
+      "appoint",
+      "avouch",
+      "bid",
+      "boast self",
+      "call",
+      "certify",
+      "challenge",
+      "charge",
+      "+",
+      "commune",
+      "consider",
+      "declare",
+      "demand",
+      "desire",
+      "determine",
+      "expressly",
+      "indeed",
+      "intend",
+      "name",
+      "plainly",
+      "promise",
+      "publish",
+      "report",
+      "require",
+      "say",
+      "speak",
+      "still",
+      "suppose",
+      "talk",
+      "tell",
+      "term",
+      "that is",
+      "think",
+      "use",
+      "utter",
+      "verily",
+      "yet"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "answer",
+        "appoint",
+        "avouch",
+        "bid",
+        "boast self",
+        "call",
+        "certify",
+        "challenge",
+        "charge",
+        "+ (at the, give) command(-ment)",
+        "commune",
+        "consider",
+        "declare",
+        "demand",
+        "desire",
+        "determine",
+        "expressly",
+        "indeed",
+        "intend",
+        "name",
+        "plainly",
+        "promise",
+        "publish",
+        "report",
+        "require",
+        "say",
+        "speak (against, of)",
+        "still",
+        "suppose",
+        "talk",
+        "tell",
+        "term",
+        "that is",
+        "think",
+        "use (speech)",
+        "utter",
+        "verily",
+        "yet"
+      ],
+      "expanded": [
+        "answer",
+        "appoint",
+        "avouch",
+        "bid",
+        "boast self",
+        "call",
+        "certify",
+        "challenge",
+        "charge",
+        "+-at the",
+        "+-give",
+        "commune",
+        "consider",
+        "declare",
+        "demand",
+        "desire",
+        "determine",
+        "expressly",
+        "indeed",
+        "intend",
+        "name",
+        "plainly",
+        "promise",
+        "publish",
+        "report",
+        "require",
+        "say",
+        "speak",
+        "speak-against",
+        "speak-of",
+        "still",
+        "suppose",
+        "talk",
+        "tell",
+        "term",
+        "that is",
+        "think",
+        "use",
+        "use-speech",
+        "utter",
+        "verily",
+        "yet"
+      ]
+    },
+    "strongs_id": "H559"
+  },
+  {
+    "lemma_id": "lemma.heb.hayah.H1961.2",
+    "language_id": "heb",
+    "surface": "יְהִי",
+    "transliteration": "hayah",
+    "gloss": [
+      "beacon",
+      "altogether",
+      "be",
+      "accomplished",
+      "committed",
+      "like), break, cause, come"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "beacon",
+        "altogether",
+        "be(-come)",
+        "accomplished",
+        "committed",
+        "like), break, cause, come (to pass), do, faint, fall, + follow, happen, x have, last, pertain, quit (one-)self, require, x use"
+      ],
+      "expanded": [
+        "beacon",
+        "altogether",
+        "be",
+        "be-come",
+        "accomplished",
+        "committed",
+        "like), break, cause, come",
+        "like), break, cause, come-to pass"
+      ]
+    },
+    "strongs_id": "H1961"
+  },
+  {
+    "lemma_id": "lemma.heb.owr.H216",
+    "language_id": "heb",
+    "surface": "אוֹר",
+    "transliteration": "owr",
+    "gloss": [
+      "bright",
+      "clear",
+      "+ day",
+      "light",
+      "morning",
+      "sun"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "bright",
+        "clear",
+        "+ day",
+        "light (-ning)",
+        "morning",
+        "sun"
+      ],
+      "expanded": [
+        "bright",
+        "clear",
+        "+ day",
+        "light",
+        "light-ning",
+        "morning",
+        "sun"
+      ]
+    },
+    "strongs_id": "H216"
+  },
+  {
+    "lemma_id": "lemma.heb.c.4",
+    "language_id": "heb",
+    "surface": "וַֽ",
+    "transliteration": "c",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.heb.owr.H216.2",
+    "language_id": "heb",
+    "surface": "אֽוֹר",
+    "transliteration": "owr",
+    "gloss": [
+      "bright",
+      "clear",
+      "+ day",
+      "light",
+      "morning",
+      "sun"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "bright",
+        "clear",
+        "+ day",
+        "light (-ning)",
+        "morning",
+        "sun"
+      ],
+      "expanded": [
+        "bright",
+        "clear",
+        "+ day",
+        "light",
+        "light-ning",
+        "morning",
+        "sun"
+      ]
+    },
+    "strongs_id": "H216"
+  },
+  {
+    "lemma_id": "lemma.heb.raah.H7200",
+    "language_id": "heb",
+    "surface": "יַּרְא",
+    "transliteration": "raah",
+    "gloss": [
+      "advise self",
+      "appear",
+      "approve",
+      "behold",
+      "certainly",
+      "consider",
+      "discern",
+      "(make to) enjoy",
+      "have\n experience",
+      "gaze",
+      "take heed",
+      "indeed",
+      "joyfully",
+      "lo",
+      "look",
+      "mark",
+      "meet",
+      "be near",
+      "perceive",
+      "present",
+      "provide",
+      "regard",
+      "(have) respect",
+      "(fore-, cause to, let) see(-r, -m, one\n another)",
+      "shew",
+      "sight of others",
+      "(e-)spy",
+      "stare",
+      "surely",
+      "think",
+      "view",
+      "visions"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "advise self",
+        "appear",
+        "approve",
+        "behold",
+        "certainly",
+        "consider",
+        "discern",
+        "(make to) enjoy",
+        "have experience",
+        "gaze",
+        "take heed",
+        "indeed",
+        "joyfully",
+        "lo",
+        "look (on, one another, one on another, one upon another, out, up, upon)",
+        "mark",
+        "meet",
+        "be near",
+        "perceive",
+        "present",
+        "provide",
+        "regard",
+        "(have) respect",
+        "(fore-, cause to, let) see(-r, -m, one another)",
+        "shew (self)",
+        "sight of others",
+        "(e-)spy",
+        "stare",
+        "surely",
+        "think",
+        "view",
+        "visions"
+      ],
+      "expanded": [
+        "advise self",
+        "appear",
+        "approve",
+        "behold",
+        "certainly",
+        "consider",
+        "discern",
+        "(make to) enjoy",
+        "have\n experience",
+        "gaze",
+        "take heed",
+        "indeed",
+        "joyfully",
+        "lo",
+        "look",
+        "look-on",
+        "look-one another",
+        "look-one on another",
+        "look-one upon another",
+        "look-out",
+        "look-up",
+        "look-upon",
+        "mark",
+        "meet",
+        "be near",
+        "perceive",
+        "present",
+        "provide",
+        "regard",
+        "(have) respect",
+        "(fore-, cause to, let) see(-r, -m, one\n another)",
+        "shew",
+        "shew-self",
+        "sight of others",
+        "(e-)spy",
+        "stare",
+        "surely",
+        "think",
+        "view",
+        "visions"
+      ]
+    },
+    "strongs_id": "H7200"
+  },
+  {
+    "lemma_id": "lemma.heb.eth.H853.2",
+    "language_id": "heb",
+    "surface": "אֶת",
+    "transliteration": "eth",
+    "gloss": [
+      "as such unrepresented in English)"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "as such unrepresented in english)"
+      ],
+      "expanded": [
+        "as such unrepresented in english)"
+      ]
+    },
+    "strongs_id": "H853"
+  },
+  {
+    "lemma_id": "lemma.heb.kiy.H3588",
+    "language_id": "heb",
+    "surface": "כִּי",
+    "transliteration": "kiy",
+    "gloss": [
+      "and",
+      "+",
+      "assured",
+      "+ but",
+      "certainly",
+      "doubtless",
+      "+ else",
+      "even",
+      "+ except",
+      "for",
+      "how",
+      "(because, in, so, than) that",
+      "+\n nevertheless",
+      "now",
+      "rightly",
+      "seeing",
+      "since",
+      "surely",
+      "then",
+      "therefore",
+      "+ till",
+      "truly",
+      "+ until",
+      "when",
+      "whether",
+      "while",
+      "whom",
+      "yea",
+      "yet"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "and",
+        "+ (forasmuch, inasmuch, where-)as",
+        "assured(-ly)",
+        "+ but",
+        "certainly",
+        "doubtless",
+        "+ else",
+        "even",
+        "+ except",
+        "for",
+        "how",
+        "(because, in, so, than) that",
+        "+ nevertheless",
+        "now",
+        "rightly",
+        "seeing",
+        "since",
+        "surely",
+        "then",
+        "therefore",
+        "+ (al- )though",
+        "+ till",
+        "truly",
+        "+ until",
+        "when",
+        "whether",
+        "while",
+        "whom",
+        "yea",
+        "yet"
+      ],
+      "expanded": [
+        "and",
+        "+-forasmuch",
+        "+-inasmuch",
+        "+-where",
+        "assured",
+        "assured-ly",
+        "+ but",
+        "certainly",
+        "doubtless",
+        "+ else",
+        "even",
+        "+ except",
+        "for",
+        "how",
+        "(because, in, so, than) that",
+        "+\n nevertheless",
+        "now",
+        "rightly",
+        "seeing",
+        "since",
+        "surely",
+        "then",
+        "therefore",
+        "+-al",
+        "+ till",
+        "truly",
+        "+ until",
+        "when",
+        "whether",
+        "while",
+        "whom",
+        "yea",
+        "yet"
+      ]
+    },
+    "strongs_id": "H3588"
+  },
+  {
+    "lemma_id": "lemma.heb.towb.H2896",
+    "language_id": "heb",
+    "surface": "טוֹב",
+    "transliteration": "towb",
+    "gloss": [
+      "beautiful",
+      "best",
+      "better",
+      "bountiful",
+      "cheerful",
+      "at ease",
+      "fair",
+      "(be in) favour",
+      "fine",
+      "glad",
+      "good",
+      "graciously",
+      "joyful",
+      "kindly",
+      "kindness",
+      "liketh",
+      "loving",
+      "merry",
+      "most",
+      "pleasant",
+      "+ pleaseth",
+      "pleasure",
+      "precious",
+      "prosperity",
+      "ready",
+      "sweet",
+      "wealth",
+      "welfare",
+      "(be) well\n ((-favoured))"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "beautiful",
+        "best",
+        "better",
+        "bountiful",
+        "cheerful",
+        "at ease",
+        "fair (word)",
+        "(be in) favour",
+        "fine",
+        "glad",
+        "good (deed, -lier, -liest, -ly, -ness, -s)",
+        "graciously",
+        "joyful",
+        "kindly",
+        "kindness",
+        "liketh (best)",
+        "loving",
+        "merry",
+        "most",
+        "pleasant",
+        "+ pleaseth",
+        "pleasure",
+        "precious",
+        "prosperity",
+        "ready",
+        "sweet",
+        "wealth",
+        "welfare",
+        "(be) well ((-favoured))"
+      ],
+      "expanded": [
+        "beautiful",
+        "best",
+        "better",
+        "bountiful",
+        "cheerful",
+        "at ease",
+        "fair",
+        "fair-word",
+        "(be in) favour",
+        "fine",
+        "glad",
+        "good",
+        "good-deed",
+        "good-lier",
+        "good-liest",
+        "good-ly",
+        "good-ness",
+        "good-s",
+        "graciously",
+        "joyful",
+        "kindly",
+        "kindness",
+        "liketh",
+        "liketh-best",
+        "loving",
+        "merry",
+        "most",
+        "pleasant",
+        "+ pleaseth",
+        "pleasure",
+        "precious",
+        "prosperity",
+        "ready",
+        "sweet",
+        "wealth",
+        "welfare",
+        "(be) well\n ((-favoured))"
+      ]
+    },
+    "strongs_id": "H2896"
+  },
+  {
+    "lemma_id": "lemma.heb.badal.H914",
+    "language_id": "heb",
+    "surface": "יַּבְדֵּל",
+    "transliteration": "badal",
+    "gloss": [
+      "make",
+      "put) difference, divide",
+      "-ation), sever"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "make",
+        "put) difference, divide (asunder), (make) separate (self",
+        "-ation), sever (out), x utterly"
+      ],
+      "expanded": [
+        "make",
+        "put) difference, divide",
+        "put) difference, divide-asunder",
+        "-ation), sever",
+        "-ation), sever-out"
+      ]
+    },
+    "strongs_id": "H914"
+  },
+  {
+    "lemma_id": "lemma.heb.beyn.H996",
+    "language_id": "heb",
+    "surface": "בֵּין",
+    "transliteration": "beyn",
+    "gloss": [
+      "among",
+      "asunder",
+      "at",
+      "between"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "among",
+        "asunder",
+        "at",
+        "between (-twixt"
+      ],
+      "expanded": [
+        "among",
+        "asunder",
+        "at",
+        "between (-twixt"
+      ]
+    },
+    "strongs_id": "H996"
+  },
+  {
+    "lemma_id": "lemma.heb.c.5",
+    "language_id": "heb",
+    "surface": "וּ",
+    "transliteration": "c",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.heb.beyn.H996.2",
+    "language_id": "heb",
+    "surface": "בֵין",
+    "transliteration": "beyn",
+    "gloss": [
+      "among",
+      "asunder",
+      "at",
+      "between"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "among",
+        "asunder",
+        "at",
+        "between (-twixt"
+      ],
+      "expanded": [
+        "among",
+        "asunder",
+        "at",
+        "between (-twixt"
+      ]
+    },
+    "strongs_id": "H996"
+  },
+  {
+    "lemma_id": "lemma.heb.choshek.H2822.2",
+    "language_id": "heb",
+    "surface": "חֹֽשֶׁךְ",
+    "transliteration": "choshek",
+    "gloss": [
+      "dark",
+      "night",
+      "obscurity"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "dark(-ness)",
+        "night",
+        "obscurity"
+      ],
+      "expanded": [
+        "dark",
+        "dark-ness",
+        "night",
+        "obscurity"
+      ]
+    },
+    "strongs_id": "H2822"
+  },
+  {
+    "lemma_id": "lemma.heb.qara.H7121",
+    "language_id": "heb",
+    "surface": "יִּקְרָא",
+    "transliteration": "qara",
+    "gloss": [
+      "bewray",
+      "that are bidden",
+      "call",
+      "cry",
+      "(be) famous",
+      "guest",
+      "invite",
+      "mention",
+      "(give) name",
+      "preach",
+      "(make) proclaim(- ation)",
+      "pronounce",
+      "publish",
+      "read",
+      "renowned",
+      "say"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "bewray (self)",
+        "that are bidden",
+        "call (for, forth, self, upon)",
+        "cry (unto)",
+        "(be) famous",
+        "guest",
+        "invite",
+        "mention",
+        "(give) name",
+        "preach",
+        "(make) proclaim(- ation)",
+        "pronounce",
+        "publish",
+        "read",
+        "renowned",
+        "say"
+      ],
+      "expanded": [
+        "bewray",
+        "bewray-self",
+        "that are bidden",
+        "call",
+        "call-for",
+        "call-forth",
+        "call-self",
+        "call-upon",
+        "cry",
+        "cry-unto",
+        "(be) famous",
+        "guest",
+        "invite",
+        "mention",
+        "(give) name",
+        "preach",
+        "(make) proclaim(- ation)",
+        "pronounce",
+        "publish",
+        "read",
+        "renowned",
+        "say"
+      ]
+    },
+    "strongs_id": "H7121"
+  },
+  {
+    "lemma_id": "lemma.heb.l",
+    "language_id": "heb",
+    "surface": "לָ",
+    "transliteration": "l",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.heb.yowm.H3117",
+    "language_id": "heb",
+    "surface": "יוֹם",
+    "transliteration": "yowm",
+    "gloss": [
+      "age",
+      "+ always",
+      "+\n chronicals",
+      "continually",
+      "daily",
+      "((birth-), each, to)\n day",
+      "(now a, two) days (agone)",
+      "+ elder",
+      "end",
+      "+ evening",
+      "+",
+      "full",
+      "life",
+      "as"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "age",
+        "+ always",
+        "+ chronicals",
+        "continually(-ance)",
+        "daily",
+        "((birth-), each, to) day",
+        "(now a, two) days (agone)",
+        "+ elder",
+        "end",
+        "+ evening",
+        "+ (for) ever(-lasting, -more)",
+        "full",
+        "life",
+        "as (so) long as ("
+      ],
+      "expanded": [
+        "age",
+        "+ always",
+        "+\n chronicals",
+        "continually",
+        "continually-ance",
+        "daily",
+        "((birth-), each, to)\n day",
+        "(now a, two) days (agone)",
+        "+ elder",
+        "end",
+        "+ evening",
+        "+-for",
+        "full",
+        "life",
+        "as",
+        "as-so"
+      ]
+    },
+    "strongs_id": "H3117"
+  },
+  {
+    "lemma_id": "lemma.heb.l.2",
+    "language_id": "heb",
+    "surface": "לַ",
+    "transliteration": "l",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.heb.qara.H7121.2",
+    "language_id": "heb",
+    "surface": "קָרָא",
+    "transliteration": "qara",
+    "gloss": [
+      "bewray",
+      "that are bidden",
+      "call",
+      "cry",
+      "(be) famous",
+      "guest",
+      "invite",
+      "mention",
+      "(give) name",
+      "preach",
+      "(make) proclaim(- ation)",
+      "pronounce",
+      "publish",
+      "read",
+      "renowned",
+      "say"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "bewray (self)",
+        "that are bidden",
+        "call (for, forth, self, upon)",
+        "cry (unto)",
+        "(be) famous",
+        "guest",
+        "invite",
+        "mention",
+        "(give) name",
+        "preach",
+        "(make) proclaim(- ation)",
+        "pronounce",
+        "publish",
+        "read",
+        "renowned",
+        "say"
+      ],
+      "expanded": [
+        "bewray",
+        "bewray-self",
+        "that are bidden",
+        "call",
+        "call-for",
+        "call-forth",
+        "call-self",
+        "call-upon",
+        "cry",
+        "cry-unto",
+        "(be) famous",
+        "guest",
+        "invite",
+        "mention",
+        "(give) name",
+        "preach",
+        "(make) proclaim(- ation)",
+        "pronounce",
+        "publish",
+        "read",
+        "renowned",
+        "say"
+      ]
+    },
+    "strongs_id": "H7121"
+  },
+  {
+    "lemma_id": "lemma.heb.layil.H3915",
+    "language_id": "heb",
+    "surface": "לָיְלָה",
+    "transliteration": "layil",
+    "gloss": [
+      "mid-))night"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "mid-))night (season)"
+      ],
+      "expanded": [
+        "mid-))night",
+        "mid-))night-season"
+      ]
+    },
+    "strongs_id": "H3915"
+  },
+  {
+    "lemma_id": "lemma.heb.arb.H6153",
+    "language_id": "heb",
+    "surface": "עֶרֶב",
+    "transliteration": "arb",
+    "gloss": [
+      "day",
+      "even",
+      "night"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "day",
+        "even(-ing, tide)",
+        "night"
+      ],
+      "expanded": [
+        "day",
+        "even",
+        "even-ing",
+        "even-tide",
+        "night"
+      ]
+    },
+    "strongs_id": "H6153"
+  },
+  {
+    "lemma_id": "lemma.heb.boqer.H1242",
+    "language_id": "heb",
+    "surface": "בֹקֶר",
+    "transliteration": "boqer",
+    "gloss": [
+      "day",
+      "early",
+      "morning",
+      "morrow"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "day",
+        "early",
+        "morning",
+        "morrow"
+      ],
+      "expanded": [
+        "day",
+        "early",
+        "morning",
+        "morrow"
+      ]
+    },
+    "strongs_id": "H1242"
+  },
+  {
+    "lemma_id": "lemma.heb.echad.H259",
+    "language_id": "heb",
+    "surface": "אֶחָֽד",
+    "transliteration": "echad",
+    "gloss": [
+      "a",
+      "alike",
+      "alone",
+      "altogether",
+      "and",
+      "any",
+      "apiece",
+      "a certain",
+      "(dai-)ly",
+      "each",
+      "+\n eleven",
+      "every",
+      "few",
+      "first",
+      "+ highway",
+      "a man",
+      "once",
+      "one",
+      "only",
+      "other",
+      "some",
+      "together",
+      "see HEBREW for 0258"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "a",
+        "alike",
+        "alone",
+        "altogether",
+        "and",
+        "any(-thing)",
+        "apiece",
+        "a certain",
+        "(dai-)ly",
+        "each (one)",
+        "+ eleven",
+        "every",
+        "few",
+        "first",
+        "+ highway",
+        "a man",
+        "once",
+        "one",
+        "only",
+        "other",
+        "some",
+        "together",
+        "see hebrew for 0258 (strongshebrew)"
+      ],
+      "expanded": [
+        "alike",
+        "alone",
+        "altogether",
+        "and",
+        "any",
+        "any-thing",
+        "apiece",
+        "a certain",
+        "(dai-)ly",
+        "each",
+        "each-one",
+        "+\n eleven",
+        "every",
+        "few",
+        "first",
+        "+ highway",
+        "a man",
+        "once",
+        "one",
+        "only",
+        "other",
+        "some",
+        "together",
+        "see hebrew for 0258",
+        "see hebrew for 0258-strongshebrew"
+      ]
+    },
+    "strongs_id": "H259"
+  },
+  {
+    "lemma_id": "lemma.heb.raqiya.H7549",
+    "language_id": "heb",
+    "surface": "רָקִיעַ",
+    "transliteration": "raqiya",
+    "gloss": [
+      "firmament"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "firmament"
+      ],
+      "expanded": [
+        "firmament"
+      ]
+    },
+    "strongs_id": "H7549"
+  },
+  {
+    "lemma_id": "lemma.heb.tavek.H8432",
+    "language_id": "heb",
+    "surface": "תוֹךְ",
+    "transliteration": "tavek",
+    "gloss": [
+      "among",
+      "between",
+      "half",
+      "(there- ,where-)",
+      "in",
+      "middle",
+      "mid",
+      "midst",
+      "out",
+      "through",
+      "with"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "among(-st)",
+        "between",
+        "half",
+        "(there- ,where-)",
+        "in(-to)",
+        "middle",
+        "mid(-night)",
+        "midst (among)",
+        "out (of)",
+        "through",
+        "with(-in)"
+      ],
+      "expanded": [
+        "among",
+        "among-st",
+        "between",
+        "half",
+        "(there- ,where-)",
+        "in",
+        "in-to",
+        "middle",
+        "mid",
+        "mid-night",
+        "midst",
+        "midst-among",
+        "out",
+        "out-of",
+        "through",
+        "with",
+        "with-in"
+      ]
+    },
+    "strongs_id": "H8432"
+  },
+  {
+    "lemma_id": "lemma.heb.mayim.H4325.2",
+    "language_id": "heb",
+    "surface": "מָּיִם",
+    "transliteration": "mayim",
+    "gloss": [
+      "piss",
+      "wasting",
+      "water"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "piss",
+        "wasting",
+        "water(-ing, (-course, -flood, -spring))"
+      ],
+      "expanded": [
+        "piss",
+        "wasting",
+        "water",
+        "water-ing",
+        "water-(-course",
+        "water-flood",
+        "water-spring"
+      ]
+    },
+    "strongs_id": "H4325"
+  },
+  {
+    "lemma_id": "lemma.heb.c.6",
+    "language_id": "heb",
+    "surface": "וִ",
+    "transliteration": "c",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.heb.hayah.H1961.3",
+    "language_id": "heb",
+    "surface": "יהִי",
+    "transliteration": "hayah",
+    "gloss": [
+      "beacon",
+      "altogether",
+      "be",
+      "accomplished",
+      "committed",
+      "like), break, cause, come"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "beacon",
+        "altogether",
+        "be(-come)",
+        "accomplished",
+        "committed",
+        "like), break, cause, come (to pass), do, faint, fall, + follow, happen, x have, last, pertain, quit (one-)self, require, x use"
+      ],
+      "expanded": [
+        "beacon",
+        "altogether",
+        "be",
+        "be-come",
+        "accomplished",
+        "committed",
+        "like), break, cause, come",
+        "like), break, cause, come-to pass"
+      ]
+    },
+    "strongs_id": "H1961"
+  },
+  {
+    "lemma_id": "lemma.heb.badal.H914.2",
+    "language_id": "heb",
+    "surface": "מַבְדִּיל",
+    "transliteration": "badal",
+    "gloss": [
+      "make",
+      "put) difference, divide",
+      "-ation), sever"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "make",
+        "put) difference, divide (asunder), (make) separate (self",
+        "-ation), sever (out), x utterly"
+      ],
+      "expanded": [
+        "make",
+        "put) difference, divide",
+        "put) difference, divide-asunder",
+        "-ation), sever",
+        "-ation), sever-out"
+      ]
+    },
+    "strongs_id": "H914"
+  },
+  {
+    "lemma_id": "lemma.heb.mayim.H4325.3",
+    "language_id": "heb",
+    "surface": "מַיִם",
+    "transliteration": "mayim",
+    "gloss": [
+      "piss",
+      "wasting",
+      "water"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "piss",
+        "wasting",
+        "water(-ing, (-course, -flood, -spring))"
+      ],
+      "expanded": [
+        "piss",
+        "wasting",
+        "water",
+        "water-ing",
+        "water-(-course",
+        "water-flood",
+        "water-spring"
+      ]
+    },
+    "strongs_id": "H4325"
+  },
+  {
+    "lemma_id": "lemma.heb.mayim.H4325.4",
+    "language_id": "heb",
+    "surface": "מָֽיִם",
+    "transliteration": "mayim",
+    "gloss": [
+      "piss",
+      "wasting",
+      "water"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "piss",
+        "wasting",
+        "water(-ing, (-course, -flood, -spring))"
+      ],
+      "expanded": [
+        "piss",
+        "wasting",
+        "water",
+        "water-ing",
+        "water-(-course",
+        "water-flood",
+        "water-spring"
+      ]
+    },
+    "strongs_id": "H4325"
+  },
+  {
+    "lemma_id": "lemma.heb.yash.H6213",
+    "language_id": "heb",
+    "surface": "יַּעַשׂ",
+    "transliteration": "yash",
+    "gloss": [
+      "accomplish",
+      "advance",
+      "appoint",
+      "apt",
+      "be at",
+      "become",
+      "bear",
+      "bestow",
+      "bring forth",
+      "bruise",
+      "be busy",
+      "certainly",
+      "have the charge of",
+      "commit",
+      "deal",
+      "deck",
+      "+ displease",
+      "do",
+      "(ready) dress(-ed)",
+      "(put in)\n execute(-ion)",
+      "exercise",
+      "fashion",
+      "+ feast",
+      "(fight-)ing man",
+      "+\n finish",
+      "fit",
+      "fly",
+      "follow",
+      "fulfill",
+      "furnish",
+      "gather",
+      "get",
+      "go\n about",
+      "govern",
+      "grant",
+      "great",
+      "+ hinder",
+      "hold",
+      "indeed",
+      "+ be industrious",
+      "+ journey",
+      "keep",
+      "labour",
+      "maintain",
+      "make",
+      "be meet",
+      "observe",
+      "be occupied",
+      "offer",
+      "+ officer",
+      "pare",
+      "bring",
+      "perform",
+      "pracise",
+      "prepare",
+      "procure",
+      "provide",
+      "put",
+      "requite",
+      "sacrifice",
+      "serve",
+      "set",
+      "shew",
+      "sin",
+      "spend",
+      "surely",
+      "take",
+      "thoroughly",
+      "trim",
+      "very",
+      "+ vex",
+      "be",
+      "work",
+      "yield",
+      "use"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "accomplish",
+        "advance",
+        "appoint",
+        "apt",
+        "be at",
+        "become",
+        "bear",
+        "bestow",
+        "bring forth",
+        "bruise",
+        "be busy",
+        "certainly",
+        "have the charge of",
+        "commit",
+        "deal (with)",
+        "deck",
+        "+ displease",
+        "do",
+        "(ready) dress(-ed)",
+        "(put in) execute(-ion)",
+        "exercise",
+        "fashion",
+        "+ feast",
+        "(fight-)ing man",
+        "+ finish",
+        "fit",
+        "fly",
+        "follow",
+        "fulfill",
+        "furnish",
+        "gather",
+        "get",
+        "go about",
+        "govern",
+        "grant",
+        "great",
+        "+ hinder",
+        "hold ((a feast))",
+        "indeed",
+        "+ be industrious",
+        "+ journey",
+        "keep",
+        "labour",
+        "maintain",
+        "make",
+        "be meet",
+        "observe",
+        "be occupied",
+        "offer",
+        "+ officer",
+        "pare",
+        "bring (come) to pass",
+        "perform",
+        "pracise",
+        "prepare",
+        "procure",
+        "provide",
+        "put",
+        "requite",
+        "sacrifice",
+        "serve",
+        "set",
+        "shew",
+        "sin",
+        "spend",
+        "surely",
+        "take",
+        "thoroughly",
+        "trim",
+        "very",
+        "+ vex",
+        "be (warr-)ior",
+        "work(-man)",
+        "yield",
+        "use"
+      ],
+      "expanded": [
+        "accomplish",
+        "advance",
+        "appoint",
+        "apt",
+        "be at",
+        "become",
+        "bear",
+        "bestow",
+        "bring forth",
+        "bruise",
+        "be busy",
+        "certainly",
+        "have the charge of",
+        "commit",
+        "deal",
+        "deal-with",
+        "deck",
+        "+ displease",
+        "do",
+        "(ready) dress(-ed)",
+        "(put in)\n execute(-ion)",
+        "exercise",
+        "fashion",
+        "+ feast",
+        "(fight-)ing man",
+        "+\n finish",
+        "fit",
+        "fly",
+        "follow",
+        "fulfill",
+        "furnish",
+        "gather",
+        "get",
+        "go\n about",
+        "govern",
+        "grant",
+        "great",
+        "+ hinder",
+        "hold",
+        "hold-(a feast",
+        "indeed",
+        "+ be industrious",
+        "+ journey",
+        "keep",
+        "labour",
+        "maintain",
+        "make",
+        "be meet",
+        "observe",
+        "be occupied",
+        "offer",
+        "+ officer",
+        "pare",
+        "bring",
+        "bring-come",
+        "perform",
+        "pracise",
+        "prepare",
+        "procure",
+        "provide",
+        "put",
+        "requite",
+        "sacrifice",
+        "serve",
+        "set",
+        "shew",
+        "sin",
+        "spend",
+        "surely",
+        "take",
+        "thoroughly",
+        "trim",
+        "very",
+        "+ vex",
+        "be",
+        "be-warr",
+        "work",
+        "work-man",
+        "yield",
+        "use"
+      ]
+    },
+    "strongs_id": "H6213"
+  },
+  {
+    "lemma_id": "lemma.heb.mayim.H4325.5",
+    "language_id": "heb",
+    "surface": "מַּיִם",
+    "transliteration": "mayim",
+    "gloss": [
+      "piss",
+      "wasting",
+      "water"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "piss",
+        "wasting",
+        "water(-ing, (-course, -flood, -spring))"
+      ],
+      "expanded": [
+        "piss",
+        "wasting",
+        "water",
+        "water-ing",
+        "water-(-course",
+        "water-flood",
+        "water-spring"
+      ]
+    },
+    "strongs_id": "H4325"
+  },
+  {
+    "lemma_id": "lemma.heb.aher.H834",
+    "language_id": "heb",
+    "surface": "אֲשֶׁר",
+    "transliteration": "aher",
+    "gloss": [
+      "after",
+      "alike",
+      "as",
+      "because",
+      "every",
+      "for",
+      "+ forasmuch",
+      "+\n from whence",
+      "+ how",
+      "if",
+      "(so) that ((thing) which,\n wherein)",
+      "though",
+      "+ until",
+      "+ whatsoever",
+      "when",
+      "where",
+      "which",
+      "whilst",
+      "+\n whither",
+      "who"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "after",
+        "alike",
+        "as (soon as)",
+        "because",
+        "every",
+        "for",
+        "+ forasmuch",
+        "+ from whence",
+        "+ how(-soever)",
+        "if",
+        "(so) that ((thing) which, wherein)",
+        "though",
+        "+ until",
+        "+ whatsoever",
+        "when",
+        "where (+ -as, -in, -of, -on, -soever, -with)",
+        "which",
+        "whilst",
+        "+ whither(- soever)",
+        "who(-m, -soever, -se)"
+      ],
+      "expanded": [
+        "after",
+        "alike",
+        "as",
+        "as-soon as",
+        "because",
+        "every",
+        "for",
+        "+ forasmuch",
+        "+\n from whence",
+        "+ how",
+        "+ how-soever",
+        "if",
+        "(so) that ((thing) which,\n wherein)",
+        "though",
+        "+ until",
+        "+ whatsoever",
+        "when",
+        "where",
+        "where-+ -as",
+        "where-in",
+        "where-of",
+        "where-on",
+        "where-soever",
+        "where-with",
+        "which",
+        "whilst",
+        "+\n whither",
+        "+\n whither-soever",
+        "who",
+        "who-m",
+        "who-soever",
+        "who-se"
+      ]
+    },
+    "strongs_id": "H834"
+  },
+  {
+    "lemma_id": "lemma.heb.m",
+    "language_id": "heb",
+    "surface": "מִ",
+    "transliteration": "m",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.heb.tachath.H8478",
+    "language_id": "heb",
+    "surface": "תַּחַת",
+    "transliteration": "tachath",
+    "gloss": [
+      "as",
+      "beneath",
+      "flat",
+      "in",
+      "(same) place (where"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "as",
+        "beneath",
+        "flat",
+        "in(-stead)",
+        "(same) place (where"
+      ],
+      "expanded": [
+        "as",
+        "beneath",
+        "flat",
+        "in",
+        "in-stead",
+        "(same) place (where"
+      ]
+    },
+    "strongs_id": "H8478"
+  },
+  {
+    "lemma_id": "lemma.heb.m.2",
+    "language_id": "heb",
+    "surface": "מֵ",
+    "transliteration": "m",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.heb.c.7",
+    "language_id": "heb",
+    "surface": "וַֽ",
+    "transliteration": "c",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.heb.ken.H3651",
+    "language_id": "heb",
+    "surface": "כֵֽן",
+    "transliteration": "ken",
+    "gloss": [
+      "after that",
+      "as"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "after that (this, -ward, -wards)",
+        "as"
+      ],
+      "expanded": [
+        "after that",
+        "after that-this",
+        "after that-ward",
+        "after that-wards",
+        "as"
+      ]
+    },
+    "strongs_id": "H3651"
+  },
+  {
+    "lemma_id": "lemma.heb.l.3",
+    "language_id": "heb",
+    "surface": "לָֽ",
+    "transliteration": "l",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.heb.shamayim.H8064.2",
+    "language_id": "heb",
+    "surface": "שָׁמָיִם",
+    "transliteration": "shamayim",
+    "gloss": [
+      "air",
+      "astrologer",
+      "heaven"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "air",
+        "astrologer",
+        "heaven(-s)"
+      ],
+      "expanded": [
+        "air",
+        "astrologer",
+        "heaven",
+        "heaven-s"
+      ]
+    },
+    "strongs_id": "H8064"
+  },
+  {
+    "lemma_id": "lemma.heb.sheniy.H8145",
+    "language_id": "heb",
+    "surface": "שֵׁנִֽי",
+    "transliteration": "sheniy",
+    "gloss": [
+      "again",
+      "either",
+      "(an-)other",
+      "second"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "again",
+        "either (of them)",
+        "(an-)other",
+        "second (time)"
+      ],
+      "expanded": [
+        "again",
+        "either",
+        "either-of them",
+        "(an-)other",
+        "second",
+        "second-time"
+      ]
+    },
+    "strongs_id": "H8145"
+  },
+  {
+    "lemma_id": "lemma.heb.qavah.H6960",
+    "language_id": "heb",
+    "surface": "יִקָּווּ",
+    "transliteration": "qavah",
+    "gloss": [
+      "gather",
+      "look",
+      "patiently",
+      "tarry",
+      "wait"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "gather (together)",
+        "look",
+        "patiently",
+        "tarry",
+        "wait (for, on, upon)"
+      ],
+      "expanded": [
+        "gather",
+        "gather-together",
+        "look",
+        "patiently",
+        "tarry",
+        "wait",
+        "wait-for",
+        "wait-on",
+        "wait-upon"
+      ]
+    },
+    "strongs_id": "H6960"
+  },
+  {
+    "lemma_id": "lemma.heb.el.H413",
+    "language_id": "heb",
+    "surface": "אֶל",
+    "transliteration": "el",
+    "gloss": [
+      "about",
+      "according to",
+      "after",
+      "against",
+      "among",
+      "as for",
+      "at",
+      "because",
+      "both"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "about",
+        "according to",
+        "after",
+        "against",
+        "among",
+        "as for",
+        "at",
+        "because(-fore, -side)",
+        "both"
+      ],
+      "expanded": [
+        "about",
+        "according to",
+        "after",
+        "against",
+        "among",
+        "as for",
+        "at",
+        "because",
+        "because-fore",
+        "because-side",
+        "both"
+      ]
+    },
+    "strongs_id": "H413"
+  },
+  {
+    "lemma_id": "lemma.heb.maqowm.H4725",
+    "language_id": "heb",
+    "surface": "מָקוֹם",
+    "transliteration": "maqowm",
+    "gloss": [
+      "country",
+      "home",
+      "open",
+      "place",
+      "room",
+      "space",
+      "whither"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "country",
+        "home",
+        "open",
+        "place",
+        "room",
+        "space",
+        "whither(-soever)"
+      ],
+      "expanded": [
+        "country",
+        "home",
+        "open",
+        "place",
+        "room",
+        "space",
+        "whither",
+        "whither-soever"
+      ]
+    },
+    "strongs_id": "H4725"
+  },
+  {
+    "lemma_id": "lemma.heb.echad.H259.2",
+    "language_id": "heb",
+    "surface": "אֶחָד",
+    "transliteration": "echad",
+    "gloss": [
+      "a",
+      "alike",
+      "alone",
+      "altogether",
+      "and",
+      "any",
+      "apiece",
+      "a certain",
+      "(dai-)ly",
+      "each",
+      "+\n eleven",
+      "every",
+      "few",
+      "first",
+      "+ highway",
+      "a man",
+      "once",
+      "one",
+      "only",
+      "other",
+      "some",
+      "together",
+      "see HEBREW for 0258"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "a",
+        "alike",
+        "alone",
+        "altogether",
+        "and",
+        "any(-thing)",
+        "apiece",
+        "a certain",
+        "(dai-)ly",
+        "each (one)",
+        "+ eleven",
+        "every",
+        "few",
+        "first",
+        "+ highway",
+        "a man",
+        "once",
+        "one",
+        "only",
+        "other",
+        "some",
+        "together",
+        "see hebrew for 0258 (strongshebrew)"
+      ],
+      "expanded": [
+        "alike",
+        "alone",
+        "altogether",
+        "and",
+        "any",
+        "any-thing",
+        "apiece",
+        "a certain",
+        "(dai-)ly",
+        "each",
+        "each-one",
+        "+\n eleven",
+        "every",
+        "few",
+        "first",
+        "+ highway",
+        "a man",
+        "once",
+        "one",
+        "only",
+        "other",
+        "some",
+        "together",
+        "see hebrew for 0258",
+        "see hebrew for 0258-strongshebrew"
+      ]
+    },
+    "strongs_id": "H259"
+  },
+  {
+    "lemma_id": "lemma.heb.raah.H7200.2",
+    "language_id": "heb",
+    "surface": "תֵרָאֶה",
+    "transliteration": "raah",
+    "gloss": [
+      "advise self",
+      "appear",
+      "approve",
+      "behold",
+      "certainly",
+      "consider",
+      "discern",
+      "(make to) enjoy",
+      "have\n experience",
+      "gaze",
+      "take heed",
+      "indeed",
+      "joyfully",
+      "lo",
+      "look",
+      "mark",
+      "meet",
+      "be near",
+      "perceive",
+      "present",
+      "provide",
+      "regard",
+      "(have) respect",
+      "(fore-, cause to, let) see(-r, -m, one\n another)",
+      "shew",
+      "sight of others",
+      "(e-)spy",
+      "stare",
+      "surely",
+      "think",
+      "view",
+      "visions"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "advise self",
+        "appear",
+        "approve",
+        "behold",
+        "certainly",
+        "consider",
+        "discern",
+        "(make to) enjoy",
+        "have experience",
+        "gaze",
+        "take heed",
+        "indeed",
+        "joyfully",
+        "lo",
+        "look (on, one another, one on another, one upon another, out, up, upon)",
+        "mark",
+        "meet",
+        "be near",
+        "perceive",
+        "present",
+        "provide",
+        "regard",
+        "(have) respect",
+        "(fore-, cause to, let) see(-r, -m, one another)",
+        "shew (self)",
+        "sight of others",
+        "(e-)spy",
+        "stare",
+        "surely",
+        "think",
+        "view",
+        "visions"
+      ],
+      "expanded": [
+        "advise self",
+        "appear",
+        "approve",
+        "behold",
+        "certainly",
+        "consider",
+        "discern",
+        "(make to) enjoy",
+        "have\n experience",
+        "gaze",
+        "take heed",
+        "indeed",
+        "joyfully",
+        "lo",
+        "look",
+        "look-on",
+        "look-one another",
+        "look-one on another",
+        "look-one upon another",
+        "look-out",
+        "look-up",
+        "look-upon",
+        "mark",
+        "meet",
+        "be near",
+        "perceive",
+        "present",
+        "provide",
+        "regard",
+        "(have) respect",
+        "(fore-, cause to, let) see(-r, -m, one\n another)",
+        "shew",
+        "shew-self",
+        "sight of others",
+        "(e-)spy",
+        "stare",
+        "surely",
+        "think",
+        "view",
+        "visions"
+      ]
+    },
+    "strongs_id": "H7200"
+  },
+  {
+    "lemma_id": "lemma.heb.yabbashah.H3004",
+    "language_id": "heb",
+    "surface": "יַּבָּשָׁה",
+    "transliteration": "yabbashah",
+    "gloss": [
+      "dry"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "dry (ground, land)"
+      ],
+      "expanded": [
+        "dry",
+        "dry-ground",
+        "dry-land"
+      ]
+    },
+    "strongs_id": "H3004"
+  },
+  {
+    "lemma_id": "lemma.heb.erets.H776.3",
+    "language_id": "heb",
+    "surface": "אֶרֶץ",
+    "transliteration": "erets",
+    "gloss": [
+      "common",
+      "country",
+      "earth",
+      "field",
+      "ground",
+      "land",
+      "natins",
+      "way",
+      "+ wilderness",
+      "world"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "common",
+        "country",
+        "earth",
+        "field",
+        "ground",
+        "land",
+        "natins",
+        "way",
+        "+ wilderness",
+        "world"
+      ],
+      "expanded": [
+        "common",
+        "country",
+        "earth",
+        "field",
+        "ground",
+        "land",
+        "natins",
+        "way",
+        "+ wilderness",
+        "world"
+      ]
+    },
+    "strongs_id": "H776"
+  },
+  {
+    "lemma_id": "lemma.heb.l.4",
+    "language_id": "heb",
+    "surface": "לְ",
+    "transliteration": "l",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.heb.miqveh.H4723",
+    "language_id": "heb",
+    "surface": "מִקְוֵה",
+    "transliteration": "miqveh",
+    "gloss": [
+      "abiding",
+      "gathering together",
+      "hope",
+      "linen yarn",
+      "plenty",
+      "pool"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "abiding",
+        "gathering together",
+        "hope",
+        "linen yarn",
+        "plenty (of water)",
+        "pool"
+      ],
+      "expanded": [
+        "abiding",
+        "gathering together",
+        "hope",
+        "linen yarn",
+        "plenty",
+        "plenty-of water",
+        "pool"
+      ]
+    },
+    "strongs_id": "H4723"
+  },
+  {
+    "lemma_id": "lemma.heb.yam.H3220",
+    "language_id": "heb",
+    "surface": "יַמִּים",
+    "transliteration": "yam",
+    "gloss": [
+      "sea",
+      "south",
+      "west"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "sea (x -faring man, (-shore))",
+        "south",
+        "west (-ern, side, -ward)"
+      ],
+      "expanded": [
+        "sea",
+        "sea-faring man",
+        "sea-(-shore",
+        "south",
+        "west",
+        "west-ern",
+        "west-side",
+        "west-ward"
+      ]
+    },
+    "strongs_id": "H3220"
+  },
+  {
+    "lemma_id": "lemma.heb.towb.H2896.2",
+    "language_id": "heb",
+    "surface": "טֽוֹב",
+    "transliteration": "towb",
+    "gloss": [
+      "beautiful",
+      "best",
+      "better",
+      "bountiful",
+      "cheerful",
+      "at ease",
+      "fair",
+      "(be in) favour",
+      "fine",
+      "glad",
+      "good",
+      "graciously",
+      "joyful",
+      "kindly",
+      "kindness",
+      "liketh",
+      "loving",
+      "merry",
+      "most",
+      "pleasant",
+      "+ pleaseth",
+      "pleasure",
+      "precious",
+      "prosperity",
+      "ready",
+      "sweet",
+      "wealth",
+      "welfare",
+      "(be) well\n ((-favoured))"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "beautiful",
+        "best",
+        "better",
+        "bountiful",
+        "cheerful",
+        "at ease",
+        "fair (word)",
+        "(be in) favour",
+        "fine",
+        "glad",
+        "good (deed, -lier, -liest, -ly, -ness, -s)",
+        "graciously",
+        "joyful",
+        "kindly",
+        "kindness",
+        "liketh (best)",
+        "loving",
+        "merry",
+        "most",
+        "pleasant",
+        "+ pleaseth",
+        "pleasure",
+        "precious",
+        "prosperity",
+        "ready",
+        "sweet",
+        "wealth",
+        "welfare",
+        "(be) well ((-favoured))"
+      ],
+      "expanded": [
+        "beautiful",
+        "best",
+        "better",
+        "bountiful",
+        "cheerful",
+        "at ease",
+        "fair",
+        "fair-word",
+        "(be in) favour",
+        "fine",
+        "glad",
+        "good",
+        "good-deed",
+        "good-lier",
+        "good-liest",
+        "good-ly",
+        "good-ness",
+        "good-s",
+        "graciously",
+        "joyful",
+        "kindly",
+        "kindness",
+        "liketh",
+        "liketh-best",
+        "loving",
+        "merry",
+        "most",
+        "pleasant",
+        "+ pleaseth",
+        "pleasure",
+        "precious",
+        "prosperity",
+        "ready",
+        "sweet",
+        "wealth",
+        "welfare",
+        "(be) well\n ((-favoured))"
+      ]
+    },
+    "strongs_id": "H2896"
+  },
+  {
+    "lemma_id": "lemma.heb.dasha.H1876",
+    "language_id": "heb",
+    "surface": "תַּֽדְשֵׁא",
+    "transliteration": "dasha",
+    "gloss": [
+      "bring forth",
+      "spring"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "bring forth",
+        "spring"
+      ],
+      "expanded": [
+        "bring forth",
+        "spring"
+      ]
+    },
+    "strongs_id": "H1876"
+  },
+  {
+    "lemma_id": "lemma.heb.deshe.H1877",
+    "language_id": "heb",
+    "surface": "דֶּשֶׁא",
+    "transliteration": "deshe",
+    "gloss": [
+      "tender) grass,\n green,"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "tender) grass, green, (tender)herb"
+      ],
+      "expanded": [
+        "tender) grass,\n green,",
+        "tender) grass,\n green,-tender"
+      ]
+    },
+    "strongs_id": "H1877"
+  },
+  {
+    "lemma_id": "lemma.heb.ashb.H6212",
+    "language_id": "heb",
+    "surface": "עֵשֶׂב",
+    "transliteration": "ashb",
+    "gloss": [
+      "grass",
+      "herb"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "grass",
+        "herb"
+      ],
+      "expanded": [
+        "grass",
+        "herb"
+      ]
+    },
+    "strongs_id": "H6212"
+  },
+  {
+    "lemma_id": "lemma.heb.zara.H2232",
+    "language_id": "heb",
+    "surface": "מַזְרִיעַ",
+    "transliteration": "zara",
+    "gloss": [
+      "bear",
+      "conceive seed",
+      "set with sow",
+      "yield"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "bear",
+        "conceive seed",
+        "set with sow(-er)",
+        "yield"
+      ],
+      "expanded": [
+        "bear",
+        "conceive seed",
+        "set with sow",
+        "set with sow-er",
+        "yield"
+      ]
+    },
+    "strongs_id": "H2232"
+  },
+  {
+    "lemma_id": "lemma.heb.zera.H2233",
+    "language_id": "heb",
+    "surface": "זֶרַע",
+    "transliteration": "zera",
+    "gloss": [
+      "carnally",
+      "child",
+      "fruitful",
+      "seed",
+      "sowing-\n time"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "carnally",
+        "child",
+        "fruitful",
+        "seed(-time)",
+        "sowing- time"
+      ],
+      "expanded": [
+        "carnally",
+        "child",
+        "fruitful",
+        "seed",
+        "seed-time",
+        "sowing-\n time"
+      ]
+    },
+    "strongs_id": "H2233"
+  },
+  {
+    "lemma_id": "lemma.heb.ats.H6086",
+    "language_id": "heb",
+    "surface": "עֵץ",
+    "transliteration": "ats",
+    "gloss": [
+      "carpenter",
+      "gallows",
+      "helve",
+      "+ pine",
+      "plank",
+      "staff",
+      "stalk",
+      "stick",
+      "stock",
+      "timber",
+      "tree",
+      "wood"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "carpenter",
+        "gallows",
+        "helve",
+        "+ pine",
+        "plank",
+        "staff",
+        "stalk",
+        "stick",
+        "stock",
+        "timber",
+        "tree",
+        "wood"
+      ],
+      "expanded": [
+        "carpenter",
+        "gallows",
+        "helve",
+        "+ pine",
+        "plank",
+        "staff",
+        "stalk",
+        "stick",
+        "stock",
+        "timber",
+        "tree",
+        "wood"
+      ]
+    },
+    "strongs_id": "H6086"
+  },
+  {
+    "lemma_id": "lemma.heb.priy.H6529",
+    "language_id": "heb",
+    "surface": "פְּרִי",
+    "transliteration": "priy",
+    "gloss": [
+      "bough",
+      "((first-)) fruit((-ful))",
+      "reward"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "bough",
+        "((first-)) fruit((-ful))",
+        "reward"
+      ],
+      "expanded": [
+        "bough",
+        "((first-)) fruit((-ful))",
+        "reward"
+      ]
+    },
+    "strongs_id": "H6529"
+  },
+  {
+    "lemma_id": "lemma.heb.ashh.H6213",
+    "language_id": "heb",
+    "surface": "עֹשֶׂה",
+    "transliteration": "ashh",
+    "gloss": [
+      "accomplish",
+      "advance",
+      "appoint",
+      "apt",
+      "be at",
+      "become",
+      "bear",
+      "bestow",
+      "bring forth",
+      "bruise",
+      "be busy",
+      "certainly",
+      "have the charge of",
+      "commit",
+      "deal",
+      "deck",
+      "+ displease",
+      "do",
+      "(ready) dress(-ed)",
+      "(put in)\n execute(-ion)",
+      "exercise",
+      "fashion",
+      "+ feast",
+      "(fight-)ing man",
+      "+\n finish",
+      "fit",
+      "fly",
+      "follow",
+      "fulfill",
+      "furnish",
+      "gather",
+      "get",
+      "go\n about",
+      "govern",
+      "grant",
+      "great",
+      "+ hinder",
+      "hold",
+      "indeed",
+      "+ be industrious",
+      "+ journey",
+      "keep",
+      "labour",
+      "maintain",
+      "make",
+      "be meet",
+      "observe",
+      "be occupied",
+      "offer",
+      "+ officer",
+      "pare",
+      "bring",
+      "perform",
+      "pracise",
+      "prepare",
+      "procure",
+      "provide",
+      "put",
+      "requite",
+      "sacrifice",
+      "serve",
+      "set",
+      "shew",
+      "sin",
+      "spend",
+      "surely",
+      "take",
+      "thoroughly",
+      "trim",
+      "very",
+      "+ vex",
+      "be",
+      "work",
+      "yield",
+      "use"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "accomplish",
+        "advance",
+        "appoint",
+        "apt",
+        "be at",
+        "become",
+        "bear",
+        "bestow",
+        "bring forth",
+        "bruise",
+        "be busy",
+        "certainly",
+        "have the charge of",
+        "commit",
+        "deal (with)",
+        "deck",
+        "+ displease",
+        "do",
+        "(ready) dress(-ed)",
+        "(put in) execute(-ion)",
+        "exercise",
+        "fashion",
+        "+ feast",
+        "(fight-)ing man",
+        "+ finish",
+        "fit",
+        "fly",
+        "follow",
+        "fulfill",
+        "furnish",
+        "gather",
+        "get",
+        "go about",
+        "govern",
+        "grant",
+        "great",
+        "+ hinder",
+        "hold ((a feast))",
+        "indeed",
+        "+ be industrious",
+        "+ journey",
+        "keep",
+        "labour",
+        "maintain",
+        "make",
+        "be meet",
+        "observe",
+        "be occupied",
+        "offer",
+        "+ officer",
+        "pare",
+        "bring (come) to pass",
+        "perform",
+        "pracise",
+        "prepare",
+        "procure",
+        "provide",
+        "put",
+        "requite",
+        "sacrifice",
+        "serve",
+        "set",
+        "shew",
+        "sin",
+        "spend",
+        "surely",
+        "take",
+        "thoroughly",
+        "trim",
+        "very",
+        "+ vex",
+        "be (warr-)ior",
+        "work(-man)",
+        "yield",
+        "use"
+      ],
+      "expanded": [
+        "accomplish",
+        "advance",
+        "appoint",
+        "apt",
+        "be at",
+        "become",
+        "bear",
+        "bestow",
+        "bring forth",
+        "bruise",
+        "be busy",
+        "certainly",
+        "have the charge of",
+        "commit",
+        "deal",
+        "deal-with",
+        "deck",
+        "+ displease",
+        "do",
+        "(ready) dress(-ed)",
+        "(put in)\n execute(-ion)",
+        "exercise",
+        "fashion",
+        "+ feast",
+        "(fight-)ing man",
+        "+\n finish",
+        "fit",
+        "fly",
+        "follow",
+        "fulfill",
+        "furnish",
+        "gather",
+        "get",
+        "go\n about",
+        "govern",
+        "grant",
+        "great",
+        "+ hinder",
+        "hold",
+        "hold-(a feast",
+        "indeed",
+        "+ be industrious",
+        "+ journey",
+        "keep",
+        "labour",
+        "maintain",
+        "make",
+        "be meet",
+        "observe",
+        "be occupied",
+        "offer",
+        "+ officer",
+        "pare",
+        "bring",
+        "bring-come",
+        "perform",
+        "pracise",
+        "prepare",
+        "procure",
+        "provide",
+        "put",
+        "requite",
+        "sacrifice",
+        "serve",
+        "set",
+        "shew",
+        "sin",
+        "spend",
+        "surely",
+        "take",
+        "thoroughly",
+        "trim",
+        "very",
+        "+ vex",
+        "be",
+        "be-warr",
+        "work",
+        "work-man",
+        "yield",
+        "use"
+      ]
+    },
+    "strongs_id": "H6213"
+  },
+  {
+    "lemma_id": "lemma.heb.miyn.H4327",
+    "language_id": "heb",
+    "surface": "מִינ",
+    "transliteration": "miyn",
+    "gloss": [
+      "kind"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "kind"
+      ],
+      "expanded": [
+        "kind"
+      ]
+    },
+    "strongs_id": "H4327"
+  },
+  {
+    "lemma_id": "lemma.heb.v",
+    "language_id": "heb",
+    "surface": "וֹ",
+    "transliteration": "v",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.heb.zera.H2233.2",
+    "language_id": "heb",
+    "surface": "זַרְע",
+    "transliteration": "zera",
+    "gloss": [
+      "carnally",
+      "child",
+      "fruitful",
+      "seed",
+      "sowing-\n time"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "carnally",
+        "child",
+        "fruitful",
+        "seed(-time)",
+        "sowing- time"
+      ],
+      "expanded": [
+        "carnally",
+        "child",
+        "fruitful",
+        "seed",
+        "seed-time",
+        "sowing-\n time"
+      ]
+    },
+    "strongs_id": "H2233"
+  },
+  {
+    "lemma_id": "lemma.heb.b.2",
+    "language_id": "heb",
+    "surface": "ב",
+    "transliteration": "b",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.heb.yatsa.H3318",
+    "language_id": "heb",
+    "surface": "תּוֹצֵא",
+    "transliteration": "yatsa",
+    "gloss": [
+      "after",
+      "appear",
+      "assuredly",
+      "bear out",
+      "begotten",
+      "break out",
+      "bring forth",
+      "carry out",
+      "come",
+      "+ be condemned",
+      "depart",
+      "draw forth",
+      "in the end",
+      "escape",
+      "exact",
+      "fail",
+      "fall",
+      "fetch forth",
+      "get away",
+      "(able to, cause to, let) go abroad (forth, on, out)",
+      "going out",
+      "grow",
+      "have forth",
+      "issue out",
+      "lay",
+      "lead out",
+      "pluck out",
+      "proceed",
+      "pull out",
+      "put away",
+      "be risen",
+      "scarce",
+      "send with commandment",
+      "shoot forth",
+      "spread",
+      "spring\n out",
+      "stand out",
+      "still",
+      "surely",
+      "take forth",
+      "at any\n time",
+      "to",
+      "utter"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "after",
+        "appear",
+        "assuredly",
+        "bear out",
+        "begotten",
+        "break out",
+        "bring forth (out, up)",
+        "carry out",
+        "come (abroad, out, thereat, without)",
+        "+ be condemned",
+        "depart(-ing, -ure)",
+        "draw forth",
+        "in the end",
+        "escape",
+        "exact",
+        "fail",
+        "fall (out)",
+        "fetch forth (out)",
+        "get away (forth, hence, out)",
+        "(able to, cause to, let) go abroad (forth, on, out)",
+        "going out",
+        "grow",
+        "have forth (out)",
+        "issue out",
+        "lay (lie) out",
+        "lead out",
+        "pluck out",
+        "proceed",
+        "pull out",
+        "put away",
+        "be risen",
+        "scarce",
+        "send with commandment",
+        "shoot forth",
+        "spread",
+        "spring out",
+        "stand out",
+        "still",
+        "surely",
+        "take forth (out)",
+        "at any time",
+        "to (and fro)",
+        "utter"
+      ],
+      "expanded": [
+        "after",
+        "appear",
+        "assuredly",
+        "bear out",
+        "begotten",
+        "break out",
+        "bring forth",
+        "bring forth-out",
+        "bring forth-up",
+        "carry out",
+        "come",
+        "come-abroad",
+        "come-out",
+        "come-thereat",
+        "come-without",
+        "+ be condemned",
+        "depart",
+        "depart-ing",
+        "depart-ure",
+        "draw forth",
+        "in the end",
+        "escape",
+        "exact",
+        "fail",
+        "fall",
+        "fall-out",
+        "fetch forth",
+        "fetch forth-out",
+        "get away",
+        "get away-forth",
+        "get away-hence",
+        "get away-out",
+        "(able to, cause to, let) go abroad (forth, on, out)",
+        "going out",
+        "grow",
+        "have forth",
+        "have forth-out",
+        "issue out",
+        "lay",
+        "lay-lie",
+        "lead out",
+        "pluck out",
+        "proceed",
+        "pull out",
+        "put away",
+        "be risen",
+        "scarce",
+        "send with commandment",
+        "shoot forth",
+        "spread",
+        "spring\n out",
+        "stand out",
+        "still",
+        "surely",
+        "take forth",
+        "take forth-out",
+        "at any\n time",
+        "to",
+        "to-and fro",
+        "utter"
+      ]
+    },
+    "strongs_id": "H3318"
+  },
+  {
+    "lemma_id": "lemma.heb.miyn.H4327.2",
+    "language_id": "heb",
+    "surface": "מִינֵ",
+    "transliteration": "miyn",
+    "gloss": [
+      "kind"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "kind"
+      ],
+      "expanded": [
+        "kind"
+      ]
+    },
+    "strongs_id": "H4327"
+  },
+  {
+    "lemma_id": "lemma.heb.hv",
+    "language_id": "heb",
+    "surface": "הוּ",
+    "transliteration": "hv",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.heb.ashh.H6213.2",
+    "language_id": "heb",
+    "surface": "עֹֽשֶׂה",
+    "transliteration": "ashh",
+    "gloss": [
+      "accomplish",
+      "advance",
+      "appoint",
+      "apt",
+      "be at",
+      "become",
+      "bear",
+      "bestow",
+      "bring forth",
+      "bruise",
+      "be busy",
+      "certainly",
+      "have the charge of",
+      "commit",
+      "deal",
+      "deck",
+      "+ displease",
+      "do",
+      "(ready) dress(-ed)",
+      "(put in)\n execute(-ion)",
+      "exercise",
+      "fashion",
+      "+ feast",
+      "(fight-)ing man",
+      "+\n finish",
+      "fit",
+      "fly",
+      "follow",
+      "fulfill",
+      "furnish",
+      "gather",
+      "get",
+      "go\n about",
+      "govern",
+      "grant",
+      "great",
+      "+ hinder",
+      "hold",
+      "indeed",
+      "+ be industrious",
+      "+ journey",
+      "keep",
+      "labour",
+      "maintain",
+      "make",
+      "be meet",
+      "observe",
+      "be occupied",
+      "offer",
+      "+ officer",
+      "pare",
+      "bring",
+      "perform",
+      "pracise",
+      "prepare",
+      "procure",
+      "provide",
+      "put",
+      "requite",
+      "sacrifice",
+      "serve",
+      "set",
+      "shew",
+      "sin",
+      "spend",
+      "surely",
+      "take",
+      "thoroughly",
+      "trim",
+      "very",
+      "+ vex",
+      "be",
+      "work",
+      "yield",
+      "use"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "accomplish",
+        "advance",
+        "appoint",
+        "apt",
+        "be at",
+        "become",
+        "bear",
+        "bestow",
+        "bring forth",
+        "bruise",
+        "be busy",
+        "certainly",
+        "have the charge of",
+        "commit",
+        "deal (with)",
+        "deck",
+        "+ displease",
+        "do",
+        "(ready) dress(-ed)",
+        "(put in) execute(-ion)",
+        "exercise",
+        "fashion",
+        "+ feast",
+        "(fight-)ing man",
+        "+ finish",
+        "fit",
+        "fly",
+        "follow",
+        "fulfill",
+        "furnish",
+        "gather",
+        "get",
+        "go about",
+        "govern",
+        "grant",
+        "great",
+        "+ hinder",
+        "hold ((a feast))",
+        "indeed",
+        "+ be industrious",
+        "+ journey",
+        "keep",
+        "labour",
+        "maintain",
+        "make",
+        "be meet",
+        "observe",
+        "be occupied",
+        "offer",
+        "+ officer",
+        "pare",
+        "bring (come) to pass",
+        "perform",
+        "pracise",
+        "prepare",
+        "procure",
+        "provide",
+        "put",
+        "requite",
+        "sacrifice",
+        "serve",
+        "set",
+        "shew",
+        "sin",
+        "spend",
+        "surely",
+        "take",
+        "thoroughly",
+        "trim",
+        "very",
+        "+ vex",
+        "be (warr-)ior",
+        "work(-man)",
+        "yield",
+        "use"
+      ],
+      "expanded": [
+        "accomplish",
+        "advance",
+        "appoint",
+        "apt",
+        "be at",
+        "become",
+        "bear",
+        "bestow",
+        "bring forth",
+        "bruise",
+        "be busy",
+        "certainly",
+        "have the charge of",
+        "commit",
+        "deal",
+        "deal-with",
+        "deck",
+        "+ displease",
+        "do",
+        "(ready) dress(-ed)",
+        "(put in)\n execute(-ion)",
+        "exercise",
+        "fashion",
+        "+ feast",
+        "(fight-)ing man",
+        "+\n finish",
+        "fit",
+        "fly",
+        "follow",
+        "fulfill",
+        "furnish",
+        "gather",
+        "get",
+        "go\n about",
+        "govern",
+        "grant",
+        "great",
+        "+ hinder",
+        "hold",
+        "hold-(a feast",
+        "indeed",
+        "+ be industrious",
+        "+ journey",
+        "keep",
+        "labour",
+        "maintain",
+        "make",
+        "be meet",
+        "observe",
+        "be occupied",
+        "offer",
+        "+ officer",
+        "pare",
+        "bring",
+        "bring-come",
+        "perform",
+        "pracise",
+        "prepare",
+        "procure",
+        "provide",
+        "put",
+        "requite",
+        "sacrifice",
+        "serve",
+        "set",
+        "shew",
+        "sin",
+        "spend",
+        "surely",
+        "take",
+        "thoroughly",
+        "trim",
+        "very",
+        "+ vex",
+        "be",
+        "be-warr",
+        "work",
+        "work-man",
+        "yield",
+        "use"
+      ]
+    },
+    "strongs_id": "H6213"
+  },
+  {
+    "lemma_id": "lemma.heb.shliyshiy.H7992",
+    "language_id": "heb",
+    "surface": "שְׁלִישִֽׁי",
+    "transliteration": "shliyshiy",
+    "gloss": [
+      "third",
+      "three"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "third (part, rank, time)",
+        "three (years old)"
+      ],
+      "expanded": [
+        "third",
+        "third-part",
+        "third-rank",
+        "third-time",
+        "three",
+        "three-years\n old"
+      ]
+    },
+    "strongs_id": "H7992"
+  },
+  {
+    "lemma_id": "lemma.heb.maowr.H3974",
+    "language_id": "heb",
+    "surface": "מְאֹרֹת",
+    "transliteration": "maowr",
+    "gloss": [
+      "bright",
+      "light"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "bright",
+        "light"
+      ],
+      "expanded": [
+        "bright",
+        "light"
+      ]
+    },
+    "strongs_id": "H3974"
+  },
+  {
+    "lemma_id": "lemma.heb.b.3",
+    "language_id": "heb",
+    "surface": "בִּ",
+    "transliteration": "b",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.heb.raqiya.H7549.2",
+    "language_id": "heb",
+    "surface": "רְקִיעַ",
+    "transliteration": "raqiya",
+    "gloss": [
+      "firmament"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "firmament"
+      ],
+      "expanded": [
+        "firmament"
+      ]
+    },
+    "strongs_id": "H7549"
+  },
+  {
+    "lemma_id": "lemma.heb.badal.H914.3",
+    "language_id": "heb",
+    "surface": "הַבְדִּיל",
+    "transliteration": "badal",
+    "gloss": [
+      "make",
+      "put) difference, divide",
+      "-ation), sever"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "make",
+        "put) difference, divide (asunder), (make) separate (self",
+        "-ation), sever (out), x utterly"
+      ],
+      "expanded": [
+        "make",
+        "put) difference, divide",
+        "put) difference, divide-asunder",
+        "-ation), sever",
+        "-ation), sever-out"
+      ]
+    },
+    "strongs_id": "H914"
+  },
+  {
+    "lemma_id": "lemma.heb.yowm.H3117.2",
+    "language_id": "heb",
+    "surface": "יּוֹם",
+    "transliteration": "yowm",
+    "gloss": [
+      "age",
+      "+ always",
+      "+\n chronicals",
+      "continually",
+      "daily",
+      "((birth-), each, to)\n day",
+      "(now a, two) days (agone)",
+      "+ elder",
+      "end",
+      "+ evening",
+      "+",
+      "full",
+      "life",
+      "as"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "age",
+        "+ always",
+        "+ chronicals",
+        "continually(-ance)",
+        "daily",
+        "((birth-), each, to) day",
+        "(now a, two) days (agone)",
+        "+ elder",
+        "end",
+        "+ evening",
+        "+ (for) ever(-lasting, -more)",
+        "full",
+        "life",
+        "as (so) long as ("
+      ],
+      "expanded": [
+        "age",
+        "+ always",
+        "+\n chronicals",
+        "continually",
+        "continually-ance",
+        "daily",
+        "((birth-), each, to)\n day",
+        "(now a, two) days (agone)",
+        "+ elder",
+        "end",
+        "+ evening",
+        "+-for",
+        "full",
+        "life",
+        "as",
+        "as-so"
+      ]
+    },
+    "strongs_id": "H3117"
+  },
+  {
+    "lemma_id": "lemma.heb.layil.H3915.2",
+    "language_id": "heb",
+    "surface": "לָּיְלָה",
+    "transliteration": "layil",
+    "gloss": [
+      "mid-))night"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "mid-))night (season)"
+      ],
+      "expanded": [
+        "mid-))night",
+        "mid-))night-season"
+      ]
+    },
+    "strongs_id": "H3915"
+  },
+  {
+    "lemma_id": "lemma.heb.hayah.H1961.4",
+    "language_id": "heb",
+    "surface": "הָיוּ",
+    "transliteration": "hayah",
+    "gloss": [
+      "beacon",
+      "altogether",
+      "be",
+      "accomplished",
+      "committed",
+      "like), break, cause, come"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "beacon",
+        "altogether",
+        "be(-come)",
+        "accomplished",
+        "committed",
+        "like), break, cause, come (to pass), do, faint, fall, + follow, happen, x have, last, pertain, quit (one-)self, require, x use"
+      ],
+      "expanded": [
+        "beacon",
+        "altogether",
+        "be",
+        "be-come",
+        "accomplished",
+        "committed",
+        "like), break, cause, come",
+        "like), break, cause, come-to pass"
+      ]
+    },
+    "strongs_id": "H1961"
+  },
+  {
+    "lemma_id": "lemma.heb.owth.H226",
+    "language_id": "heb",
+    "surface": "אֹתֹת",
+    "transliteration": "owth",
+    "gloss": [
+      "mark",
+      "miracle",
+      "(en-)sign",
+      "token"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "mark",
+        "miracle",
+        "(en-)sign",
+        "token"
+      ],
+      "expanded": [
+        "mark",
+        "miracle",
+        "(en-)sign",
+        "token"
+      ]
+    },
+    "strongs_id": "H226"
+  },
+  {
+    "lemma_id": "lemma.heb.mow.H4150",
+    "language_id": "heb",
+    "surface": "מוֹעֲדִים",
+    "transliteration": "mow",
+    "gloss": [
+      "appointed",
+      "(place of, solemn) assembly",
+      "congregation",
+      "(set, solemn)\n feast",
+      "(appointed, due) season",
+      "solemn",
+      "synogogue",
+      "(set)\n time (appointed)"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "appointed (sign, time)",
+        "(place of, solemn) assembly",
+        "congregation",
+        "(set, solemn) feast",
+        "(appointed, due) season",
+        "solemn(-ity)",
+        "synogogue",
+        "(set) time (appointed)"
+      ],
+      "expanded": [
+        "appointed",
+        "appointed-sign",
+        "appointed-time",
+        "(place of, solemn) assembly",
+        "congregation",
+        "(set, solemn)\n feast",
+        "(appointed, due) season",
+        "solemn",
+        "solemn-ity",
+        "synogogue",
+        "(set)\n time (appointed)"
+      ]
+    },
+    "strongs_id": "H4150"
+  },
+  {
+    "lemma_id": "lemma.heb.yowm.H3117.3",
+    "language_id": "heb",
+    "surface": "יָמִים",
+    "transliteration": "yowm",
+    "gloss": [
+      "age",
+      "+ always",
+      "+\n chronicals",
+      "continually",
+      "daily",
+      "((birth-), each, to)\n day",
+      "(now a, two) days (agone)",
+      "+ elder",
+      "end",
+      "+ evening",
+      "+",
+      "full",
+      "life",
+      "as"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "age",
+        "+ always",
+        "+ chronicals",
+        "continually(-ance)",
+        "daily",
+        "((birth-), each, to) day",
+        "(now a, two) days (agone)",
+        "+ elder",
+        "end",
+        "+ evening",
+        "+ (for) ever(-lasting, -more)",
+        "full",
+        "life",
+        "as (so) long as ("
+      ],
+      "expanded": [
+        "age",
+        "+ always",
+        "+\n chronicals",
+        "continually",
+        "continually-ance",
+        "daily",
+        "((birth-), each, to)\n day",
+        "(now a, two) days (agone)",
+        "+ elder",
+        "end",
+        "+ evening",
+        "+-for",
+        "full",
+        "life",
+        "as",
+        "as-so"
+      ]
+    },
+    "strongs_id": "H3117"
+  },
+  {
+    "lemma_id": "lemma.heb.shaneh.H8141",
+    "language_id": "heb",
+    "surface": "שָׁנִֽים",
+    "transliteration": "shaneh",
+    "gloss": [
+      "whole age",
+      "long",
+      "+ old",
+      "year"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "whole age",
+        "long",
+        "+ old",
+        "year(x -ly)"
+      ],
+      "expanded": [
+        "whole age",
+        "long",
+        "+ old",
+        "year",
+        "year-ly"
+      ]
+    },
+    "strongs_id": "H8141"
+  },
+  {
+    "lemma_id": "lemma.heb.l.5",
+    "language_id": "heb",
+    "surface": "לִ",
+    "transliteration": "l",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.heb.maowr.H3974.2",
+    "language_id": "heb",
+    "surface": "מְאוֹרֹת",
+    "transliteration": "maowr",
+    "gloss": [
+      "bright",
+      "light"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "bright",
+        "light"
+      ],
+      "expanded": [
+        "bright",
+        "light"
+      ]
+    },
+    "strongs_id": "H3974"
+  },
+  {
+    "lemma_id": "lemma.heb.owr.H215",
+    "language_id": "heb",
+    "surface": "הָאִיר",
+    "transliteration": "owr",
+    "gloss": [
+      "break of day",
+      "glorious",
+      "kindle",
+      "(be,\n en-, give, show) light (-en, -ened)",
+      "set on fire",
+      "shine"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "break of day",
+        "glorious",
+        "kindle",
+        "(be, en-, give, show) light (-en, -ened)",
+        "set on fire",
+        "shine"
+      ],
+      "expanded": [
+        "break of day",
+        "glorious",
+        "kindle",
+        "(be,\n en-, give, show) light (-en, -ened)",
+        "set on fire",
+        "shine"
+      ]
+    },
+    "strongs_id": "H215"
+  },
+  {
+    "lemma_id": "lemma.heb.shnayim.H8147",
+    "language_id": "heb",
+    "surface": "שְׁנֵי",
+    "transliteration": "shnayim",
+    "gloss": [
+      "both",
+      "couple",
+      "double",
+      "second",
+      "twain",
+      "+\n twelfth",
+      "+ twelve",
+      "+ twenty",
+      "twice",
+      "two"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "both",
+        "couple",
+        "double",
+        "second",
+        "twain",
+        "+ twelfth",
+        "+ twelve",
+        "+ twenty (sixscore) thousand",
+        "twice",
+        "two"
+      ],
+      "expanded": [
+        "both",
+        "couple",
+        "double",
+        "second",
+        "twain",
+        "+\n twelfth",
+        "+ twelve",
+        "+ twenty",
+        "+ twenty-sixscore",
+        "twice",
+        "two"
+      ]
+    },
+    "strongs_id": "H8147"
+  },
+  {
+    "lemma_id": "lemma.heb.maowr.H3974.3",
+    "language_id": "heb",
+    "surface": "מְּאֹרֹת",
+    "transliteration": "maowr",
+    "gloss": [
+      "bright",
+      "light"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "bright",
+        "light"
+      ],
+      "expanded": [
+        "bright",
+        "light"
+      ]
+    },
+    "strongs_id": "H3974"
+  },
+  {
+    "lemma_id": "lemma.heb.gadowl.H1419",
+    "language_id": "heb",
+    "surface": "גְּדֹלִים",
+    "transliteration": "gadowl",
+    "gloss": [
+      "aloud",
+      "elder",
+      "+\n exceeding",
+      "+ far",
+      "(man of) great (man, matter,\n thing,-er,-ness)",
+      "high",
+      "long",
+      "loud",
+      "mighty",
+      "more",
+      "much",
+      "noble",
+      "proud thing",
+      "sore",
+      "(X ) very"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "aloud",
+        "elder(-est)",
+        "+ exceeding(-ly)",
+        "+ far",
+        "(man of) great (man, matter, thing,-er,-ness)",
+        "high",
+        "long",
+        "loud",
+        "mighty",
+        "more",
+        "much",
+        "noble",
+        "proud thing",
+        "sore",
+        "(x ) very"
+      ],
+      "expanded": [
+        "aloud",
+        "elder",
+        "elder-est",
+        "+\n exceeding",
+        "+\n exceeding-ly",
+        "+ far",
+        "(man of) great (man, matter,\n thing,-er,-ness)",
+        "high",
+        "long",
+        "loud",
+        "mighty",
+        "more",
+        "much",
+        "noble",
+        "proud thing",
+        "sore",
+        "(x ) very"
+      ]
+    },
+    "strongs_id": "H1419"
+  },
+  {
+    "lemma_id": "lemma.heb.maowr.H3974.4",
+    "language_id": "heb",
+    "surface": "מָּאוֹר",
+    "transliteration": "maowr",
+    "gloss": [
+      "bright",
+      "light"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "bright",
+        "light"
+      ],
+      "expanded": [
+        "bright",
+        "light"
+      ]
+    },
+    "strongs_id": "H3974"
+  },
+  {
+    "lemma_id": "lemma.heb.gadowl.H1419.2",
+    "language_id": "heb",
+    "surface": "גָּדֹל",
+    "transliteration": "gadowl",
+    "gloss": [
+      "aloud",
+      "elder",
+      "+\n exceeding",
+      "+ far",
+      "(man of) great (man, matter,\n thing,-er,-ness)",
+      "high",
+      "long",
+      "loud",
+      "mighty",
+      "more",
+      "much",
+      "noble",
+      "proud thing",
+      "sore",
+      "(X ) very"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "aloud",
+        "elder(-est)",
+        "+ exceeding(-ly)",
+        "+ far",
+        "(man of) great (man, matter, thing,-er,-ness)",
+        "high",
+        "long",
+        "loud",
+        "mighty",
+        "more",
+        "much",
+        "noble",
+        "proud thing",
+        "sore",
+        "(x ) very"
+      ],
+      "expanded": [
+        "aloud",
+        "elder",
+        "elder-est",
+        "+\n exceeding",
+        "+\n exceeding-ly",
+        "+ far",
+        "(man of) great (man, matter,\n thing,-er,-ness)",
+        "high",
+        "long",
+        "loud",
+        "mighty",
+        "more",
+        "much",
+        "noble",
+        "proud thing",
+        "sore",
+        "(x ) very"
+      ]
+    },
+    "strongs_id": "H1419"
+  },
+  {
+    "lemma_id": "lemma.heb.memshalah.H4475",
+    "language_id": "heb",
+    "surface": "מֶמְשֶׁלֶת",
+    "transliteration": "memshalah",
+    "gloss": [
+      "dominion",
+      "government",
+      "power",
+      "to rule"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "dominion",
+        "government",
+        "power",
+        "to rule"
+      ],
+      "expanded": [
+        "dominion",
+        "government",
+        "power",
+        "to rule"
+      ]
+    },
+    "strongs_id": "H4475"
+  },
+  {
+    "lemma_id": "lemma.heb.qatan.H6996",
+    "language_id": "heb",
+    "surface": "קָּטֹן",
+    "transliteration": "qatan",
+    "gloss": [
+      "least",
+      "less",
+      "little",
+      "small",
+      "young"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "least",
+        "less(-er)",
+        "little (one)",
+        "small(-est, one, quantity, thing)",
+        "young(-er, -est)"
+      ],
+      "expanded": [
+        "least",
+        "less",
+        "less-er",
+        "little",
+        "little-one",
+        "small",
+        "small-est",
+        "small-one",
+        "small-quantity",
+        "small-thing",
+        "young",
+        "young-er",
+        "young-est"
+      ]
+    },
+    "strongs_id": "H6996"
+  },
+  {
+    "lemma_id": "lemma.heb.layil.H3915.3",
+    "language_id": "heb",
+    "surface": "לַּיְלָה",
+    "transliteration": "layil",
+    "gloss": [
+      "mid-))night"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "mid-))night (season)"
+      ],
+      "expanded": [
+        "mid-))night",
+        "mid-))night-season"
+      ]
+    },
+    "strongs_id": "H3915"
+  },
+  {
+    "lemma_id": "lemma.heb.kowkab.H3556",
+    "language_id": "heb",
+    "surface": "כּוֹכָבִֽים",
+    "transliteration": "kowkab",
+    "gloss": [
+      "star"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "star((-gazer))"
+      ],
+      "expanded": [
+        "star",
+        "star-(-gazer"
+      ]
+    },
+    "strongs_id": "H3556"
+  },
+  {
+    "lemma_id": "lemma.heb.nathan.H5414",
+    "language_id": "heb",
+    "surface": "יִּתֵּן",
+    "transliteration": "nathan",
+    "gloss": [
+      "add",
+      "apply",
+      "appoint",
+      "ascribe",
+      "assign",
+      "avenge",
+      "be",
+      "bestow",
+      "bring",
+      "cast",
+      "cause",
+      "charge",
+      "come",
+      "commit",
+      "consider",
+      "count",
+      "+\n cry",
+      "deliver",
+      "direct",
+      "distribute",
+      "do",
+      "doubtless",
+      "without fail",
+      "fasten",
+      "frame",
+      "get",
+      "give",
+      "grant",
+      "hang",
+      "have",
+      "indeed",
+      "lay",
+      "(give) leave",
+      "lend",
+      "let",
+      "+ lie",
+      "lift up",
+      "make",
+      "+ O that",
+      "occupy",
+      "offer",
+      "ordain",
+      "pay",
+      "perform",
+      "place",
+      "pour",
+      "print",
+      "pull",
+      "put",
+      "recompense",
+      "render",
+      "requite",
+      "restore",
+      "send",
+      "set",
+      "shew",
+      "shoot forth",
+      "+ sing",
+      "+ slander",
+      "strike",
+      "(sub-)mit",
+      "suffer",
+      "surely",
+      "take",
+      "thrust",
+      "trade",
+      "turn",
+      "utter",
+      "+ weep",
+      "+ willingly",
+      "+ withdraw",
+      "+ would",
+      "yield"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "add",
+        "apply",
+        "appoint",
+        "ascribe",
+        "assign",
+        "avenge",
+        "be ((healed))",
+        "bestow",
+        "bring (forth, hither)",
+        "cast",
+        "cause",
+        "charge",
+        "come",
+        "commit",
+        "consider",
+        "count",
+        "+ cry",
+        "deliver (up)",
+        "direct",
+        "distribute",
+        "do",
+        "doubtless",
+        "without fail",
+        "fasten",
+        "frame",
+        "get",
+        "give (forth, over, up)",
+        "grant",
+        "hang (up)",
+        "have",
+        "indeed",
+        "lay (unto charge, up)",
+        "(give) leave",
+        "lend",
+        "let (out)",
+        "+ lie",
+        "lift up",
+        "make",
+        "+ o that",
+        "occupy",
+        "offer",
+        "ordain",
+        "pay",
+        "perform",
+        "place",
+        "pour",
+        "print",
+        "pull",
+        "put (forth)",
+        "recompense",
+        "render",
+        "requite",
+        "restore",
+        "send (out)",
+        "set (forth)",
+        "shew",
+        "shoot forth (up)",
+        "+ sing",
+        "+ slander",
+        "strike",
+        "(sub-)mit",
+        "suffer",
+        "surely",
+        "take",
+        "thrust",
+        "trade",
+        "turn",
+        "utter",
+        "+ weep",
+        "+ willingly",
+        "+ withdraw",
+        "+ would (to) god",
+        "yield"
+      ],
+      "expanded": [
+        "add",
+        "apply",
+        "appoint",
+        "ascribe",
+        "assign",
+        "avenge",
+        "be",
+        "be-(healed",
+        "bestow",
+        "bring",
+        "bring-forth",
+        "bring-hither",
+        "cast",
+        "cause",
+        "charge",
+        "come",
+        "commit",
+        "consider",
+        "count",
+        "+\n cry",
+        "deliver",
+        "deliver-up",
+        "direct",
+        "distribute",
+        "do",
+        "doubtless",
+        "without fail",
+        "fasten",
+        "frame",
+        "get",
+        "give",
+        "give-forth",
+        "give-over",
+        "give-up",
+        "grant",
+        "hang",
+        "hang-up",
+        "have",
+        "indeed",
+        "lay",
+        "lay-unto charge",
+        "lay-up",
+        "(give) leave",
+        "lend",
+        "let",
+        "let-out",
+        "+ lie",
+        "lift up",
+        "make",
+        "+ o that",
+        "occupy",
+        "offer",
+        "ordain",
+        "pay",
+        "perform",
+        "place",
+        "pour",
+        "print",
+        "pull",
+        "put",
+        "put-forth",
+        "recompense",
+        "render",
+        "requite",
+        "restore",
+        "send",
+        "send-out",
+        "set",
+        "set-forth",
+        "shew",
+        "shoot forth",
+        "shoot forth-up",
+        "+ sing",
+        "+ slander",
+        "strike",
+        "(sub-)mit",
+        "suffer",
+        "surely",
+        "take",
+        "thrust",
+        "trade",
+        "turn",
+        "utter",
+        "+ weep",
+        "+ willingly",
+        "+ withdraw",
+        "+ would",
+        "+ would-to",
+        "yield"
+      ]
+    },
+    "strongs_id": "H5414"
+  },
+  {
+    "lemma_id": "lemma.heb.eth.H853.3",
+    "language_id": "heb",
+    "surface": "אֹתָ",
+    "transliteration": "eth",
+    "gloss": [
+      "as such unrepresented in English)"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "as such unrepresented in english)"
+      ],
+      "expanded": [
+        "as such unrepresented in english)"
+      ]
+    },
+    "strongs_id": "H853"
+  },
+  {
+    "lemma_id": "lemma.heb.m.3",
+    "language_id": "heb",
+    "surface": "ם",
+    "transliteration": "m",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.heb.shamayim.H8064.3",
+    "language_id": "heb",
+    "surface": "שָּׁמָיִם",
+    "transliteration": "shamayim",
+    "gloss": [
+      "air",
+      "astrologer",
+      "heaven"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "air",
+        "astrologer",
+        "heaven(-s)"
+      ],
+      "expanded": [
+        "air",
+        "astrologer",
+        "heaven",
+        "heaven-s"
+      ]
+    },
+    "strongs_id": "H8064"
+  },
+  {
+    "lemma_id": "lemma.heb.mashal.H4910",
+    "language_id": "heb",
+    "surface": "מְשֹׁל",
+    "transliteration": "mashal",
+    "gloss": [
+      "have",
+      "make to have) dominion,\n governor, X indeed, reign,",
+      "cause to",
+      "have)\n rule",
+      "-r), have power"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "have",
+        "make to have) dominion, governor, x indeed, reign, (bear",
+        "cause to",
+        "have) rule(-ing",
+        "-r), have power"
+      ],
+      "expanded": [
+        "have",
+        "make to have) dominion,\n governor, x indeed, reign, (bear",
+        "cause to",
+        "have)\n rule(-ing",
+        "-r), have power"
+      ]
+    },
+    "strongs_id": "H4910"
+  },
+  {
+    "lemma_id": "lemma.heb.b.4",
+    "language_id": "heb",
+    "surface": "בַּ",
+    "transliteration": "b",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.heb.b.5",
+    "language_id": "heb",
+    "surface": "בַ",
+    "transliteration": "b",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.heb.c.8",
+    "language_id": "heb",
+    "surface": "וּֽ",
+    "transliteration": "c",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.heb.l.6",
+    "language_id": "heb",
+    "surface": "לֲ",
+    "transliteration": "l",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.heb.rbiy.H7243",
+    "language_id": "heb",
+    "surface": "רְבִיעִֽי",
+    "transliteration": "rbiy",
+    "gloss": [
+      "foursquare",
+      "fourth"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "foursquare",
+        "fourth (part)"
+      ],
+      "expanded": [
+        "foursquare",
+        "fourth",
+        "fourth-part"
+      ]
+    },
+    "strongs_id": "H7243"
+  },
+  {
+    "lemma_id": "lemma.heb.sharats.H8317",
+    "language_id": "heb",
+    "surface": "יִשְׁרְצוּ",
+    "transliteration": "sharats",
+    "gloss": [
+      "breed",
+      "creep",
+      "move"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "breed (bring forth, increase) abundantly (in abundance)",
+        "creep",
+        "move"
+      ],
+      "expanded": [
+        "breed",
+        "breed-bring forth",
+        "breed-increase",
+        "creep",
+        "move"
+      ]
+    },
+    "strongs_id": "H8317"
+  },
+  {
+    "lemma_id": "lemma.heb.sherets.H8318",
+    "language_id": "heb",
+    "surface": "שֶׁרֶץ",
+    "transliteration": "sherets",
+    "gloss": [
+      "creep",
+      "move"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "creep(-ing thing)",
+        "move(-ing creature)"
+      ],
+      "expanded": [
+        "creep",
+        "creep-ing thing",
+        "move",
+        "move-ing creature"
+      ]
+    },
+    "strongs_id": "H8318"
+  },
+  {
+    "lemma_id": "lemma.heb.nephesh.H5315",
+    "language_id": "heb",
+    "surface": "נֶפֶשׁ",
+    "transliteration": "nephesh",
+    "gloss": [
+      "any",
+      "appetite",
+      "beast",
+      "body",
+      "breath",
+      "creature",
+      "dead",
+      "desire",
+      "(dis-)contented",
+      "fish",
+      "ghost",
+      "+ greedy",
+      "he",
+      "heart",
+      "(hath, X jeopardy of) life (X in jeopardy)",
+      "lust",
+      "man",
+      "me",
+      "mind",
+      "mortally",
+      "one",
+      "own",
+      "person",
+      "pleasure",
+      "(her-, him-, my-,\n thy-)self",
+      "them",
+      "+ slay",
+      "soul",
+      "+ tablet",
+      "they",
+      "thing",
+      "(X she) will",
+      "would have it"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "any",
+        "appetite",
+        "beast",
+        "body",
+        "breath",
+        "creature",
+        "dead(-ly)",
+        "desire",
+        "(dis-)contented",
+        "fish",
+        "ghost",
+        "+ greedy",
+        "he",
+        "heart(-y)",
+        "(hath, x jeopardy of) life (x in jeopardy)",
+        "lust",
+        "man",
+        "me",
+        "mind",
+        "mortally",
+        "one",
+        "own",
+        "person",
+        "pleasure",
+        "(her-, him-, my-, thy-)self",
+        "them (your)-selves",
+        "+ slay",
+        "soul",
+        "+ tablet",
+        "they",
+        "thing",
+        "(x she) will",
+        "would have it"
+      ],
+      "expanded": [
+        "any",
+        "appetite",
+        "beast",
+        "body",
+        "breath",
+        "creature",
+        "dead",
+        "dead-ly",
+        "desire",
+        "(dis-)contented",
+        "fish",
+        "ghost",
+        "+ greedy",
+        "he",
+        "heart",
+        "heart-y",
+        "(hath, x jeopardy of) life (x in jeopardy)",
+        "lust",
+        "man",
+        "me",
+        "mind",
+        "mortally",
+        "one",
+        "own",
+        "person",
+        "pleasure",
+        "(her-, him-, my-,\n thy-)self",
+        "them",
+        "them-your",
+        "+ slay",
+        "soul",
+        "+ tablet",
+        "they",
+        "thing",
+        "(x she) will",
+        "would have it"
+      ]
+    },
+    "strongs_id": "H5315"
+  },
+  {
+    "lemma_id": "lemma.heb.chay.H2416",
+    "language_id": "heb",
+    "surface": "חַיָּה",
+    "transliteration": "chay",
+    "gloss": [
+      "age",
+      "alive",
+      "appetite",
+      "(wild)\n beast",
+      "company",
+      "congregation",
+      "life",
+      "live",
+      "living",
+      "maintenance",
+      "+ merry",
+      "multitude",
+      "+",
+      "quick",
+      "raw",
+      "running",
+      "springing",
+      "troop"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "age",
+        "alive",
+        "appetite",
+        "(wild) beast",
+        "company",
+        "congregation",
+        "life(-time)",
+        "live(-ly)",
+        "living (creature, thing)",
+        "maintenance",
+        "+ merry",
+        "multitude",
+        "+ (be) old",
+        "quick",
+        "raw",
+        "running",
+        "springing",
+        "troop"
+      ],
+      "expanded": [
+        "age",
+        "alive",
+        "appetite",
+        "(wild)\n beast",
+        "company",
+        "congregation",
+        "life",
+        "life-time",
+        "live",
+        "live-ly",
+        "living",
+        "living-creature",
+        "living-thing",
+        "maintenance",
+        "+ merry",
+        "multitude",
+        "+-be",
+        "quick",
+        "raw",
+        "running",
+        "springing",
+        "troop"
+      ]
+    },
+    "strongs_id": "H2416"
+  },
+  {
+    "lemma_id": "lemma.heb.avp.H5775",
+    "language_id": "heb",
+    "surface": "עוֹף",
+    "transliteration": "avp",
+    "gloss": [
+      "bird",
+      "that flieth",
+      "flying",
+      "fowl"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "bird",
+        "that flieth",
+        "flying",
+        "fowl"
+      ],
+      "expanded": [
+        "bird",
+        "that flieth",
+        "flying",
+        "fowl"
+      ]
+    },
+    "strongs_id": "H5775"
+  },
+  {
+    "lemma_id": "lemma.heb.yavpp.H5774",
+    "language_id": "heb",
+    "surface": "יְעוֹפֵף",
+    "transliteration": "yavpp",
+    "gloss": [
+      "brandish",
+      "be",
+      "flee away",
+      "fly",
+      "set",
+      "shine forth",
+      "weary"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "brandish",
+        "be (wax) faint",
+        "flee away",
+        "fly (away)",
+        "set",
+        "shine forth",
+        "weary"
+      ],
+      "expanded": [
+        "brandish",
+        "be",
+        "be-wax",
+        "flee away",
+        "fly",
+        "fly-away",
+        "set",
+        "shine forth",
+        "weary"
+      ]
+    },
+    "strongs_id": "H5774"
+  },
+  {
+    "lemma_id": "lemma.heb.shamayim.H8064.4",
+    "language_id": "heb",
+    "surface": "שָּׁמָֽיִם",
+    "transliteration": "shamayim",
+    "gloss": [
+      "air",
+      "astrologer",
+      "heaven"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "air",
+        "astrologer",
+        "heaven(-s)"
+      ],
+      "expanded": [
+        "air",
+        "astrologer",
+        "heaven",
+        "heaven-s"
+      ]
+    },
+    "strongs_id": "H8064"
+  },
+  {
+    "lemma_id": "lemma.heb.bara.H1254.2",
+    "language_id": "heb",
+    "surface": "יִּבְרָא",
+    "transliteration": "bara",
+    "gloss": [
+      "choose",
+      "create",
+      "cut down",
+      "dispatch",
+      "do",
+      "make"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "choose",
+        "create (creator)",
+        "cut down",
+        "dispatch",
+        "do",
+        "make (fat)"
+      ],
+      "expanded": [
+        "choose",
+        "create",
+        "create-creator",
+        "cut down",
+        "dispatch",
+        "do",
+        "make",
+        "make-fat"
+      ]
+    },
+    "strongs_id": "H1254"
+  },
+  {
+    "lemma_id": "lemma.heb.tanniyn.H8577",
+    "language_id": "heb",
+    "surface": "תַּנִּינִם",
+    "transliteration": "tanniyn",
+    "gloss": [
+      "dragon",
+      "sea-monster",
+      "serpent",
+      "whale"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "dragon",
+        "sea-monster",
+        "serpent",
+        "whale"
+      ],
+      "expanded": [
+        "dragon",
+        "sea-monster",
+        "serpent",
+        "whale"
+      ]
+    },
+    "strongs_id": "H8577"
+  },
+  {
+    "lemma_id": "lemma.heb.kol.H3605",
+    "language_id": "heb",
+    "surface": "כָּל",
+    "transliteration": "kol",
+    "gloss": [
+      "in) all",
+      "(ye)), altogether, any\n (manner), enough, every (one",
+      "place",
+      "thing), howsoever, as\n many as,"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "in) all (manner",
+        "(ye)), altogether, any (manner), enough, every (one",
+        "place",
+        "thing), howsoever, as many as, (no-)thing, ought, whatsoever, (the) whole, whoso(-ever)"
+      ],
+      "expanded": [
+        "in) all (manner",
+        "(ye)), altogether, any\n (manner), enough, every (one",
+        "place",
+        "thing), howsoever, as\n many as,",
+        "thing), howsoever, as\n many as,-no"
+      ]
+    },
+    "strongs_id": "H3605"
+  },
+  {
+    "lemma_id": "lemma.heb.d.3",
+    "language_id": "heb",
+    "surface": "הַֽ",
+    "transliteration": "d",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.heb.d.4",
+    "language_id": "heb",
+    "surface": "הָֽ",
+    "transliteration": "d",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.heb.ramas.H7430",
+    "language_id": "heb",
+    "surface": "רֹמֶשֶׂת",
+    "transliteration": "ramas",
+    "gloss": [
+      "creep",
+      "move"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "creep",
+        "move"
+      ],
+      "expanded": [
+        "creep",
+        "move"
+      ]
+    },
+    "strongs_id": "H7430"
+  },
+  {
+    "lemma_id": "lemma.heb.sharats.H8317.2",
+    "language_id": "heb",
+    "surface": "שָׁרְצוּ",
+    "transliteration": "sharats",
+    "gloss": [
+      "breed",
+      "creep",
+      "move"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "breed (bring forth, increase) abundantly (in abundance)",
+        "creep",
+        "move"
+      ],
+      "expanded": [
+        "breed",
+        "breed-bring forth",
+        "breed-increase",
+        "creep",
+        "move"
+      ]
+    },
+    "strongs_id": "H8317"
+  },
+  {
+    "lemma_id": "lemma.heb.miyn.H4327.3",
+    "language_id": "heb",
+    "surface": "מִֽינֵ",
+    "transliteration": "miyn",
+    "gloss": [
+      "kind"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "kind"
+      ],
+      "expanded": [
+        "kind"
+      ]
+    },
+    "strongs_id": "H4327"
+  },
+  {
+    "lemma_id": "lemma.heb.hm",
+    "language_id": "heb",
+    "surface": "הֶם",
+    "transliteration": "hm",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.heb.kanaph.H3671",
+    "language_id": "heb",
+    "surface": "כָּנָף",
+    "transliteration": "kanaph",
+    "gloss": [
+      "bird",
+      "border",
+      "corner",
+      "end",
+      "feather",
+      "flying",
+      "+",
+      "overspreading",
+      "quarters",
+      "skirt",
+      "sort",
+      "uttermost part",
+      "wing"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "bird",
+        "border",
+        "corner",
+        "end",
+        "feather(-ed)",
+        "flying",
+        "+ (one an-)other",
+        "overspreading",
+        "quarters",
+        "skirt",
+        "sort",
+        "uttermost part",
+        "wing((-ed))"
+      ],
+      "expanded": [
+        "bird",
+        "border",
+        "corner",
+        "end",
+        "feather",
+        "feather-ed",
+        "flying",
+        "+-one an",
+        "overspreading",
+        "quarters",
+        "skirt",
+        "sort",
+        "uttermost part",
+        "wing",
+        "wing-(-ed"
+      ]
+    },
+    "strongs_id": "H3671"
+  },
+  {
+    "lemma_id": "lemma.heb.barak.H1288",
+    "language_id": "heb",
+    "surface": "יְבָרֶךְ",
+    "transliteration": "barak",
+    "gloss": [
+      "abundantly",
+      "altogether",
+      "at all",
+      "blaspheme",
+      "bless",
+      "congratulate",
+      "curse",
+      "greatly",
+      "indeed",
+      "kneel",
+      "praise",
+      "salute",
+      "still",
+      "thank"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "abundantly",
+        "altogether",
+        "at all",
+        "blaspheme",
+        "bless",
+        "congratulate",
+        "curse",
+        "greatly",
+        "indeed",
+        "kneel (down)",
+        "praise",
+        "salute",
+        "still",
+        "thank"
+      ],
+      "expanded": [
+        "abundantly",
+        "altogether",
+        "at all",
+        "blaspheme",
+        "bless",
+        "congratulate",
+        "curse",
+        "greatly",
+        "indeed",
+        "kneel",
+        "kneel-down",
+        "praise",
+        "salute",
+        "still",
+        "thank"
+      ]
+    },
+    "strongs_id": "H1288"
+  },
+  {
+    "lemma_id": "lemma.heb.l.7",
+    "language_id": "heb",
+    "surface": "לֵ",
+    "transliteration": "l",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.heb.amar.H559.2",
+    "language_id": "heb",
+    "surface": "אמֹר",
+    "transliteration": "amar",
+    "gloss": [
+      "answer",
+      "appoint",
+      "avouch",
+      "bid",
+      "boast self",
+      "call",
+      "certify",
+      "challenge",
+      "charge",
+      "+",
+      "commune",
+      "consider",
+      "declare",
+      "demand",
+      "desire",
+      "determine",
+      "expressly",
+      "indeed",
+      "intend",
+      "name",
+      "plainly",
+      "promise",
+      "publish",
+      "report",
+      "require",
+      "say",
+      "speak",
+      "still",
+      "suppose",
+      "talk",
+      "tell",
+      "term",
+      "that is",
+      "think",
+      "use",
+      "utter",
+      "verily",
+      "yet"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "answer",
+        "appoint",
+        "avouch",
+        "bid",
+        "boast self",
+        "call",
+        "certify",
+        "challenge",
+        "charge",
+        "+ (at the, give) command(-ment)",
+        "commune",
+        "consider",
+        "declare",
+        "demand",
+        "desire",
+        "determine",
+        "expressly",
+        "indeed",
+        "intend",
+        "name",
+        "plainly",
+        "promise",
+        "publish",
+        "report",
+        "require",
+        "say",
+        "speak (against, of)",
+        "still",
+        "suppose",
+        "talk",
+        "tell",
+        "term",
+        "that is",
+        "think",
+        "use (speech)",
+        "utter",
+        "verily",
+        "yet"
+      ],
+      "expanded": [
+        "answer",
+        "appoint",
+        "avouch",
+        "bid",
+        "boast self",
+        "call",
+        "certify",
+        "challenge",
+        "charge",
+        "+-at the",
+        "+-give",
+        "commune",
+        "consider",
+        "declare",
+        "demand",
+        "desire",
+        "determine",
+        "expressly",
+        "indeed",
+        "intend",
+        "name",
+        "plainly",
+        "promise",
+        "publish",
+        "report",
+        "require",
+        "say",
+        "speak",
+        "speak-against",
+        "speak-of",
+        "still",
+        "suppose",
+        "talk",
+        "tell",
+        "term",
+        "that is",
+        "think",
+        "use",
+        "use-speech",
+        "utter",
+        "verily",
+        "yet"
+      ]
+    },
+    "strongs_id": "H559"
+  },
+  {
+    "lemma_id": "lemma.heb.parah.H6509",
+    "language_id": "heb",
+    "surface": "פְּרוּ",
+    "transliteration": "parah",
+    "gloss": [
+      "bear",
+      "bring forth",
+      "(be, cause to be,\n make) fruitful",
+      "grow",
+      "increase"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "bear",
+        "bring forth (fruit)",
+        "(be, cause to be, make) fruitful",
+        "grow",
+        "increase"
+      ],
+      "expanded": [
+        "bear",
+        "bring forth",
+        "bring forth-fruit",
+        "(be, cause to be,\n make) fruitful",
+        "grow",
+        "increase"
+      ]
+    },
+    "strongs_id": "H6509"
+  },
+  {
+    "lemma_id": "lemma.heb.rabah.H7235",
+    "language_id": "heb",
+    "surface": "רְבוּ",
+    "transliteration": "rabah",
+    "gloss": [
+      "bring\n in) abundance",
+      "make) great",
+      "-ly",
+      "-ness), grow up, heap, increase, be long,",
+      "give",
+      "have",
+      "make",
+      "use) many",
+      "be",
+      "give the",
+      "have) more",
+      "be so",
+      "gather",
+      "over",
+      "take",
+      "yield) much",
+      "more),"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "bring in) abundance (x -antly), + archer (by mistake for 7232), be in authority, bring up, x continue, enlarge, excel, exceeding(-ly), be full of, (be",
+        "make) great(-er",
+        "-ly",
+        "-ness), grow up, heap, increase, be long, (be",
+        "give",
+        "have",
+        "make",
+        "use) many (a time), (any",
+        "be",
+        "give",
+        "give the",
+        "have) more (in number), (ask",
+        "be",
+        "be so",
+        "gather",
+        "over",
+        "take",
+        "yield) much (greater",
+        "more), (make to) multiply, nourish, plenty(-eous), x process (of time), sore, store, thoroughly, very"
+      ],
+      "expanded": [
+        "bring\n in) abundance",
+        "bring\n in) abundance-antly",
+        "make) great(-er",
+        "-ly",
+        "-ness), grow up, heap, increase, be long, (be",
+        "give",
+        "have",
+        "make",
+        "use) many",
+        "use) many-a time",
+        "be",
+        "give the",
+        "have) more",
+        "have) more-in number",
+        "be so",
+        "gather",
+        "over",
+        "take",
+        "yield) much\n (greater",
+        "more),",
+        "more),-make to"
+      ]
+    },
+    "strongs_id": "H7235"
+  },
+  {
+    "lemma_id": "lemma.heb.male.H4390",
+    "language_id": "heb",
+    "surface": "מִלְאוּ",
+    "transliteration": "male",
+    "gloss": [
+      "accomplish",
+      "confirm",
+      "+ consecrate",
+      "be at\n an end",
+      "be expired",
+      "be fenced",
+      "fill",
+      "fulfil",
+      "(be, become, X \n draw, give in, go)  full(-ly, -ly set, tale)",
+      "(over-)flow",
+      "fulness",
+      "furnish",
+      "gather",
+      "presume",
+      "replenish",
+      "satisfy",
+      "set",
+      "space",
+      "take a",
+      "+ have\n wholly"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "accomplish",
+        "confirm",
+        "+ consecrate",
+        "be at an end",
+        "be expired",
+        "be fenced",
+        "fill",
+        "fulfil",
+        "(be, become, x draw, give in, go) full(-ly, -ly set, tale)",
+        "(over-)flow",
+        "fulness",
+        "furnish",
+        "gather (selves, together)",
+        "presume",
+        "replenish",
+        "satisfy",
+        "set",
+        "space",
+        "take a (hand-)full",
+        "+ have wholly"
+      ],
+      "expanded": [
+        "accomplish",
+        "confirm",
+        "+ consecrate",
+        "be at\n an end",
+        "be expired",
+        "be fenced",
+        "fill",
+        "fulfil",
+        "(be, become, x \n draw, give in, go)  full(-ly, -ly set, tale)",
+        "(over-)flow",
+        "fulness",
+        "furnish",
+        "gather",
+        "gather-selves",
+        "gather-together",
+        "presume",
+        "replenish",
+        "satisfy",
+        "set",
+        "space",
+        "take a",
+        "take a-hand",
+        "+ have\n wholly"
+      ]
+    },
+    "strongs_id": "H4390"
+  },
+  {
+    "lemma_id": "lemma.heb.yam.H3220.2",
+    "language_id": "heb",
+    "surface": "יַּמִּים",
+    "transliteration": "yam",
+    "gloss": [
+      "sea",
+      "south",
+      "west"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "sea (x -faring man, (-shore))",
+        "south",
+        "west (-ern, side, -ward)"
+      ],
+      "expanded": [
+        "sea",
+        "sea-faring man",
+        "sea-(-shore",
+        "south",
+        "west",
+        "west-ern",
+        "west-side",
+        "west-ward"
+      ]
+    },
+    "strongs_id": "H3220"
+  },
+  {
+    "lemma_id": "lemma.heb.rabah.H7235.2",
+    "language_id": "heb",
+    "surface": "יִרֶב",
+    "transliteration": "rabah",
+    "gloss": [
+      "bring\n in) abundance",
+      "make) great",
+      "-ly",
+      "-ness), grow up, heap, increase, be long,",
+      "give",
+      "have",
+      "make",
+      "use) many",
+      "be",
+      "give the",
+      "have) more",
+      "be so",
+      "gather",
+      "over",
+      "take",
+      "yield) much",
+      "more),"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "bring in) abundance (x -antly), + archer (by mistake for 7232), be in authority, bring up, x continue, enlarge, excel, exceeding(-ly), be full of, (be",
+        "make) great(-er",
+        "-ly",
+        "-ness), grow up, heap, increase, be long, (be",
+        "give",
+        "have",
+        "make",
+        "use) many (a time), (any",
+        "be",
+        "give",
+        "give the",
+        "have) more (in number), (ask",
+        "be",
+        "be so",
+        "gather",
+        "over",
+        "take",
+        "yield) much (greater",
+        "more), (make to) multiply, nourish, plenty(-eous), x process (of time), sore, store, thoroughly, very"
+      ],
+      "expanded": [
+        "bring\n in) abundance",
+        "bring\n in) abundance-antly",
+        "make) great(-er",
+        "-ly",
+        "-ness), grow up, heap, increase, be long, (be",
+        "give",
+        "have",
+        "make",
+        "use) many",
+        "use) many-a time",
+        "be",
+        "give the",
+        "have) more",
+        "have) more-in number",
+        "be so",
+        "gather",
+        "over",
+        "take",
+        "yield) much\n (greater",
+        "more),",
+        "more),-make to"
+      ]
+    },
+    "strongs_id": "H7235"
+  },
+  {
+    "lemma_id": "lemma.heb.b.6",
+    "language_id": "heb",
+    "surface": "בָּ",
+    "transliteration": "b",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.heb.chamiyshiy.H2549",
+    "language_id": "heb",
+    "surface": "חֲמִישִֽׁי",
+    "transliteration": "chamiyshiy",
+    "gloss": [
+      "fifth"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "fifth (part)"
+      ],
+      "expanded": [
+        "fifth",
+        "fifth-part"
+      ]
+    },
+    "strongs_id": "H2549"
+  },
+  {
+    "lemma_id": "lemma.heb.miyn.H4327.4",
+    "language_id": "heb",
+    "surface": "מִינָ",
+    "transliteration": "miyn",
+    "gloss": [
+      "kind"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "kind"
+      ],
+      "expanded": [
+        "kind"
+      ]
+    },
+    "strongs_id": "H4327"
+  },
+  {
+    "lemma_id": "lemma.heb.h",
+    "language_id": "heb",
+    "surface": "הּ",
+    "transliteration": "h",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.heb.bhemah.H929",
+    "language_id": "heb",
+    "surface": "בְּהֵמָה",
+    "transliteration": "bhemah",
+    "gloss": [
+      "beast",
+      "cattle"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "beast",
+        "cattle"
+      ],
+      "expanded": [
+        "beast",
+        "cattle"
+      ]
+    },
+    "strongs_id": "H929"
+  },
+  {
+    "lemma_id": "lemma.heb.remes.H7431",
+    "language_id": "heb",
+    "surface": "רֶמֶשׂ",
+    "transliteration": "remes",
+    "gloss": [
+      "that creepeth",
+      "creeping"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "that creepeth",
+        "creeping (moving) thing"
+      ],
+      "expanded": [
+        "that creepeth",
+        "creeping",
+        "creeping-moving"
+      ]
+    },
+    "strongs_id": "H7431"
+  },
+  {
+    "lemma_id": "lemma.heb.chay.H2416.2",
+    "language_id": "heb",
+    "surface": "חַֽיְתוֹ",
+    "transliteration": "chay",
+    "gloss": [
+      "age",
+      "alive",
+      "appetite",
+      "(wild)\n beast",
+      "company",
+      "congregation",
+      "life",
+      "live",
+      "living",
+      "maintenance",
+      "+ merry",
+      "multitude",
+      "+",
+      "quick",
+      "raw",
+      "running",
+      "springing",
+      "troop"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "age",
+        "alive",
+        "appetite",
+        "(wild) beast",
+        "company",
+        "congregation",
+        "life(-time)",
+        "live(-ly)",
+        "living (creature, thing)",
+        "maintenance",
+        "+ merry",
+        "multitude",
+        "+ (be) old",
+        "quick",
+        "raw",
+        "running",
+        "springing",
+        "troop"
+      ],
+      "expanded": [
+        "age",
+        "alive",
+        "appetite",
+        "(wild)\n beast",
+        "company",
+        "congregation",
+        "life",
+        "life-time",
+        "live",
+        "live-ly",
+        "living",
+        "living-creature",
+        "living-thing",
+        "maintenance",
+        "+ merry",
+        "multitude",
+        "+-be",
+        "quick",
+        "raw",
+        "running",
+        "springing",
+        "troop"
+      ]
+    },
+    "strongs_id": "H2416"
+  },
+  {
+    "lemma_id": "lemma.heb.chay.H2416.3",
+    "language_id": "heb",
+    "surface": "חַיַּת",
+    "transliteration": "chay",
+    "gloss": [
+      "age",
+      "alive",
+      "appetite",
+      "(wild)\n beast",
+      "company",
+      "congregation",
+      "life",
+      "live",
+      "living",
+      "maintenance",
+      "+ merry",
+      "multitude",
+      "+",
+      "quick",
+      "raw",
+      "running",
+      "springing",
+      "troop"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "age",
+        "alive",
+        "appetite",
+        "(wild) beast",
+        "company",
+        "congregation",
+        "life(-time)",
+        "live(-ly)",
+        "living (creature, thing)",
+        "maintenance",
+        "+ merry",
+        "multitude",
+        "+ (be) old",
+        "quick",
+        "raw",
+        "running",
+        "springing",
+        "troop"
+      ],
+      "expanded": [
+        "age",
+        "alive",
+        "appetite",
+        "(wild)\n beast",
+        "company",
+        "congregation",
+        "life",
+        "life-time",
+        "live",
+        "live-ly",
+        "living",
+        "living-creature",
+        "living-thing",
+        "maintenance",
+        "+ merry",
+        "multitude",
+        "+-be",
+        "quick",
+        "raw",
+        "running",
+        "springing",
+        "troop"
+      ]
+    },
+    "strongs_id": "H2416"
+  },
+  {
+    "lemma_id": "lemma.heb.adamah.H127",
+    "language_id": "heb",
+    "surface": "אֲדָמָה",
+    "transliteration": "adamah",
+    "gloss": [
+      "country",
+      "earth",
+      "ground",
+      "husband",
+      "land"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "country",
+        "earth",
+        "ground",
+        "husband(-man) (-ry)",
+        "land"
+      ],
+      "expanded": [
+        "country",
+        "earth",
+        "ground",
+        "husband",
+        "husband-man",
+        "land"
+      ]
+    },
+    "strongs_id": "H127"
+  },
+  {
+    "lemma_id": "lemma.heb.nashh.H6213",
+    "language_id": "heb",
+    "surface": "נַֽעֲשֶׂה",
+    "transliteration": "nashh",
+    "gloss": [
+      "accomplish",
+      "advance",
+      "appoint",
+      "apt",
+      "be at",
+      "become",
+      "bear",
+      "bestow",
+      "bring forth",
+      "bruise",
+      "be busy",
+      "certainly",
+      "have the charge of",
+      "commit",
+      "deal",
+      "deck",
+      "+ displease",
+      "do",
+      "(ready) dress(-ed)",
+      "(put in)\n execute(-ion)",
+      "exercise",
+      "fashion",
+      "+ feast",
+      "(fight-)ing man",
+      "+\n finish",
+      "fit",
+      "fly",
+      "follow",
+      "fulfill",
+      "furnish",
+      "gather",
+      "get",
+      "go\n about",
+      "govern",
+      "grant",
+      "great",
+      "+ hinder",
+      "hold",
+      "indeed",
+      "+ be industrious",
+      "+ journey",
+      "keep",
+      "labour",
+      "maintain",
+      "make",
+      "be meet",
+      "observe",
+      "be occupied",
+      "offer",
+      "+ officer",
+      "pare",
+      "bring",
+      "perform",
+      "pracise",
+      "prepare",
+      "procure",
+      "provide",
+      "put",
+      "requite",
+      "sacrifice",
+      "serve",
+      "set",
+      "shew",
+      "sin",
+      "spend",
+      "surely",
+      "take",
+      "thoroughly",
+      "trim",
+      "very",
+      "+ vex",
+      "be",
+      "work",
+      "yield",
+      "use"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "accomplish",
+        "advance",
+        "appoint",
+        "apt",
+        "be at",
+        "become",
+        "bear",
+        "bestow",
+        "bring forth",
+        "bruise",
+        "be busy",
+        "certainly",
+        "have the charge of",
+        "commit",
+        "deal (with)",
+        "deck",
+        "+ displease",
+        "do",
+        "(ready) dress(-ed)",
+        "(put in) execute(-ion)",
+        "exercise",
+        "fashion",
+        "+ feast",
+        "(fight-)ing man",
+        "+ finish",
+        "fit",
+        "fly",
+        "follow",
+        "fulfill",
+        "furnish",
+        "gather",
+        "get",
+        "go about",
+        "govern",
+        "grant",
+        "great",
+        "+ hinder",
+        "hold ((a feast))",
+        "indeed",
+        "+ be industrious",
+        "+ journey",
+        "keep",
+        "labour",
+        "maintain",
+        "make",
+        "be meet",
+        "observe",
+        "be occupied",
+        "offer",
+        "+ officer",
+        "pare",
+        "bring (come) to pass",
+        "perform",
+        "pracise",
+        "prepare",
+        "procure",
+        "provide",
+        "put",
+        "requite",
+        "sacrifice",
+        "serve",
+        "set",
+        "shew",
+        "sin",
+        "spend",
+        "surely",
+        "take",
+        "thoroughly",
+        "trim",
+        "very",
+        "+ vex",
+        "be (warr-)ior",
+        "work(-man)",
+        "yield",
+        "use"
+      ],
+      "expanded": [
+        "accomplish",
+        "advance",
+        "appoint",
+        "apt",
+        "be at",
+        "become",
+        "bear",
+        "bestow",
+        "bring forth",
+        "bruise",
+        "be busy",
+        "certainly",
+        "have the charge of",
+        "commit",
+        "deal",
+        "deal-with",
+        "deck",
+        "+ displease",
+        "do",
+        "(ready) dress(-ed)",
+        "(put in)\n execute(-ion)",
+        "exercise",
+        "fashion",
+        "+ feast",
+        "(fight-)ing man",
+        "+\n finish",
+        "fit",
+        "fly",
+        "follow",
+        "fulfill",
+        "furnish",
+        "gather",
+        "get",
+        "go\n about",
+        "govern",
+        "grant",
+        "great",
+        "+ hinder",
+        "hold",
+        "hold-(a feast",
+        "indeed",
+        "+ be industrious",
+        "+ journey",
+        "keep",
+        "labour",
+        "maintain",
+        "make",
+        "be meet",
+        "observe",
+        "be occupied",
+        "offer",
+        "+ officer",
+        "pare",
+        "bring",
+        "bring-come",
+        "perform",
+        "pracise",
+        "prepare",
+        "procure",
+        "provide",
+        "put",
+        "requite",
+        "sacrifice",
+        "serve",
+        "set",
+        "shew",
+        "sin",
+        "spend",
+        "surely",
+        "take",
+        "thoroughly",
+        "trim",
+        "very",
+        "+ vex",
+        "be",
+        "be-warr",
+        "work",
+        "work-man",
+        "yield",
+        "use"
+      ]
+    },
+    "strongs_id": "H6213"
+  },
+  {
+    "lemma_id": "lemma.heb.adam.H120",
+    "language_id": "heb",
+    "surface": "אָדָם",
+    "transliteration": "adam",
+    "gloss": [
+      "another",
+      "+ hypocrite",
+      "+ common\n sort",
+      "low",
+      "man",
+      "person"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "another",
+        "+ hypocrite",
+        "+ common sort",
+        "low",
+        "man (mean, of low degree)",
+        "person"
+      ],
+      "expanded": [
+        "another",
+        "+ hypocrite",
+        "+ common\n sort",
+        "low",
+        "man",
+        "man-mean",
+        "man-of low degree",
+        "person"
+      ]
+    },
+    "strongs_id": "H120"
+  },
+  {
+    "lemma_id": "lemma.heb.tselem.H6754",
+    "language_id": "heb",
+    "surface": "צַלְמֵ",
+    "transliteration": "tselem",
+    "gloss": [
+      "image",
+      "vain shew"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "image",
+        "vain shew"
+      ],
+      "expanded": [
+        "image",
+        "vain shew"
+      ]
+    },
+    "strongs_id": "H6754"
+  },
+  {
+    "lemma_id": "lemma.heb.nv",
+    "language_id": "heb",
+    "surface": "נוּ",
+    "transliteration": "nv",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.heb.k",
+    "language_id": "heb",
+    "surface": "כִּ",
+    "transliteration": "k",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.heb.dmuwth.H1823",
+    "language_id": "heb",
+    "surface": "דְמוּתֵ",
+    "transliteration": "dmuwth",
+    "gloss": [
+      "fashion",
+      "like",
+      "manner",
+      "similitude"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "fashion",
+        "like (-ness, as)",
+        "manner",
+        "similitude"
+      ],
+      "expanded": [
+        "fashion",
+        "like",
+        "like-ness",
+        "like-as",
+        "manner",
+        "similitude"
+      ]
+    },
+    "strongs_id": "H1823"
+  },
+  {
+    "lemma_id": "lemma.heb.radah.H7287",
+    "language_id": "heb",
+    "surface": "יִרְדּוּ",
+    "transliteration": "radah",
+    "gloss": [
+      "come to",
+      "make to) have\n dominion, prevail against, reign,",
+      "make to) rule,",
+      "over), take"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "come to",
+        "make to) have dominion, prevail against, reign, (bear",
+        "make to) rule,(-r",
+        "over), take"
+      ],
+      "expanded": [
+        "come to",
+        "make to) have\n dominion, prevail against, reign, (bear",
+        "make to) rule,(-r",
+        "over), take"
+      ]
+    },
+    "strongs_id": "H7287"
+  },
+  {
+    "lemma_id": "lemma.heb.b.7",
+    "language_id": "heb",
+    "surface": "בִ",
+    "transliteration": "b",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.heb.dagah.H1710",
+    "language_id": "heb",
+    "surface": "דְגַת",
+    "transliteration": "dagah",
+    "gloss": [
+      "fish"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "fish"
+      ],
+      "expanded": [
+        "fish"
+      ]
+    },
+    "strongs_id": "H1710"
+  },
+  {
+    "lemma_id": "lemma.heb.yam.H3220.3",
+    "language_id": "heb",
+    "surface": "יָּם",
+    "transliteration": "yam",
+    "gloss": [
+      "sea",
+      "south",
+      "west"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "sea (x -faring man, (-shore))",
+        "south",
+        "west (-ern, side, -ward)"
+      ],
+      "expanded": [
+        "sea",
+        "sea-faring man",
+        "sea-(-shore",
+        "south",
+        "west",
+        "west-ern",
+        "west-side",
+        "west-ward"
+      ]
+    },
+    "strongs_id": "H3220"
+  },
+  {
+    "lemma_id": "lemma.heb.b.8",
+    "language_id": "heb",
+    "surface": "בְ",
+    "transliteration": "b",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.heb.kol.H3605.2",
+    "language_id": "heb",
+    "surface": "כָל",
+    "transliteration": "kol",
+    "gloss": [
+      "in) all",
+      "(ye)), altogether, any\n (manner), enough, every (one",
+      "place",
+      "thing), howsoever, as\n many as,"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "in) all (manner",
+        "(ye)), altogether, any (manner), enough, every (one",
+        "place",
+        "thing), howsoever, as many as, (no-)thing, ought, whatsoever, (the) whole, whoso(-ever)"
+      ],
+      "expanded": [
+        "in) all (manner",
+        "(ye)), altogether, any\n (manner), enough, every (one",
+        "place",
+        "thing), howsoever, as\n many as,",
+        "thing), howsoever, as\n many as,-no"
+      ]
+    },
+    "strongs_id": "H3605"
+  },
+  {
+    "lemma_id": "lemma.heb.d.5",
+    "language_id": "heb",
+    "surface": "הָֽ",
+    "transliteration": "d",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.heb.ramas.H7430.2",
+    "language_id": "heb",
+    "surface": "רֹמֵשׂ",
+    "transliteration": "ramas",
+    "gloss": [
+      "creep",
+      "move"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "creep",
+        "move"
+      ],
+      "expanded": [
+        "creep",
+        "move"
+      ]
+    },
+    "strongs_id": "H7430"
+  },
+  {
+    "lemma_id": "lemma.heb.tselem.H6754.2",
+    "language_id": "heb",
+    "surface": "צַלְמ",
+    "transliteration": "tselem",
+    "gloss": [
+      "image",
+      "vain shew"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "image",
+        "vain shew"
+      ],
+      "expanded": [
+        "image",
+        "vain shew"
+      ]
+    },
+    "strongs_id": "H6754"
+  },
+  {
+    "lemma_id": "lemma.heb.tselem.H6754.3",
+    "language_id": "heb",
+    "surface": "צֶלֶם",
+    "transliteration": "tselem",
+    "gloss": [
+      "image",
+      "vain shew"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "image",
+        "vain shew"
+      ],
+      "expanded": [
+        "image",
+        "vain shew"
+      ]
+    },
+    "strongs_id": "H6754"
+  },
+  {
+    "lemma_id": "lemma.heb.eth.H853.4",
+    "language_id": "heb",
+    "surface": "אֹת",
+    "transliteration": "eth",
+    "gloss": [
+      "as such unrepresented in English)"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "as such unrepresented in english)"
+      ],
+      "expanded": [
+        "as such unrepresented in english)"
+      ]
+    },
+    "strongs_id": "H853"
+  },
+  {
+    "lemma_id": "lemma.heb.zakar.H2145",
+    "language_id": "heb",
+    "surface": "זָכָר",
+    "transliteration": "zakar",
+    "gloss": [
+      "him",
+      "male",
+      "man"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "him",
+        "male",
+        "man(child, -kind)"
+      ],
+      "expanded": [
+        "him",
+        "male",
+        "man",
+        "man-child",
+        "man-kind"
+      ]
+    },
+    "strongs_id": "H2145"
+  },
+  {
+    "lemma_id": "lemma.heb.nqebah.H5347",
+    "language_id": "heb",
+    "surface": "נְקֵבָה",
+    "transliteration": "nqebah",
+    "gloss": [
+      "female"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "female"
+      ],
+      "expanded": [
+        "female"
+      ]
+    },
+    "strongs_id": "H5347"
+  },
+  {
+    "lemma_id": "lemma.heb.eth.H853.5",
+    "language_id": "heb",
+    "surface": "אֹתָֽ",
+    "transliteration": "eth",
+    "gloss": [
+      "as such unrepresented in English)"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "as such unrepresented in english)"
+      ],
+      "expanded": [
+        "as such unrepresented in english)"
+      ]
+    },
+    "strongs_id": "H853"
+  },
+  {
+    "lemma_id": "lemma.heb.kabash.H3533",
+    "language_id": "heb",
+    "surface": "כִבְשֻׁ",
+    "transliteration": "kabash",
+    "gloss": [
+      "bring\n into bondage",
+      "force",
+      "keep under",
+      "subdue",
+      "bring into\n subjection"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "bring into bondage",
+        "force",
+        "keep under",
+        "subdue",
+        "bring into subjection"
+      ],
+      "expanded": [
+        "bring\n into bondage",
+        "force",
+        "keep under",
+        "subdue",
+        "bring into\n subjection"
+      ]
+    },
+    "strongs_id": "H3533"
+  },
+  {
+    "lemma_id": "lemma.heb.h.2",
+    "language_id": "heb",
+    "surface": "הָ",
+    "transliteration": "h",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.heb.radah.H7287.2",
+    "language_id": "heb",
+    "surface": "רְדוּ",
+    "transliteration": "radah",
+    "gloss": [
+      "come to",
+      "make to) have\n dominion, prevail against, reign,",
+      "make to) rule,",
+      "over), take"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "come to",
+        "make to) have dominion, prevail against, reign, (bear",
+        "make to) rule,(-r",
+        "over), take"
+      ],
+      "expanded": [
+        "come to",
+        "make to) have\n dominion, prevail against, reign, (bear",
+        "make to) rule,(-r",
+        "over), take"
+      ]
+    },
+    "strongs_id": "H7287"
+  },
+  {
+    "lemma_id": "lemma.heb.hinneh.H2009",
+    "language_id": "heb",
+    "surface": "הִנֵּה",
+    "transliteration": "hinneh",
+    "gloss": [
+      "behold",
+      "lo",
+      "see"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "behold",
+        "lo",
+        "see"
+      ],
+      "expanded": [
+        "behold",
+        "lo",
+        "see"
+      ]
+    },
+    "strongs_id": "H2009"
+  },
+  {
+    "lemma_id": "lemma.heb.nathan.H5414.2",
+    "language_id": "heb",
+    "surface": "נָתַתִּי",
+    "transliteration": "nathan",
+    "gloss": [
+      "add",
+      "apply",
+      "appoint",
+      "ascribe",
+      "assign",
+      "avenge",
+      "be",
+      "bestow",
+      "bring",
+      "cast",
+      "cause",
+      "charge",
+      "come",
+      "commit",
+      "consider",
+      "count",
+      "+\n cry",
+      "deliver",
+      "direct",
+      "distribute",
+      "do",
+      "doubtless",
+      "without fail",
+      "fasten",
+      "frame",
+      "get",
+      "give",
+      "grant",
+      "hang",
+      "have",
+      "indeed",
+      "lay",
+      "(give) leave",
+      "lend",
+      "let",
+      "+ lie",
+      "lift up",
+      "make",
+      "+ O that",
+      "occupy",
+      "offer",
+      "ordain",
+      "pay",
+      "perform",
+      "place",
+      "pour",
+      "print",
+      "pull",
+      "put",
+      "recompense",
+      "render",
+      "requite",
+      "restore",
+      "send",
+      "set",
+      "shew",
+      "shoot forth",
+      "+ sing",
+      "+ slander",
+      "strike",
+      "(sub-)mit",
+      "suffer",
+      "surely",
+      "take",
+      "thrust",
+      "trade",
+      "turn",
+      "utter",
+      "+ weep",
+      "+ willingly",
+      "+ withdraw",
+      "+ would",
+      "yield"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "add",
+        "apply",
+        "appoint",
+        "ascribe",
+        "assign",
+        "avenge",
+        "be ((healed))",
+        "bestow",
+        "bring (forth, hither)",
+        "cast",
+        "cause",
+        "charge",
+        "come",
+        "commit",
+        "consider",
+        "count",
+        "+ cry",
+        "deliver (up)",
+        "direct",
+        "distribute",
+        "do",
+        "doubtless",
+        "without fail",
+        "fasten",
+        "frame",
+        "get",
+        "give (forth, over, up)",
+        "grant",
+        "hang (up)",
+        "have",
+        "indeed",
+        "lay (unto charge, up)",
+        "(give) leave",
+        "lend",
+        "let (out)",
+        "+ lie",
+        "lift up",
+        "make",
+        "+ o that",
+        "occupy",
+        "offer",
+        "ordain",
+        "pay",
+        "perform",
+        "place",
+        "pour",
+        "print",
+        "pull",
+        "put (forth)",
+        "recompense",
+        "render",
+        "requite",
+        "restore",
+        "send (out)",
+        "set (forth)",
+        "shew",
+        "shoot forth (up)",
+        "+ sing",
+        "+ slander",
+        "strike",
+        "(sub-)mit",
+        "suffer",
+        "surely",
+        "take",
+        "thrust",
+        "trade",
+        "turn",
+        "utter",
+        "+ weep",
+        "+ willingly",
+        "+ withdraw",
+        "+ would (to) god",
+        "yield"
+      ],
+      "expanded": [
+        "add",
+        "apply",
+        "appoint",
+        "ascribe",
+        "assign",
+        "avenge",
+        "be",
+        "be-(healed",
+        "bestow",
+        "bring",
+        "bring-forth",
+        "bring-hither",
+        "cast",
+        "cause",
+        "charge",
+        "come",
+        "commit",
+        "consider",
+        "count",
+        "+\n cry",
+        "deliver",
+        "deliver-up",
+        "direct",
+        "distribute",
+        "do",
+        "doubtless",
+        "without fail",
+        "fasten",
+        "frame",
+        "get",
+        "give",
+        "give-forth",
+        "give-over",
+        "give-up",
+        "grant",
+        "hang",
+        "hang-up",
+        "have",
+        "indeed",
+        "lay",
+        "lay-unto charge",
+        "lay-up",
+        "(give) leave",
+        "lend",
+        "let",
+        "let-out",
+        "+ lie",
+        "lift up",
+        "make",
+        "+ o that",
+        "occupy",
+        "offer",
+        "ordain",
+        "pay",
+        "perform",
+        "place",
+        "pour",
+        "print",
+        "pull",
+        "put",
+        "put-forth",
+        "recompense",
+        "render",
+        "requite",
+        "restore",
+        "send",
+        "send-out",
+        "set",
+        "set-forth",
+        "shew",
+        "shoot forth",
+        "shoot forth-up",
+        "+ sing",
+        "+ slander",
+        "strike",
+        "(sub-)mit",
+        "suffer",
+        "surely",
+        "take",
+        "thrust",
+        "trade",
+        "turn",
+        "utter",
+        "+ weep",
+        "+ willingly",
+        "+ withdraw",
+        "+ would",
+        "+ would-to",
+        "yield"
+      ]
+    },
+    "strongs_id": "H5414"
+  },
+  {
+    "lemma_id": "lemma.heb.km",
+    "language_id": "heb",
+    "surface": "כֶם",
+    "transliteration": "km",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.heb.zara.H2232.2",
+    "language_id": "heb",
+    "surface": "זֹרֵעַ",
+    "transliteration": "zara",
+    "gloss": [
+      "bear",
+      "conceive seed",
+      "set with sow",
+      "yield"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "bear",
+        "conceive seed",
+        "set with sow(-er)",
+        "yield"
+      ],
+      "expanded": [
+        "bear",
+        "conceive seed",
+        "set with sow",
+        "set with sow-er",
+        "yield"
+      ]
+    },
+    "strongs_id": "H2232"
+  },
+  {
+    "lemma_id": "lemma.heb.b.9",
+    "language_id": "heb",
+    "surface": "בּ",
+    "transliteration": "b",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.heb.priy.H6529.2",
+    "language_id": "heb",
+    "surface": "פְרִי",
+    "transliteration": "priy",
+    "gloss": [
+      "bough",
+      "((first-)) fruit((-ful))",
+      "reward"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "bough",
+        "((first-)) fruit((-ful))",
+        "reward"
+      ],
+      "expanded": [
+        "bough",
+        "((first-)) fruit((-ful))",
+        "reward"
+      ]
+    },
+    "strongs_id": "H6529"
+  },
+  {
+    "lemma_id": "lemma.heb.zera.H2233.3",
+    "language_id": "heb",
+    "surface": "זָרַע",
+    "transliteration": "zera",
+    "gloss": [
+      "carnally",
+      "child",
+      "fruitful",
+      "seed",
+      "sowing-\n time"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "carnally",
+        "child",
+        "fruitful",
+        "seed(-time)",
+        "sowing- time"
+      ],
+      "expanded": [
+        "carnally",
+        "child",
+        "fruitful",
+        "seed",
+        "seed-time",
+        "sowing-\n time"
+      ]
+    },
+    "strongs_id": "H2233"
+  },
+  {
+    "lemma_id": "lemma.heb.hayah.H1961.5",
+    "language_id": "heb",
+    "surface": "יִֽהְיֶה",
+    "transliteration": "hayah",
+    "gloss": [
+      "beacon",
+      "altogether",
+      "be",
+      "accomplished",
+      "committed",
+      "like), break, cause, come"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "beacon",
+        "altogether",
+        "be(-come)",
+        "accomplished",
+        "committed",
+        "like), break, cause, come (to pass), do, faint, fall, + follow, happen, x have, last, pertain, quit (one-)self, require, x use"
+      ],
+      "expanded": [
+        "beacon",
+        "altogether",
+        "be",
+        "be-come",
+        "accomplished",
+        "committed",
+        "like), break, cause, come",
+        "like), break, cause, come-to pass"
+      ]
+    },
+    "strongs_id": "H1961"
+  },
+  {
+    "lemma_id": "lemma.heb.oklah.H402",
+    "language_id": "heb",
+    "surface": "אָכְלָֽה",
+    "transliteration": "oklah",
+    "gloss": [
+      "consume",
+      "devour",
+      "eat",
+      "food",
+      "meat"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "consume",
+        "devour",
+        "eat",
+        "food",
+        "meat"
+      ],
+      "expanded": [
+        "consume",
+        "devour",
+        "eat",
+        "food",
+        "meat"
+      ]
+    },
+    "strongs_id": "H402"
+  },
+  {
+    "lemma_id": "lemma.heb.kol.H3605.3",
+    "language_id": "heb",
+    "surface": "כֹל",
+    "transliteration": "kol",
+    "gloss": [
+      "in) all",
+      "(ye)), altogether, any\n (manner), enough, every (one",
+      "place",
+      "thing), howsoever, as\n many as,"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "in) all (manner",
+        "(ye)), altogether, any (manner), enough, every (one",
+        "place",
+        "thing), howsoever, as many as, (no-)thing, ought, whatsoever, (the) whole, whoso(-ever)"
+      ],
+      "expanded": [
+        "in) all (manner",
+        "(ye)), altogether, any\n (manner), enough, every (one",
+        "place",
+        "thing), howsoever, as\n many as,",
+        "thing), howsoever, as\n many as,-no"
+      ]
+    },
+    "strongs_id": "H3605"
+  },
+  {
+    "lemma_id": "lemma.heb.ramas.H7430.3",
+    "language_id": "heb",
+    "surface": "רוֹמֵשׂ",
+    "transliteration": "ramas",
+    "gloss": [
+      "creep",
+      "move"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "creep",
+        "move"
+      ],
+      "expanded": [
+        "creep",
+        "move"
+      ]
+    },
+    "strongs_id": "H7430"
+  },
+  {
+    "lemma_id": "lemma.heb.yereq.H3418",
+    "language_id": "heb",
+    "surface": "יֶרֶק",
+    "transliteration": "yereq",
+    "gloss": [
+      "grass",
+      "green"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "grass",
+        "green (thing)"
+      ],
+      "expanded": [
+        "grass",
+        "green",
+        "green-thing"
+      ]
+    },
+    "strongs_id": "H3418"
+  },
+  {
+    "lemma_id": "lemma.heb.oklah.H402.2",
+    "language_id": "heb",
+    "surface": "אָכְלָה",
+    "transliteration": "oklah",
+    "gloss": [
+      "consume",
+      "devour",
+      "eat",
+      "food",
+      "meat"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "consume",
+        "devour",
+        "eat",
+        "food",
+        "meat"
+      ],
+      "expanded": [
+        "consume",
+        "devour",
+        "eat",
+        "food",
+        "meat"
+      ]
+    },
+    "strongs_id": "H402"
+  },
+  {
+    "lemma_id": "lemma.heb.ashh.H6213.3",
+    "language_id": "heb",
+    "surface": "עָשָׂה",
+    "transliteration": "ashh",
+    "gloss": [
+      "accomplish",
+      "advance",
+      "appoint",
+      "apt",
+      "be at",
+      "become",
+      "bear",
+      "bestow",
+      "bring forth",
+      "bruise",
+      "be busy",
+      "certainly",
+      "have the charge of",
+      "commit",
+      "deal",
+      "deck",
+      "+ displease",
+      "do",
+      "(ready) dress(-ed)",
+      "(put in)\n execute(-ion)",
+      "exercise",
+      "fashion",
+      "+ feast",
+      "(fight-)ing man",
+      "+\n finish",
+      "fit",
+      "fly",
+      "follow",
+      "fulfill",
+      "furnish",
+      "gather",
+      "get",
+      "go\n about",
+      "govern",
+      "grant",
+      "great",
+      "+ hinder",
+      "hold",
+      "indeed",
+      "+ be industrious",
+      "+ journey",
+      "keep",
+      "labour",
+      "maintain",
+      "make",
+      "be meet",
+      "observe",
+      "be occupied",
+      "offer",
+      "+ officer",
+      "pare",
+      "bring",
+      "perform",
+      "pracise",
+      "prepare",
+      "procure",
+      "provide",
+      "put",
+      "requite",
+      "sacrifice",
+      "serve",
+      "set",
+      "shew",
+      "sin",
+      "spend",
+      "surely",
+      "take",
+      "thoroughly",
+      "trim",
+      "very",
+      "+ vex",
+      "be",
+      "work",
+      "yield",
+      "use"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "accomplish",
+        "advance",
+        "appoint",
+        "apt",
+        "be at",
+        "become",
+        "bear",
+        "bestow",
+        "bring forth",
+        "bruise",
+        "be busy",
+        "certainly",
+        "have the charge of",
+        "commit",
+        "deal (with)",
+        "deck",
+        "+ displease",
+        "do",
+        "(ready) dress(-ed)",
+        "(put in) execute(-ion)",
+        "exercise",
+        "fashion",
+        "+ feast",
+        "(fight-)ing man",
+        "+ finish",
+        "fit",
+        "fly",
+        "follow",
+        "fulfill",
+        "furnish",
+        "gather",
+        "get",
+        "go about",
+        "govern",
+        "grant",
+        "great",
+        "+ hinder",
+        "hold ((a feast))",
+        "indeed",
+        "+ be industrious",
+        "+ journey",
+        "keep",
+        "labour",
+        "maintain",
+        "make",
+        "be meet",
+        "observe",
+        "be occupied",
+        "offer",
+        "+ officer",
+        "pare",
+        "bring (come) to pass",
+        "perform",
+        "pracise",
+        "prepare",
+        "procure",
+        "provide",
+        "put",
+        "requite",
+        "sacrifice",
+        "serve",
+        "set",
+        "shew",
+        "sin",
+        "spend",
+        "surely",
+        "take",
+        "thoroughly",
+        "trim",
+        "very",
+        "+ vex",
+        "be (warr-)ior",
+        "work(-man)",
+        "yield",
+        "use"
+      ],
+      "expanded": [
+        "accomplish",
+        "advance",
+        "appoint",
+        "apt",
+        "be at",
+        "become",
+        "bear",
+        "bestow",
+        "bring forth",
+        "bruise",
+        "be busy",
+        "certainly",
+        "have the charge of",
+        "commit",
+        "deal",
+        "deal-with",
+        "deck",
+        "+ displease",
+        "do",
+        "(ready) dress(-ed)",
+        "(put in)\n execute(-ion)",
+        "exercise",
+        "fashion",
+        "+ feast",
+        "(fight-)ing man",
+        "+\n finish",
+        "fit",
+        "fly",
+        "follow",
+        "fulfill",
+        "furnish",
+        "gather",
+        "get",
+        "go\n about",
+        "govern",
+        "grant",
+        "great",
+        "+ hinder",
+        "hold",
+        "hold-(a feast",
+        "indeed",
+        "+ be industrious",
+        "+ journey",
+        "keep",
+        "labour",
+        "maintain",
+        "make",
+        "be meet",
+        "observe",
+        "be occupied",
+        "offer",
+        "+ officer",
+        "pare",
+        "bring",
+        "bring-come",
+        "perform",
+        "pracise",
+        "prepare",
+        "procure",
+        "provide",
+        "put",
+        "requite",
+        "sacrifice",
+        "serve",
+        "set",
+        "shew",
+        "sin",
+        "spend",
+        "surely",
+        "take",
+        "thoroughly",
+        "trim",
+        "very",
+        "+ vex",
+        "be",
+        "be-warr",
+        "work",
+        "work-man",
+        "yield",
+        "use"
+      ]
+    },
+    "strongs_id": "H6213"
+  },
+  {
+    "lemma_id": "lemma.heb.m.H3966",
+    "language_id": "heb",
+    "surface": "מְאֹד",
+    "transliteration": "m",
+    "gloss": [
+      "diligently",
+      "especially",
+      "exceeding",
+      "far",
+      "fast",
+      "good",
+      "great",
+      "louder and louder",
+      "might",
+      "(so) much",
+      "quickly",
+      "(so)\n sore",
+      "utterly",
+      "very",
+      "well"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "diligently",
+        "especially",
+        "exceeding(-ly)",
+        "far",
+        "fast",
+        "good",
+        "great(-ly)",
+        "louder and louder",
+        "might(-ily, -y)",
+        "(so) much",
+        "quickly",
+        "(so) sore",
+        "utterly",
+        "very (+ much, sore)",
+        "well"
+      ],
+      "expanded": [
+        "diligently",
+        "especially",
+        "exceeding",
+        "exceeding-ly",
+        "far",
+        "fast",
+        "good",
+        "great",
+        "great-ly",
+        "louder and louder",
+        "might",
+        "might-ily",
+        "might-y",
+        "(so) much",
+        "quickly",
+        "(so)\n sore",
+        "utterly",
+        "very",
+        "very-+ much",
+        "very-sore",
+        "well"
+      ]
+    },
+    "strongs_id": "H3966"
+  },
+  {
+    "lemma_id": "lemma.heb.shishshiy.H8345",
+    "language_id": "heb",
+    "surface": "שִּׁשִּֽׁי",
+    "transliteration": "shishshiy",
+    "gloss": [
+      "sixth"
+    ],
+    "gloss_detail": {
+      "source": "strongs",
+      "raw": [
+        "sixth (part)"
+      ],
+      "expanded": [
+        "sixth",
+        "sixth-part"
+      ]
+    },
+    "strongs_id": "H8345"
+  }
+]

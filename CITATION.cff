@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+title: OpenBiblicalDataset
+message: "If you use this project or schema, please cite it as below."
+type: software
+
+authors:
+  - family-names: Martens
+    given-names: Philip
+    orcid: https://orcid.org/0009-0000-2110-3322
+
+version: "0.2.0"
+date-released: 2026-03-15
+license: MIT
+
+abstract: >
+  OpenBiblicalDataset is an open, structured data platform and schema
+  for representing aligned biblical texts across languages with morphological
+  and lexical annotations. Schema v0.2.0; reference datasets forthcoming.
+
+keywords:
+  - schema version 0.2.0
+  - bible
+  - corpus
+  - hebrew
+  - greek
+  - linguistics
+  - digital humanities
+
+repository-code: https://github.com/thephimart/openbiblicaldataset
+url: https://github.com/thephimart/openbiblicaldataset

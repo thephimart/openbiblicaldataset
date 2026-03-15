@@ -1,10 +1,10 @@
 # OpenBiblicalDataset Schema
 
-## Version 0.1.0
+## Version 0.2.0
 
 ## Purpose
 
-This schema defines the **minimum viable unified dataset structure** for an open Biblical linguistic database.
+This schema defines the **baseline interoperable dataset structure** for an open Biblical linguistic database.
 
 The schema supports:
 
@@ -15,11 +15,24 @@ The schema supports:
 * Strong's numbers
 * cross-language alignment
 
-The goal is to create a **stable foundational dataset** for linguistic analysis, Bible software, and AI systems.
+The specification supports multilingual textual sources, including original-language texts, translations, and parallel editions, enabling alignment across languages, traditions, and revisions.
+
+The goal is to create a **stable foundational dataset** for linguistic analysis, digital humanities research, Bible software, and AI systems.
 
 The schema models textual data rather than theology.
-Interpretive layers should be implemented as
+Interpretive layers SHOULD be implemented as
 separate datasets built on top of this structure.
+
+While designed for Biblical texts, the schema may be applied to
+other verse-structured or canonically segmented corpora.
+
+---
+
+## Intended Audience
+
+This specification is intended for software developers,
+data publishers, digital humanities researchers, and
+linguists working with structured Biblical corpora.
 
 ---
 
@@ -27,7 +40,10 @@ separate datasets built on top of this structure.
 
 This schema does not attempt to encode theological interpretation,
 doctrinal positions, or translation philosophy.
-It is strictly a linguistic and textual data model.
+This schema is strictly a linguistic and textual data model.
+This specification defines data structure only and does not
+prescribe user interface behavior, presentation formats,
+or application features.
 
 ---
 
@@ -41,6 +57,11 @@ RFC 2119: https://www.rfc-editor.org/rfc/rfc2119
 RFC 8174: https://www.rfc-editor.org/rfc/rfc8174
 
 These keywords apply only when capitalized as shown.
+
+Unless explicitly stated otherwise, all sections of this
+document are normative.
+Examples, notes, and sections labeled as informational
+are non-normative.
 
 ---
 
@@ -82,7 +103,7 @@ Example: John 1:1 (partial)
 }
 ```
 
-License shown is illustrative; actual datasets must comply with Open Data Requirement section.
+License shown is illustrative; actual datasets MUST comply with Open Data Requirement section.
 
 **Verse:**
 ```json
@@ -101,7 +122,7 @@ License shown is illustrative; actual datasets must comply with Open Data Requir
   "language_id": "grc",
   "surface": "λόγος",
   "transliteration": "logos",
-  "gloss": "word",
+  "gloss": ["word", "speech", "reason", "account", "matter"],
   "strongs_id": "G3056"
 }
 ```
@@ -135,12 +156,12 @@ License shown is illustrative; actual datasets must comply with Open Data Requir
 **Alignment:**
 ```json
 {
-  "alignment_id": "align.JHN.1.1.sblgnt-kjv1888.01",
+  "alignment_id": "align.JHN.1.1.sblgnt-kjv1769.01",
   "verse_id": "JHN.1.1",
   "source_text_id": "sblgnt",
-  "target_text_id": "kjv1888",
+  "target_text_id": "kjv1769",
   "source_morpheme_id": "JHN.1.1.sblgnt.m5",
-  "target_morpheme_id": "JHN.1.1.kjv1888.m6",
+  "target_morpheme_id": "JHN.1.1.kjv1769.m6",
   "confidence": 1.0,
   "alignment_type": "translation"
 }
@@ -166,13 +187,29 @@ Unless otherwise specified, "dataset" in this document refers to a Dataset Insta
 
 **Open Vocabulary**: A field that accepts any string value unless otherwise constrained.
 
+**Future Versions**: Unless otherwise specified, "future versions" refers to any version beyond v0.2.0, including both minor additions and major breaking changes.
+
+---
+
+## Dataset Instance Scope
+
+Unless otherwise specified, all identifiers, uniqueness
+requirements, and constraints in this specification apply
+within a single dataset instance.
+
+Independent dataset instances MAY reuse identifiers without
+conflict.
+
+Cross-dataset interoperability requires external coordination
+or mapping mechanisms.
+
 ---
 
 ## Version
 
 ```
 schema_name: OpenBiblicalDataset
-schema_version: 0.1.0
+schema_version: 0.2.0
 schema_url: https://github.com/thephimart/openbiblicaldataset/spec/schema.md
 ```
 
@@ -185,17 +222,18 @@ Patch → clarifications, documentation fixes, or non-normative changes
 ```
 
 A dataset instance corresponds to a specific published
-release or build of data.
+release or build of data, not merely a schema version.
 
 See Terminology section for definition of Dataset Instance.
 
-## Dataset Metadata
+## Dataset Descriptor (Normative)
 
 Dataset identity fields:
 ```
 dataset_id: UUID (REQUIRED)
 dataset_name: string (optional)
 dataset_version: string (optional)
+parent_dataset_id: UUID (optional)
 build_timestamp: ISO 8601 datetime (optional)
 dataset_license: string (optional)
 dataset_copyright: string (optional)
@@ -203,16 +241,71 @@ dataset_publisher: string (optional)
 dataset_url: string (optional)
 ```
 
-dataset_license SHOULD specify the license governing the dataset as a whole, which may differ from individual TextSource licenses.
+The dataset descriptor MUST be stored at the canonical path,
+relative to the dataset root:
 
-Dataset identity fields SHOULD be stored in a top-level dataset metadata file.
-The file location and name are implementation-defined but MUST be documented.
-Identity fields MUST NOT be duplicated across multiple files within the same dataset instance.
+data/core/dataset.json
+
+This file defines the identity of the dataset instance and is
+required for correct interpretation of the corpus.
+
+The dataset root is the top-level directory containing
+the data/ directory defined in the Repository Layout section.
+
+dataset_license SHOULD specify the license governing the dataset
+as a whole, which may differ from individual TextSource licenses.
+
+dataset_version identifies the version of the dataset instance
+according to the publisher’s versioning scheme and is independent
+of schema_version.
+
+dataset_version SHOULD follow semantic versioning
+(SemVer) where applicable. Alternative versioning
+schemes (e.g., date-based releases or institutional
+identifiers) are permitted provided versions are
+monotonically ordered and stable.
+
+parent_dataset_id identifies the dataset instance from
+which this dataset was derived, if applicable.
+
+This field enables provenance tracking across independent
+dataset releases and derivative works.
+
+Normative dataset identity fields MUST appear only in this file.
+Conforming implementations MUST treat dataset.json
+as authoritative when conflicts occur with other metadata.
+Implementations MUST NOT override descriptor values using
+external configuration.
+
+Additional descriptive metadata MAY be provided in separate files
+(e.g., dataset-metadata.json at repository root). Such files are
+informational and MUST NOT contradict the descriptor.
+
+### Descriptor Role
+
+The dataset descriptor defines:
+
+- dataset identity
+- version of the dataset instance
+- licensing of the dataset as a whole
+- publication metadata required for interpretation
+
+Without this file, a dataset instance is non-conformant.
+
+A repository SHOULD contain only one dataset instance.
+Repositories containing multiple dataset instances MUST clearly
+separate them into distinct dataset roots, each with its own
+dataset.json descriptor.
 
 ### Dataset Instance Identity
 
 A dataset instance MUST include a globally unique identifier
 (e.g., UUID or release tag) to distinguish independent builds.
+
+dataset_id identifies a specific dataset instance and MUST change
+whenever a new dataset build is published.
+dataset_id values MUST NOT be reused across independent
+dataset instances, even if content is identical.
 
 A dataset instance MAY include any subset of books
 defined in the canonical Book list.
@@ -275,16 +368,18 @@ Implementations SHOULD enforce the following invariants:
 2. Every Verse MUST belong to exactly one conceptual Chapter,
    whether or not Chapter entities are materialized.
 3. Verse.book_id MUST equal Chapter.book_id of the Chapter referenced by chapter_id, when present.
-4. No Chapter may exist without its parent Book.
-5. No Verse may exist without its parent Book.
+4. No Chapter MAY exist without its parent Book.
+5. No Verse MAY exist without its parent Book.
 
 A Chapter MAY exist without Verse entities for structural purposes.
 A Verse MUST belong to exactly one Book (either explicitly via book_id
 or implicitly via verse_id).
 
-Note: Version 0.1.0 retains Token entities for compatibility
+Note: Version 0.2.0 retains Token entities for compatibility
 with existing datasets. Future versions will prefer Word and
 Morpheme as the canonical representation.
+
+Removal of deprecated entities is not guaranteed and depends on ecosystem adoption.
 
 ---
 
@@ -292,11 +387,11 @@ Morpheme as the canonical representation.
 
 All references to "global uniqueness" in this document mean within a dataset instance unless otherwise specified.
 
-All identifiers must be:
+All identifiers MUST be:
 
 * stable
 * deterministic
-* human readable
+* human readable (ASCII-only, without binary or encoded forms)
 * never reused
 * globally unique within a dataset instance
 
@@ -310,6 +405,8 @@ Identifiers are unique within their entity type unless otherwise specified.
 
 Identifiers encode structural location only and MUST NOT be
 interpreted as semantic information about the text.
+Identifier formats are for human readability only and
+MUST NOT be parsed to infer hierarchy when explicit fields exist.
 
 Identifiers MUST NOT change once assigned.
 If data corrections are required, a new entity MUST be created.
@@ -331,7 +428,7 @@ All IDs are case-sensitive. For example, GEN and gen are different identifiers.
 Implementations SHOULD avoid relying on case differences
 alone to distinguish identifiers in filesystem paths.
 
-Identifiers must use only ASCII characters:
+Identifiers MUST use only ASCII characters:
 
 ```
 [a-zA-Z0-9._-]
@@ -339,7 +436,7 @@ Identifiers must use only ASCII characters:
 
 No whitespace, no Unicode characters in identifiers.
 
-Text fields (surface, gloss, name, etc.) use UTF-8 and may contain
+Text fields (surface, gloss, name, etc.) MUST use UTF-8 and MAY contain
 Unicode characters including Hebrew, Greek, and diacritics.
 
 ### Foreign-Key Reference Semantics
@@ -512,7 +609,7 @@ Examples:
 
 ```
 JHN.1.1.sblgnt.t5
-JHN.1.1.kjv1888.t6
+JHN.1.1.kjv1769.t6
 ```
 
 ---
@@ -617,11 +714,11 @@ NUMBER is a zero-padded integer unique within each
 Examples:
 
 ```
-align.JHN.1.1.sblgnt-kjv1888.01
-align.JHN.1.1.sblgnt-kjv1888.02
-align.JHN.1.1.sblgnt-kjv1888.03
-align.GEN.1.1.wlc-kjv1888.01
-align.GEN.1.1.wlc-kjv1888.02
+align.JHN.1.1.sblgnt-kjv1769.01
+align.JHN.1.1.sblgnt-kjv1769.02
+align.JHN.1.1.sblgnt-kjv1769.03
+align.GEN.1.1.wlc-kjv1769.01
+align.GEN.1.1.wlc-kjv1769.02
 ```
 
 Note: Alignment IDs use lowercase to avoid filesystem issues.
@@ -649,16 +746,19 @@ Word, Token, and Morpheme positions form independent sequences.
 For Morpheme entities, `position` refers to the order within the verse,
 not within the word. Use `position_in_word` for intra-word ordering.
 
-Morpheme position must follow the order of appearance within the verse, while position_in_word defines the order within the parent word.
+Morpheme position MUST follow the order of appearance within the verse, while position_in_word defines the order within the parent word.
 
 Morpheme.position values within a verse MUST reflect the order
 in which the parent words appear.
 
 Position values always increase in the logical reading order
-of the language. For right-to-left languages (e.g., Hebrew),
-position 1 represents the rightmost word in the verse.
+of the language, not visual rendering order. For right-to-left
+languages (e.g., Hebrew), position 1 represents the rightmost
+word in the verse.
 
 Position values MUST be positive integers starting at 1.
+Position values MUST NOT skip numbers.
+Position sequences MUST be strictly increasing by 1.
 
 Position does not encode time or revision order; it represents
 logical reading order within a verse.
@@ -688,7 +788,7 @@ All serialized dataset files (JSON, CSV, XML, etc.) MUST use UTF-8 encoding.
 
 Serialized datasets SHOULD be encoded as UTF-8 without BOM.
 
-Serialized files SHOULD use UTF-8 with LF line endings.
+Serialized files SHOULD use LF (\n) line endings.
 
 Implementations SHOULD use Unicode NFC normalization.
 
@@ -703,7 +803,7 @@ Files SHOULD NOT mix different entity types.
 Ordering within files SHOULD follow deterministic
 sorting rules defined in this schema.
 
-Surface forms must preserve the original orthography
+Surface forms MUST preserve the original orthography
 of the source text, including diacritics when available.
 
 Example:
@@ -800,7 +900,7 @@ grc  – Koine Greek
 eng  – English
 ```
 
-Future languages may include:
+Future languages may include (but are not limited to):
 
 ```
 lat  – Latin
@@ -894,7 +994,7 @@ by the dataset.
 For Hebrew Bible texts, Masoretic numbering is recommended.
 Other traditions (LXX, Vulgate, modern translations) may differ.
 
-Version 0.1.0 supports exactly one canonical verse numbering scheme
+Version 0.2.0 supports exactly one canonical verse numbering scheme
 per dataset instance.
 
 Datasets combining multiple traditions MUST normalize all Verse
@@ -967,6 +1067,8 @@ A Verse MUST belong to exactly one conceptual Chapter,
 whether or not Chapter entities are materialized.
 
 Implementations SHOULD treat verse_id as an opaque identifier and SHOULD NOT rely solely on string parsing for hierarchy reconstruction.
+Implementations MUST NOT rely solely on string parsing of verse_id
+to reconstruct hierarchy when explicit fields are present.
 
 If chapter_id is present:
 
@@ -978,7 +1080,14 @@ If chapter_id is present:
 
 Derived identifiers MUST NOT contradict explicit values.
 
-Implementations SHOULD treat verse_id as authoritative when conflicts occur between verse_id and derived chapter fields.
+Implementations SHOULD treat verse_id as the canonical identifier
+for the verse.
+
+When explicit fields (book_id, chapter, chapter_id) are present,
+they MUST be consistent with verse_id.
+
+Datasets containing contradictory values are non-conformant.
+Implementations MUST report such inconsistencies as validation errors.
 
 ### Schema
 
@@ -1054,7 +1163,7 @@ A Chapter MAY exist without Verse entities for structural purposes,
 but production datasets SHOULD avoid empty chapters.
 
 If Chapter entities are omitted, all chapter-level constraints
-must be derivable from Verse entities.
+MUST be derivable from Verse entities.
 
 ### Schema
 
@@ -1154,7 +1263,7 @@ license
 books_included (optional)
 ```
 
-books_included may specify which books this text source covers
+books_included MAY specify which books this text source covers
 (e.g., for partial New Testament manuscripts).
 It contains Book.book_id values.
 
@@ -1249,11 +1358,13 @@ word_id is the primary key.
 
 Word.surface MUST NOT contain punctuation characters.
 
-The classification of punctuation vs. orthographic marks is language-specific and MUST be documented by the dataset.
+Language-specific orthographic marks intrinsic to the script
+(e.g., Hebrew cantillation marks, Arabic diacritics, or other
+combining marks integral to the writing system) are not considered
+punctuation for this rule.
 
-Orthographic marks intrinsic to the script (e.g., Hebrew cantillation marks,
-Arabic diacritical marks, Chinese full-width punctuation when integral to the
-text) are not considered punctuation for this rule.
+The classification of punctuation versus orthographic marks is
+language-specific and MUST be documented by the dataset.
 
 If Token entities are omitted, punctuation is not represented in the dataset.
 
@@ -1342,7 +1453,7 @@ Word.position values within a verse MUST form a contiguous sequence starting at 
 All Word, Token, and Morpheme entities referencing a TextSource
 MUST use the same language as TextSource.language_id.
 
-Lemma references occur only through Morpheme or Token entities in Version 0.1.0.
+Lemma references occur only through Morpheme or Token entities in Version 0.2.0.
 
 Note: Greek clitics (καί, τε, δέ) may be split or retained
 as single tokens depending on the tokenization convention.
@@ -1351,6 +1462,8 @@ This decision is deferred to tokenization.md.
 ---
 
 ## Token
+
+Status: Deprecated compatibility entity.
 
 Represents a legacy word-level annotation unit used in existing datasets.
 New datasets should prefer Word and Morpheme entities.
@@ -1367,8 +1480,7 @@ Implementations requiring punctuation-level data MUST include Token entities.
 
 New datasets SHOULD use Word and Morpheme entities.
 Token is a legacy compatibility entity and SHOULD NOT be used in new datasets.
-Future major versions may remove it.
-Token entity may be removed in v2.0 after sufficient migration.
+Future major versions may remove Token after sufficient migration.
 
 New datasets SHOULD omit Token entities unless punctuation-level or legacy compatibility data is required.
 
@@ -1377,8 +1489,8 @@ guidelines from Token-based datasets.
 
 ### Punctuation Handling
 
-Punctuation marks must be represented as separate tokens
-and must not be attached to word surfaces.
+Punctuation marks MUST be represented as separate tokens
+and MUST NOT be attached to word surfaces.
 
 Examples:
 
@@ -1632,17 +1744,39 @@ gloss
 strongs_id (optional)
 ```
 
-Version 0.1.0: gloss MUST be a string.
-Version 0.2.0+: gloss MAY be string or string[] for polysemous lemmas.
+Version 0.2.0: gloss is an array of strings representing semantic senses.
+The gloss_detail field provides optional provenance.
 
-Gloss values should be lowercase English terms intended for
-search and quick reference, not full dictionary definitions.
+**Primary gloss field:**
+```json
+"gloss": ["create", "make", "choose", "cut"]
+```
 
-Example good: word, speech, reason, account
+**Optional provenance (gloss_detail):**
+```json
+"gloss_detail": {
+  "source": "strongs",
+  "raw": ["beginning", "chief(-est)", "first(-fruits, part, time)", "principal thing"],
+  "expanded": ["beginning", "chief", "chief-est", "first", "first-fruits", "first-part", "first-time", "principal thing"]
+}
+```
+
+The raw array preserves the exact source text split at top-level delimiters.
+The expanded array provides algorithmically expanded forms (e.g., BASE(-A, B) → BASE, BASE-A, BASE-B).
+
+Implementations SHOULD treat gloss as a simple search aid,
+not a full lexical definition.
+
+Gloss represents normalized semantic keywords extracted from source glosses.
+It is not guaranteed to be exhaustive or perfectly aligned with gloss_detail.expanded.
+The gloss field SHOULD be suitable for indexing, search, or quick semantic filtering.
+Gloss values SHOULD be unique within the array.
+Ordering of gloss entries is not semantically significant.
+Entries MAY be single words or multi-word phrases.
+Gloss values MUST preserve source capitalization. Implementations MAY normalize case for search or comparison purposes.
+
+Example good: ["God", "god", "Lord", "Spirit"]
 Example bad: "The spoken word or the concept of divine reason..."
-
-Implementations SHOULD normalize gloss values to lowercase ASCII
-to ensure consistent search behavior.
 
 Lemma.language_id MUST reference an existing Language.language_id.
 
@@ -1656,27 +1790,16 @@ Lemma identifiers MUST be unique within the dataset instance.
   "language_id": "string",
   "surface": "string",
   "transliteration": "string",
-  "gloss": "string",
-  "strongs_id": "string|null"
+  "gloss": "string[]",
+  "gloss_detail": {
+    "source": "string",
+    "raw": "string[]",
+    "expanded": "string[]"
+  } | null
 }
 ```
 
-Future versions MAY allow gloss to be string[] for polysemous lemmas.
-
-### Example
-
-```json
-{
-  "lemma_id": "lemma.grc.logos.G3056",
-  "language_id": "grc",
-  "surface": "λόγος",
-  "transliteration": "logos",
-  "gloss": "word",
-  "strongs_id": "G3056"
-}
-```
-
-Polysemous example (Version 0.2.0+):
+### Simple Example
 
 ```json
 {
@@ -1689,6 +1812,24 @@ Polysemous example (Version 0.2.0+):
 }
 ```
 
+### Lossless Example (Strong's derived)
+
+```json
+{
+  "lemma_id": "lemma.heb.reshiyth.H7225",
+  "language_id": "heb",
+  "surface": "רֵאשִׁית",
+  "transliteration": "reshiyth",
+  "gloss": ["beginning", "chief", "first", "principal thing"],
+  "gloss_detail": {
+    "source": "strongs",
+    "raw": ["beginning", "chief(-est)", "first(-fruits, part, time)", "principal thing"],
+    "expanded": ["beginning", "chief", "chief-est", "first", "first-fruits", "first-part", "first-time", "principal thing"]
+  },
+  "strongs_id": "H7225"
+}
+```
+
 Hebrew example:
 
 ```json
@@ -1697,7 +1838,7 @@ Hebrew example:
   "language_id": "heb",
   "surface": "דבר",
   "transliteration": "dabar",
-  "gloss": "word",
+  "gloss": ["word", "speech", "thing", "matter"],
   "strongs_id": "H1697"
 }
 ```
@@ -1742,7 +1883,7 @@ StrongsEntry.strongs_id MUST be unique within the dataset.
   "strongs_id": "string",
   "language_id": "string",
   "lemma": "string",
-  "gloss": "string|null"
+  "gloss": "string[]|null"
 }
 ```
 
@@ -1753,7 +1894,7 @@ StrongsEntry.strongs_id MUST be unique within the dataset.
   "strongs_id": "G3056",
   "language_id": "grc",
   "lemma": "λόγος",
-  "gloss": "word"
+  "gloss": ["word", "speech", "reason", "account", "matter"]
 }
 ```
 
@@ -1806,7 +1947,7 @@ parent_domain_id (optional)
 }
 ```
 
-Note: This entity is reserved for future versions (v0.2.0+).
+Note: This entity is reserved for future minor or major versions beyond v0.2.0.
 Lemmas may be linked to semantic domains via a junction table.
 
 ---
@@ -1817,6 +1958,10 @@ Links morphemes across languages.
 
 alignment_id is the primary key.
 
+Alignments operate strictly between Morpheme entities in Version 0.2.0.
+Word-level or token-level alignments are not defined as primary relations.
+Morpheme-level alignment provides the smallest meaningful cross-language unit for translation comparison.
+
 Alignments represent translation correspondence,
 not lexical identity or semantic equivalence.
 
@@ -1824,14 +1969,14 @@ Constraint: source_text_id MUST NOT equal target_text_id.
 
 Alignments are directional from source_text_id to target_text_id.
 Reverse-direction alignments MAY be recorded as separate entities.
-Bidirectional equivalence MUST NOT be inferred from a single alignment record.
+Bidirectional equivalence MUST NOT be inferred automatically or from a single alignment record.
 
 Alignments always occur within the same verse_id.
-Cross-verse alignments are not supported in Version 0.1.0.
+Cross-verse alignments are not supported in Version 0.2.0.
 
 Alignments operate at the Verse scope because verse boundaries
 are the smallest cross-tradition reference units guaranteed
-to be shared across text sources in Version 0.1.0.
+to be shared across text sources in Version 0.2.0.
 
 Alignment entities require Morpheme entities in both source
 and target text sources.
@@ -1841,16 +1986,16 @@ A dataset instance containing Alignment entities MUST include Morpheme entities 
 Alignments cannot be created for TextSources lacking Morpheme entities.
 
 Datasets lacking morphological annotation cannot provide
-morpheme-level alignments under Version 0.1.0.
+morpheme-level alignments under Version 0.2.0.
 
 Constraint: source_morpheme.verse_id MUST equal target_morpheme.verse_id
 and MUST equal alignment.verse_id.
 
-The verse_id of the source and target morphemes must match the
+The verse_id of the source and target morphemes MUST match the
 verse_id of the alignment entity.
 
-alignment.source_morpheme_id must reference an existing morpheme.
-alignment.target_morpheme_id must reference an existing morpheme.
+alignment.source_morpheme_id MUST reference an existing morpheme.
+alignment.target_morpheme_id MUST reference an existing morpheme.
 
 source_text_id and target_text_id MUST reference
 existing TextSource.text_id values.
@@ -1897,6 +2042,11 @@ discontinuous mappings. Multiple alignment records sharing the same
 alignment_group_id represent a single translation relationship.
 
 alignment_group_id SHOULD be a stable identifier within its scope.
+alignment_group_id values have no meaning outside their
+(verse_id, source_text_id, target_text_id) scope.
+Implementations MUST NOT assume group identifiers are globally unique.
+Implementations SHOULD generate deterministic group identifiers
+to ensure reproducible datasets.
 
 Alignment records sharing the same alignment_group_id SHOULD represent a single translation relationship and SHOULD use consistent alignment_type and confidence values.
 
@@ -1905,12 +2055,11 @@ Additional constraints:
 - If source_token_id is present, the referenced Token MUST have verse_id equal to alignment.verse_id.
 - If target_token_id is present, it MUST reference a Token whose text_id equals target_text_id
 - If target_token_id is present, the referenced Token MUST have verse_id equal to alignment.verse_id.
-- alignment_group_id values MUST be unique within the tuple
+- alignment_group_id values MAY repeat within the tuple
   (verse_id, source_text_id, target_text_id).
   Group identifiers have no meaning outside this scope.
-  Only non-null alignment_group_id values are subject to the uniqueness constraint.
-   Null alignment_group_id values are not considered equal;
-   multiple records may omit this field.
+  Only non-null alignment_group_id values identify a group;
+  multiple records may omit this field.
 
 A null alignment_group_id indicates that the alignment record is not part of any group.
 
@@ -1921,11 +2070,14 @@ confidence MUST be a numeric value in the closed interval [0.0, 1.0].
 It represents annotator confidence in the alignment.
 It MUST NOT be serialized as a string.
 It represents subjective certainty, not statistical probability.
+Confidence values MUST be finite numbers.
+NaN and infinite values are invalid.
 
 Confidence values MAY be stored with higher internal precision,
 but SHOULD be serialized with at most two decimal places
 using standard half-up rounding.
 Trailing zeros MAY be omitted.
+Binary floating-point artifacts MUST NOT be exposed in serialized output.
 
 Implementations SHOULD normalize confidence values to a fixed decimal
 precision during serialization to ensure deterministic output.
@@ -1955,13 +2107,23 @@ grammatical
 none
 ```
 
-none alignment_type indicates that the source morpheme has no direct lexical equivalent in the target text, but a structural correspondence is recorded for alignment completeness.
+none alignment_type indicates that the referenced morphemes
+were evaluated and determined to have no direct translational
+or lexical correspondence.
 
-Alignment records MUST still be created when structural correspondence is required, even if alignment_type is "none".
+The alignment expresses an explicit absence of alignment,
+not missing or unknown data.
 
-Even when alignment_type is "none", both source_morpheme_id and target_morpheme_id MUST reference valid morphemes.
-The target morpheme represents the closest structural correspondence, not a lexical equivalent.
-Implementations SHOULD select the structurally closest morpheme in the target text when no lexical equivalent exists.
+Alignment records SHOULD be created when morphemes have been
+evaluated but found to have no corresponding element in the
+target text. This enables coverage analysis and prevents
+ambiguity between "not aligned" and "not evaluated".
+
+Even when alignment_type is "none", both source_morpheme_id and
+target_morpheme_id MUST reference valid morphemes.
+
+The referenced morphemes SHOULD represent the closest structural
+correspondence within the verse when no lexical equivalent exists.
 
 ### Schema
 
@@ -1981,7 +2143,7 @@ Implementations SHOULD select the structurally closest morpheme in the target te
 }
 ```
 
-Version 0.1.0 represents alignments as individual records,
+Version 0.2.0 represents alignments as individual records,
 which allows many-to-many relationships by using multiple rows.
 
 Implementations should not assume alignments are strictly one-to-one.
@@ -1990,12 +2152,12 @@ Implementations should not assume alignments are strictly one-to-one.
 
 ```json
 {
-  "alignment_id": "align.JHN.1.1.sblgnt-kjv1888.01",
+  "alignment_id": "align.JHN.1.1.sblgnt-kjv1769.01",
   "verse_id": "JHN.1.1",
   "source_text_id": "sblgnt",
-  "target_text_id": "kjv1888",
+  "target_text_id": "kjv1769",
   "source_morpheme_id": "JHN.1.1.sblgnt.m5",
-  "target_morpheme_id": "JHN.1.1.kjv1888.m6",
+  "target_morpheme_id": "JHN.1.1.kjv1769.m6",
   "confidence": 1.0,
   "alignment_type": "translation"
 }
@@ -2011,7 +2173,9 @@ Meaning:
 
 ## Repository Layout
 
-This layout is recommended, not required.
+This layout is recommended for interoperability and tooling,
+but conforming datasets MAY use alternative structures
+provided all schema requirements are satisfied.
 
 The schema defines two fundamental classes of data:
 
@@ -2031,6 +2195,7 @@ data/
        traditions.json
        sources.json
        strongs.json          # optional
+       dataset.json          # normative dataset descriptor
 
   texts/                     # TextSource-specific linguistic data
        <language_id>/
@@ -2042,26 +2207,34 @@ data/
 
   lemmas/
        lemmas_<language_id>.json
-```
 
-Lemma files are partitioned by language to avoid cross-language collisions.
-
-```
-  alignments/
+  alignments/               # Cross-text alignment data
        <source_text_id>-<target_text_id>.json
 ```
 
+Lemma files are partitioned by language to avoid cross-language collisions.
+Paths shown use forward slashes regardless of host operating system.
+File names SHOULD use lowercase ASCII for portability.
+Paths are case-sensitive regardless of host filesystem.
+
+Repository-level descriptive metadata MAY be stored outside
+data/core (e.g., dataset-metadata.json at repository root).
+Such files are informational and not part of the normative schema.
+
 Directory names use language_id values (e.g., heb, grc, eng) to guarantee machine compatibility.
 
-Alignment files are named by text source pairs (e.g., sblgnt-kjv1888.json) rather than language pairs, supporting same-language alignments.
+Alignment files are named by text source pairs (e.g., sblgnt-kjv1769.json) rather than language pairs, supporting same-language alignments.
 
 For scalability, data may be partitioned by text source within each language directory.
 
 Core metadata (languages, books, chapters, verses, traditions, sources) should be separate from text data to ensure canonical reference.
 
+Datasets distributed as archives MUST preserve
+relative paths defined in this layout.
+
 ---
 
-## Intentional Limitations (v0.1.0)
+## Intentional Limitations (v0.2.0)
 
 This schema intentionally excludes:
 
@@ -2074,11 +2247,11 @@ commentaries
 cross references
 ```
 
-Version 0.1.0 uses Token for backwards compatibility. Version 0.2.0+ should use Word and Morpheme entities.
+Version 0.2.0 retains Token for backwards compatibility. Future versions SHOULD use Word and Morpheme entities.
 
 These may be added in later versions.
 
-Verse numbering must follow the dataset's canonical scheme even when traditions differ. For example, Psalm superscriptions may be counted as verse 0 in some traditions.
+Verse numbering MUST follow the dataset's canonical scheme even when traditions differ. For example, Psalm superscriptions may be counted as verse 0 in some traditions.
 
 Verse numbering in the dataset MUST use positive integers starting at 1,
 even when source traditions include verse 0 or alternate schemes.
@@ -2089,6 +2262,8 @@ provided canonical reference entities are defined.
 ---
 
 ## Future Extensions
+
+Future extensions described in this document are informational and do not constitute a commitment to implement.
 
 Future versions may introduce TextClassification to categorize texts
 by manuscript family, edition type, or scholarly tradition.
@@ -2244,11 +2419,30 @@ MUST satisfy all REQUIRED and MUST-level constraints.
 
 ---
 
+## Conformance Targets
+
+This specification defines requirements for dataset instances.
+It does not mandate specific behaviors for software implementations.
+
+An implementation MAY claim support for this schema if it:
+
+- Correctly parses and validates dataset instances
+- Preserves all required fields and relationships
+- Does not alter the semantics of normative data
+
+Implementations MAY provide partial support for subsets of entities,
+provided limitations are clearly documented.
+
+Conformance of software does not imply endorsement of any dataset.
+
+---
+
 ## Open Data Requirement
 
-Datasets published under the OpenBiblicalDataset project
+Official OpenBiblicalDataset distributions
 MUST contain only public domain data or data released
 under an OSI-approved or Creative Commons open license.
+Datasets MUST NOT include proprietary or restricted content.
 
 TextSource.license MUST accurately describe the legal
 status of the source text.
@@ -2287,6 +2481,6 @@ The dataset built on this schema should function as a **foundational open infras
 
 ## Schema Stability Commitment
 
-Version 0.1.0 defines the initial stable production baseline.
+Version 0.2.0 defines the current stable production baseline.
 Future breaking changes will be introduced only through
 major version increments.

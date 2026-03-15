@@ -1,10 +1,86 @@
 # OpenBiblicalDataset
 
-A unified, open, linguistically structured dataset of Biblical texts in Hebrew, Greek, and English, organized under a canonical, machine-readable schema.
+A unified, open, linguistically structured framework for constructing multilingual Biblical text datasets under a canonical, machine-readable schema.
+
+It defines a canonical data model and supporting tooling for producing interoperable, linguistically annotated Biblical text corpora.
 
 The initial focus is on Hebrew, Greek, and English, but the schema is designed to support additional languages and textual traditions.
 
 The project is designed as a neutral foundation that can serve as a common standard for Biblical text computing.
+
+**Project Version:** 0.2.0
+
+> ⚠️ **Dataset Status:**
+> No complete corpus is currently distributed. This repository provides the schema, tooling, documentation, and validated examples required to produce conformant datasets.
+
+---
+<a id="contents"></a>
+## Contents
+
+* [Getting Started](#getting-started)
+* [Documentation](#documentation)
+* [Versioning](#versioning)
+* [Purpose](#purpose)
+* [Intended Audience](#intended-audience)
+* [Design Goals](#design-goals)
+* [Non-Goals](#non-goals)
+* [Architecture Overview](#architecture-overview)
+* [Repository Layout](#repository-layout)
+* [Project Status](#project-status)
+* [Reference Datasets](#reference-datasets)
+* [Data Sources](#data-sources)
+* [Data Provenance](#data-provenance)
+* [Citation](#citation)
+* [FAQ](#frequently-asked-questions)
+* [Contributing](#contributing)
+* [Project Sustainability](#project-sustainability)
+* [License](#license)
+* [Source Data Licensing](#source-data-licensing)
+* [Planned Initial Data Stack](#planned-initial-data-stack)
+
+---
+
+## Getting Started
+
+Although no full dataset is currently distributed, you can:
+* Review the formal schema in `/spec/schema.md`
+* Examine validated example outputs in `/examples/`
+* Run the validation tool on sample data:
+```
+  python tools/validate.py examples/
+```
+* Use the schema to design or convert your own datasets
+* Prepare tooling for future corpus releases
+
+[↑ Back to contents](#contents)
+
+---
+
+## Documentation
+
+For an overview of repository structure and documentation roles,
+see the [Documentation Map](docs/DOCUMENTATION_MAP.md).
+
+[↑ Back to contents](#contents)
+
+---
+
+## Versioning
+
+This project tracks three independent version axes.
+
+| Component  | Current Version      | Scope                        | Changes When                         |
+| ---------- | -------------------- | ---------------------------- | ------------------------------------ |
+| Schema     | 0.2.0                | Data structure specification | Structure or validation rules change |
+| Dataset    | — (not yet released) | Corpus content               | Data is added, corrected, or rebuilt |
+| Repository | 0.2.0                | Documentation and tooling    | Project files change                 |
+
+Datasets declare the schema version they conform to. These evolve independently and should not be assumed to move in lockstep.
+
+⚠️ No official dataset release is currently included in this repository.
+Validated example outputs are provided in `/examples/`.
+
+[↑ Back to contents](#contents)
 
 ---
 
@@ -21,6 +97,21 @@ This project provides a foundational data infrastructure layer for Biblical comp
 
 This project is **not** a translation, commentary, or theological resource. It models textual structure only.
 
+[↑ Back to contents](#contents)
+
+---
+
+## Intended Audience
+
+This project is primarily intended for:
+* Biblical scholars and textual researchers
+* Computational linguists
+* Digital humanities practitioners
+* Bible software developers
+* AI/ML researchers working with religious texts
+
+[↑ Back to contents](#contents)
+
 ---
 
 ## Design Goals
@@ -33,6 +124,23 @@ This project is **not** a translation, commentary, or theological resource. It m
 * **External References as Metadata** - Strong’s numbers attached to lemmas, not replacing them
 * **Morpheme-Level Modeling** - Supports Hebrew prefixes, suffixes, and Greek compounds
 * **Interpretation-Neutral** - No theology, semantics, or doctrinal tagging in the core dataset
+
+[↑ Back to contents](#contents)
+
+---
+
+## Non-Goals
+
+The core dataset does not aim to provide:
+* Theological interpretation or doctrinal tagging
+* Commentary or study notes
+* New translations of Biblical texts
+* Manuscript transcription or paleographic data (future extension)
+* End-user Bible software features
+
+These may be built as separate layers on top of the core schema.
+
+[↑ Back to contents](#contents)
 
 ---
 
@@ -54,11 +162,15 @@ Lemma (dictionary form)
 Alignment (cross-language mapping)
 ```
 
+Each layer represents a progressively more abstract linguistic unit derived from the underlying textual source.
+
 Notes:
 
 * Verses exist independently of any specific text edition
 * Words and morphemes are edition-specific
 * Alignment operates primarily at the morpheme level (or word level where morphemes are not modeled) within a verse.
+
+[↑ Back to contents](#contents)
 
 ---
 
@@ -66,55 +178,181 @@ Notes:
 
 ```
 .
+├── ATTRIBUTION.md
 ├── CHANGELOG.md
+├── CITATION.cff
 ├── LICENSE
 ├── README.md
 ├── SUPPORT.md
 ├── VERSION
-├── data
-│   ├── alignments
-│   ├── lemmas
-│   ├── sources
-│   └── texts
-│       ├── english
-│       │   └── kjv1888
-│       ├── greek
-│       │   └── sblgnt
-│       └── hebrew
-│           └── wlc
-├── docs
-├── examples
-├── scripts
-├── spec
+│
+├── data/
+│   ├── core/
+│   ├── texts/
+│   ├── lemmas/
+│   └── alignments/
+│
+├── examples/
+│
+├── spec/
 │   └── schema.md
-└── tools
+│
+├── tools/
+│   └── validate.py
+│
+├── scripts/
+└── docs/
 ```
+
+The `data/` directory defines the canonical dataset structure but does not currently contain a complete corpus.
+
+[↑ Back to contents](#contents)
 
 ---
 
 ## Project Status
 
-**Phase 1 - Core Dataset Architecture (Complete)**
+**Phase 1 — Core Dataset Architecture (Complete)**
 
-* Schema v0.1.0 finalized and locked
+The foundational data model and conformance rules are finalized.
+
+* Schema v0.2.0 finalized and locked
 * Canonical reference system defined
 * Word and morpheme segmentation model defined
-* Morpheme model defined
 * Lemma system defined
 * Alignment specification defined
 * Conformance rules established
 
-**Phase 2 - Supporting Infrastructure (In Progress)**
+Schema v0.1.0 served as the initial architectural baseline.
+Schema v0.2.0 introduces clarifications, refinements, and supporting specifications without altering the core design.
 
-Focus has shifted to building the materials required to produce conformant datasets:
+**Phase 2 — Supporting Infrastructure (Substantially Complete)**
 
-* Detailed specification documents
-* Reference examples
-* Data production scripts
-* Validation and tooling
-* Repository documentation
+Materials required to produce conformant datasets have been developed:
 
-Dataset construction will begin after these supporting components are in place.
+* Detailed specification documents (complete)
+* Reference examples (complete)
+* Validation rules and tooling (complete)
+* Repository documentation (complete)
+
+Automated production pipelines are currently under development.
+
+**Phase 3 — Dataset Production (Beginning)**
+
+Focus is shifting toward generating the first fully conformant datasets:
+
+* Data production pipelines (in development)
+* Reference corpus construction (pending)
+* Quality assurance workflows (pending)
+* Reproducible build processes (in development)
+
+No canonical dataset release exists yet. The first conformant reference corpus is planned as the primary deliverable for the next milestone.
+
+### Reproducibility
+
+Datasets produced by this project are intended to be reproducible from documented upstream sources using deterministic build pipelines.
+
+[↑ Back to contents](#contents)
+
+---
+
+## Reference Datasets
+
+This repository includes complete Chapter 1 reference datasets for selected
+biblical texts. These are provided as authoritative examples of the schema in
+practice and as validation targets for tooling.
+
+### Included Reference Sets
+
+- **Genesis Chapter 1 (Hebrew/English)**  
+  Hebrew: Westminster Leningrad Codex (WLC)  
+  English: King James Version (1769)
+
+- **John Chapter 1 (Greek/English)**  
+  Greek: SBL Greek New Testament (SBLGNT)  
+  English: King James Version (1769)
+
+Each reference dataset includes:
+
+- Structured verse text
+- Tokenized text with positions
+- Morphological and lexical annotations
+- Strong’s identifiers where applicable
+- Alignment groups between languages
+- Explicit handling of punctuation and markers
+
+### Purpose
+
+These datasets are intended to:
+
+- Demonstrate correct schema usage across realistic text spans
+- Provide reproducible examples for documentation and study
+- Serve as test fixtures for validators and downstream tools
+- Illustrate alignment behavior across languages
+- Enable early experimentation before the full corpus is released
+
+They are not intended to represent the complete dataset or a canonical release.
+
+### Limitations
+
+Reference datasets may differ from the eventual full corpus in:
+
+- Coverage (limited to Chapter 1 only)
+- Source normalization details
+- Annotation completeness
+- Alignment refinements
+- Metadata richness
+
+Future releases may update or replace these examples as the dataset
+production pipeline matures.
+
+### Location
+
+Reference datasets are stored within the `examples/` directory following the
+standard repository layout. See the `examples/README` for details.
+
+[↑ Back to contents](#contents)
+
+---
+
+## Data Sources
+
+The planned initial dataset will incorporate material derived from multiple third-party textual resources, including:
+
+* Open Scriptures Hebrew Bible (OSHB)
+* SBL Greek New Testament (SBLGNT)
+* King James Version (1769) with Strong’s numbers
+* Strong’s Hebrew Dictionary (1890)
+* Strong’s Greek Dictionary (1890)
+
+Several of these resources are distributed via modules from the CrossWire Bible Society (SWORD Project). The SBLGNT source is distributed separately via the Faithlife GitHub repository.
+
+Comprehensive source attribution, provenance, licensing terms, and required acknowledgments are documented in [ATTRIBUTION.md](ATTRIBUTION.md).
+
+[↑ Back to contents](#contents)
+
+---
+
+## Data Provenance
+
+Upstream sources are documented in:
+
+* docs/SOURCE_INDEX.md
+* source_texts/*/SOURCE.md
+
+Raw source artifacts are not stored in this repository due to licensing, size, and reproducibility considerations.
+
+[↑ Back to contents](#contents)
+
+---
+
+## Citation
+
+If you use this dataset in research, please cite it using the information provided in [CITATION.cff](CITATION.cff).
+
+If referencing the schema or framework without a dataset release, cite the repository itself.
+
+[↑ Back to contents](#contents)
 
 ---
 
@@ -163,7 +401,7 @@ Cross-verse alignment introduces substantial ambiguity and complexity and can be
 
 ### Why is there no manuscript layer yet?
 
-Version 0.1.0 focuses on a clean foundation using established scholarly editions.
+Version 0.2.0 focuses on a clean foundation using established scholarly editions.
 
 Manuscript-level modeling is planned as a future extension once the core structure is stable.
 
@@ -203,28 +441,54 @@ No.
 
 This project provides a structured representation of texts, not new textual content or translations.
 
+[↑ Back to contents](#contents)
+
 ---
 
 ## Contributing
 
-Contributions are welcome. The core schema (v0.1.0) is locked; changes to it will follow a formal versioning process.
+External code and data contributions are not currently being accepted while
+the project architecture stabilizes.
 
-Before proposing changes, review the specification documents in `/spec`.
+The core schema (v0.2.0) is locked. Any future changes will follow a formal
+versioning and review process.
 
-The formal schema specification is located at `/spec/schema.md`.
+Feedback is welcome and encouraged. You can contribute by:
 
-Key constraints for the core schema:
+- Reporting bugs or errors
+- Requesting clarifications
+- Suggesting improvements
+- Discussing design decisions
 
-* Maintain identifier stability
-* Preserve canonical verse anchoring
-* Do not introduce interpretive layers
-* Maintain open-data compatibility
+Please use:
+
+- GitHub Issues for specific problems
+- GitHub Discussions for questions or broader ideas
+
+External contributions may be opened once the project reaches a stable
+architecture and governance model.
+
+For full details, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+[↑ Back to contents](#contents)
+
+---
+
+## Project Sustainability
+
+OpenBiblicalDataset is maintained as an independent open data infrastructure project.
+
+Organizations or individuals interested in supporting its development, maintenance, or dataset production efforts are invited to review [SUPPORT.md](SUPPORT.md).
+
+[↑ Back to contents](#contents)
 
 ---
 
 ## License
 
-See LICENSE file for details.
+See [LICENSE](LICENSE) file for details.
+
+[↑ Back to contents](#contents)
 
 ---
 
@@ -246,11 +510,29 @@ Users are responsible for ensuring compliance with any applicable terms when com
 
 Specific source attributions and provenance information will be documented alongside each dataset release.
 
+Redistribution rights vary by source and jurisdiction.
+
+[↑ Back to contents](#contents)
+
 ---
 
-## Initial Data Stack
+## Planned Initial Data Stack
 
-* **Hebrew Bible** - Masoretic Text (e.g., WLC-derived sources)
-* **Greek New Testament** - SBL Greek New Testament
-* **English** - King James Version (Cambridge Paragraph Bible, 1888)
-* **Strong’s Numbers** - Strong’s Exhaustive Concordance
+The initial dataset release is intended to be constructed from the following textual sources and reference works:
+
+* **Hebrew Bible** — Open Scriptures Hebrew Bible (WLC-based)
+* **Greek New Testament** — SBL Greek New Testament (Faithlife GitHub distribution, CC BY 4.0)
+* **English** — King James Version (1769, CrossWire module)
+* **Lexical Reference** — Strong’s Hebrew Dictionary and Strong’s Greek Dictionary (Strong’s Exhaustive Concordance, 1890, CrossWire modules)
+
+This stack represents a foundational multilingual corpus suitable for alignment, linguistic analysis, and cross-language study.
+
+Full provenance, licensing details, and required source acknowledgments are provided in [ATTRIBUTION.md](ATTRIBUTION.md).
+
+Users of redistributed datasets should review that document to ensure compliance with applicable terms.
+
+This stack may evolve as production pipelines mature.
+
+[↑ Back to contents](#contents)
+
+---

@@ -1,0 +1,104 @@
+# Third-Party Data Sources and Attributions
+
+This dataset incorporates material from the following third-party sources.
+
+---
+
+## Open Scriptures Hebrew Bible (OSHB)
+
+- Owner/Editor: Open Scriptures
+- License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+- Version: 2.2
+- Release Date: 2021-12-13
+- Source URL: https://github.com/openscriptures/morphhb
+- Retrieval Date: 2026-03-14
+- Source Identifier: GitHub release v2.2 (commit 6a5db28)
+- Checksum (SHA-256):
+  - OSHB-v.2.2.zip: 02f8711a4bd6ee322e7009beae158a51a63ca61ec4e90250ae261149c616c399
+
+- Required attribution text:
+
+  "Original work of the Open Scriptures Hebrew Bible available at https://github.com/openscriptures/morphhb"
+
+- Notes:
+  Based on the Westminster Leningrad Codex, which is in the public domain.
+  Includes completed morphological data following the WLC.
+
+---
+
+## SBL Greek New Testament (SBLGNT)
+
+- Publisher: Society of Biblical Literature
+- Distributor: Faithlife
+- Version: 1.2
+- Release: https://github.com/Faithlife/SBLGNT/releases/tag/v1.2
+- Source URL: https://github.com/Faithlife/SBLGNT
+- Retrieval Date: 2026-03-14
+- Checksum (SHA-256):
+  - xml/ (directory snapshot): 40a7e88f703d5e66e6fa8a49c048fe84371003e94f83a6be3628c7940a723ed6
+
+- License:
+  Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+- Copyright:
+  © 2010 Society of Biblical Literature
+
+- Required attribution text:
+
+  "SBL Greek New Testament. Copyright © 2010 Society of Biblical Literature."
+
+---
+
+## King James Version (1769) with Strong’s Numbers and Morphology
+
+- Source: CrossWire Bible Society (SWORD Project)
+- Module Version: 3.1 (CrossWire module)
+- Release Date: 2023-07-19
+- Language: English
+- Source URL: https://www.crosswire.org
+- Retrieval Date: 2026-03-14
+- Checksum (SHA-256):
+  - KJV.zip: 873815aa4b4123025616d1f41eae75f412111275f4c3884e36f92d4f46dcba1d
+
+- License:
+  General public license granted by CrossWire Bible Society for any purpose.
+  Base text traditionally attributed to the Crown of England.
+
+- Notes:
+  Includes Strong’s numbers and morphology.
+  OT Strong’s data from Bible Foundation.
+  NT data from KJV2003 Project aligned to the Textus Receptus.
+
+---
+
+## Strong’s Hebrew Dictionary (1890)
+
+- Author: James Strong
+- Source: Strong’s Exhaustive Concordance of the Bible (1890)
+- Module Source: CrossWire Bible Society (SWORD Project)
+- Source URL: https://www.crosswire.org
+- Module Version: StrongsHebrew v1.2
+- Retrieval Date: 2026-03-14
+- Checksum (SHA-256):
+  - StrongsHebrew.zip: 51bd1f67e8730ce60ce3ad601faa53e79110f24f695d88f85d914c153204d0e0
+
+- License: Public Domain — Copy Freely
+- Notes:
+  Dictionary of Hebrew words derived from Strong’s Concordance.
+
+---
+
+## Strong’s Greek Dictionary (1890)
+
+- Author: James Strong
+- Source: Strong’s Exhaustive Concordance of the Bible (1890)
+- Module Source: CrossWire Bible Society (SWORD Project)
+- Source URL: https://www.crosswire.org
+- Module Version: StrongsGreek v2.0
+- Retrieval Date: 2026-03-14
+- Checksum (SHA-256):
+  - StrongsGreek.zip: 38f7d29db912d7c6a416cf19bfdefd9bdb9882193634229210a0d10b5cccc434
+
+- License: Public Domain — Copy Freely
+- Notes:
+  Dictionary of Greek words derived from Strong’s Concordance.

@@ -1,0 +1,42 @@
+[
+  {
+    "text_id": "wlc",
+    "name": "Open Scriptures Hebrew Bible",
+    "abbreviation": "OSHB",
+    "language_id": "heb",
+    "tradition_id": "masoretic",
+    "editor_or_compiler": "Open Scriptures",
+    "year": 2021,
+    "license": "CC BY 4.0",
+    "books_included": [
+      "GEN"
+    ]
+  },
+  {
+    "text_id": "sblgnt",
+    "name": "SBL Greek New Testament",
+    "abbreviation": "SBLGNT",
+    "language_id": "grc",
+    "tradition_id": "sblgnt",
+    "editor_or_compiler": "Michael W. Holmes",
+    "year": 2010,
+    "license": "CC BY 4.0",
+    "books_included": [
+      "JHN"
+    ]
+  },
+  {
+    "text_id": "kjv1769",
+    "name": "King James Version (1769)",
+    "abbreviation": "KJV",
+    "language_id": "eng",
+    "tradition_id": "king_james",
+    "editor_or_compiler": null,
+    "year": 1769,
+    "license": "Public Domain / CrossWire public license",
+    "books_included": [
+      "GEN",
+      "JHN"
+    ]
+  }
+]

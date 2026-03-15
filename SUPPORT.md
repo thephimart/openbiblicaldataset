@@ -1,35 +1,34 @@
 # Supporting OpenBiblicalDataset
 
-OpenBiblicalDataset is released freely and openly.
+OpenBiblicalDataset is an independent open data infrastructure
+project released freely for public use.
 
-The goal of this project is to make the linguistic structure of Biblical texts accessible to everyone — students, researchers, developers, churches, and individuals worldwide.
+Its goal is to make the linguistic structure of Biblical texts
+accessible to students, researchers, developers, educators,
+and interested individuals worldwide.
 
-We believe that access to foundational textual data should remain open and available.
-
-> “Freely you have received; freely give.” — Matthew 10:8
-
-Because of this principle, **no payment is required to use this project.**
+Use of this project is free of charge and requires no payment.
 
 ---
 
 ## Why Support the Project?
 
-Building and maintaining a high-quality linguistic dataset requires significant ongoing effort, including:
+Developing and maintaining a high-quality linguistic corpus
+requires sustained effort, including:
 
 * data acquisition and preparation
 * linguistic annotation
 * validation and quality assurance
 * tooling and infrastructure
 * documentation
-* long-term maintenance
+* long-term maintenance and stewardship
 
-If this project benefits your study, research, ministry, or software, you are encouraged — though never obligated — to support its continued development.
+Support helps ensure the continued availability, accuracy,
+and expansion of the dataset over time.
 
 ---
 
 ## Ways to Help
-
-There are many ways to support the project.
 
 ### Contribute
 
@@ -43,43 +42,46 @@ Contributions of time and expertise are highly valuable:
 
 ### Share
 
-Help others discover the project by sharing it with:
+Awareness helps the project reach those who can benefit from it.
+Consider sharing it with:
 
 * researchers and educators
-* pastors and teachers
 * Bible software developers
 * digital humanities communities
 * open-source projects
+* interested institutions or organizations
 
 ### Financial Support
 
-Financial contributions help sustain development time, hosting, and infrastructure.
+Financial contributions help sustain development time,
+hosting, infrastructure, and long-term maintenance.
 
-Donations are **voluntary and never required**.
+Support is voluntary and not required to use the project.
 
-Information about ways to provide financial support may be added in the future.
+GitHub Sponsors is available for those who wish to provide
+ongoing financial support:
+
+👉 https://github.com/sponsors/thephimart
+
+Institutional sponsorship, partnerships, or grant-related
+inquiries are also welcome.
 
 ---
 
-## A Note on Freedom
+## License and Freedom of Use
 
 This project is released under the MIT License.
 
-This means:
-
-* anyone may use it
-* anyone may modify it
-* anyone may distribute it
-* anyone may build software or research on top of it
-
-No permission is required beyond the license terms.
-
-If the project proves useful to you, please consider helping it continue — whether through contributions, advocacy, or support.
+This permits anyone to use, modify, distribute, and build
+upon the dataset without seeking additional permission,
+subject only to the license terms.
 
 ---
 
-## Thank You
+## Acknowledgment
 
-Whether you contribute code, corrections, ideas, funding, or encouragement — thank you.
+OpenBiblicalDataset progresses through the contributions,
+support, and engagement of many individuals over time.
 
-Projects like this grow through the efforts of many people over time.
+Whether you contribute expertise, feedback, advocacy,
+or funding, your support is sincerely appreciated.

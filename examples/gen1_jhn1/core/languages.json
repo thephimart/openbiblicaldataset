@@ -1,0 +1,20 @@
+[
+  {
+    "language_id": "heb",
+    "name": "Biblical Hebrew",
+    "iso639_3": "heb",
+    "text_direction": "rtl"
+  },
+  {
+    "language_id": "grc",
+    "name": "Koine Greek",
+    "iso639_3": "grc",
+    "text_direction": "ltr"
+  },
+  {
+    "language_id": "eng",
+    "name": "English",
+    "iso639_3": "eng",
+    "text_direction": "ltr"
+  }
+]

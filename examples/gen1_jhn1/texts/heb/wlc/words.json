@@ -1,0 +1,3474 @@
+[
+  {
+    "word_id": "GEN.1.1.wlc.w1",
+    "verse_id": "GEN.1.1",
+    "text_id": "wlc",
+    "position": 1,
+    "surface": "בְּרֵאשִׁ֖ית",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.1.wlc.w2",
+    "verse_id": "GEN.1.1",
+    "text_id": "wlc",
+    "position": 2,
+    "surface": "בָּרָ֣א",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.1.wlc.w3",
+    "verse_id": "GEN.1.1",
+    "text_id": "wlc",
+    "position": 3,
+    "surface": "אֱלֹהִ֑ים",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.1.wlc.w4",
+    "verse_id": "GEN.1.1",
+    "text_id": "wlc",
+    "position": 4,
+    "surface": "אֵ֥ת",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.1.wlc.w5",
+    "verse_id": "GEN.1.1",
+    "text_id": "wlc",
+    "position": 5,
+    "surface": "הַשָּׁמַ֖יִם",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.1.wlc.w6",
+    "verse_id": "GEN.1.1",
+    "text_id": "wlc",
+    "position": 6,
+    "surface": "וְאֵ֥ת",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.1.wlc.w7",
+    "verse_id": "GEN.1.1",
+    "text_id": "wlc",
+    "position": 7,
+    "surface": "הָאָֽרֶץ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.2.wlc.w1",
+    "verse_id": "GEN.1.2",
+    "text_id": "wlc",
+    "position": 1,
+    "surface": "וְהָאָ֗רֶץ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.2.wlc.w2",
+    "verse_id": "GEN.1.2",
+    "text_id": "wlc",
+    "position": 2,
+    "surface": "הָיְתָ֥ה",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.2.wlc.w3",
+    "verse_id": "GEN.1.2",
+    "text_id": "wlc",
+    "position": 3,
+    "surface": "תֹ֨הוּ֙",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.2.wlc.w4",
+    "verse_id": "GEN.1.2",
+    "text_id": "wlc",
+    "position": 4,
+    "surface": "וָבֹ֔הוּ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.2.wlc.w5",
+    "verse_id": "GEN.1.2",
+    "text_id": "wlc",
+    "position": 5,
+    "surface": "וְחֹ֖שֶׁךְ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.2.wlc.w6",
+    "verse_id": "GEN.1.2",
+    "text_id": "wlc",
+    "position": 6,
+    "surface": "עַל",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.2.wlc.w7",
+    "verse_id": "GEN.1.2",
+    "text_id": "wlc",
+    "position": 7,
+    "surface": "פְּנֵ֣י",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.2.wlc.w8",
+    "verse_id": "GEN.1.2",
+    "text_id": "wlc",
+    "position": 8,
+    "surface": "תְה֑וֹם",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.2.wlc.w9",
+    "verse_id": "GEN.1.2",
+    "text_id": "wlc",
+    "position": 9,
+    "surface": "וְר֣וּחַ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.2.wlc.w10",
+    "verse_id": "GEN.1.2",
+    "text_id": "wlc",
+    "position": 10,
+    "surface": "אֱלֹהִ֔ים",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.2.wlc.w11",
+    "verse_id": "GEN.1.2",
+    "text_id": "wlc",
+    "position": 11,
+    "surface": "מְרַחֶ֖פֶת",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.2.wlc.w12",
+    "verse_id": "GEN.1.2",
+    "text_id": "wlc",
+    "position": 12,
+    "surface": "עַל",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.2.wlc.w13",
+    "verse_id": "GEN.1.2",
+    "text_id": "wlc",
+    "position": 13,
+    "surface": "פְּנֵ֥י",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.2.wlc.w14",
+    "verse_id": "GEN.1.2",
+    "text_id": "wlc",
+    "position": 14,
+    "surface": "הַמָּֽיִם",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.3.wlc.w1",
+    "verse_id": "GEN.1.3",
+    "text_id": "wlc",
+    "position": 1,
+    "surface": "וַיֹּ֥אמֶר",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.3.wlc.w2",
+    "verse_id": "GEN.1.3",
+    "text_id": "wlc",
+    "position": 2,
+    "surface": "אֱלֹהִ֖ים",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.3.wlc.w3",
+    "verse_id": "GEN.1.3",
+    "text_id": "wlc",
+    "position": 3,
+    "surface": "יְהִ֣י",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.3.wlc.w4",
+    "verse_id": "GEN.1.3",
+    "text_id": "wlc",
+    "position": 4,
+    "surface": "א֑וֹר",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.3.wlc.w5",
+    "verse_id": "GEN.1.3",
+    "text_id": "wlc",
+    "position": 5,
+    "surface": "וַֽיְהִי",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.3.wlc.w6",
+    "verse_id": "GEN.1.3",
+    "text_id": "wlc",
+    "position": 6,
+    "surface": "אֽוֹר",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.4.wlc.w1",
+    "verse_id": "GEN.1.4",
+    "text_id": "wlc",
+    "position": 1,
+    "surface": "וַיַּ֧רְא",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.4.wlc.w2",
+    "verse_id": "GEN.1.4",
+    "text_id": "wlc",
+    "position": 2,
+    "surface": "אֱלֹהִ֛ים",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.4.wlc.w3",
+    "verse_id": "GEN.1.4",
+    "text_id": "wlc",
+    "position": 3,
+    "surface": "אֶת",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.4.wlc.w4",
+    "verse_id": "GEN.1.4",
+    "text_id": "wlc",
+    "position": 4,
+    "surface": "הָא֖וֹר",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.4.wlc.w5",
+    "verse_id": "GEN.1.4",
+    "text_id": "wlc",
+    "position": 5,
+    "surface": "כִּי",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.4.wlc.w6",
+    "verse_id": "GEN.1.4",
+    "text_id": "wlc",
+    "position": 6,
+    "surface": "ט֑וֹב",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.4.wlc.w7",
+    "verse_id": "GEN.1.4",
+    "text_id": "wlc",
+    "position": 7,
+    "surface": "וַיַּבְדֵּ֣ל",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.4.wlc.w8",
+    "verse_id": "GEN.1.4",
+    "text_id": "wlc",
+    "position": 8,
+    "surface": "אֱלֹהִ֔ים",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.4.wlc.w9",
+    "verse_id": "GEN.1.4",
+    "text_id": "wlc",
+    "position": 9,
+    "surface": "בֵּ֥ין",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.4.wlc.w10",
+    "verse_id": "GEN.1.4",
+    "text_id": "wlc",
+    "position": 10,
+    "surface": "הָא֖וֹר",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.4.wlc.w11",
+    "verse_id": "GEN.1.4",
+    "text_id": "wlc",
+    "position": 11,
+    "surface": "וּבֵ֥ין",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.4.wlc.w12",
+    "verse_id": "GEN.1.4",
+    "text_id": "wlc",
+    "position": 12,
+    "surface": "הַחֹֽשֶׁךְ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.5.wlc.w1",
+    "verse_id": "GEN.1.5",
+    "text_id": "wlc",
+    "position": 1,
+    "surface": "וַיִּקְרָ֨א",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.5.wlc.w2",
+    "verse_id": "GEN.1.5",
+    "text_id": "wlc",
+    "position": 2,
+    "surface": "אֱלֹהִ֤ים",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.5.wlc.w3",
+    "verse_id": "GEN.1.5",
+    "text_id": "wlc",
+    "position": 3,
+    "surface": "לָאוֹר֙",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.5.wlc.w4",
+    "verse_id": "GEN.1.5",
+    "text_id": "wlc",
+    "position": 4,
+    "surface": "י֔וֹם",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.5.wlc.w5",
+    "verse_id": "GEN.1.5",
+    "text_id": "wlc",
+    "position": 5,
+    "surface": "וְלַחֹ֖שֶׁךְ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.5.wlc.w6",
+    "verse_id": "GEN.1.5",
+    "text_id": "wlc",
+    "position": 6,
+    "surface": "קָ֣רָא",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.5.wlc.w7",
+    "verse_id": "GEN.1.5",
+    "text_id": "wlc",
+    "position": 7,
+    "surface": "לָ֑יְלָה",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.5.wlc.w8",
+    "verse_id": "GEN.1.5",
+    "text_id": "wlc",
+    "position": 8,
+    "surface": "וַֽיְהִי",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.5.wlc.w9",
+    "verse_id": "GEN.1.5",
+    "text_id": "wlc",
+    "position": 9,
+    "surface": "עֶ֥רֶב",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.5.wlc.w10",
+    "verse_id": "GEN.1.5",
+    "text_id": "wlc",
+    "position": 10,
+    "surface": "וַֽיְהִי",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.5.wlc.w11",
+    "verse_id": "GEN.1.5",
+    "text_id": "wlc",
+    "position": 11,
+    "surface": "בֹ֖קֶר",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.5.wlc.w12",
+    "verse_id": "GEN.1.5",
+    "text_id": "wlc",
+    "position": 12,
+    "surface": "י֥וֹם",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.5.wlc.w13",
+    "verse_id": "GEN.1.5",
+    "text_id": "wlc",
+    "position": 13,
+    "surface": "אֶחָֽד",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.6.wlc.w1",
+    "verse_id": "GEN.1.6",
+    "text_id": "wlc",
+    "position": 1,
+    "surface": "וַיֹּ֣אמֶר",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.6.wlc.w2",
+    "verse_id": "GEN.1.6",
+    "text_id": "wlc",
+    "position": 2,
+    "surface": "אֱלֹהִ֔ים",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.6.wlc.w3",
+    "verse_id": "GEN.1.6",
+    "text_id": "wlc",
+    "position": 3,
+    "surface": "יְהִ֥י",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.6.wlc.w4",
+    "verse_id": "GEN.1.6",
+    "text_id": "wlc",
+    "position": 4,
+    "surface": "רָקִ֖יעַ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.6.wlc.w5",
+    "verse_id": "GEN.1.6",
+    "text_id": "wlc",
+    "position": 5,
+    "surface": "בְּת֣וֹךְ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.6.wlc.w6",
+    "verse_id": "GEN.1.6",
+    "text_id": "wlc",
+    "position": 6,
+    "surface": "הַמָּ֑יִם",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.6.wlc.w7",
+    "verse_id": "GEN.1.6",
+    "text_id": "wlc",
+    "position": 7,
+    "surface": "וִיהִ֣י",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.6.wlc.w8",
+    "verse_id": "GEN.1.6",
+    "text_id": "wlc",
+    "position": 8,
+    "surface": "מַבְדִּ֔יל",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.6.wlc.w9",
+    "verse_id": "GEN.1.6",
+    "text_id": "wlc",
+    "position": 9,
+    "surface": "בֵּ֥ין",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.6.wlc.w10",
+    "verse_id": "GEN.1.6",
+    "text_id": "wlc",
+    "position": 10,
+    "surface": "מַ֖יִם",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.6.wlc.w11",
+    "verse_id": "GEN.1.6",
+    "text_id": "wlc",
+    "position": 11,
+    "surface": "לָמָֽיִם",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.7.wlc.w1",
+    "verse_id": "GEN.1.7",
+    "text_id": "wlc",
+    "position": 1,
+    "surface": "וַיַּ֣עַשׂ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.7.wlc.w2",
+    "verse_id": "GEN.1.7",
+    "text_id": "wlc",
+    "position": 2,
+    "surface": "אֱלֹהִים֮",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.7.wlc.w3",
+    "verse_id": "GEN.1.7",
+    "text_id": "wlc",
+    "position": 3,
+    "surface": "אֶת",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.7.wlc.w4",
+    "verse_id": "GEN.1.7",
+    "text_id": "wlc",
+    "position": 4,
+    "surface": "הָרָקִיעַ֒",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.7.wlc.w5",
+    "verse_id": "GEN.1.7",
+    "text_id": "wlc",
+    "position": 5,
+    "surface": "וַיַּבְדֵּ֗ל",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.7.wlc.w6",
+    "verse_id": "GEN.1.7",
+    "text_id": "wlc",
+    "position": 6,
+    "surface": "בֵּ֤ין",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.7.wlc.w7",
+    "verse_id": "GEN.1.7",
+    "text_id": "wlc",
+    "position": 7,
+    "surface": "הַמַּ֨יִם֙",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.7.wlc.w8",
+    "verse_id": "GEN.1.7",
+    "text_id": "wlc",
+    "position": 8,
+    "surface": "אֲשֶׁר֙",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.7.wlc.w9",
+    "verse_id": "GEN.1.7",
+    "text_id": "wlc",
+    "position": 9,
+    "surface": "מִתַּ֣חַת",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.7.wlc.w10",
+    "verse_id": "GEN.1.7",
+    "text_id": "wlc",
+    "position": 10,
+    "surface": "לָרָקִ֔יעַ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.7.wlc.w11",
+    "verse_id": "GEN.1.7",
+    "text_id": "wlc",
+    "position": 11,
+    "surface": "וּבֵ֣ין",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.7.wlc.w12",
+    "verse_id": "GEN.1.7",
+    "text_id": "wlc",
+    "position": 12,
+    "surface": "הַמַּ֔יִם",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.7.wlc.w13",
+    "verse_id": "GEN.1.7",
+    "text_id": "wlc",
+    "position": 13,
+    "surface": "אֲשֶׁ֖ר",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.7.wlc.w14",
+    "verse_id": "GEN.1.7",
+    "text_id": "wlc",
+    "position": 14,
+    "surface": "מֵעַ֣ל",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.7.wlc.w15",
+    "verse_id": "GEN.1.7",
+    "text_id": "wlc",
+    "position": 15,
+    "surface": "לָרָקִ֑יעַ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.7.wlc.w16",
+    "verse_id": "GEN.1.7",
+    "text_id": "wlc",
+    "position": 16,
+    "surface": "וַֽיְהִי",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.7.wlc.w17",
+    "verse_id": "GEN.1.7",
+    "text_id": "wlc",
+    "position": 17,
+    "surface": "כֵֽן",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.8.wlc.w1",
+    "verse_id": "GEN.1.8",
+    "text_id": "wlc",
+    "position": 1,
+    "surface": "וַיִּקְרָ֧א",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.8.wlc.w2",
+    "verse_id": "GEN.1.8",
+    "text_id": "wlc",
+    "position": 2,
+    "surface": "אֱלֹהִ֛ים",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.8.wlc.w3",
+    "verse_id": "GEN.1.8",
+    "text_id": "wlc",
+    "position": 3,
+    "surface": "לָֽרָקִ֖יעַ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.8.wlc.w4",
+    "verse_id": "GEN.1.8",
+    "text_id": "wlc",
+    "position": 4,
+    "surface": "שָׁמָ֑יִם",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.8.wlc.w5",
+    "verse_id": "GEN.1.8",
+    "text_id": "wlc",
+    "position": 5,
+    "surface": "וַֽיְהִי",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.8.wlc.w6",
+    "verse_id": "GEN.1.8",
+    "text_id": "wlc",
+    "position": 6,
+    "surface": "עֶ֥רֶב",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.8.wlc.w7",
+    "verse_id": "GEN.1.8",
+    "text_id": "wlc",
+    "position": 7,
+    "surface": "וַֽיְהִי",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.8.wlc.w8",
+    "verse_id": "GEN.1.8",
+    "text_id": "wlc",
+    "position": 8,
+    "surface": "בֹ֖קֶר",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.8.wlc.w9",
+    "verse_id": "GEN.1.8",
+    "text_id": "wlc",
+    "position": 9,
+    "surface": "י֥וֹם",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.8.wlc.w10",
+    "verse_id": "GEN.1.8",
+    "text_id": "wlc",
+    "position": 10,
+    "surface": "שֵׁנִֽי",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.9.wlc.w1",
+    "verse_id": "GEN.1.9",
+    "text_id": "wlc",
+    "position": 1,
+    "surface": "וַיֹּ֣אמֶר",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.9.wlc.w2",
+    "verse_id": "GEN.1.9",
+    "text_id": "wlc",
+    "position": 2,
+    "surface": "אֱלֹהִ֗ים",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.9.wlc.w3",
+    "verse_id": "GEN.1.9",
+    "text_id": "wlc",
+    "position": 3,
+    "surface": "יִקָּו֨וּ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.9.wlc.w4",
+    "verse_id": "GEN.1.9",
+    "text_id": "wlc",
+    "position": 4,
+    "surface": "הַמַּ֜יִם",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.9.wlc.w5",
+    "verse_id": "GEN.1.9",
+    "text_id": "wlc",
+    "position": 5,
+    "surface": "מִתַּ֤חַת",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.9.wlc.w6",
+    "verse_id": "GEN.1.9",
+    "text_id": "wlc",
+    "position": 6,
+    "surface": "הַשָּׁמַ֨יִם֙",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.9.wlc.w7",
+    "verse_id": "GEN.1.9",
+    "text_id": "wlc",
+    "position": 7,
+    "surface": "אֶל",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.9.wlc.w8",
+    "verse_id": "GEN.1.9",
+    "text_id": "wlc",
+    "position": 8,
+    "surface": "מָק֣וֹם",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.9.wlc.w9",
+    "verse_id": "GEN.1.9",
+    "text_id": "wlc",
+    "position": 9,
+    "surface": "אֶחָ֔ד",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.9.wlc.w10",
+    "verse_id": "GEN.1.9",
+    "text_id": "wlc",
+    "position": 10,
+    "surface": "וְתֵרָאֶ֖ה",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.9.wlc.w11",
+    "verse_id": "GEN.1.9",
+    "text_id": "wlc",
+    "position": 11,
+    "surface": "הַיַּבָּשָׁ֑ה",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.9.wlc.w12",
+    "verse_id": "GEN.1.9",
+    "text_id": "wlc",
+    "position": 12,
+    "surface": "וַֽיְהִי",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.9.wlc.w13",
+    "verse_id": "GEN.1.9",
+    "text_id": "wlc",
+    "position": 13,
+    "surface": "כֵֽן",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.10.wlc.w1",
+    "verse_id": "GEN.1.10",
+    "text_id": "wlc",
+    "position": 1,
+    "surface": "וַיִּקְרָ֨א",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.10.wlc.w2",
+    "verse_id": "GEN.1.10",
+    "text_id": "wlc",
+    "position": 2,
+    "surface": "אֱלֹהִ֤ים",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.10.wlc.w3",
+    "verse_id": "GEN.1.10",
+    "text_id": "wlc",
+    "position": 3,
+    "surface": "לַיַּבָּשָׁה֙",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.10.wlc.w4",
+    "verse_id": "GEN.1.10",
+    "text_id": "wlc",
+    "position": 4,
+    "surface": "אֶ֔רֶץ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.10.wlc.w5",
+    "verse_id": "GEN.1.10",
+    "text_id": "wlc",
+    "position": 5,
+    "surface": "וּלְמִקְוֵ֥ה",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.10.wlc.w6",
+    "verse_id": "GEN.1.10",
+    "text_id": "wlc",
+    "position": 6,
+    "surface": "הַמַּ֖יִם",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.10.wlc.w7",
+    "verse_id": "GEN.1.10",
+    "text_id": "wlc",
+    "position": 7,
+    "surface": "קָרָ֣א",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.10.wlc.w8",
+    "verse_id": "GEN.1.10",
+    "text_id": "wlc",
+    "position": 8,
+    "surface": "יַמִּ֑ים",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.10.wlc.w9",
+    "verse_id": "GEN.1.10",
+    "text_id": "wlc",
+    "position": 9,
+    "surface": "וַיַּ֥רְא",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.10.wlc.w10",
+    "verse_id": "GEN.1.10",
+    "text_id": "wlc",
+    "position": 10,
+    "surface": "אֱלֹהִ֖ים",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.10.wlc.w11",
+    "verse_id": "GEN.1.10",
+    "text_id": "wlc",
+    "position": 11,
+    "surface": "כִּי",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.10.wlc.w12",
+    "verse_id": "GEN.1.10",
+    "text_id": "wlc",
+    "position": 12,
+    "surface": "טֽוֹב",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.11.wlc.w1",
+    "verse_id": "GEN.1.11",
+    "text_id": "wlc",
+    "position": 1,
+    "surface": "וַיֹּ֣אמֶר",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.11.wlc.w2",
+    "verse_id": "GEN.1.11",
+    "text_id": "wlc",
+    "position": 2,
+    "surface": "אֱלֹהִ֗ים",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.11.wlc.w3",
+    "verse_id": "GEN.1.11",
+    "text_id": "wlc",
+    "position": 3,
+    "surface": "תַּֽדְשֵׁ֤א",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.11.wlc.w4",
+    "verse_id": "GEN.1.11",
+    "text_id": "wlc",
+    "position": 4,
+    "surface": "הָאָ֨רֶץ֙",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.11.wlc.w5",
+    "verse_id": "GEN.1.11",
+    "text_id": "wlc",
+    "position": 5,
+    "surface": "דֶּ֔שֶׁא",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.11.wlc.w6",
+    "verse_id": "GEN.1.11",
+    "text_id": "wlc",
+    "position": 6,
+    "surface": "עֵ֚שֶׂב",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.11.wlc.w7",
+    "verse_id": "GEN.1.11",
+    "text_id": "wlc",
+    "position": 7,
+    "surface": "מַזְרִ֣יעַ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.11.wlc.w8",
+    "verse_id": "GEN.1.11",
+    "text_id": "wlc",
+    "position": 8,
+    "surface": "זֶ֔רַע",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.11.wlc.w9",
+    "verse_id": "GEN.1.11",
+    "text_id": "wlc",
+    "position": 9,
+    "surface": "עֵ֣ץ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.11.wlc.w10",
+    "verse_id": "GEN.1.11",
+    "text_id": "wlc",
+    "position": 10,
+    "surface": "פְּרִ֞י",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.11.wlc.w11",
+    "verse_id": "GEN.1.11",
+    "text_id": "wlc",
+    "position": 11,
+    "surface": "עֹ֤שֶׂה",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.11.wlc.w12",
+    "verse_id": "GEN.1.11",
+    "text_id": "wlc",
+    "position": 12,
+    "surface": "פְּרִי֙",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.11.wlc.w13",
+    "verse_id": "GEN.1.11",
+    "text_id": "wlc",
+    "position": 13,
+    "surface": "לְמִינ֔וֹ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.11.wlc.w14",
+    "verse_id": "GEN.1.11",
+    "text_id": "wlc",
+    "position": 14,
+    "surface": "אֲשֶׁ֥ר",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.11.wlc.w15",
+    "verse_id": "GEN.1.11",
+    "text_id": "wlc",
+    "position": 15,
+    "surface": "זַרְעוֹ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.11.wlc.w16",
+    "verse_id": "GEN.1.11",
+    "text_id": "wlc",
+    "position": 16,
+    "surface": "ב֖וֹ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.11.wlc.w17",
+    "verse_id": "GEN.1.11",
+    "text_id": "wlc",
+    "position": 17,
+    "surface": "עַל",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.11.wlc.w18",
+    "verse_id": "GEN.1.11",
+    "text_id": "wlc",
+    "position": 18,
+    "surface": "הָאָ֑רֶץ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.11.wlc.w19",
+    "verse_id": "GEN.1.11",
+    "text_id": "wlc",
+    "position": 19,
+    "surface": "וַֽיְהִי",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.11.wlc.w20",
+    "verse_id": "GEN.1.11",
+    "text_id": "wlc",
+    "position": 20,
+    "surface": "כֵֽן",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.12.wlc.w1",
+    "verse_id": "GEN.1.12",
+    "text_id": "wlc",
+    "position": 1,
+    "surface": "וַתּוֹצֵ֨א",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.12.wlc.w2",
+    "verse_id": "GEN.1.12",
+    "text_id": "wlc",
+    "position": 2,
+    "surface": "הָאָ֜רֶץ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.12.wlc.w3",
+    "verse_id": "GEN.1.12",
+    "text_id": "wlc",
+    "position": 3,
+    "surface": "דֶּ֠שֶׁא",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.12.wlc.w4",
+    "verse_id": "GEN.1.12",
+    "text_id": "wlc",
+    "position": 4,
+    "surface": "עֵ֣שֶׂב",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.12.wlc.w5",
+    "verse_id": "GEN.1.12",
+    "text_id": "wlc",
+    "position": 5,
+    "surface": "מַזְרִ֤יעַ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.12.wlc.w6",
+    "verse_id": "GEN.1.12",
+    "text_id": "wlc",
+    "position": 6,
+    "surface": "זֶ֨רַע֙",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.12.wlc.w7",
+    "verse_id": "GEN.1.12",
+    "text_id": "wlc",
+    "position": 7,
+    "surface": "לְמִינֵ֔הוּ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.12.wlc.w8",
+    "verse_id": "GEN.1.12",
+    "text_id": "wlc",
+    "position": 8,
+    "surface": "וְעֵ֧ץ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.12.wlc.w9",
+    "verse_id": "GEN.1.12",
+    "text_id": "wlc",
+    "position": 9,
+    "surface": "עֹֽשֶׂה",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.12.wlc.w10",
+    "verse_id": "GEN.1.12",
+    "text_id": "wlc",
+    "position": 10,
+    "surface": "פְּרִ֛י",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.12.wlc.w11",
+    "verse_id": "GEN.1.12",
+    "text_id": "wlc",
+    "position": 11,
+    "surface": "אֲשֶׁ֥ר",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.12.wlc.w12",
+    "verse_id": "GEN.1.12",
+    "text_id": "wlc",
+    "position": 12,
+    "surface": "זַרְעוֹ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.12.wlc.w13",
+    "verse_id": "GEN.1.12",
+    "text_id": "wlc",
+    "position": 13,
+    "surface": "ב֖וֹ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.12.wlc.w14",
+    "verse_id": "GEN.1.12",
+    "text_id": "wlc",
+    "position": 14,
+    "surface": "לְמִינֵ֑הוּ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.12.wlc.w15",
+    "verse_id": "GEN.1.12",
+    "text_id": "wlc",
+    "position": 15,
+    "surface": "וַיַּ֥רְא",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.12.wlc.w16",
+    "verse_id": "GEN.1.12",
+    "text_id": "wlc",
+    "position": 16,
+    "surface": "אֱלֹהִ֖ים",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.12.wlc.w17",
+    "verse_id": "GEN.1.12",
+    "text_id": "wlc",
+    "position": 17,
+    "surface": "כִּי",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.12.wlc.w18",
+    "verse_id": "GEN.1.12",
+    "text_id": "wlc",
+    "position": 18,
+    "surface": "טֽוֹב",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.13.wlc.w1",
+    "verse_id": "GEN.1.13",
+    "text_id": "wlc",
+    "position": 1,
+    "surface": "וַֽיְהִי",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.13.wlc.w2",
+    "verse_id": "GEN.1.13",
+    "text_id": "wlc",
+    "position": 2,
+    "surface": "עֶ֥רֶב",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.13.wlc.w3",
+    "verse_id": "GEN.1.13",
+    "text_id": "wlc",
+    "position": 3,
+    "surface": "וַֽיְהִי",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.13.wlc.w4",
+    "verse_id": "GEN.1.13",
+    "text_id": "wlc",
+    "position": 4,
+    "surface": "בֹ֖קֶר",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.13.wlc.w5",
+    "verse_id": "GEN.1.13",
+    "text_id": "wlc",
+    "position": 5,
+    "surface": "י֥וֹם",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.13.wlc.w6",
+    "verse_id": "GEN.1.13",
+    "text_id": "wlc",
+    "position": 6,
+    "surface": "שְׁלִישִֽׁי",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.wlc.w1",
+    "verse_id": "GEN.1.14",
+    "text_id": "wlc",
+    "position": 1,
+    "surface": "וַיֹּ֣אמֶר",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.wlc.w2",
+    "verse_id": "GEN.1.14",
+    "text_id": "wlc",
+    "position": 2,
+    "surface": "אֱלֹהִ֗ים",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.wlc.w3",
+    "verse_id": "GEN.1.14",
+    "text_id": "wlc",
+    "position": 3,
+    "surface": "יְהִ֤י",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.wlc.w4",
+    "verse_id": "GEN.1.14",
+    "text_id": "wlc",
+    "position": 4,
+    "surface": "מְאֹרֹת֙",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.wlc.w5",
+    "verse_id": "GEN.1.14",
+    "text_id": "wlc",
+    "position": 5,
+    "surface": "בִּרְקִ֣יעַ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.wlc.w6",
+    "verse_id": "GEN.1.14",
+    "text_id": "wlc",
+    "position": 6,
+    "surface": "הַשָּׁמַ֔יִם",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.wlc.w7",
+    "verse_id": "GEN.1.14",
+    "text_id": "wlc",
+    "position": 7,
+    "surface": "לְהַבְדִּ֕יל",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.wlc.w8",
+    "verse_id": "GEN.1.14",
+    "text_id": "wlc",
+    "position": 8,
+    "surface": "בֵּ֥ין",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.wlc.w9",
+    "verse_id": "GEN.1.14",
+    "text_id": "wlc",
+    "position": 9,
+    "surface": "הַיּ֖וֹם",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.wlc.w10",
+    "verse_id": "GEN.1.14",
+    "text_id": "wlc",
+    "position": 10,
+    "surface": "וּבֵ֣ין",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.wlc.w11",
+    "verse_id": "GEN.1.14",
+    "text_id": "wlc",
+    "position": 11,
+    "surface": "הַלָּ֑יְלָה",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.wlc.w12",
+    "verse_id": "GEN.1.14",
+    "text_id": "wlc",
+    "position": 12,
+    "surface": "וְהָי֤וּ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.wlc.w13",
+    "verse_id": "GEN.1.14",
+    "text_id": "wlc",
+    "position": 13,
+    "surface": "לְאֹתֹת֙",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.wlc.w14",
+    "verse_id": "GEN.1.14",
+    "text_id": "wlc",
+    "position": 14,
+    "surface": "וּלְמ֣וֹעֲדִ֔ים",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.wlc.w15",
+    "verse_id": "GEN.1.14",
+    "text_id": "wlc",
+    "position": 15,
+    "surface": "וּלְיָמִ֖ים",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.wlc.w16",
+    "verse_id": "GEN.1.14",
+    "text_id": "wlc",
+    "position": 16,
+    "surface": "וְשָׁנִֽים",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.15.wlc.w1",
+    "verse_id": "GEN.1.15",
+    "text_id": "wlc",
+    "position": 1,
+    "surface": "וְהָי֤וּ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.15.wlc.w2",
+    "verse_id": "GEN.1.15",
+    "text_id": "wlc",
+    "position": 2,
+    "surface": "לִמְאוֹרֹת֙",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.15.wlc.w3",
+    "verse_id": "GEN.1.15",
+    "text_id": "wlc",
+    "position": 3,
+    "surface": "בִּרְקִ֣יעַ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.15.wlc.w4",
+    "verse_id": "GEN.1.15",
+    "text_id": "wlc",
+    "position": 4,
+    "surface": "הַשָּׁמַ֔יִם",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.15.wlc.w5",
+    "verse_id": "GEN.1.15",
+    "text_id": "wlc",
+    "position": 5,
+    "surface": "לְהָאִ֖יר",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.15.wlc.w6",
+    "verse_id": "GEN.1.15",
+    "text_id": "wlc",
+    "position": 6,
+    "surface": "עַל",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.15.wlc.w7",
+    "verse_id": "GEN.1.15",
+    "text_id": "wlc",
+    "position": 7,
+    "surface": "הָאָ֑רֶץ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.15.wlc.w8",
+    "verse_id": "GEN.1.15",
+    "text_id": "wlc",
+    "position": 8,
+    "surface": "וַֽיְהִי",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.15.wlc.w9",
+    "verse_id": "GEN.1.15",
+    "text_id": "wlc",
+    "position": 9,
+    "surface": "כֵֽן",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.16.wlc.w1",
+    "verse_id": "GEN.1.16",
+    "text_id": "wlc",
+    "position": 1,
+    "surface": "וַיַּ֣עַשׂ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.16.wlc.w2",
+    "verse_id": "GEN.1.16",
+    "text_id": "wlc",
+    "position": 2,
+    "surface": "אֱלֹהִ֔ים",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.16.wlc.w3",
+    "verse_id": "GEN.1.16",
+    "text_id": "wlc",
+    "position": 3,
+    "surface": "אֶת",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.16.wlc.w4",
+    "verse_id": "GEN.1.16",
+    "text_id": "wlc",
+    "position": 4,
+    "surface": "שְׁנֵ֥י",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.16.wlc.w5",
+    "verse_id": "GEN.1.16",
+    "text_id": "wlc",
+    "position": 5,
+    "surface": "הַמְּאֹרֹ֖ת",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.16.wlc.w6",
+    "verse_id": "GEN.1.16",
+    "text_id": "wlc",
+    "position": 6,
+    "surface": "הַגְּדֹלִ֑ים",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.16.wlc.w7",
+    "verse_id": "GEN.1.16",
+    "text_id": "wlc",
+    "position": 7,
+    "surface": "אֶת",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.16.wlc.w8",
+    "verse_id": "GEN.1.16",
+    "text_id": "wlc",
+    "position": 8,
+    "surface": "הַמָּא֤וֹר",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.16.wlc.w9",
+    "verse_id": "GEN.1.16",
+    "text_id": "wlc",
+    "position": 9,
+    "surface": "הַגָּדֹל֙",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.16.wlc.w10",
+    "verse_id": "GEN.1.16",
+    "text_id": "wlc",
+    "position": 10,
+    "surface": "לְמֶמְשֶׁ֣לֶת",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.16.wlc.w11",
+    "verse_id": "GEN.1.16",
+    "text_id": "wlc",
+    "position": 11,
+    "surface": "הַיּ֔וֹם",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.16.wlc.w12",
+    "verse_id": "GEN.1.16",
+    "text_id": "wlc",
+    "position": 12,
+    "surface": "וְאֶת",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.16.wlc.w13",
+    "verse_id": "GEN.1.16",
+    "text_id": "wlc",
+    "position": 13,
+    "surface": "הַמָּא֤וֹר",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.16.wlc.w14",
+    "verse_id": "GEN.1.16",
+    "text_id": "wlc",
+    "position": 14,
+    "surface": "הַקָּטֹן֙",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.16.wlc.w15",
+    "verse_id": "GEN.1.16",
+    "text_id": "wlc",
+    "position": 15,
+    "surface": "לְמֶמְשֶׁ֣לֶת",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.16.wlc.w16",
+    "verse_id": "GEN.1.16",
+    "text_id": "wlc",
+    "position": 16,
+    "surface": "הַלַּ֔יְלָה",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.16.wlc.w17",
+    "verse_id": "GEN.1.16",
+    "text_id": "wlc",
+    "position": 17,
+    "surface": "וְאֵ֖ת",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.16.wlc.w18",
+    "verse_id": "GEN.1.16",
+    "text_id": "wlc",
+    "position": 18,
+    "surface": "הַכּוֹכָבִֽים",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.17.wlc.w1",
+    "verse_id": "GEN.1.17",
+    "text_id": "wlc",
+    "position": 1,
+    "surface": "וַיִּתֵּ֥ן",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.17.wlc.w2",
+    "verse_id": "GEN.1.17",
+    "text_id": "wlc",
+    "position": 2,
+    "surface": "אֹתָ֛ם",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.17.wlc.w3",
+    "verse_id": "GEN.1.17",
+    "text_id": "wlc",
+    "position": 3,
+    "surface": "אֱלֹהִ֖ים",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.17.wlc.w4",
+    "verse_id": "GEN.1.17",
+    "text_id": "wlc",
+    "position": 4,
+    "surface": "בִּרְקִ֣יעַ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.17.wlc.w5",
+    "verse_id": "GEN.1.17",
+    "text_id": "wlc",
+    "position": 5,
+    "surface": "הַשָּׁמָ֑יִם",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.17.wlc.w6",
+    "verse_id": "GEN.1.17",
+    "text_id": "wlc",
+    "position": 6,
+    "surface": "לְהָאִ֖יר",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.17.wlc.w7",
+    "verse_id": "GEN.1.17",
+    "text_id": "wlc",
+    "position": 7,
+    "surface": "עַל",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.17.wlc.w8",
+    "verse_id": "GEN.1.17",
+    "text_id": "wlc",
+    "position": 8,
+    "surface": "הָאָֽרֶץ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.18.wlc.w1",
+    "verse_id": "GEN.1.18",
+    "text_id": "wlc",
+    "position": 1,
+    "surface": "וְלִמְשֹׁל֙",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.18.wlc.w2",
+    "verse_id": "GEN.1.18",
+    "text_id": "wlc",
+    "position": 2,
+    "surface": "בַּיּ֣וֹם",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.18.wlc.w3",
+    "verse_id": "GEN.1.18",
+    "text_id": "wlc",
+    "position": 3,
+    "surface": "וּבַלַּ֔יְלָה",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.18.wlc.w4",
+    "verse_id": "GEN.1.18",
+    "text_id": "wlc",
+    "position": 4,
+    "surface": "וּֽלֲהַבְדִּ֔יל",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.18.wlc.w5",
+    "verse_id": "GEN.1.18",
+    "text_id": "wlc",
+    "position": 5,
+    "surface": "בֵּ֥ין",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.18.wlc.w6",
+    "verse_id": "GEN.1.18",
+    "text_id": "wlc",
+    "position": 6,
+    "surface": "הָא֖וֹר",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.18.wlc.w7",
+    "verse_id": "GEN.1.18",
+    "text_id": "wlc",
+    "position": 7,
+    "surface": "וּבֵ֣ין",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.18.wlc.w8",
+    "verse_id": "GEN.1.18",
+    "text_id": "wlc",
+    "position": 8,
+    "surface": "הַחֹ֑שֶׁךְ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.18.wlc.w9",
+    "verse_id": "GEN.1.18",
+    "text_id": "wlc",
+    "position": 9,
+    "surface": "וַיַּ֥רְא",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.18.wlc.w10",
+    "verse_id": "GEN.1.18",
+    "text_id": "wlc",
+    "position": 10,
+    "surface": "אֱלֹהִ֖ים",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.18.wlc.w11",
+    "verse_id": "GEN.1.18",
+    "text_id": "wlc",
+    "position": 11,
+    "surface": "כִּי",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.18.wlc.w12",
+    "verse_id": "GEN.1.18",
+    "text_id": "wlc",
+    "position": 12,
+    "surface": "טֽוֹב",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.19.wlc.w1",
+    "verse_id": "GEN.1.19",
+    "text_id": "wlc",
+    "position": 1,
+    "surface": "וַֽיְהִי",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.19.wlc.w2",
+    "verse_id": "GEN.1.19",
+    "text_id": "wlc",
+    "position": 2,
+    "surface": "עֶ֥רֶב",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.19.wlc.w3",
+    "verse_id": "GEN.1.19",
+    "text_id": "wlc",
+    "position": 3,
+    "surface": "וַֽיְהִי",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.19.wlc.w4",
+    "verse_id": "GEN.1.19",
+    "text_id": "wlc",
+    "position": 4,
+    "surface": "בֹ֖קֶר",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.19.wlc.w5",
+    "verse_id": "GEN.1.19",
+    "text_id": "wlc",
+    "position": 5,
+    "surface": "י֥וֹם",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.19.wlc.w6",
+    "verse_id": "GEN.1.19",
+    "text_id": "wlc",
+    "position": 6,
+    "surface": "רְבִיעִֽי",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.20.wlc.w1",
+    "verse_id": "GEN.1.20",
+    "text_id": "wlc",
+    "position": 1,
+    "surface": "וַיֹּ֣אמֶר",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.20.wlc.w2",
+    "verse_id": "GEN.1.20",
+    "text_id": "wlc",
+    "position": 2,
+    "surface": "אֱלֹהִ֔ים",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.20.wlc.w3",
+    "verse_id": "GEN.1.20",
+    "text_id": "wlc",
+    "position": 3,
+    "surface": "יִשְׁרְצ֣וּ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.20.wlc.w4",
+    "verse_id": "GEN.1.20",
+    "text_id": "wlc",
+    "position": 4,
+    "surface": "הַמַּ֔יִם",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.20.wlc.w5",
+    "verse_id": "GEN.1.20",
+    "text_id": "wlc",
+    "position": 5,
+    "surface": "שֶׁ֖רֶץ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.20.wlc.w6",
+    "verse_id": "GEN.1.20",
+    "text_id": "wlc",
+    "position": 6,
+    "surface": "נֶ֣פֶשׁ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.20.wlc.w7",
+    "verse_id": "GEN.1.20",
+    "text_id": "wlc",
+    "position": 7,
+    "surface": "חַיָּ֑ה",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.20.wlc.w8",
+    "verse_id": "GEN.1.20",
+    "text_id": "wlc",
+    "position": 8,
+    "surface": "וְעוֹף֙",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.20.wlc.w9",
+    "verse_id": "GEN.1.20",
+    "text_id": "wlc",
+    "position": 9,
+    "surface": "יְעוֹפֵ֣ף",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.20.wlc.w10",
+    "verse_id": "GEN.1.20",
+    "text_id": "wlc",
+    "position": 10,
+    "surface": "עַל",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.20.wlc.w11",
+    "verse_id": "GEN.1.20",
+    "text_id": "wlc",
+    "position": 11,
+    "surface": "הָאָ֔רֶץ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.20.wlc.w12",
+    "verse_id": "GEN.1.20",
+    "text_id": "wlc",
+    "position": 12,
+    "surface": "עַל",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.20.wlc.w13",
+    "verse_id": "GEN.1.20",
+    "text_id": "wlc",
+    "position": 13,
+    "surface": "פְּנֵ֖י",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.20.wlc.w14",
+    "verse_id": "GEN.1.20",
+    "text_id": "wlc",
+    "position": 14,
+    "surface": "רְקִ֥יעַ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.20.wlc.w15",
+    "verse_id": "GEN.1.20",
+    "text_id": "wlc",
+    "position": 15,
+    "surface": "הַשָּׁמָֽיִם",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.21.wlc.w1",
+    "verse_id": "GEN.1.21",
+    "text_id": "wlc",
+    "position": 1,
+    "surface": "וַיִּבְרָ֣א",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.21.wlc.w2",
+    "verse_id": "GEN.1.21",
+    "text_id": "wlc",
+    "position": 2,
+    "surface": "אֱלֹהִ֔ים",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.21.wlc.w3",
+    "verse_id": "GEN.1.21",
+    "text_id": "wlc",
+    "position": 3,
+    "surface": "אֶת",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.21.wlc.w4",
+    "verse_id": "GEN.1.21",
+    "text_id": "wlc",
+    "position": 4,
+    "surface": "הַתַּנִּינִ֖ם",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.21.wlc.w5",
+    "verse_id": "GEN.1.21",
+    "text_id": "wlc",
+    "position": 5,
+    "surface": "הַגְּדֹלִ֑ים",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.21.wlc.w6",
+    "verse_id": "GEN.1.21",
+    "text_id": "wlc",
+    "position": 6,
+    "surface": "וְאֵ֣ת",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.21.wlc.w7",
+    "verse_id": "GEN.1.21",
+    "text_id": "wlc",
+    "position": 7,
+    "surface": "כָּל",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.21.wlc.w8",
+    "verse_id": "GEN.1.21",
+    "text_id": "wlc",
+    "position": 8,
+    "surface": "נֶ֣פֶשׁ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.21.wlc.w9",
+    "verse_id": "GEN.1.21",
+    "text_id": "wlc",
+    "position": 9,
+    "surface": "הַֽחַיָּ֣ה",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.21.wlc.w10",
+    "verse_id": "GEN.1.21",
+    "text_id": "wlc",
+    "position": 10,
+    "surface": "הָֽרֹמֶ֡שֶׂת",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.21.wlc.w11",
+    "verse_id": "GEN.1.21",
+    "text_id": "wlc",
+    "position": 11,
+    "surface": "אֲשֶׁר֩",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.21.wlc.w12",
+    "verse_id": "GEN.1.21",
+    "text_id": "wlc",
+    "position": 12,
+    "surface": "שָׁרְצ֨וּ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.21.wlc.w13",
+    "verse_id": "GEN.1.21",
+    "text_id": "wlc",
+    "position": 13,
+    "surface": "הַמַּ֜יִם",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.21.wlc.w14",
+    "verse_id": "GEN.1.21",
+    "text_id": "wlc",
+    "position": 14,
+    "surface": "לְמִֽינֵהֶ֗ם",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.21.wlc.w15",
+    "verse_id": "GEN.1.21",
+    "text_id": "wlc",
+    "position": 15,
+    "surface": "וְאֵ֨ת",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.21.wlc.w16",
+    "verse_id": "GEN.1.21",
+    "text_id": "wlc",
+    "position": 16,
+    "surface": "כָּל",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.21.wlc.w17",
+    "verse_id": "GEN.1.21",
+    "text_id": "wlc",
+    "position": 17,
+    "surface": "ע֤וֹף",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.21.wlc.w18",
+    "verse_id": "GEN.1.21",
+    "text_id": "wlc",
+    "position": 18,
+    "surface": "כָּנָף֙",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.21.wlc.w19",
+    "verse_id": "GEN.1.21",
+    "text_id": "wlc",
+    "position": 19,
+    "surface": "לְמִינֵ֔הוּ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.21.wlc.w20",
+    "verse_id": "GEN.1.21",
+    "text_id": "wlc",
+    "position": 20,
+    "surface": "וַיַּ֥רְא",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.21.wlc.w21",
+    "verse_id": "GEN.1.21",
+    "text_id": "wlc",
+    "position": 21,
+    "surface": "אֱלֹהִ֖ים",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.21.wlc.w22",
+    "verse_id": "GEN.1.21",
+    "text_id": "wlc",
+    "position": 22,
+    "surface": "כִּי",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.21.wlc.w23",
+    "verse_id": "GEN.1.21",
+    "text_id": "wlc",
+    "position": 23,
+    "surface": "טֽוֹב",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.22.wlc.w1",
+    "verse_id": "GEN.1.22",
+    "text_id": "wlc",
+    "position": 1,
+    "surface": "וַיְבָ֧רֶךְ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.22.wlc.w2",
+    "verse_id": "GEN.1.22",
+    "text_id": "wlc",
+    "position": 2,
+    "surface": "אֹתָ֛ם",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.22.wlc.w3",
+    "verse_id": "GEN.1.22",
+    "text_id": "wlc",
+    "position": 3,
+    "surface": "אֱלֹהִ֖ים",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.22.wlc.w4",
+    "verse_id": "GEN.1.22",
+    "text_id": "wlc",
+    "position": 4,
+    "surface": "לֵאמֹ֑ר",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.22.wlc.w5",
+    "verse_id": "GEN.1.22",
+    "text_id": "wlc",
+    "position": 5,
+    "surface": "פְּר֣וּ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.22.wlc.w6",
+    "verse_id": "GEN.1.22",
+    "text_id": "wlc",
+    "position": 6,
+    "surface": "וּרְב֗וּ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.22.wlc.w7",
+    "verse_id": "GEN.1.22",
+    "text_id": "wlc",
+    "position": 7,
+    "surface": "וּמִלְא֤וּ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.22.wlc.w8",
+    "verse_id": "GEN.1.22",
+    "text_id": "wlc",
+    "position": 8,
+    "surface": "אֶת",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.22.wlc.w9",
+    "verse_id": "GEN.1.22",
+    "text_id": "wlc",
+    "position": 9,
+    "surface": "הַמַּ֨יִם֙",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.22.wlc.w10",
+    "verse_id": "GEN.1.22",
+    "text_id": "wlc",
+    "position": 10,
+    "surface": "בַּיַּמִּ֔ים",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.22.wlc.w11",
+    "verse_id": "GEN.1.22",
+    "text_id": "wlc",
+    "position": 11,
+    "surface": "וְהָע֖וֹף",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.22.wlc.w12",
+    "verse_id": "GEN.1.22",
+    "text_id": "wlc",
+    "position": 12,
+    "surface": "יִ֥רֶב",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.22.wlc.w13",
+    "verse_id": "GEN.1.22",
+    "text_id": "wlc",
+    "position": 13,
+    "surface": "בָּאָֽרֶץ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.23.wlc.w1",
+    "verse_id": "GEN.1.23",
+    "text_id": "wlc",
+    "position": 1,
+    "surface": "וַֽיְהִי",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.23.wlc.w2",
+    "verse_id": "GEN.1.23",
+    "text_id": "wlc",
+    "position": 2,
+    "surface": "עֶ֥רֶב",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.23.wlc.w3",
+    "verse_id": "GEN.1.23",
+    "text_id": "wlc",
+    "position": 3,
+    "surface": "וַֽיְהִי",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.23.wlc.w4",
+    "verse_id": "GEN.1.23",
+    "text_id": "wlc",
+    "position": 4,
+    "surface": "בֹ֖קֶר",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.23.wlc.w5",
+    "verse_id": "GEN.1.23",
+    "text_id": "wlc",
+    "position": 5,
+    "surface": "י֥וֹם",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.23.wlc.w6",
+    "verse_id": "GEN.1.23",
+    "text_id": "wlc",
+    "position": 6,
+    "surface": "חֲמִישִֽׁי",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.24.wlc.w1",
+    "verse_id": "GEN.1.24",
+    "text_id": "wlc",
+    "position": 1,
+    "surface": "וַיֹּ֣אמֶר",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.24.wlc.w2",
+    "verse_id": "GEN.1.24",
+    "text_id": "wlc",
+    "position": 2,
+    "surface": "אֱלֹהִ֗ים",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.24.wlc.w3",
+    "verse_id": "GEN.1.24",
+    "text_id": "wlc",
+    "position": 3,
+    "surface": "תּוֹצֵ֨א",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.24.wlc.w4",
+    "verse_id": "GEN.1.24",
+    "text_id": "wlc",
+    "position": 4,
+    "surface": "הָאָ֜רֶץ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.24.wlc.w5",
+    "verse_id": "GEN.1.24",
+    "text_id": "wlc",
+    "position": 5,
+    "surface": "נֶ֤פֶשׁ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.24.wlc.w6",
+    "verse_id": "GEN.1.24",
+    "text_id": "wlc",
+    "position": 6,
+    "surface": "חַיָּה֙",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.24.wlc.w7",
+    "verse_id": "GEN.1.24",
+    "text_id": "wlc",
+    "position": 7,
+    "surface": "לְמִינָ֔הּ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.24.wlc.w8",
+    "verse_id": "GEN.1.24",
+    "text_id": "wlc",
+    "position": 8,
+    "surface": "בְּהֵמָ֥ה",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.24.wlc.w9",
+    "verse_id": "GEN.1.24",
+    "text_id": "wlc",
+    "position": 9,
+    "surface": "וָרֶ֛מֶשׂ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.24.wlc.w10",
+    "verse_id": "GEN.1.24",
+    "text_id": "wlc",
+    "position": 10,
+    "surface": "וְחַֽיְתוֹ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.24.wlc.w11",
+    "verse_id": "GEN.1.24",
+    "text_id": "wlc",
+    "position": 11,
+    "surface": "אֶ֖רֶץ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.24.wlc.w12",
+    "verse_id": "GEN.1.24",
+    "text_id": "wlc",
+    "position": 12,
+    "surface": "לְמִינָ֑הּ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.24.wlc.w13",
+    "verse_id": "GEN.1.24",
+    "text_id": "wlc",
+    "position": 13,
+    "surface": "וַֽיְהִי",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.24.wlc.w14",
+    "verse_id": "GEN.1.24",
+    "text_id": "wlc",
+    "position": 14,
+    "surface": "כֵֽן",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.25.wlc.w1",
+    "verse_id": "GEN.1.25",
+    "text_id": "wlc",
+    "position": 1,
+    "surface": "וַיַּ֣עַשׂ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.25.wlc.w2",
+    "verse_id": "GEN.1.25",
+    "text_id": "wlc",
+    "position": 2,
+    "surface": "אֱלֹהִים֩",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.25.wlc.w3",
+    "verse_id": "GEN.1.25",
+    "text_id": "wlc",
+    "position": 3,
+    "surface": "אֶת",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.25.wlc.w4",
+    "verse_id": "GEN.1.25",
+    "text_id": "wlc",
+    "position": 4,
+    "surface": "חַיַּ֨ת",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.25.wlc.w5",
+    "verse_id": "GEN.1.25",
+    "text_id": "wlc",
+    "position": 5,
+    "surface": "הָאָ֜רֶץ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.25.wlc.w6",
+    "verse_id": "GEN.1.25",
+    "text_id": "wlc",
+    "position": 6,
+    "surface": "לְמִינָ֗הּ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.25.wlc.w7",
+    "verse_id": "GEN.1.25",
+    "text_id": "wlc",
+    "position": 7,
+    "surface": "וְאֶת",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.25.wlc.w8",
+    "verse_id": "GEN.1.25",
+    "text_id": "wlc",
+    "position": 8,
+    "surface": "הַבְּהֵמָה֙",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.25.wlc.w9",
+    "verse_id": "GEN.1.25",
+    "text_id": "wlc",
+    "position": 9,
+    "surface": "לְמִינָ֔הּ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.25.wlc.w10",
+    "verse_id": "GEN.1.25",
+    "text_id": "wlc",
+    "position": 10,
+    "surface": "וְאֵ֛ת",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.25.wlc.w11",
+    "verse_id": "GEN.1.25",
+    "text_id": "wlc",
+    "position": 11,
+    "surface": "כָּל",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.25.wlc.w12",
+    "verse_id": "GEN.1.25",
+    "text_id": "wlc",
+    "position": 12,
+    "surface": "רֶ֥מֶשׂ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.25.wlc.w13",
+    "verse_id": "GEN.1.25",
+    "text_id": "wlc",
+    "position": 13,
+    "surface": "הָֽאֲדָמָ֖ה",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.25.wlc.w14",
+    "verse_id": "GEN.1.25",
+    "text_id": "wlc",
+    "position": 14,
+    "surface": "לְמִינֵ֑הוּ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.25.wlc.w15",
+    "verse_id": "GEN.1.25",
+    "text_id": "wlc",
+    "position": 15,
+    "surface": "וַיַּ֥רְא",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.25.wlc.w16",
+    "verse_id": "GEN.1.25",
+    "text_id": "wlc",
+    "position": 16,
+    "surface": "אֱלֹהִ֖ים",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.25.wlc.w17",
+    "verse_id": "GEN.1.25",
+    "text_id": "wlc",
+    "position": 17,
+    "surface": "כִּי",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.25.wlc.w18",
+    "verse_id": "GEN.1.25",
+    "text_id": "wlc",
+    "position": 18,
+    "surface": "טֽוֹב",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.wlc.w1",
+    "verse_id": "GEN.1.26",
+    "text_id": "wlc",
+    "position": 1,
+    "surface": "וַיֹּ֣אמֶר",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.wlc.w2",
+    "verse_id": "GEN.1.26",
+    "text_id": "wlc",
+    "position": 2,
+    "surface": "אֱלֹהִ֔ים",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.wlc.w3",
+    "verse_id": "GEN.1.26",
+    "text_id": "wlc",
+    "position": 3,
+    "surface": "נַֽעֲשֶׂ֥ה",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.wlc.w4",
+    "verse_id": "GEN.1.26",
+    "text_id": "wlc",
+    "position": 4,
+    "surface": "אָדָ֛ם",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.wlc.w5",
+    "verse_id": "GEN.1.26",
+    "text_id": "wlc",
+    "position": 5,
+    "surface": "בְּצַלְמֵ֖נוּ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.wlc.w6",
+    "verse_id": "GEN.1.26",
+    "text_id": "wlc",
+    "position": 6,
+    "surface": "כִּדְמוּתֵ֑נוּ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.wlc.w7",
+    "verse_id": "GEN.1.26",
+    "text_id": "wlc",
+    "position": 7,
+    "surface": "וְיִרְדּוּ֩",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.wlc.w8",
+    "verse_id": "GEN.1.26",
+    "text_id": "wlc",
+    "position": 8,
+    "surface": "בִדְגַ֨ת",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.wlc.w9",
+    "verse_id": "GEN.1.26",
+    "text_id": "wlc",
+    "position": 9,
+    "surface": "הַיָּ֜ם",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.wlc.w10",
+    "verse_id": "GEN.1.26",
+    "text_id": "wlc",
+    "position": 10,
+    "surface": "וּבְע֣וֹף",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.wlc.w11",
+    "verse_id": "GEN.1.26",
+    "text_id": "wlc",
+    "position": 11,
+    "surface": "הַשָּׁמַ֗יִם",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.wlc.w12",
+    "verse_id": "GEN.1.26",
+    "text_id": "wlc",
+    "position": 12,
+    "surface": "וּבַבְּהֵמָה֙",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.wlc.w13",
+    "verse_id": "GEN.1.26",
+    "text_id": "wlc",
+    "position": 13,
+    "surface": "וּבְכָל",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.wlc.w14",
+    "verse_id": "GEN.1.26",
+    "text_id": "wlc",
+    "position": 14,
+    "surface": "הָאָ֔רֶץ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.wlc.w15",
+    "verse_id": "GEN.1.26",
+    "text_id": "wlc",
+    "position": 15,
+    "surface": "וּבְכָל",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.wlc.w16",
+    "verse_id": "GEN.1.26",
+    "text_id": "wlc",
+    "position": 16,
+    "surface": "הָרֶ֖מֶשׂ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.wlc.w17",
+    "verse_id": "GEN.1.26",
+    "text_id": "wlc",
+    "position": 17,
+    "surface": "הָֽרֹמֵ֥שׂ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.wlc.w18",
+    "verse_id": "GEN.1.26",
+    "text_id": "wlc",
+    "position": 18,
+    "surface": "עַל",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.wlc.w19",
+    "verse_id": "GEN.1.26",
+    "text_id": "wlc",
+    "position": 19,
+    "surface": "הָאָֽרֶץ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.27.wlc.w1",
+    "verse_id": "GEN.1.27",
+    "text_id": "wlc",
+    "position": 1,
+    "surface": "וַיִּבְרָ֨א",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.27.wlc.w2",
+    "verse_id": "GEN.1.27",
+    "text_id": "wlc",
+    "position": 2,
+    "surface": "אֱלֹהִ֤ים",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.27.wlc.w3",
+    "verse_id": "GEN.1.27",
+    "text_id": "wlc",
+    "position": 3,
+    "surface": "אֶת",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.27.wlc.w4",
+    "verse_id": "GEN.1.27",
+    "text_id": "wlc",
+    "position": 4,
+    "surface": "הָֽאָדָם֙",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.27.wlc.w5",
+    "verse_id": "GEN.1.27",
+    "text_id": "wlc",
+    "position": 5,
+    "surface": "בְּצַלְמ֔וֹ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.27.wlc.w6",
+    "verse_id": "GEN.1.27",
+    "text_id": "wlc",
+    "position": 6,
+    "surface": "בְּצֶ֥לֶם",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.27.wlc.w7",
+    "verse_id": "GEN.1.27",
+    "text_id": "wlc",
+    "position": 7,
+    "surface": "אֱלֹהִ֖ים",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.27.wlc.w8",
+    "verse_id": "GEN.1.27",
+    "text_id": "wlc",
+    "position": 8,
+    "surface": "בָּרָ֣א",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.27.wlc.w9",
+    "verse_id": "GEN.1.27",
+    "text_id": "wlc",
+    "position": 9,
+    "surface": "אֹת֑וֹ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.27.wlc.w10",
+    "verse_id": "GEN.1.27",
+    "text_id": "wlc",
+    "position": 10,
+    "surface": "זָכָ֥ר",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.27.wlc.w11",
+    "verse_id": "GEN.1.27",
+    "text_id": "wlc",
+    "position": 11,
+    "surface": "וּנְקֵבָ֖ה",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.27.wlc.w12",
+    "verse_id": "GEN.1.27",
+    "text_id": "wlc",
+    "position": 12,
+    "surface": "בָּרָ֥א",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.27.wlc.w13",
+    "verse_id": "GEN.1.27",
+    "text_id": "wlc",
+    "position": 13,
+    "surface": "אֹתָֽם",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.28.wlc.w1",
+    "verse_id": "GEN.1.28",
+    "text_id": "wlc",
+    "position": 1,
+    "surface": "וַיְבָ֣רֶךְ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.28.wlc.w2",
+    "verse_id": "GEN.1.28",
+    "text_id": "wlc",
+    "position": 2,
+    "surface": "אֹתָם֮",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.28.wlc.w3",
+    "verse_id": "GEN.1.28",
+    "text_id": "wlc",
+    "position": 3,
+    "surface": "אֱלֹהִים֒",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.28.wlc.w4",
+    "verse_id": "GEN.1.28",
+    "text_id": "wlc",
+    "position": 4,
+    "surface": "וַיֹּ֨אמֶר",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.28.wlc.w5",
+    "verse_id": "GEN.1.28",
+    "text_id": "wlc",
+    "position": 5,
+    "surface": "לָהֶ֜ם",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.28.wlc.w6",
+    "verse_id": "GEN.1.28",
+    "text_id": "wlc",
+    "position": 6,
+    "surface": "אֱלֹהִ֗ים",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.28.wlc.w7",
+    "verse_id": "GEN.1.28",
+    "text_id": "wlc",
+    "position": 7,
+    "surface": "פְּר֥וּ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.28.wlc.w8",
+    "verse_id": "GEN.1.28",
+    "text_id": "wlc",
+    "position": 8,
+    "surface": "וּרְב֛וּ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.28.wlc.w9",
+    "verse_id": "GEN.1.28",
+    "text_id": "wlc",
+    "position": 9,
+    "surface": "וּמִלְא֥וּ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.28.wlc.w10",
+    "verse_id": "GEN.1.28",
+    "text_id": "wlc",
+    "position": 10,
+    "surface": "אֶת",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.28.wlc.w11",
+    "verse_id": "GEN.1.28",
+    "text_id": "wlc",
+    "position": 11,
+    "surface": "הָאָ֖רֶץ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.28.wlc.w12",
+    "verse_id": "GEN.1.28",
+    "text_id": "wlc",
+    "position": 12,
+    "surface": "וְכִבְשֻׁ֑הָ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.28.wlc.w13",
+    "verse_id": "GEN.1.28",
+    "text_id": "wlc",
+    "position": 13,
+    "surface": "וּרְד֞וּ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.28.wlc.w14",
+    "verse_id": "GEN.1.28",
+    "text_id": "wlc",
+    "position": 14,
+    "surface": "בִּדְגַ֤ת",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.28.wlc.w15",
+    "verse_id": "GEN.1.28",
+    "text_id": "wlc",
+    "position": 15,
+    "surface": "הַיָּם֙",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.28.wlc.w16",
+    "verse_id": "GEN.1.28",
+    "text_id": "wlc",
+    "position": 16,
+    "surface": "וּבְע֣וֹף",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.28.wlc.w17",
+    "verse_id": "GEN.1.28",
+    "text_id": "wlc",
+    "position": 17,
+    "surface": "הַשָּׁמַ֔יִם",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.28.wlc.w18",
+    "verse_id": "GEN.1.28",
+    "text_id": "wlc",
+    "position": 18,
+    "surface": "וּבְכָל",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.28.wlc.w19",
+    "verse_id": "GEN.1.28",
+    "text_id": "wlc",
+    "position": 19,
+    "surface": "חַיָּ֖ה",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.28.wlc.w20",
+    "verse_id": "GEN.1.28",
+    "text_id": "wlc",
+    "position": 20,
+    "surface": "הָֽרֹמֶ֥שֶׂת",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.28.wlc.w21",
+    "verse_id": "GEN.1.28",
+    "text_id": "wlc",
+    "position": 21,
+    "surface": "עַל",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.28.wlc.w22",
+    "verse_id": "GEN.1.28",
+    "text_id": "wlc",
+    "position": 22,
+    "surface": "הָאָֽרֶץ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.wlc.w1",
+    "verse_id": "GEN.1.29",
+    "text_id": "wlc",
+    "position": 1,
+    "surface": "וַיֹּ֣אמֶר",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.wlc.w2",
+    "verse_id": "GEN.1.29",
+    "text_id": "wlc",
+    "position": 2,
+    "surface": "אֱלֹהִ֗ים",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.wlc.w3",
+    "verse_id": "GEN.1.29",
+    "text_id": "wlc",
+    "position": 3,
+    "surface": "הִנֵּה֩",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.wlc.w4",
+    "verse_id": "GEN.1.29",
+    "text_id": "wlc",
+    "position": 4,
+    "surface": "נָתַ֨תִּי",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.wlc.w5",
+    "verse_id": "GEN.1.29",
+    "text_id": "wlc",
+    "position": 5,
+    "surface": "לָכֶ֜ם",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.wlc.w6",
+    "verse_id": "GEN.1.29",
+    "text_id": "wlc",
+    "position": 6,
+    "surface": "אֶת",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.wlc.w7",
+    "verse_id": "GEN.1.29",
+    "text_id": "wlc",
+    "position": 7,
+    "surface": "כָּל",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.wlc.w8",
+    "verse_id": "GEN.1.29",
+    "text_id": "wlc",
+    "position": 8,
+    "surface": "עֵ֣שֶׂב",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.wlc.w9",
+    "verse_id": "GEN.1.29",
+    "text_id": "wlc",
+    "position": 9,
+    "surface": "זֹרֵ֣עַ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.wlc.w10",
+    "verse_id": "GEN.1.29",
+    "text_id": "wlc",
+    "position": 10,
+    "surface": "זֶ֗רַע",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.wlc.w11",
+    "verse_id": "GEN.1.29",
+    "text_id": "wlc",
+    "position": 11,
+    "surface": "אֲשֶׁר֙",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.wlc.w12",
+    "verse_id": "GEN.1.29",
+    "text_id": "wlc",
+    "position": 12,
+    "surface": "עַל",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.wlc.w13",
+    "verse_id": "GEN.1.29",
+    "text_id": "wlc",
+    "position": 13,
+    "surface": "פְּנֵ֣י",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.wlc.w14",
+    "verse_id": "GEN.1.29",
+    "text_id": "wlc",
+    "position": 14,
+    "surface": "כָל",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.wlc.w15",
+    "verse_id": "GEN.1.29",
+    "text_id": "wlc",
+    "position": 15,
+    "surface": "הָאָ֔רֶץ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.wlc.w16",
+    "verse_id": "GEN.1.29",
+    "text_id": "wlc",
+    "position": 16,
+    "surface": "וְאֶת",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.wlc.w17",
+    "verse_id": "GEN.1.29",
+    "text_id": "wlc",
+    "position": 17,
+    "surface": "כָּל",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.wlc.w18",
+    "verse_id": "GEN.1.29",
+    "text_id": "wlc",
+    "position": 18,
+    "surface": "הָעֵ֛ץ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.wlc.w19",
+    "verse_id": "GEN.1.29",
+    "text_id": "wlc",
+    "position": 19,
+    "surface": "אֲשֶׁר",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.wlc.w20",
+    "verse_id": "GEN.1.29",
+    "text_id": "wlc",
+    "position": 20,
+    "surface": "בּ֥וֹ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.wlc.w21",
+    "verse_id": "GEN.1.29",
+    "text_id": "wlc",
+    "position": 21,
+    "surface": "פְרִי",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.wlc.w22",
+    "verse_id": "GEN.1.29",
+    "text_id": "wlc",
+    "position": 22,
+    "surface": "עֵ֖ץ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.wlc.w23",
+    "verse_id": "GEN.1.29",
+    "text_id": "wlc",
+    "position": 23,
+    "surface": "זֹרֵ֣עַ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.wlc.w24",
+    "verse_id": "GEN.1.29",
+    "text_id": "wlc",
+    "position": 24,
+    "surface": "זָ֑רַע",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.wlc.w25",
+    "verse_id": "GEN.1.29",
+    "text_id": "wlc",
+    "position": 25,
+    "surface": "לָכֶ֥ם",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.wlc.w26",
+    "verse_id": "GEN.1.29",
+    "text_id": "wlc",
+    "position": 26,
+    "surface": "יִֽהְיֶ֖ה",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.wlc.w27",
+    "verse_id": "GEN.1.29",
+    "text_id": "wlc",
+    "position": 27,
+    "surface": "לְאָכְלָֽה",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.30.wlc.w1",
+    "verse_id": "GEN.1.30",
+    "text_id": "wlc",
+    "position": 1,
+    "surface": "וּֽלְכָל",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.30.wlc.w2",
+    "verse_id": "GEN.1.30",
+    "text_id": "wlc",
+    "position": 2,
+    "surface": "חַיַּ֣ת",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.30.wlc.w3",
+    "verse_id": "GEN.1.30",
+    "text_id": "wlc",
+    "position": 3,
+    "surface": "הָ֠אָרֶץ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.30.wlc.w4",
+    "verse_id": "GEN.1.30",
+    "text_id": "wlc",
+    "position": 4,
+    "surface": "וּלְכָל",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.30.wlc.w5",
+    "verse_id": "GEN.1.30",
+    "text_id": "wlc",
+    "position": 5,
+    "surface": "ע֨וֹף",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.30.wlc.w6",
+    "verse_id": "GEN.1.30",
+    "text_id": "wlc",
+    "position": 6,
+    "surface": "הַשָּׁמַ֜יִם",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.30.wlc.w7",
+    "verse_id": "GEN.1.30",
+    "text_id": "wlc",
+    "position": 7,
+    "surface": "וּלְכֹ֣ל",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.30.wlc.w8",
+    "verse_id": "GEN.1.30",
+    "text_id": "wlc",
+    "position": 8,
+    "surface": "רוֹמֵ֣שׂ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.30.wlc.w9",
+    "verse_id": "GEN.1.30",
+    "text_id": "wlc",
+    "position": 9,
+    "surface": "עַל",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.30.wlc.w10",
+    "verse_id": "GEN.1.30",
+    "text_id": "wlc",
+    "position": 10,
+    "surface": "הָאָ֗רֶץ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.30.wlc.w11",
+    "verse_id": "GEN.1.30",
+    "text_id": "wlc",
+    "position": 11,
+    "surface": "אֲשֶׁר",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.30.wlc.w12",
+    "verse_id": "GEN.1.30",
+    "text_id": "wlc",
+    "position": 12,
+    "surface": "בּוֹ֙",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.30.wlc.w13",
+    "verse_id": "GEN.1.30",
+    "text_id": "wlc",
+    "position": 13,
+    "surface": "נֶ֣פֶשׁ",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.30.wlc.w14",
+    "verse_id": "GEN.1.30",
+    "text_id": "wlc",
+    "position": 14,
+    "surface": "חַיָּ֔ה",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.30.wlc.w15",
+    "verse_id": "GEN.1.30",
+    "text_id": "wlc",
+    "position": 15,
+    "surface": "אֶת",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.30.wlc.w16",
+    "verse_id": "GEN.1.30",
+    "text_id": "wlc",
+    "position": 16,
+    "surface": "כָּל",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.30.wlc.w17",
+    "verse_id": "GEN.1.30",
+    "text_id": "wlc",
+    "position": 17,
+    "surface": "יֶ֥רֶק",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.30.wlc.w18",
+    "verse_id": "GEN.1.30",
+    "text_id": "wlc",
+    "position": 18,
+    "surface": "עֵ֖שֶׂב",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.30.wlc.w19",
+    "verse_id": "GEN.1.30",
+    "text_id": "wlc",
+    "position": 19,
+    "surface": "לְאָכְלָ֑ה",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.30.wlc.w20",
+    "verse_id": "GEN.1.30",
+    "text_id": "wlc",
+    "position": 20,
+    "surface": "וַֽיְהִי",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.30.wlc.w21",
+    "verse_id": "GEN.1.30",
+    "text_id": "wlc",
+    "position": 21,
+    "surface": "כֵֽן",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.31.wlc.w1",
+    "verse_id": "GEN.1.31",
+    "text_id": "wlc",
+    "position": 1,
+    "surface": "וַיַּ֤רְא",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.31.wlc.w2",
+    "verse_id": "GEN.1.31",
+    "text_id": "wlc",
+    "position": 2,
+    "surface": "אֱלֹהִים֙",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.31.wlc.w3",
+    "verse_id": "GEN.1.31",
+    "text_id": "wlc",
+    "position": 3,
+    "surface": "אֶת",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.31.wlc.w4",
+    "verse_id": "GEN.1.31",
+    "text_id": "wlc",
+    "position": 4,
+    "surface": "כָּל",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.31.wlc.w5",
+    "verse_id": "GEN.1.31",
+    "text_id": "wlc",
+    "position": 5,
+    "surface": "אֲשֶׁ֣ר",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.31.wlc.w6",
+    "verse_id": "GEN.1.31",
+    "text_id": "wlc",
+    "position": 6,
+    "surface": "עָשָׂ֔ה",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.31.wlc.w7",
+    "verse_id": "GEN.1.31",
+    "text_id": "wlc",
+    "position": 7,
+    "surface": "וְהִנֵּה",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.31.wlc.w8",
+    "verse_id": "GEN.1.31",
+    "text_id": "wlc",
+    "position": 8,
+    "surface": "ט֖וֹב",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.31.wlc.w9",
+    "verse_id": "GEN.1.31",
+    "text_id": "wlc",
+    "position": 9,
+    "surface": "מְאֹ֑ד",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.31.wlc.w10",
+    "verse_id": "GEN.1.31",
+    "text_id": "wlc",
+    "position": 10,
+    "surface": "וַֽיְהִי",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.31.wlc.w11",
+    "verse_id": "GEN.1.31",
+    "text_id": "wlc",
+    "position": 11,
+    "surface": "עֶ֥רֶב",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.31.wlc.w12",
+    "verse_id": "GEN.1.31",
+    "text_id": "wlc",
+    "position": 12,
+    "surface": "וַֽיְהִי",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.31.wlc.w13",
+    "verse_id": "GEN.1.31",
+    "text_id": "wlc",
+    "position": 13,
+    "surface": "בֹ֖קֶר",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.31.wlc.w14",
+    "verse_id": "GEN.1.31",
+    "text_id": "wlc",
+    "position": 14,
+    "surface": "י֥וֹם",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.31.wlc.w15",
+    "verse_id": "GEN.1.31",
+    "text_id": "wlc",
+    "position": 15,
+    "surface": "הַשִּׁשִּֽׁי",
+    "normalized": null
+  }
+]

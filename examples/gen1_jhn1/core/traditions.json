@@ -1,0 +1,20 @@
+[
+  {
+    "tradition_id": "masoretic",
+    "name": "Masoretic Text",
+    "language_id": "heb",
+    "description": "Traditional Hebrew Bible textual tradition"
+  },
+  {
+    "tradition_id": "sblgnt",
+    "name": "SBL Greek New Testament",
+    "language_id": "grc",
+    "description": "Critical Greek New Testament tradition (SBLGNT edition)"
+  },
+  {
+    "tradition_id": "king_james",
+    "name": "King James tradition",
+    "language_id": "eng",
+    "description": "King James English translation tradition"
+  }
+]

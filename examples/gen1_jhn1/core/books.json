@@ -1,0 +1,18 @@
+[
+  {
+    "book_id": "GEN",
+    "name": "Genesis",
+    "abbreviation": "Gen",
+    "canonical_name": null,
+    "canon_order": 1,
+    "testament": "OT"
+  },
+  {
+    "book_id": "JHN",
+    "name": "John",
+    "abbreviation": "John",
+    "canonical_name": null,
+    "canon_order": 2,
+    "testament": "NT"
+  }
+]

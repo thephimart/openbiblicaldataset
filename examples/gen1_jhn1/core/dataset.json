@@ -1,0 +1,8 @@
+{
+  "dataset_id": "c7687530-5d16-416f-8538-9bd3633b16c3",
+  "dataset_name": "OpenBiblicalDataset Examples (Gen 1, John 1)",
+  "dataset_version": "0.1.0-example",
+  "build_timestamp": "2026-03-15T00:00:00Z",
+  "dataset_license": "MIT",
+  "schema_version": "0.2.0"
+}
