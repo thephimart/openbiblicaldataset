@@ -309,6 +309,32 @@ Reference datasets may differ from the eventual full corpus in:
 - Alignment refinements
 - Metadata richness
 
+#### Alignment coverage: English target side is partial
+
+The Greek and Hebrew source sides are fully aligned (every source morpheme
+has an alignment record), but the English target side is not: in the John 1
+Greek/English alignments (`alignments/sblgnt-kjv1769.json`), 773 of 1006
+English morphemes (77%) receive an alignment. The shortfall comes from three
+causes:
+
+- Translationese: the KJV has more words than the Greek per verse (subjects
+  embedded in Greek verbs, "of"/"unto" expressed by Greek case, auxiliaries
+  such as "was"/"were"). These English words have no one-to-one Greek
+  counterpart.
+- Greedy matching: alignments are claimed per Greek morpheme with
+  first-match-wins, so English idiom and particle words from a single Greek
+  word ("taketh away" for αἴρων, "the next day" for τῇ ἐπαύριον, "bare
+  witness" for μαρτυρέω) can be stranded.
+- KJV Raw G-code quirks: a code occasionally spans several English words or
+  bleeds across verses, so some English words carry a code with no Greek
+  counterpart in that verse.
+
+Some `none`-type alignments pair a Greek word to the structurally closest
+English word and are therefore not semantically exact (notably G3588
+articles, which match by position rather than referent). Completing the
+English target side is tracked as a backlog item; the schema permits richer
+grouping and is not affected.
+
 Future releases may update or replace these examples as the dataset
 production pipeline matures.
 

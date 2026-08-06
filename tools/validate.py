@@ -74,6 +74,7 @@ def validate_dataset(
         "verses.json",
         "traditions.json",
         "sources.json",
+        "dataset.json",
     ]:
         require_file(core / fname, issues)
 
@@ -88,6 +89,30 @@ def validate_dataset(
     verses = {e["verse_id"]: e for e in read_json(core / "verses.json")}
     traditions = {e["tradition_id"]: e for e in read_json(core / "traditions.json")}
     sources = {e["text_id"]: e for e in read_json(core / "sources.json")}
+
+    # Dataset descriptor (dataset.json is authoritative per the schema)
+    dataset = read_json(core / "dataset.json")
+    if not isinstance(dataset, dict):
+        issues.append(Issue(core / "dataset.json", "dataset descriptor must be an object"))
+    else:
+        ds_id = dataset.get("dataset_id")
+        if not ds_id or not isinstance(ds_id, str) or not ds_id.strip():
+            issues.append(Issue(core / "dataset.json", "dataset_id is REQUIRED"))
+        elif not ID_RE.match(ds_id):
+            issues.append(Issue(core / "dataset.json", f"dataset_id invalid chars {ds_id}"))
+        sv = dataset.get("schema_version")
+        if not sv:
+            issues.append(Issue(core / "dataset.json", "schema_version missing"))
+        elif sv != SUPPORTED_SCHEMA:
+            issues.append(
+                Issue(
+                    core / "dataset.json",
+                    f"schema_version {sv} unsupported (expected {SUPPORTED_SCHEMA})",
+                )
+            )
+        if not dataset.get("dataset_license"):
+            warn(core / "dataset.json", "dataset_license missing (SHOULD)")
+
     chapters = (
         {e["chapter_id"]: e for e in read_json(chapters_path)}
         if chapters_path.exists()
@@ -390,6 +415,25 @@ def validate_dataset(
             issues.append(Issue(root, f"token positions not unique for {text_id} {verse_id}"))
         if ordered != list(range(1, max(ordered) + 1)):
             warn(root, f"token positions not contiguous for {text_id} {verse_id}")
+
+    # Coverage: a source declaring books_included should have on-disk word
+    # data for exactly the declared books.
+    observed_books: Dict[str, set] = {}
+    for w in words.values():
+        verse = verses.get(w.get("verse_id"))
+        if w.get("text_id") and verse:
+            observed_books.setdefault(w["text_id"], set()).add(verse.get("book_id"))
+    for text_id, src in sources.items():
+        declared = src.get("books_included")
+        if not declared:
+            continue
+        actual = observed_books.get(text_id, set())
+        if set(declared) != actual:
+            warn(
+                core / "sources.json",
+                f"source {text_id} books_included {sorted(set(declared))} "
+                f"!= on-disk coverage {sorted(actual)}",
+            )
 
     # Alignments
     if alignments_dir.exists():

@@ -32,4 +32,19 @@ They are not intended to represent the complete dataset or a canonical release.
 
 Future examples may be added as development progresses.
 
+## Known Limitations
+
+- Source-side alignment is complete: every Hebrew (690/690) and Greek
+  (826/826) morpheme has an alignment record.
+- English target-side alignment is partial. In `gen1_jhn1`, the John 1
+  Greek/English alignments cover 773 of 1006 English morphemes (77%). The
+  unaligned English words are mostly function words the KJV adds over the
+  Greek (verb-embedded subjects, case-marked "of"/"unto", auxiliaries), plus
+  English idiom/particle words that a single Greek word renders in several
+  English words ("taketh away", "the next day", "bare witness") and a small
+  set of content words stranded by the first-match-wins matcher. Some
+  `none`-type pairings are structurally closest rather than semantically
+  exact (notably G3588 articles). See the main README and the project
+  backlog for the recovery plan.
+
 ---

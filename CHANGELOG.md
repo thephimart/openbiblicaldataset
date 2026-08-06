@@ -36,6 +36,23 @@ The format loosely follows Keep a Changelog principles.
   SBLGNT provenance (release v1.2, non-reproducible directory hash
   `40a7e88f...`) is replaced by the MorphGNT commit pin. `data/core/dataset.json`
   now holds descriptor fields only.
+- Validator now reads the `core/dataset.json` descriptor: `dataset.json` is a
+  required core file, `dataset_id` must be present, `schema_version` must match
+  the supported schema (0.2.0), and a missing `dataset_license` is warned
+  about. Sources that declare `books_included` are cross-checked against the
+  books present on disk.
+
+### Known Limitations
+
+- English target-side alignment is partial in the example datasets. The Greek
+  and Hebrew source sides are fully aligned, but in
+  `alignments/sblgnt-kjv1769.json` 773 of 1006 English morphemes (77%) are
+  aligned; the unaligned words are translationese (function words with no
+  one-to-one Greek word), idiom/particle words from a single Greek word, and
+  a small set of content words stranded by the first-match-wins matcher.
+  Some `none`-type pairings are structurally closest rather than semantically
+  exact (G3588 articles). Documented in the README and `examples/README`;
+  completing the English side is tracked in the project backlog.
 
 ## 0.2.0 — 2026-03-15
 First documentation-complete release with validation tooling and reference examples.
