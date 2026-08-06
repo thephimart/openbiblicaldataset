@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import hashlib
 import json
 import os
 import re
@@ -239,7 +240,7 @@ def build_verse_text(words: list, text_id: str) -> list:
         result.append({
             "verse_id": verse_id,
             "text_id": text_id,
-            "text": "".join(verses[verse_id])
+            "text": " ".join(verses[verse_id])
         })
     return result
 
@@ -384,29 +385,29 @@ def parse_oshb_genesis():
 def parse_sblgnt_john():
     path = REPO_ROOT / "source_texts" / "sblgnt" / "xml" / "John.xml"
     root = ET.parse(path).getroot()
-    pnode = root.find("p")
-    if pnode is None:
-        raise RuntimeError("SBLGNT John.xml missing <p> container")
+    verse_re = re.compile(r"John (\d+):(\d+)$")
 
     words = []
     current_verse = None
     word_pos = 0
 
-    for el in list(pnode):
-        if el.tag == "verse-number":
-            vid = el.attrib.get("id", "")
-            # id looks like "John 1:1"
-            _, ref = vid.split(" ", 1)
-            chapter, verse = ref.split(":")
-            current_verse = f"JHN.{int(chapter)}.{int(verse)}"
-            word_pos = 0
-            continue
-        if el.tag == "w" and current_verse:
-            surface = (el.text or "").strip()
-            if not surface:
+    for pnode in root.findall(".//p"):
+        for el in list(pnode):
+            if el.tag == "verse-number":
+                m = verse_re.match(el.attrib.get("id", ""))
+                if not m or int(m.group(1)) != 1:
+                    current_verse = None
+                    word_pos = 0
+                    continue
+                current_verse = f"JHN.1.{int(m.group(2))}"
+                word_pos = 0
                 continue
-            word_pos += 1
-            words.append(
+            if el.tag == "w" and current_verse:
+                surface = (el.text or "").strip()
+                if not surface:
+                    continue
+                word_pos += 1
+                words.append(
                 {
                     "word_id": f"{current_verse}.sblgnt.w{word_pos}",
                     "verse_id": current_verse,
@@ -458,12 +459,13 @@ def parse_kjv(book: str, chapter: int):
             continue
         if header_re.match(line):
             flush()
-            parts = line.split(": ", 1)
-            if len(parts) != 2:
+            head_match = re.match(
+                r"^" + book_map[book] + r"\s+(\d+):(\d+):\s?(.*)$", line
+            )
+            if not head_match:
                 continue
-            header, verse_text = parts
-            current_ref = header.split(" ", 1)[1]
-            current_text = verse_text
+            current_ref = f"{head_match.group(1)}:{head_match.group(2)}"
+            current_text = head_match.group(3)
             if not current_text:
                 continue
         else:
@@ -603,15 +605,6 @@ def main():
     eng_words = eng_words_gen + eng_words_jhn
     eng_verse_texts = {**eng_verse_texts_gen, **eng_verse_texts_jhn}
 
-    dataset_descriptor = {
-        "dataset_id": str(uuid.uuid4()),
-        "dataset_name": "OpenBiblicalDataset Examples (Gen 1, John 1)",
-        "dataset_version": "0.1.0-example",
-        "build_timestamp": "2026-03-15T00:00:00Z",
-        "dataset_license": "MIT",
-        "schema_version": "0.2.0",
-    }
-
     # core
     write_json(EXAMPLES_ROOT / "core" / "languages.json", languages)
     write_json(EXAMPLES_ROOT / "core" / "books.json", books)
@@ -620,7 +613,6 @@ def main():
     write_json(EXAMPLES_ROOT / "core" / "traditions.json", traditions)
     write_json(EXAMPLES_ROOT / "core" / "sources.json", sources)
     write_json(EXAMPLES_ROOT / "core" / "strongs.json", strongs_entries)
-    write_json(EXAMPLES_ROOT / "core" / "dataset.json", dataset_descriptor)
 
     # lemmas
     write_json(EXAMPLES_ROOT / "lemmas" / "lemmas_heb.json", heb_lemmas)
@@ -643,6 +635,22 @@ def main():
     write_json(EXAMPLES_ROOT / "texts" / "eng" / "kjv1769" / "verse_text.json", eng_verse_text)
 
     # alignments intentionally omitted (no English or Greek morphemes)
+
+    digest = hashlib.sha256()
+    for path in sorted(EXAMPLES_ROOT.rglob("*.json")):
+        digest.update(path.relative_to(EXAMPLES_ROOT).as_posix().encode("utf-8"))
+        digest.update(path.read_bytes())
+    dataset_descriptor = {
+        "dataset_id": str(
+            uuid.uuid5(uuid.NAMESPACE_URL, f"openbiblicaldataset:examples:{digest.hexdigest()}")
+        ),
+        "dataset_name": "OpenBiblicalDataset Examples (Gen 1, John 1)",
+        "dataset_version": "0.1.0-example",
+        "build_timestamp": "2026-03-14T00:00:00Z",
+        "dataset_license": "MIT",
+        "schema_version": "0.2.0",
+    }
+    write_json(EXAMPLES_ROOT / "core" / "dataset.json", dataset_descriptor)
 
     print(f"Wrote example dataset to {EXAMPLES_ROOT}")
 

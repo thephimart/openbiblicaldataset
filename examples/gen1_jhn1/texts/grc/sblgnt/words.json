@@ -486,5 +486,6125 @@
     "position": 13,
     "surface": "κατέλαβεν",
     "normalized": null
+  },
+  {
+    "word_id": "JHN.1.6.sblgnt.w1",
+    "verse_id": "JHN.1.6",
+    "text_id": "sblgnt",
+    "position": 1,
+    "surface": "Ἐγένετο",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.6.sblgnt.w2",
+    "verse_id": "JHN.1.6",
+    "text_id": "sblgnt",
+    "position": 2,
+    "surface": "ἄνθρωπος",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.6.sblgnt.w3",
+    "verse_id": "JHN.1.6",
+    "text_id": "sblgnt",
+    "position": 3,
+    "surface": "ἀπεσταλμένος",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.6.sblgnt.w4",
+    "verse_id": "JHN.1.6",
+    "text_id": "sblgnt",
+    "position": 4,
+    "surface": "παρὰ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.6.sblgnt.w5",
+    "verse_id": "JHN.1.6",
+    "text_id": "sblgnt",
+    "position": 5,
+    "surface": "θεοῦ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.6.sblgnt.w6",
+    "verse_id": "JHN.1.6",
+    "text_id": "sblgnt",
+    "position": 6,
+    "surface": "ὄνομα",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.6.sblgnt.w7",
+    "verse_id": "JHN.1.6",
+    "text_id": "sblgnt",
+    "position": 7,
+    "surface": "αὐτῷ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.6.sblgnt.w8",
+    "verse_id": "JHN.1.6",
+    "text_id": "sblgnt",
+    "position": 8,
+    "surface": "Ἰωάννης",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.7.sblgnt.w1",
+    "verse_id": "JHN.1.7",
+    "text_id": "sblgnt",
+    "position": 1,
+    "surface": "οὗτος",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.7.sblgnt.w2",
+    "verse_id": "JHN.1.7",
+    "text_id": "sblgnt",
+    "position": 2,
+    "surface": "ἦλθεν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.7.sblgnt.w3",
+    "verse_id": "JHN.1.7",
+    "text_id": "sblgnt",
+    "position": 3,
+    "surface": "εἰς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.7.sblgnt.w4",
+    "verse_id": "JHN.1.7",
+    "text_id": "sblgnt",
+    "position": 4,
+    "surface": "μαρτυρίαν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.7.sblgnt.w5",
+    "verse_id": "JHN.1.7",
+    "text_id": "sblgnt",
+    "position": 5,
+    "surface": "ἵνα",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.7.sblgnt.w6",
+    "verse_id": "JHN.1.7",
+    "text_id": "sblgnt",
+    "position": 6,
+    "surface": "μαρτυρήσῃ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.7.sblgnt.w7",
+    "verse_id": "JHN.1.7",
+    "text_id": "sblgnt",
+    "position": 7,
+    "surface": "περὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.7.sblgnt.w8",
+    "verse_id": "JHN.1.7",
+    "text_id": "sblgnt",
+    "position": 8,
+    "surface": "τοῦ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.7.sblgnt.w9",
+    "verse_id": "JHN.1.7",
+    "text_id": "sblgnt",
+    "position": 9,
+    "surface": "φωτός",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.7.sblgnt.w10",
+    "verse_id": "JHN.1.7",
+    "text_id": "sblgnt",
+    "position": 10,
+    "surface": "ἵνα",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.7.sblgnt.w11",
+    "verse_id": "JHN.1.7",
+    "text_id": "sblgnt",
+    "position": 11,
+    "surface": "πάντες",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.7.sblgnt.w12",
+    "verse_id": "JHN.1.7",
+    "text_id": "sblgnt",
+    "position": 12,
+    "surface": "πιστεύσωσιν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.7.sblgnt.w13",
+    "verse_id": "JHN.1.7",
+    "text_id": "sblgnt",
+    "position": 13,
+    "surface": "διʼ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.7.sblgnt.w14",
+    "verse_id": "JHN.1.7",
+    "text_id": "sblgnt",
+    "position": 14,
+    "surface": "αὐτοῦ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.8.sblgnt.w1",
+    "verse_id": "JHN.1.8",
+    "text_id": "sblgnt",
+    "position": 1,
+    "surface": "οὐκ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.8.sblgnt.w2",
+    "verse_id": "JHN.1.8",
+    "text_id": "sblgnt",
+    "position": 2,
+    "surface": "ἦν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.8.sblgnt.w3",
+    "verse_id": "JHN.1.8",
+    "text_id": "sblgnt",
+    "position": 3,
+    "surface": "ἐκεῖνος",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.8.sblgnt.w4",
+    "verse_id": "JHN.1.8",
+    "text_id": "sblgnt",
+    "position": 4,
+    "surface": "τὸ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.8.sblgnt.w5",
+    "verse_id": "JHN.1.8",
+    "text_id": "sblgnt",
+    "position": 5,
+    "surface": "φῶς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.8.sblgnt.w6",
+    "verse_id": "JHN.1.8",
+    "text_id": "sblgnt",
+    "position": 6,
+    "surface": "ἀλλʼ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.8.sblgnt.w7",
+    "verse_id": "JHN.1.8",
+    "text_id": "sblgnt",
+    "position": 7,
+    "surface": "ἵνα",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.8.sblgnt.w8",
+    "verse_id": "JHN.1.8",
+    "text_id": "sblgnt",
+    "position": 8,
+    "surface": "μαρτυρήσῃ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.8.sblgnt.w9",
+    "verse_id": "JHN.1.8",
+    "text_id": "sblgnt",
+    "position": 9,
+    "surface": "περὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.8.sblgnt.w10",
+    "verse_id": "JHN.1.8",
+    "text_id": "sblgnt",
+    "position": 10,
+    "surface": "τοῦ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.8.sblgnt.w11",
+    "verse_id": "JHN.1.8",
+    "text_id": "sblgnt",
+    "position": 11,
+    "surface": "φωτός",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.9.sblgnt.w1",
+    "verse_id": "JHN.1.9",
+    "text_id": "sblgnt",
+    "position": 1,
+    "surface": "ἦν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.9.sblgnt.w2",
+    "verse_id": "JHN.1.9",
+    "text_id": "sblgnt",
+    "position": 2,
+    "surface": "τὸ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.9.sblgnt.w3",
+    "verse_id": "JHN.1.9",
+    "text_id": "sblgnt",
+    "position": 3,
+    "surface": "φῶς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.9.sblgnt.w4",
+    "verse_id": "JHN.1.9",
+    "text_id": "sblgnt",
+    "position": 4,
+    "surface": "τὸ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.9.sblgnt.w5",
+    "verse_id": "JHN.1.9",
+    "text_id": "sblgnt",
+    "position": 5,
+    "surface": "ἀληθινὸν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.9.sblgnt.w6",
+    "verse_id": "JHN.1.9",
+    "text_id": "sblgnt",
+    "position": 6,
+    "surface": "ὃ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.9.sblgnt.w7",
+    "verse_id": "JHN.1.9",
+    "text_id": "sblgnt",
+    "position": 7,
+    "surface": "φωτίζει",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.9.sblgnt.w8",
+    "verse_id": "JHN.1.9",
+    "text_id": "sblgnt",
+    "position": 8,
+    "surface": "πάντα",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.9.sblgnt.w9",
+    "verse_id": "JHN.1.9",
+    "text_id": "sblgnt",
+    "position": 9,
+    "surface": "ἄνθρωπον",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.9.sblgnt.w10",
+    "verse_id": "JHN.1.9",
+    "text_id": "sblgnt",
+    "position": 10,
+    "surface": "ἐρχόμενον",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.9.sblgnt.w11",
+    "verse_id": "JHN.1.9",
+    "text_id": "sblgnt",
+    "position": 11,
+    "surface": "εἰς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.9.sblgnt.w12",
+    "verse_id": "JHN.1.9",
+    "text_id": "sblgnt",
+    "position": 12,
+    "surface": "τὸν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.9.sblgnt.w13",
+    "verse_id": "JHN.1.9",
+    "text_id": "sblgnt",
+    "position": 13,
+    "surface": "κόσμον",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.10.sblgnt.w1",
+    "verse_id": "JHN.1.10",
+    "text_id": "sblgnt",
+    "position": 1,
+    "surface": "Ἐν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.10.sblgnt.w2",
+    "verse_id": "JHN.1.10",
+    "text_id": "sblgnt",
+    "position": 2,
+    "surface": "τῷ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.10.sblgnt.w3",
+    "verse_id": "JHN.1.10",
+    "text_id": "sblgnt",
+    "position": 3,
+    "surface": "κόσμῳ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.10.sblgnt.w4",
+    "verse_id": "JHN.1.10",
+    "text_id": "sblgnt",
+    "position": 4,
+    "surface": "ἦν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.10.sblgnt.w5",
+    "verse_id": "JHN.1.10",
+    "text_id": "sblgnt",
+    "position": 5,
+    "surface": "καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.10.sblgnt.w6",
+    "verse_id": "JHN.1.10",
+    "text_id": "sblgnt",
+    "position": 6,
+    "surface": "ὁ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.10.sblgnt.w7",
+    "verse_id": "JHN.1.10",
+    "text_id": "sblgnt",
+    "position": 7,
+    "surface": "κόσμος",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.10.sblgnt.w8",
+    "verse_id": "JHN.1.10",
+    "text_id": "sblgnt",
+    "position": 8,
+    "surface": "διʼ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.10.sblgnt.w9",
+    "verse_id": "JHN.1.10",
+    "text_id": "sblgnt",
+    "position": 9,
+    "surface": "αὐτοῦ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.10.sblgnt.w10",
+    "verse_id": "JHN.1.10",
+    "text_id": "sblgnt",
+    "position": 10,
+    "surface": "ἐγένετο",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.10.sblgnt.w11",
+    "verse_id": "JHN.1.10",
+    "text_id": "sblgnt",
+    "position": 11,
+    "surface": "καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.10.sblgnt.w12",
+    "verse_id": "JHN.1.10",
+    "text_id": "sblgnt",
+    "position": 12,
+    "surface": "ὁ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.10.sblgnt.w13",
+    "verse_id": "JHN.1.10",
+    "text_id": "sblgnt",
+    "position": 13,
+    "surface": "κόσμος",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.10.sblgnt.w14",
+    "verse_id": "JHN.1.10",
+    "text_id": "sblgnt",
+    "position": 14,
+    "surface": "αὐτὸν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.10.sblgnt.w15",
+    "verse_id": "JHN.1.10",
+    "text_id": "sblgnt",
+    "position": 15,
+    "surface": "οὐκ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.10.sblgnt.w16",
+    "verse_id": "JHN.1.10",
+    "text_id": "sblgnt",
+    "position": 16,
+    "surface": "ἔγνω",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.11.sblgnt.w1",
+    "verse_id": "JHN.1.11",
+    "text_id": "sblgnt",
+    "position": 1,
+    "surface": "εἰς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.11.sblgnt.w2",
+    "verse_id": "JHN.1.11",
+    "text_id": "sblgnt",
+    "position": 2,
+    "surface": "τὰ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.11.sblgnt.w3",
+    "verse_id": "JHN.1.11",
+    "text_id": "sblgnt",
+    "position": 3,
+    "surface": "ἴδια",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.11.sblgnt.w4",
+    "verse_id": "JHN.1.11",
+    "text_id": "sblgnt",
+    "position": 4,
+    "surface": "ἦλθεν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.11.sblgnt.w5",
+    "verse_id": "JHN.1.11",
+    "text_id": "sblgnt",
+    "position": 5,
+    "surface": "καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.11.sblgnt.w6",
+    "verse_id": "JHN.1.11",
+    "text_id": "sblgnt",
+    "position": 6,
+    "surface": "οἱ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.11.sblgnt.w7",
+    "verse_id": "JHN.1.11",
+    "text_id": "sblgnt",
+    "position": 7,
+    "surface": "ἴδιοι",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.11.sblgnt.w8",
+    "verse_id": "JHN.1.11",
+    "text_id": "sblgnt",
+    "position": 8,
+    "surface": "αὐτὸν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.11.sblgnt.w9",
+    "verse_id": "JHN.1.11",
+    "text_id": "sblgnt",
+    "position": 9,
+    "surface": "οὐ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.11.sblgnt.w10",
+    "verse_id": "JHN.1.11",
+    "text_id": "sblgnt",
+    "position": 10,
+    "surface": "παρέλαβον",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.12.sblgnt.w1",
+    "verse_id": "JHN.1.12",
+    "text_id": "sblgnt",
+    "position": 1,
+    "surface": "ὅσοι",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.12.sblgnt.w2",
+    "verse_id": "JHN.1.12",
+    "text_id": "sblgnt",
+    "position": 2,
+    "surface": "δὲ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.12.sblgnt.w3",
+    "verse_id": "JHN.1.12",
+    "text_id": "sblgnt",
+    "position": 3,
+    "surface": "ἔλαβον",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.12.sblgnt.w4",
+    "verse_id": "JHN.1.12",
+    "text_id": "sblgnt",
+    "position": 4,
+    "surface": "αὐτόν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.12.sblgnt.w5",
+    "verse_id": "JHN.1.12",
+    "text_id": "sblgnt",
+    "position": 5,
+    "surface": "ἔδωκεν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.12.sblgnt.w6",
+    "verse_id": "JHN.1.12",
+    "text_id": "sblgnt",
+    "position": 6,
+    "surface": "αὐτοῖς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.12.sblgnt.w7",
+    "verse_id": "JHN.1.12",
+    "text_id": "sblgnt",
+    "position": 7,
+    "surface": "ἐξουσίαν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.12.sblgnt.w8",
+    "verse_id": "JHN.1.12",
+    "text_id": "sblgnt",
+    "position": 8,
+    "surface": "τέκνα",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.12.sblgnt.w9",
+    "verse_id": "JHN.1.12",
+    "text_id": "sblgnt",
+    "position": 9,
+    "surface": "θεοῦ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.12.sblgnt.w10",
+    "verse_id": "JHN.1.12",
+    "text_id": "sblgnt",
+    "position": 10,
+    "surface": "γενέσθαι",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.12.sblgnt.w11",
+    "verse_id": "JHN.1.12",
+    "text_id": "sblgnt",
+    "position": 11,
+    "surface": "τοῖς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.12.sblgnt.w12",
+    "verse_id": "JHN.1.12",
+    "text_id": "sblgnt",
+    "position": 12,
+    "surface": "πιστεύουσιν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.12.sblgnt.w13",
+    "verse_id": "JHN.1.12",
+    "text_id": "sblgnt",
+    "position": 13,
+    "surface": "εἰς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.12.sblgnt.w14",
+    "verse_id": "JHN.1.12",
+    "text_id": "sblgnt",
+    "position": 14,
+    "surface": "τὸ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.12.sblgnt.w15",
+    "verse_id": "JHN.1.12",
+    "text_id": "sblgnt",
+    "position": 15,
+    "surface": "ὄνομα",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.12.sblgnt.w16",
+    "verse_id": "JHN.1.12",
+    "text_id": "sblgnt",
+    "position": 16,
+    "surface": "αὐτοῦ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.13.sblgnt.w1",
+    "verse_id": "JHN.1.13",
+    "text_id": "sblgnt",
+    "position": 1,
+    "surface": "οἳ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.13.sblgnt.w2",
+    "verse_id": "JHN.1.13",
+    "text_id": "sblgnt",
+    "position": 2,
+    "surface": "οὐκ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.13.sblgnt.w3",
+    "verse_id": "JHN.1.13",
+    "text_id": "sblgnt",
+    "position": 3,
+    "surface": "ἐξ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.13.sblgnt.w4",
+    "verse_id": "JHN.1.13",
+    "text_id": "sblgnt",
+    "position": 4,
+    "surface": "αἱμάτων",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.13.sblgnt.w5",
+    "verse_id": "JHN.1.13",
+    "text_id": "sblgnt",
+    "position": 5,
+    "surface": "οὐδὲ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.13.sblgnt.w6",
+    "verse_id": "JHN.1.13",
+    "text_id": "sblgnt",
+    "position": 6,
+    "surface": "ἐκ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.13.sblgnt.w7",
+    "verse_id": "JHN.1.13",
+    "text_id": "sblgnt",
+    "position": 7,
+    "surface": "θελήματος",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.13.sblgnt.w8",
+    "verse_id": "JHN.1.13",
+    "text_id": "sblgnt",
+    "position": 8,
+    "surface": "σαρκὸς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.13.sblgnt.w9",
+    "verse_id": "JHN.1.13",
+    "text_id": "sblgnt",
+    "position": 9,
+    "surface": "οὐδὲ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.13.sblgnt.w10",
+    "verse_id": "JHN.1.13",
+    "text_id": "sblgnt",
+    "position": 10,
+    "surface": "ἐκ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.13.sblgnt.w11",
+    "verse_id": "JHN.1.13",
+    "text_id": "sblgnt",
+    "position": 11,
+    "surface": "θελήματος",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.13.sblgnt.w12",
+    "verse_id": "JHN.1.13",
+    "text_id": "sblgnt",
+    "position": 12,
+    "surface": "ἀνδρὸς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.13.sblgnt.w13",
+    "verse_id": "JHN.1.13",
+    "text_id": "sblgnt",
+    "position": 13,
+    "surface": "ἀλλʼ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.13.sblgnt.w14",
+    "verse_id": "JHN.1.13",
+    "text_id": "sblgnt",
+    "position": 14,
+    "surface": "ἐκ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.13.sblgnt.w15",
+    "verse_id": "JHN.1.13",
+    "text_id": "sblgnt",
+    "position": 15,
+    "surface": "θεοῦ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.13.sblgnt.w16",
+    "verse_id": "JHN.1.13",
+    "text_id": "sblgnt",
+    "position": 16,
+    "surface": "ἐγεννήθησαν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.14.sblgnt.w1",
+    "verse_id": "JHN.1.14",
+    "text_id": "sblgnt",
+    "position": 1,
+    "surface": "Καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.14.sblgnt.w2",
+    "verse_id": "JHN.1.14",
+    "text_id": "sblgnt",
+    "position": 2,
+    "surface": "ὁ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.14.sblgnt.w3",
+    "verse_id": "JHN.1.14",
+    "text_id": "sblgnt",
+    "position": 3,
+    "surface": "λόγος",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.14.sblgnt.w4",
+    "verse_id": "JHN.1.14",
+    "text_id": "sblgnt",
+    "position": 4,
+    "surface": "σὰρξ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.14.sblgnt.w5",
+    "verse_id": "JHN.1.14",
+    "text_id": "sblgnt",
+    "position": 5,
+    "surface": "ἐγένετο",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.14.sblgnt.w6",
+    "verse_id": "JHN.1.14",
+    "text_id": "sblgnt",
+    "position": 6,
+    "surface": "καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.14.sblgnt.w7",
+    "verse_id": "JHN.1.14",
+    "text_id": "sblgnt",
+    "position": 7,
+    "surface": "ἐσκήνωσεν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.14.sblgnt.w8",
+    "verse_id": "JHN.1.14",
+    "text_id": "sblgnt",
+    "position": 8,
+    "surface": "ἐν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.14.sblgnt.w9",
+    "verse_id": "JHN.1.14",
+    "text_id": "sblgnt",
+    "position": 9,
+    "surface": "ἡμῖν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.14.sblgnt.w10",
+    "verse_id": "JHN.1.14",
+    "text_id": "sblgnt",
+    "position": 10,
+    "surface": "καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.14.sblgnt.w11",
+    "verse_id": "JHN.1.14",
+    "text_id": "sblgnt",
+    "position": 11,
+    "surface": "ἐθεασάμεθα",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.14.sblgnt.w12",
+    "verse_id": "JHN.1.14",
+    "text_id": "sblgnt",
+    "position": 12,
+    "surface": "τὴν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.14.sblgnt.w13",
+    "verse_id": "JHN.1.14",
+    "text_id": "sblgnt",
+    "position": 13,
+    "surface": "δόξαν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.14.sblgnt.w14",
+    "verse_id": "JHN.1.14",
+    "text_id": "sblgnt",
+    "position": 14,
+    "surface": "αὐτοῦ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.14.sblgnt.w15",
+    "verse_id": "JHN.1.14",
+    "text_id": "sblgnt",
+    "position": 15,
+    "surface": "δόξαν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.14.sblgnt.w16",
+    "verse_id": "JHN.1.14",
+    "text_id": "sblgnt",
+    "position": 16,
+    "surface": "ὡς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.14.sblgnt.w17",
+    "verse_id": "JHN.1.14",
+    "text_id": "sblgnt",
+    "position": 17,
+    "surface": "μονογενοῦς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.14.sblgnt.w18",
+    "verse_id": "JHN.1.14",
+    "text_id": "sblgnt",
+    "position": 18,
+    "surface": "παρὰ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.14.sblgnt.w19",
+    "verse_id": "JHN.1.14",
+    "text_id": "sblgnt",
+    "position": 19,
+    "surface": "πατρός",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.14.sblgnt.w20",
+    "verse_id": "JHN.1.14",
+    "text_id": "sblgnt",
+    "position": 20,
+    "surface": "πλήρης",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.14.sblgnt.w21",
+    "verse_id": "JHN.1.14",
+    "text_id": "sblgnt",
+    "position": 21,
+    "surface": "χάριτος",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.14.sblgnt.w22",
+    "verse_id": "JHN.1.14",
+    "text_id": "sblgnt",
+    "position": 22,
+    "surface": "καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.14.sblgnt.w23",
+    "verse_id": "JHN.1.14",
+    "text_id": "sblgnt",
+    "position": 23,
+    "surface": "ἀληθείας",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.sblgnt.w1",
+    "verse_id": "JHN.1.15",
+    "text_id": "sblgnt",
+    "position": 1,
+    "surface": "Ἰωάννης",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.sblgnt.w2",
+    "verse_id": "JHN.1.15",
+    "text_id": "sblgnt",
+    "position": 2,
+    "surface": "μαρτυρεῖ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.sblgnt.w3",
+    "verse_id": "JHN.1.15",
+    "text_id": "sblgnt",
+    "position": 3,
+    "surface": "περὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.sblgnt.w4",
+    "verse_id": "JHN.1.15",
+    "text_id": "sblgnt",
+    "position": 4,
+    "surface": "αὐτοῦ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.sblgnt.w5",
+    "verse_id": "JHN.1.15",
+    "text_id": "sblgnt",
+    "position": 5,
+    "surface": "καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.sblgnt.w6",
+    "verse_id": "JHN.1.15",
+    "text_id": "sblgnt",
+    "position": 6,
+    "surface": "κέκραγεν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.sblgnt.w7",
+    "verse_id": "JHN.1.15",
+    "text_id": "sblgnt",
+    "position": 7,
+    "surface": "λέγων",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.sblgnt.w8",
+    "verse_id": "JHN.1.15",
+    "text_id": "sblgnt",
+    "position": 8,
+    "surface": "Οὗτος",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.sblgnt.w9",
+    "verse_id": "JHN.1.15",
+    "text_id": "sblgnt",
+    "position": 9,
+    "surface": "ἦν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.sblgnt.w10",
+    "verse_id": "JHN.1.15",
+    "text_id": "sblgnt",
+    "position": 10,
+    "surface": "ὃν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.sblgnt.w11",
+    "verse_id": "JHN.1.15",
+    "text_id": "sblgnt",
+    "position": 11,
+    "surface": "εἶπον",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.sblgnt.w12",
+    "verse_id": "JHN.1.15",
+    "text_id": "sblgnt",
+    "position": 12,
+    "surface": "Ὁ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.sblgnt.w13",
+    "verse_id": "JHN.1.15",
+    "text_id": "sblgnt",
+    "position": 13,
+    "surface": "ὀπίσω",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.sblgnt.w14",
+    "verse_id": "JHN.1.15",
+    "text_id": "sblgnt",
+    "position": 14,
+    "surface": "μου",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.sblgnt.w15",
+    "verse_id": "JHN.1.15",
+    "text_id": "sblgnt",
+    "position": 15,
+    "surface": "ἐρχόμενος",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.sblgnt.w16",
+    "verse_id": "JHN.1.15",
+    "text_id": "sblgnt",
+    "position": 16,
+    "surface": "ἔμπροσθέν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.sblgnt.w17",
+    "verse_id": "JHN.1.15",
+    "text_id": "sblgnt",
+    "position": 17,
+    "surface": "μου",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.sblgnt.w18",
+    "verse_id": "JHN.1.15",
+    "text_id": "sblgnt",
+    "position": 18,
+    "surface": "γέγονεν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.sblgnt.w19",
+    "verse_id": "JHN.1.15",
+    "text_id": "sblgnt",
+    "position": 19,
+    "surface": "ὅτι",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.sblgnt.w20",
+    "verse_id": "JHN.1.15",
+    "text_id": "sblgnt",
+    "position": 20,
+    "surface": "πρῶτός",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.sblgnt.w21",
+    "verse_id": "JHN.1.15",
+    "text_id": "sblgnt",
+    "position": 21,
+    "surface": "μου",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.sblgnt.w22",
+    "verse_id": "JHN.1.15",
+    "text_id": "sblgnt",
+    "position": 22,
+    "surface": "ἦν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.16.sblgnt.w1",
+    "verse_id": "JHN.1.16",
+    "text_id": "sblgnt",
+    "position": 1,
+    "surface": "ὅτι",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.16.sblgnt.w2",
+    "verse_id": "JHN.1.16",
+    "text_id": "sblgnt",
+    "position": 2,
+    "surface": "ἐκ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.16.sblgnt.w3",
+    "verse_id": "JHN.1.16",
+    "text_id": "sblgnt",
+    "position": 3,
+    "surface": "τοῦ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.16.sblgnt.w4",
+    "verse_id": "JHN.1.16",
+    "text_id": "sblgnt",
+    "position": 4,
+    "surface": "πληρώματος",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.16.sblgnt.w5",
+    "verse_id": "JHN.1.16",
+    "text_id": "sblgnt",
+    "position": 5,
+    "surface": "αὐτοῦ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.16.sblgnt.w6",
+    "verse_id": "JHN.1.16",
+    "text_id": "sblgnt",
+    "position": 6,
+    "surface": "ἡμεῖς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.16.sblgnt.w7",
+    "verse_id": "JHN.1.16",
+    "text_id": "sblgnt",
+    "position": 7,
+    "surface": "πάντες",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.16.sblgnt.w8",
+    "verse_id": "JHN.1.16",
+    "text_id": "sblgnt",
+    "position": 8,
+    "surface": "ἐλάβομεν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.16.sblgnt.w9",
+    "verse_id": "JHN.1.16",
+    "text_id": "sblgnt",
+    "position": 9,
+    "surface": "καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.16.sblgnt.w10",
+    "verse_id": "JHN.1.16",
+    "text_id": "sblgnt",
+    "position": 10,
+    "surface": "χάριν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.16.sblgnt.w11",
+    "verse_id": "JHN.1.16",
+    "text_id": "sblgnt",
+    "position": 11,
+    "surface": "ἀντὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.16.sblgnt.w12",
+    "verse_id": "JHN.1.16",
+    "text_id": "sblgnt",
+    "position": 12,
+    "surface": "χάριτος",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.17.sblgnt.w1",
+    "verse_id": "JHN.1.17",
+    "text_id": "sblgnt",
+    "position": 1,
+    "surface": "ὅτι",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.17.sblgnt.w2",
+    "verse_id": "JHN.1.17",
+    "text_id": "sblgnt",
+    "position": 2,
+    "surface": "ὁ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.17.sblgnt.w3",
+    "verse_id": "JHN.1.17",
+    "text_id": "sblgnt",
+    "position": 3,
+    "surface": "νόμος",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.17.sblgnt.w4",
+    "verse_id": "JHN.1.17",
+    "text_id": "sblgnt",
+    "position": 4,
+    "surface": "διὰ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.17.sblgnt.w5",
+    "verse_id": "JHN.1.17",
+    "text_id": "sblgnt",
+    "position": 5,
+    "surface": "Μωϋσέως",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.17.sblgnt.w6",
+    "verse_id": "JHN.1.17",
+    "text_id": "sblgnt",
+    "position": 6,
+    "surface": "ἐδόθη",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.17.sblgnt.w7",
+    "verse_id": "JHN.1.17",
+    "text_id": "sblgnt",
+    "position": 7,
+    "surface": "ἡ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.17.sblgnt.w8",
+    "verse_id": "JHN.1.17",
+    "text_id": "sblgnt",
+    "position": 8,
+    "surface": "χάρις",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.17.sblgnt.w9",
+    "verse_id": "JHN.1.17",
+    "text_id": "sblgnt",
+    "position": 9,
+    "surface": "καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.17.sblgnt.w10",
+    "verse_id": "JHN.1.17",
+    "text_id": "sblgnt",
+    "position": 10,
+    "surface": "ἡ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.17.sblgnt.w11",
+    "verse_id": "JHN.1.17",
+    "text_id": "sblgnt",
+    "position": 11,
+    "surface": "ἀλήθεια",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.17.sblgnt.w12",
+    "verse_id": "JHN.1.17",
+    "text_id": "sblgnt",
+    "position": 12,
+    "surface": "διὰ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.17.sblgnt.w13",
+    "verse_id": "JHN.1.17",
+    "text_id": "sblgnt",
+    "position": 13,
+    "surface": "Ἰησοῦ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.17.sblgnt.w14",
+    "verse_id": "JHN.1.17",
+    "text_id": "sblgnt",
+    "position": 14,
+    "surface": "Χριστοῦ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.17.sblgnt.w15",
+    "verse_id": "JHN.1.17",
+    "text_id": "sblgnt",
+    "position": 15,
+    "surface": "ἐγένετο",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.18.sblgnt.w1",
+    "verse_id": "JHN.1.18",
+    "text_id": "sblgnt",
+    "position": 1,
+    "surface": "θεὸν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.18.sblgnt.w2",
+    "verse_id": "JHN.1.18",
+    "text_id": "sblgnt",
+    "position": 2,
+    "surface": "οὐδεὶς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.18.sblgnt.w3",
+    "verse_id": "JHN.1.18",
+    "text_id": "sblgnt",
+    "position": 3,
+    "surface": "ἑώρακεν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.18.sblgnt.w4",
+    "verse_id": "JHN.1.18",
+    "text_id": "sblgnt",
+    "position": 4,
+    "surface": "πώποτε",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.18.sblgnt.w5",
+    "verse_id": "JHN.1.18",
+    "text_id": "sblgnt",
+    "position": 5,
+    "surface": "μονογενὴς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.18.sblgnt.w6",
+    "verse_id": "JHN.1.18",
+    "text_id": "sblgnt",
+    "position": 6,
+    "surface": "θεὸς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.18.sblgnt.w7",
+    "verse_id": "JHN.1.18",
+    "text_id": "sblgnt",
+    "position": 7,
+    "surface": "ὁ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.18.sblgnt.w8",
+    "verse_id": "JHN.1.18",
+    "text_id": "sblgnt",
+    "position": 8,
+    "surface": "ὢν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.18.sblgnt.w9",
+    "verse_id": "JHN.1.18",
+    "text_id": "sblgnt",
+    "position": 9,
+    "surface": "εἰς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.18.sblgnt.w10",
+    "verse_id": "JHN.1.18",
+    "text_id": "sblgnt",
+    "position": 10,
+    "surface": "τὸν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.18.sblgnt.w11",
+    "verse_id": "JHN.1.18",
+    "text_id": "sblgnt",
+    "position": 11,
+    "surface": "κόλπον",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.18.sblgnt.w12",
+    "verse_id": "JHN.1.18",
+    "text_id": "sblgnt",
+    "position": 12,
+    "surface": "τοῦ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.18.sblgnt.w13",
+    "verse_id": "JHN.1.18",
+    "text_id": "sblgnt",
+    "position": 13,
+    "surface": "πατρὸς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.18.sblgnt.w14",
+    "verse_id": "JHN.1.18",
+    "text_id": "sblgnt",
+    "position": 14,
+    "surface": "ἐκεῖνος",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.18.sblgnt.w15",
+    "verse_id": "JHN.1.18",
+    "text_id": "sblgnt",
+    "position": 15,
+    "surface": "ἐξηγήσατο",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.19.sblgnt.w1",
+    "verse_id": "JHN.1.19",
+    "text_id": "sblgnt",
+    "position": 1,
+    "surface": "Καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.19.sblgnt.w2",
+    "verse_id": "JHN.1.19",
+    "text_id": "sblgnt",
+    "position": 2,
+    "surface": "αὕτη",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.19.sblgnt.w3",
+    "verse_id": "JHN.1.19",
+    "text_id": "sblgnt",
+    "position": 3,
+    "surface": "ἐστὶν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.19.sblgnt.w4",
+    "verse_id": "JHN.1.19",
+    "text_id": "sblgnt",
+    "position": 4,
+    "surface": "ἡ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.19.sblgnt.w5",
+    "verse_id": "JHN.1.19",
+    "text_id": "sblgnt",
+    "position": 5,
+    "surface": "μαρτυρία",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.19.sblgnt.w6",
+    "verse_id": "JHN.1.19",
+    "text_id": "sblgnt",
+    "position": 6,
+    "surface": "τοῦ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.19.sblgnt.w7",
+    "verse_id": "JHN.1.19",
+    "text_id": "sblgnt",
+    "position": 7,
+    "surface": "Ἰωάννου",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.19.sblgnt.w8",
+    "verse_id": "JHN.1.19",
+    "text_id": "sblgnt",
+    "position": 8,
+    "surface": "ὅτε",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.19.sblgnt.w9",
+    "verse_id": "JHN.1.19",
+    "text_id": "sblgnt",
+    "position": 9,
+    "surface": "ἀπέστειλαν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.19.sblgnt.w10",
+    "verse_id": "JHN.1.19",
+    "text_id": "sblgnt",
+    "position": 10,
+    "surface": "οἱ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.19.sblgnt.w11",
+    "verse_id": "JHN.1.19",
+    "text_id": "sblgnt",
+    "position": 11,
+    "surface": "Ἰουδαῖοι",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.19.sblgnt.w12",
+    "verse_id": "JHN.1.19",
+    "text_id": "sblgnt",
+    "position": 12,
+    "surface": "ἐξ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.19.sblgnt.w13",
+    "verse_id": "JHN.1.19",
+    "text_id": "sblgnt",
+    "position": 13,
+    "surface": "Ἱεροσολύμων",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.19.sblgnt.w14",
+    "verse_id": "JHN.1.19",
+    "text_id": "sblgnt",
+    "position": 14,
+    "surface": "ἱερεῖς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.19.sblgnt.w15",
+    "verse_id": "JHN.1.19",
+    "text_id": "sblgnt",
+    "position": 15,
+    "surface": "καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.19.sblgnt.w16",
+    "verse_id": "JHN.1.19",
+    "text_id": "sblgnt",
+    "position": 16,
+    "surface": "Λευίτας",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.19.sblgnt.w17",
+    "verse_id": "JHN.1.19",
+    "text_id": "sblgnt",
+    "position": 17,
+    "surface": "ἵνα",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.19.sblgnt.w18",
+    "verse_id": "JHN.1.19",
+    "text_id": "sblgnt",
+    "position": 18,
+    "surface": "ἐρωτήσωσιν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.19.sblgnt.w19",
+    "verse_id": "JHN.1.19",
+    "text_id": "sblgnt",
+    "position": 19,
+    "surface": "αὐτόν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.19.sblgnt.w20",
+    "verse_id": "JHN.1.19",
+    "text_id": "sblgnt",
+    "position": 20,
+    "surface": "Σὺ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.19.sblgnt.w21",
+    "verse_id": "JHN.1.19",
+    "text_id": "sblgnt",
+    "position": 21,
+    "surface": "τίς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.19.sblgnt.w22",
+    "verse_id": "JHN.1.19",
+    "text_id": "sblgnt",
+    "position": 22,
+    "surface": "εἶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.20.sblgnt.w1",
+    "verse_id": "JHN.1.20",
+    "text_id": "sblgnt",
+    "position": 1,
+    "surface": "καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.20.sblgnt.w2",
+    "verse_id": "JHN.1.20",
+    "text_id": "sblgnt",
+    "position": 2,
+    "surface": "ὡμολόγησεν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.20.sblgnt.w3",
+    "verse_id": "JHN.1.20",
+    "text_id": "sblgnt",
+    "position": 3,
+    "surface": "καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.20.sblgnt.w4",
+    "verse_id": "JHN.1.20",
+    "text_id": "sblgnt",
+    "position": 4,
+    "surface": "οὐκ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.20.sblgnt.w5",
+    "verse_id": "JHN.1.20",
+    "text_id": "sblgnt",
+    "position": 5,
+    "surface": "ἠρνήσατο",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.20.sblgnt.w6",
+    "verse_id": "JHN.1.20",
+    "text_id": "sblgnt",
+    "position": 6,
+    "surface": "καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.20.sblgnt.w7",
+    "verse_id": "JHN.1.20",
+    "text_id": "sblgnt",
+    "position": 7,
+    "surface": "ὡμολόγησεν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.20.sblgnt.w8",
+    "verse_id": "JHN.1.20",
+    "text_id": "sblgnt",
+    "position": 8,
+    "surface": "ὅτι",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.20.sblgnt.w9",
+    "verse_id": "JHN.1.20",
+    "text_id": "sblgnt",
+    "position": 9,
+    "surface": "Ἐγὼ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.20.sblgnt.w10",
+    "verse_id": "JHN.1.20",
+    "text_id": "sblgnt",
+    "position": 10,
+    "surface": "οὐκ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.20.sblgnt.w11",
+    "verse_id": "JHN.1.20",
+    "text_id": "sblgnt",
+    "position": 11,
+    "surface": "εἰμὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.20.sblgnt.w12",
+    "verse_id": "JHN.1.20",
+    "text_id": "sblgnt",
+    "position": 12,
+    "surface": "ὁ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.20.sblgnt.w13",
+    "verse_id": "JHN.1.20",
+    "text_id": "sblgnt",
+    "position": 13,
+    "surface": "χριστός",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.21.sblgnt.w1",
+    "verse_id": "JHN.1.21",
+    "text_id": "sblgnt",
+    "position": 1,
+    "surface": "καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.21.sblgnt.w2",
+    "verse_id": "JHN.1.21",
+    "text_id": "sblgnt",
+    "position": 2,
+    "surface": "ἠρώτησαν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.21.sblgnt.w3",
+    "verse_id": "JHN.1.21",
+    "text_id": "sblgnt",
+    "position": 3,
+    "surface": "αὐτόν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.21.sblgnt.w4",
+    "verse_id": "JHN.1.21",
+    "text_id": "sblgnt",
+    "position": 4,
+    "surface": "Τί",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.21.sblgnt.w5",
+    "verse_id": "JHN.1.21",
+    "text_id": "sblgnt",
+    "position": 5,
+    "surface": "οὖν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.21.sblgnt.w6",
+    "verse_id": "JHN.1.21",
+    "text_id": "sblgnt",
+    "position": 6,
+    "surface": "σὺ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.21.sblgnt.w7",
+    "verse_id": "JHN.1.21",
+    "text_id": "sblgnt",
+    "position": 7,
+    "surface": "Ἠλίας",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.21.sblgnt.w8",
+    "verse_id": "JHN.1.21",
+    "text_id": "sblgnt",
+    "position": 8,
+    "surface": "εἶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.21.sblgnt.w9",
+    "verse_id": "JHN.1.21",
+    "text_id": "sblgnt",
+    "position": 9,
+    "surface": "καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.21.sblgnt.w10",
+    "verse_id": "JHN.1.21",
+    "text_id": "sblgnt",
+    "position": 10,
+    "surface": "λέγει",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.21.sblgnt.w11",
+    "verse_id": "JHN.1.21",
+    "text_id": "sblgnt",
+    "position": 11,
+    "surface": "Οὐκ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.21.sblgnt.w12",
+    "verse_id": "JHN.1.21",
+    "text_id": "sblgnt",
+    "position": 12,
+    "surface": "εἰμί",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.21.sblgnt.w13",
+    "verse_id": "JHN.1.21",
+    "text_id": "sblgnt",
+    "position": 13,
+    "surface": "Ὁ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.21.sblgnt.w14",
+    "verse_id": "JHN.1.21",
+    "text_id": "sblgnt",
+    "position": 14,
+    "surface": "προφήτης",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.21.sblgnt.w15",
+    "verse_id": "JHN.1.21",
+    "text_id": "sblgnt",
+    "position": 15,
+    "surface": "εἶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.21.sblgnt.w16",
+    "verse_id": "JHN.1.21",
+    "text_id": "sblgnt",
+    "position": 16,
+    "surface": "σύ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.21.sblgnt.w17",
+    "verse_id": "JHN.1.21",
+    "text_id": "sblgnt",
+    "position": 17,
+    "surface": "καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.21.sblgnt.w18",
+    "verse_id": "JHN.1.21",
+    "text_id": "sblgnt",
+    "position": 18,
+    "surface": "ἀπεκρίθη",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.21.sblgnt.w19",
+    "verse_id": "JHN.1.21",
+    "text_id": "sblgnt",
+    "position": 19,
+    "surface": "Οὔ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.22.sblgnt.w1",
+    "verse_id": "JHN.1.22",
+    "text_id": "sblgnt",
+    "position": 1,
+    "surface": "εἶπαν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.22.sblgnt.w2",
+    "verse_id": "JHN.1.22",
+    "text_id": "sblgnt",
+    "position": 2,
+    "surface": "οὖν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.22.sblgnt.w3",
+    "verse_id": "JHN.1.22",
+    "text_id": "sblgnt",
+    "position": 3,
+    "surface": "αὐτῷ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.22.sblgnt.w4",
+    "verse_id": "JHN.1.22",
+    "text_id": "sblgnt",
+    "position": 4,
+    "surface": "Τίς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.22.sblgnt.w5",
+    "verse_id": "JHN.1.22",
+    "text_id": "sblgnt",
+    "position": 5,
+    "surface": "εἶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.22.sblgnt.w6",
+    "verse_id": "JHN.1.22",
+    "text_id": "sblgnt",
+    "position": 6,
+    "surface": "ἵνα",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.22.sblgnt.w7",
+    "verse_id": "JHN.1.22",
+    "text_id": "sblgnt",
+    "position": 7,
+    "surface": "ἀπόκρισιν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.22.sblgnt.w8",
+    "verse_id": "JHN.1.22",
+    "text_id": "sblgnt",
+    "position": 8,
+    "surface": "δῶμεν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.22.sblgnt.w9",
+    "verse_id": "JHN.1.22",
+    "text_id": "sblgnt",
+    "position": 9,
+    "surface": "τοῖς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.22.sblgnt.w10",
+    "verse_id": "JHN.1.22",
+    "text_id": "sblgnt",
+    "position": 10,
+    "surface": "πέμψασιν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.22.sblgnt.w11",
+    "verse_id": "JHN.1.22",
+    "text_id": "sblgnt",
+    "position": 11,
+    "surface": "ἡμᾶς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.22.sblgnt.w12",
+    "verse_id": "JHN.1.22",
+    "text_id": "sblgnt",
+    "position": 12,
+    "surface": "τί",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.22.sblgnt.w13",
+    "verse_id": "JHN.1.22",
+    "text_id": "sblgnt",
+    "position": 13,
+    "surface": "λέγεις",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.22.sblgnt.w14",
+    "verse_id": "JHN.1.22",
+    "text_id": "sblgnt",
+    "position": 14,
+    "surface": "περὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.22.sblgnt.w15",
+    "verse_id": "JHN.1.22",
+    "text_id": "sblgnt",
+    "position": 15,
+    "surface": "σεαυτοῦ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.23.sblgnt.w1",
+    "verse_id": "JHN.1.23",
+    "text_id": "sblgnt",
+    "position": 1,
+    "surface": "ἔφη",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.23.sblgnt.w2",
+    "verse_id": "JHN.1.23",
+    "text_id": "sblgnt",
+    "position": 2,
+    "surface": "Ἐγὼ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.23.sblgnt.w3",
+    "verse_id": "JHN.1.23",
+    "text_id": "sblgnt",
+    "position": 3,
+    "surface": "φωνὴ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.23.sblgnt.w4",
+    "verse_id": "JHN.1.23",
+    "text_id": "sblgnt",
+    "position": 4,
+    "surface": "βοῶντος",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.23.sblgnt.w5",
+    "verse_id": "JHN.1.23",
+    "text_id": "sblgnt",
+    "position": 5,
+    "surface": "ἐν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.23.sblgnt.w6",
+    "verse_id": "JHN.1.23",
+    "text_id": "sblgnt",
+    "position": 6,
+    "surface": "τῇ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.23.sblgnt.w7",
+    "verse_id": "JHN.1.23",
+    "text_id": "sblgnt",
+    "position": 7,
+    "surface": "ἐρήμῳ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.23.sblgnt.w8",
+    "verse_id": "JHN.1.23",
+    "text_id": "sblgnt",
+    "position": 8,
+    "surface": "Εὐθύνατε",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.23.sblgnt.w9",
+    "verse_id": "JHN.1.23",
+    "text_id": "sblgnt",
+    "position": 9,
+    "surface": "τὴν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.23.sblgnt.w10",
+    "verse_id": "JHN.1.23",
+    "text_id": "sblgnt",
+    "position": 10,
+    "surface": "ὁδὸν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.23.sblgnt.w11",
+    "verse_id": "JHN.1.23",
+    "text_id": "sblgnt",
+    "position": 11,
+    "surface": "κυρίου",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.23.sblgnt.w12",
+    "verse_id": "JHN.1.23",
+    "text_id": "sblgnt",
+    "position": 12,
+    "surface": "καθὼς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.23.sblgnt.w13",
+    "verse_id": "JHN.1.23",
+    "text_id": "sblgnt",
+    "position": 13,
+    "surface": "εἶπεν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.23.sblgnt.w14",
+    "verse_id": "JHN.1.23",
+    "text_id": "sblgnt",
+    "position": 14,
+    "surface": "Ἠσαΐας",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.23.sblgnt.w15",
+    "verse_id": "JHN.1.23",
+    "text_id": "sblgnt",
+    "position": 15,
+    "surface": "ὁ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.23.sblgnt.w16",
+    "verse_id": "JHN.1.23",
+    "text_id": "sblgnt",
+    "position": 16,
+    "surface": "προφήτης",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.24.sblgnt.w1",
+    "verse_id": "JHN.1.24",
+    "text_id": "sblgnt",
+    "position": 1,
+    "surface": "Καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.24.sblgnt.w2",
+    "verse_id": "JHN.1.24",
+    "text_id": "sblgnt",
+    "position": 2,
+    "surface": "ἀπεσταλμένοι",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.24.sblgnt.w3",
+    "verse_id": "JHN.1.24",
+    "text_id": "sblgnt",
+    "position": 3,
+    "surface": "ἦσαν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.24.sblgnt.w4",
+    "verse_id": "JHN.1.24",
+    "text_id": "sblgnt",
+    "position": 4,
+    "surface": "ἐκ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.24.sblgnt.w5",
+    "verse_id": "JHN.1.24",
+    "text_id": "sblgnt",
+    "position": 5,
+    "surface": "τῶν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.24.sblgnt.w6",
+    "verse_id": "JHN.1.24",
+    "text_id": "sblgnt",
+    "position": 6,
+    "surface": "Φαρισαίων",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.25.sblgnt.w1",
+    "verse_id": "JHN.1.25",
+    "text_id": "sblgnt",
+    "position": 1,
+    "surface": "καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.25.sblgnt.w2",
+    "verse_id": "JHN.1.25",
+    "text_id": "sblgnt",
+    "position": 2,
+    "surface": "ἠρώτησαν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.25.sblgnt.w3",
+    "verse_id": "JHN.1.25",
+    "text_id": "sblgnt",
+    "position": 3,
+    "surface": "αὐτὸν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.25.sblgnt.w4",
+    "verse_id": "JHN.1.25",
+    "text_id": "sblgnt",
+    "position": 4,
+    "surface": "καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.25.sblgnt.w5",
+    "verse_id": "JHN.1.25",
+    "text_id": "sblgnt",
+    "position": 5,
+    "surface": "εἶπαν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.25.sblgnt.w6",
+    "verse_id": "JHN.1.25",
+    "text_id": "sblgnt",
+    "position": 6,
+    "surface": "αὐτῷ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.25.sblgnt.w7",
+    "verse_id": "JHN.1.25",
+    "text_id": "sblgnt",
+    "position": 7,
+    "surface": "Τί",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.25.sblgnt.w8",
+    "verse_id": "JHN.1.25",
+    "text_id": "sblgnt",
+    "position": 8,
+    "surface": "οὖν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.25.sblgnt.w9",
+    "verse_id": "JHN.1.25",
+    "text_id": "sblgnt",
+    "position": 9,
+    "surface": "βαπτίζεις",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.25.sblgnt.w10",
+    "verse_id": "JHN.1.25",
+    "text_id": "sblgnt",
+    "position": 10,
+    "surface": "εἰ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.25.sblgnt.w11",
+    "verse_id": "JHN.1.25",
+    "text_id": "sblgnt",
+    "position": 11,
+    "surface": "σὺ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.25.sblgnt.w12",
+    "verse_id": "JHN.1.25",
+    "text_id": "sblgnt",
+    "position": 12,
+    "surface": "οὐκ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.25.sblgnt.w13",
+    "verse_id": "JHN.1.25",
+    "text_id": "sblgnt",
+    "position": 13,
+    "surface": "εἶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.25.sblgnt.w14",
+    "verse_id": "JHN.1.25",
+    "text_id": "sblgnt",
+    "position": 14,
+    "surface": "ὁ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.25.sblgnt.w15",
+    "verse_id": "JHN.1.25",
+    "text_id": "sblgnt",
+    "position": 15,
+    "surface": "χριστὸς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.25.sblgnt.w16",
+    "verse_id": "JHN.1.25",
+    "text_id": "sblgnt",
+    "position": 16,
+    "surface": "οὐδὲ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.25.sblgnt.w17",
+    "verse_id": "JHN.1.25",
+    "text_id": "sblgnt",
+    "position": 17,
+    "surface": "Ἠλίας",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.25.sblgnt.w18",
+    "verse_id": "JHN.1.25",
+    "text_id": "sblgnt",
+    "position": 18,
+    "surface": "οὐδὲ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.25.sblgnt.w19",
+    "verse_id": "JHN.1.25",
+    "text_id": "sblgnt",
+    "position": 19,
+    "surface": "ὁ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.25.sblgnt.w20",
+    "verse_id": "JHN.1.25",
+    "text_id": "sblgnt",
+    "position": 20,
+    "surface": "προφήτης",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.26.sblgnt.w1",
+    "verse_id": "JHN.1.26",
+    "text_id": "sblgnt",
+    "position": 1,
+    "surface": "ἀπεκρίθη",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.26.sblgnt.w2",
+    "verse_id": "JHN.1.26",
+    "text_id": "sblgnt",
+    "position": 2,
+    "surface": "αὐτοῖς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.26.sblgnt.w3",
+    "verse_id": "JHN.1.26",
+    "text_id": "sblgnt",
+    "position": 3,
+    "surface": "ὁ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.26.sblgnt.w4",
+    "verse_id": "JHN.1.26",
+    "text_id": "sblgnt",
+    "position": 4,
+    "surface": "Ἰωάννης",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.26.sblgnt.w5",
+    "verse_id": "JHN.1.26",
+    "text_id": "sblgnt",
+    "position": 5,
+    "surface": "λέγων",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.26.sblgnt.w6",
+    "verse_id": "JHN.1.26",
+    "text_id": "sblgnt",
+    "position": 6,
+    "surface": "Ἐγὼ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.26.sblgnt.w7",
+    "verse_id": "JHN.1.26",
+    "text_id": "sblgnt",
+    "position": 7,
+    "surface": "βαπτίζω",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.26.sblgnt.w8",
+    "verse_id": "JHN.1.26",
+    "text_id": "sblgnt",
+    "position": 8,
+    "surface": "ἐν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.26.sblgnt.w9",
+    "verse_id": "JHN.1.26",
+    "text_id": "sblgnt",
+    "position": 9,
+    "surface": "ὕδατι",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.26.sblgnt.w10",
+    "verse_id": "JHN.1.26",
+    "text_id": "sblgnt",
+    "position": 10,
+    "surface": "μέσος",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.26.sblgnt.w11",
+    "verse_id": "JHN.1.26",
+    "text_id": "sblgnt",
+    "position": 11,
+    "surface": "ὑμῶν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.26.sblgnt.w12",
+    "verse_id": "JHN.1.26",
+    "text_id": "sblgnt",
+    "position": 12,
+    "surface": "ἕστηκεν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.26.sblgnt.w13",
+    "verse_id": "JHN.1.26",
+    "text_id": "sblgnt",
+    "position": 13,
+    "surface": "ὃν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.26.sblgnt.w14",
+    "verse_id": "JHN.1.26",
+    "text_id": "sblgnt",
+    "position": 14,
+    "surface": "ὑμεῖς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.26.sblgnt.w15",
+    "verse_id": "JHN.1.26",
+    "text_id": "sblgnt",
+    "position": 15,
+    "surface": "οὐκ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.26.sblgnt.w16",
+    "verse_id": "JHN.1.26",
+    "text_id": "sblgnt",
+    "position": 16,
+    "surface": "οἴδατε",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.27.sblgnt.w1",
+    "verse_id": "JHN.1.27",
+    "text_id": "sblgnt",
+    "position": 1,
+    "surface": "ὁ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.27.sblgnt.w2",
+    "verse_id": "JHN.1.27",
+    "text_id": "sblgnt",
+    "position": 2,
+    "surface": "ὀπίσω",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.27.sblgnt.w3",
+    "verse_id": "JHN.1.27",
+    "text_id": "sblgnt",
+    "position": 3,
+    "surface": "μου",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.27.sblgnt.w4",
+    "verse_id": "JHN.1.27",
+    "text_id": "sblgnt",
+    "position": 4,
+    "surface": "ἐρχόμενος",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.27.sblgnt.w5",
+    "verse_id": "JHN.1.27",
+    "text_id": "sblgnt",
+    "position": 5,
+    "surface": "οὗ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.27.sblgnt.w6",
+    "verse_id": "JHN.1.27",
+    "text_id": "sblgnt",
+    "position": 6,
+    "surface": "οὐκ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.27.sblgnt.w7",
+    "verse_id": "JHN.1.27",
+    "text_id": "sblgnt",
+    "position": 7,
+    "surface": "εἰμὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.27.sblgnt.w8",
+    "verse_id": "JHN.1.27",
+    "text_id": "sblgnt",
+    "position": 8,
+    "surface": "ἄξιος",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.27.sblgnt.w9",
+    "verse_id": "JHN.1.27",
+    "text_id": "sblgnt",
+    "position": 9,
+    "surface": "ἵνα",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.27.sblgnt.w10",
+    "verse_id": "JHN.1.27",
+    "text_id": "sblgnt",
+    "position": 10,
+    "surface": "λύσω",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.27.sblgnt.w11",
+    "verse_id": "JHN.1.27",
+    "text_id": "sblgnt",
+    "position": 11,
+    "surface": "αὐτοῦ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.27.sblgnt.w12",
+    "verse_id": "JHN.1.27",
+    "text_id": "sblgnt",
+    "position": 12,
+    "surface": "τὸν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.27.sblgnt.w13",
+    "verse_id": "JHN.1.27",
+    "text_id": "sblgnt",
+    "position": 13,
+    "surface": "ἱμάντα",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.27.sblgnt.w14",
+    "verse_id": "JHN.1.27",
+    "text_id": "sblgnt",
+    "position": 14,
+    "surface": "τοῦ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.27.sblgnt.w15",
+    "verse_id": "JHN.1.27",
+    "text_id": "sblgnt",
+    "position": 15,
+    "surface": "ὑποδήματος",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.28.sblgnt.w1",
+    "verse_id": "JHN.1.28",
+    "text_id": "sblgnt",
+    "position": 1,
+    "surface": "ταῦτα",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.28.sblgnt.w2",
+    "verse_id": "JHN.1.28",
+    "text_id": "sblgnt",
+    "position": 2,
+    "surface": "ἐν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.28.sblgnt.w3",
+    "verse_id": "JHN.1.28",
+    "text_id": "sblgnt",
+    "position": 3,
+    "surface": "Βηθανίᾳ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.28.sblgnt.w4",
+    "verse_id": "JHN.1.28",
+    "text_id": "sblgnt",
+    "position": 4,
+    "surface": "ἐγένετο",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.28.sblgnt.w5",
+    "verse_id": "JHN.1.28",
+    "text_id": "sblgnt",
+    "position": 5,
+    "surface": "πέραν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.28.sblgnt.w6",
+    "verse_id": "JHN.1.28",
+    "text_id": "sblgnt",
+    "position": 6,
+    "surface": "τοῦ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.28.sblgnt.w7",
+    "verse_id": "JHN.1.28",
+    "text_id": "sblgnt",
+    "position": 7,
+    "surface": "Ἰορδάνου",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.28.sblgnt.w8",
+    "verse_id": "JHN.1.28",
+    "text_id": "sblgnt",
+    "position": 8,
+    "surface": "ὅπου",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.28.sblgnt.w9",
+    "verse_id": "JHN.1.28",
+    "text_id": "sblgnt",
+    "position": 9,
+    "surface": "ἦν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.28.sblgnt.w10",
+    "verse_id": "JHN.1.28",
+    "text_id": "sblgnt",
+    "position": 10,
+    "surface": "ὁ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.28.sblgnt.w11",
+    "verse_id": "JHN.1.28",
+    "text_id": "sblgnt",
+    "position": 11,
+    "surface": "Ἰωάννης",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.28.sblgnt.w12",
+    "verse_id": "JHN.1.28",
+    "text_id": "sblgnt",
+    "position": 12,
+    "surface": "βαπτίζων",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.29.sblgnt.w1",
+    "verse_id": "JHN.1.29",
+    "text_id": "sblgnt",
+    "position": 1,
+    "surface": "Τῇ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.29.sblgnt.w2",
+    "verse_id": "JHN.1.29",
+    "text_id": "sblgnt",
+    "position": 2,
+    "surface": "ἐπαύριον",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.29.sblgnt.w3",
+    "verse_id": "JHN.1.29",
+    "text_id": "sblgnt",
+    "position": 3,
+    "surface": "βλέπει",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.29.sblgnt.w4",
+    "verse_id": "JHN.1.29",
+    "text_id": "sblgnt",
+    "position": 4,
+    "surface": "τὸν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.29.sblgnt.w5",
+    "verse_id": "JHN.1.29",
+    "text_id": "sblgnt",
+    "position": 5,
+    "surface": "Ἰησοῦν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.29.sblgnt.w6",
+    "verse_id": "JHN.1.29",
+    "text_id": "sblgnt",
+    "position": 6,
+    "surface": "ἐρχόμενον",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.29.sblgnt.w7",
+    "verse_id": "JHN.1.29",
+    "text_id": "sblgnt",
+    "position": 7,
+    "surface": "πρὸς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.29.sblgnt.w8",
+    "verse_id": "JHN.1.29",
+    "text_id": "sblgnt",
+    "position": 8,
+    "surface": "αὐτόν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.29.sblgnt.w9",
+    "verse_id": "JHN.1.29",
+    "text_id": "sblgnt",
+    "position": 9,
+    "surface": "καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.29.sblgnt.w10",
+    "verse_id": "JHN.1.29",
+    "text_id": "sblgnt",
+    "position": 10,
+    "surface": "λέγει",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.29.sblgnt.w11",
+    "verse_id": "JHN.1.29",
+    "text_id": "sblgnt",
+    "position": 11,
+    "surface": "Ἴδε",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.29.sblgnt.w12",
+    "verse_id": "JHN.1.29",
+    "text_id": "sblgnt",
+    "position": 12,
+    "surface": "ὁ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.29.sblgnt.w13",
+    "verse_id": "JHN.1.29",
+    "text_id": "sblgnt",
+    "position": 13,
+    "surface": "ἀμνὸς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.29.sblgnt.w14",
+    "verse_id": "JHN.1.29",
+    "text_id": "sblgnt",
+    "position": 14,
+    "surface": "τοῦ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.29.sblgnt.w15",
+    "verse_id": "JHN.1.29",
+    "text_id": "sblgnt",
+    "position": 15,
+    "surface": "θεοῦ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.29.sblgnt.w16",
+    "verse_id": "JHN.1.29",
+    "text_id": "sblgnt",
+    "position": 16,
+    "surface": "ὁ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.29.sblgnt.w17",
+    "verse_id": "JHN.1.29",
+    "text_id": "sblgnt",
+    "position": 17,
+    "surface": "αἴρων",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.29.sblgnt.w18",
+    "verse_id": "JHN.1.29",
+    "text_id": "sblgnt",
+    "position": 18,
+    "surface": "τὴν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.29.sblgnt.w19",
+    "verse_id": "JHN.1.29",
+    "text_id": "sblgnt",
+    "position": 19,
+    "surface": "ἁμαρτίαν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.29.sblgnt.w20",
+    "verse_id": "JHN.1.29",
+    "text_id": "sblgnt",
+    "position": 20,
+    "surface": "τοῦ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.29.sblgnt.w21",
+    "verse_id": "JHN.1.29",
+    "text_id": "sblgnt",
+    "position": 21,
+    "surface": "κόσμου",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.30.sblgnt.w1",
+    "verse_id": "JHN.1.30",
+    "text_id": "sblgnt",
+    "position": 1,
+    "surface": "οὗτός",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.30.sblgnt.w2",
+    "verse_id": "JHN.1.30",
+    "text_id": "sblgnt",
+    "position": 2,
+    "surface": "ἐστιν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.30.sblgnt.w3",
+    "verse_id": "JHN.1.30",
+    "text_id": "sblgnt",
+    "position": 3,
+    "surface": "ὑπὲρ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.30.sblgnt.w4",
+    "verse_id": "JHN.1.30",
+    "text_id": "sblgnt",
+    "position": 4,
+    "surface": "οὗ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.30.sblgnt.w5",
+    "verse_id": "JHN.1.30",
+    "text_id": "sblgnt",
+    "position": 5,
+    "surface": "ἐγὼ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.30.sblgnt.w6",
+    "verse_id": "JHN.1.30",
+    "text_id": "sblgnt",
+    "position": 6,
+    "surface": "εἶπον",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.30.sblgnt.w7",
+    "verse_id": "JHN.1.30",
+    "text_id": "sblgnt",
+    "position": 7,
+    "surface": "Ὀπίσω",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.30.sblgnt.w8",
+    "verse_id": "JHN.1.30",
+    "text_id": "sblgnt",
+    "position": 8,
+    "surface": "μου",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.30.sblgnt.w9",
+    "verse_id": "JHN.1.30",
+    "text_id": "sblgnt",
+    "position": 9,
+    "surface": "ἔρχεται",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.30.sblgnt.w10",
+    "verse_id": "JHN.1.30",
+    "text_id": "sblgnt",
+    "position": 10,
+    "surface": "ἀνὴρ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.30.sblgnt.w11",
+    "verse_id": "JHN.1.30",
+    "text_id": "sblgnt",
+    "position": 11,
+    "surface": "ὃς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.30.sblgnt.w12",
+    "verse_id": "JHN.1.30",
+    "text_id": "sblgnt",
+    "position": 12,
+    "surface": "ἔμπροσθέν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.30.sblgnt.w13",
+    "verse_id": "JHN.1.30",
+    "text_id": "sblgnt",
+    "position": 13,
+    "surface": "μου",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.30.sblgnt.w14",
+    "verse_id": "JHN.1.30",
+    "text_id": "sblgnt",
+    "position": 14,
+    "surface": "γέγονεν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.30.sblgnt.w15",
+    "verse_id": "JHN.1.30",
+    "text_id": "sblgnt",
+    "position": 15,
+    "surface": "ὅτι",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.30.sblgnt.w16",
+    "verse_id": "JHN.1.30",
+    "text_id": "sblgnt",
+    "position": 16,
+    "surface": "πρῶτός",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.30.sblgnt.w17",
+    "verse_id": "JHN.1.30",
+    "text_id": "sblgnt",
+    "position": 17,
+    "surface": "μου",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.30.sblgnt.w18",
+    "verse_id": "JHN.1.30",
+    "text_id": "sblgnt",
+    "position": 18,
+    "surface": "ἦν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.31.sblgnt.w1",
+    "verse_id": "JHN.1.31",
+    "text_id": "sblgnt",
+    "position": 1,
+    "surface": "κἀγὼ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.31.sblgnt.w2",
+    "verse_id": "JHN.1.31",
+    "text_id": "sblgnt",
+    "position": 2,
+    "surface": "οὐκ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.31.sblgnt.w3",
+    "verse_id": "JHN.1.31",
+    "text_id": "sblgnt",
+    "position": 3,
+    "surface": "ᾔδειν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.31.sblgnt.w4",
+    "verse_id": "JHN.1.31",
+    "text_id": "sblgnt",
+    "position": 4,
+    "surface": "αὐτόν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.31.sblgnt.w5",
+    "verse_id": "JHN.1.31",
+    "text_id": "sblgnt",
+    "position": 5,
+    "surface": "ἀλλʼ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.31.sblgnt.w6",
+    "verse_id": "JHN.1.31",
+    "text_id": "sblgnt",
+    "position": 6,
+    "surface": "ἵνα",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.31.sblgnt.w7",
+    "verse_id": "JHN.1.31",
+    "text_id": "sblgnt",
+    "position": 7,
+    "surface": "φανερωθῇ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.31.sblgnt.w8",
+    "verse_id": "JHN.1.31",
+    "text_id": "sblgnt",
+    "position": 8,
+    "surface": "τῷ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.31.sblgnt.w9",
+    "verse_id": "JHN.1.31",
+    "text_id": "sblgnt",
+    "position": 9,
+    "surface": "Ἰσραὴλ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.31.sblgnt.w10",
+    "verse_id": "JHN.1.31",
+    "text_id": "sblgnt",
+    "position": 10,
+    "surface": "διὰ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.31.sblgnt.w11",
+    "verse_id": "JHN.1.31",
+    "text_id": "sblgnt",
+    "position": 11,
+    "surface": "τοῦτο",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.31.sblgnt.w12",
+    "verse_id": "JHN.1.31",
+    "text_id": "sblgnt",
+    "position": 12,
+    "surface": "ἦλθον",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.31.sblgnt.w13",
+    "verse_id": "JHN.1.31",
+    "text_id": "sblgnt",
+    "position": 13,
+    "surface": "ἐγὼ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.31.sblgnt.w14",
+    "verse_id": "JHN.1.31",
+    "text_id": "sblgnt",
+    "position": 14,
+    "surface": "ἐν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.31.sblgnt.w15",
+    "verse_id": "JHN.1.31",
+    "text_id": "sblgnt",
+    "position": 15,
+    "surface": "ὕδατι",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.31.sblgnt.w16",
+    "verse_id": "JHN.1.31",
+    "text_id": "sblgnt",
+    "position": 16,
+    "surface": "βαπτίζων",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.32.sblgnt.w1",
+    "verse_id": "JHN.1.32",
+    "text_id": "sblgnt",
+    "position": 1,
+    "surface": "καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.32.sblgnt.w2",
+    "verse_id": "JHN.1.32",
+    "text_id": "sblgnt",
+    "position": 2,
+    "surface": "ἐμαρτύρησεν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.32.sblgnt.w3",
+    "verse_id": "JHN.1.32",
+    "text_id": "sblgnt",
+    "position": 3,
+    "surface": "Ἰωάννης",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.32.sblgnt.w4",
+    "verse_id": "JHN.1.32",
+    "text_id": "sblgnt",
+    "position": 4,
+    "surface": "λέγων",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.32.sblgnt.w5",
+    "verse_id": "JHN.1.32",
+    "text_id": "sblgnt",
+    "position": 5,
+    "surface": "ὅτι",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.32.sblgnt.w6",
+    "verse_id": "JHN.1.32",
+    "text_id": "sblgnt",
+    "position": 6,
+    "surface": "Τεθέαμαι",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.32.sblgnt.w7",
+    "verse_id": "JHN.1.32",
+    "text_id": "sblgnt",
+    "position": 7,
+    "surface": "τὸ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.32.sblgnt.w8",
+    "verse_id": "JHN.1.32",
+    "text_id": "sblgnt",
+    "position": 8,
+    "surface": "πνεῦμα",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.32.sblgnt.w9",
+    "verse_id": "JHN.1.32",
+    "text_id": "sblgnt",
+    "position": 9,
+    "surface": "καταβαῖνον",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.32.sblgnt.w10",
+    "verse_id": "JHN.1.32",
+    "text_id": "sblgnt",
+    "position": 10,
+    "surface": "ὡς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.32.sblgnt.w11",
+    "verse_id": "JHN.1.32",
+    "text_id": "sblgnt",
+    "position": 11,
+    "surface": "περιστερὰν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.32.sblgnt.w12",
+    "verse_id": "JHN.1.32",
+    "text_id": "sblgnt",
+    "position": 12,
+    "surface": "ἐξ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.32.sblgnt.w13",
+    "verse_id": "JHN.1.32",
+    "text_id": "sblgnt",
+    "position": 13,
+    "surface": "οὐρανοῦ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.32.sblgnt.w14",
+    "verse_id": "JHN.1.32",
+    "text_id": "sblgnt",
+    "position": 14,
+    "surface": "καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.32.sblgnt.w15",
+    "verse_id": "JHN.1.32",
+    "text_id": "sblgnt",
+    "position": 15,
+    "surface": "ἔμεινεν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.32.sblgnt.w16",
+    "verse_id": "JHN.1.32",
+    "text_id": "sblgnt",
+    "position": 16,
+    "surface": "ἐπʼ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.32.sblgnt.w17",
+    "verse_id": "JHN.1.32",
+    "text_id": "sblgnt",
+    "position": 17,
+    "surface": "αὐτόν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.33.sblgnt.w1",
+    "verse_id": "JHN.1.33",
+    "text_id": "sblgnt",
+    "position": 1,
+    "surface": "κἀγὼ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.33.sblgnt.w2",
+    "verse_id": "JHN.1.33",
+    "text_id": "sblgnt",
+    "position": 2,
+    "surface": "οὐκ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.33.sblgnt.w3",
+    "verse_id": "JHN.1.33",
+    "text_id": "sblgnt",
+    "position": 3,
+    "surface": "ᾔδειν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.33.sblgnt.w4",
+    "verse_id": "JHN.1.33",
+    "text_id": "sblgnt",
+    "position": 4,
+    "surface": "αὐτόν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.33.sblgnt.w5",
+    "verse_id": "JHN.1.33",
+    "text_id": "sblgnt",
+    "position": 5,
+    "surface": "ἀλλʼ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.33.sblgnt.w6",
+    "verse_id": "JHN.1.33",
+    "text_id": "sblgnt",
+    "position": 6,
+    "surface": "ὁ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.33.sblgnt.w7",
+    "verse_id": "JHN.1.33",
+    "text_id": "sblgnt",
+    "position": 7,
+    "surface": "πέμψας",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.33.sblgnt.w8",
+    "verse_id": "JHN.1.33",
+    "text_id": "sblgnt",
+    "position": 8,
+    "surface": "με",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.33.sblgnt.w9",
+    "verse_id": "JHN.1.33",
+    "text_id": "sblgnt",
+    "position": 9,
+    "surface": "βαπτίζειν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.33.sblgnt.w10",
+    "verse_id": "JHN.1.33",
+    "text_id": "sblgnt",
+    "position": 10,
+    "surface": "ἐν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.33.sblgnt.w11",
+    "verse_id": "JHN.1.33",
+    "text_id": "sblgnt",
+    "position": 11,
+    "surface": "ὕδατι",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.33.sblgnt.w12",
+    "verse_id": "JHN.1.33",
+    "text_id": "sblgnt",
+    "position": 12,
+    "surface": "ἐκεῖνός",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.33.sblgnt.w13",
+    "verse_id": "JHN.1.33",
+    "text_id": "sblgnt",
+    "position": 13,
+    "surface": "μοι",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.33.sblgnt.w14",
+    "verse_id": "JHN.1.33",
+    "text_id": "sblgnt",
+    "position": 14,
+    "surface": "εἶπεν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.33.sblgnt.w15",
+    "verse_id": "JHN.1.33",
+    "text_id": "sblgnt",
+    "position": 15,
+    "surface": "Ἐφʼ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.33.sblgnt.w16",
+    "verse_id": "JHN.1.33",
+    "text_id": "sblgnt",
+    "position": 16,
+    "surface": "ὃν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.33.sblgnt.w17",
+    "verse_id": "JHN.1.33",
+    "text_id": "sblgnt",
+    "position": 17,
+    "surface": "ἂν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.33.sblgnt.w18",
+    "verse_id": "JHN.1.33",
+    "text_id": "sblgnt",
+    "position": 18,
+    "surface": "ἴδῃς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.33.sblgnt.w19",
+    "verse_id": "JHN.1.33",
+    "text_id": "sblgnt",
+    "position": 19,
+    "surface": "τὸ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.33.sblgnt.w20",
+    "verse_id": "JHN.1.33",
+    "text_id": "sblgnt",
+    "position": 20,
+    "surface": "πνεῦμα",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.33.sblgnt.w21",
+    "verse_id": "JHN.1.33",
+    "text_id": "sblgnt",
+    "position": 21,
+    "surface": "καταβαῖνον",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.33.sblgnt.w22",
+    "verse_id": "JHN.1.33",
+    "text_id": "sblgnt",
+    "position": 22,
+    "surface": "καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.33.sblgnt.w23",
+    "verse_id": "JHN.1.33",
+    "text_id": "sblgnt",
+    "position": 23,
+    "surface": "μένον",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.33.sblgnt.w24",
+    "verse_id": "JHN.1.33",
+    "text_id": "sblgnt",
+    "position": 24,
+    "surface": "ἐπʼ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.33.sblgnt.w25",
+    "verse_id": "JHN.1.33",
+    "text_id": "sblgnt",
+    "position": 25,
+    "surface": "αὐτόν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.33.sblgnt.w26",
+    "verse_id": "JHN.1.33",
+    "text_id": "sblgnt",
+    "position": 26,
+    "surface": "οὗτός",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.33.sblgnt.w27",
+    "verse_id": "JHN.1.33",
+    "text_id": "sblgnt",
+    "position": 27,
+    "surface": "ἐστιν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.33.sblgnt.w28",
+    "verse_id": "JHN.1.33",
+    "text_id": "sblgnt",
+    "position": 28,
+    "surface": "ὁ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.33.sblgnt.w29",
+    "verse_id": "JHN.1.33",
+    "text_id": "sblgnt",
+    "position": 29,
+    "surface": "βαπτίζων",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.33.sblgnt.w30",
+    "verse_id": "JHN.1.33",
+    "text_id": "sblgnt",
+    "position": 30,
+    "surface": "ἐν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.33.sblgnt.w31",
+    "verse_id": "JHN.1.33",
+    "text_id": "sblgnt",
+    "position": 31,
+    "surface": "πνεύματι",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.33.sblgnt.w32",
+    "verse_id": "JHN.1.33",
+    "text_id": "sblgnt",
+    "position": 32,
+    "surface": "ἁγίῳ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.34.sblgnt.w1",
+    "verse_id": "JHN.1.34",
+    "text_id": "sblgnt",
+    "position": 1,
+    "surface": "κἀγὼ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.34.sblgnt.w2",
+    "verse_id": "JHN.1.34",
+    "text_id": "sblgnt",
+    "position": 2,
+    "surface": "ἑώρακα",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.34.sblgnt.w3",
+    "verse_id": "JHN.1.34",
+    "text_id": "sblgnt",
+    "position": 3,
+    "surface": "καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.34.sblgnt.w4",
+    "verse_id": "JHN.1.34",
+    "text_id": "sblgnt",
+    "position": 4,
+    "surface": "μεμαρτύρηκα",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.34.sblgnt.w5",
+    "verse_id": "JHN.1.34",
+    "text_id": "sblgnt",
+    "position": 5,
+    "surface": "ὅτι",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.34.sblgnt.w6",
+    "verse_id": "JHN.1.34",
+    "text_id": "sblgnt",
+    "position": 6,
+    "surface": "οὗτός",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.34.sblgnt.w7",
+    "verse_id": "JHN.1.34",
+    "text_id": "sblgnt",
+    "position": 7,
+    "surface": "ἐστιν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.34.sblgnt.w8",
+    "verse_id": "JHN.1.34",
+    "text_id": "sblgnt",
+    "position": 8,
+    "surface": "ὁ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.34.sblgnt.w9",
+    "verse_id": "JHN.1.34",
+    "text_id": "sblgnt",
+    "position": 9,
+    "surface": "ἐκλεκτὸς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.34.sblgnt.w10",
+    "verse_id": "JHN.1.34",
+    "text_id": "sblgnt",
+    "position": 10,
+    "surface": "τοῦ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.34.sblgnt.w11",
+    "verse_id": "JHN.1.34",
+    "text_id": "sblgnt",
+    "position": 11,
+    "surface": "θεοῦ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.35.sblgnt.w1",
+    "verse_id": "JHN.1.35",
+    "text_id": "sblgnt",
+    "position": 1,
+    "surface": "Τῇ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.35.sblgnt.w2",
+    "verse_id": "JHN.1.35",
+    "text_id": "sblgnt",
+    "position": 2,
+    "surface": "ἐπαύριον",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.35.sblgnt.w3",
+    "verse_id": "JHN.1.35",
+    "text_id": "sblgnt",
+    "position": 3,
+    "surface": "πάλιν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.35.sblgnt.w4",
+    "verse_id": "JHN.1.35",
+    "text_id": "sblgnt",
+    "position": 4,
+    "surface": "εἱστήκει",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.35.sblgnt.w5",
+    "verse_id": "JHN.1.35",
+    "text_id": "sblgnt",
+    "position": 5,
+    "surface": "ὁ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.35.sblgnt.w6",
+    "verse_id": "JHN.1.35",
+    "text_id": "sblgnt",
+    "position": 6,
+    "surface": "Ἰωάννης",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.35.sblgnt.w7",
+    "verse_id": "JHN.1.35",
+    "text_id": "sblgnt",
+    "position": 7,
+    "surface": "καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.35.sblgnt.w8",
+    "verse_id": "JHN.1.35",
+    "text_id": "sblgnt",
+    "position": 8,
+    "surface": "ἐκ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.35.sblgnt.w9",
+    "verse_id": "JHN.1.35",
+    "text_id": "sblgnt",
+    "position": 9,
+    "surface": "τῶν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.35.sblgnt.w10",
+    "verse_id": "JHN.1.35",
+    "text_id": "sblgnt",
+    "position": 10,
+    "surface": "μαθητῶν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.35.sblgnt.w11",
+    "verse_id": "JHN.1.35",
+    "text_id": "sblgnt",
+    "position": 11,
+    "surface": "αὐτοῦ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.35.sblgnt.w12",
+    "verse_id": "JHN.1.35",
+    "text_id": "sblgnt",
+    "position": 12,
+    "surface": "δύο",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.36.sblgnt.w1",
+    "verse_id": "JHN.1.36",
+    "text_id": "sblgnt",
+    "position": 1,
+    "surface": "καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.36.sblgnt.w2",
+    "verse_id": "JHN.1.36",
+    "text_id": "sblgnt",
+    "position": 2,
+    "surface": "ἐμβλέψας",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.36.sblgnt.w3",
+    "verse_id": "JHN.1.36",
+    "text_id": "sblgnt",
+    "position": 3,
+    "surface": "τῷ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.36.sblgnt.w4",
+    "verse_id": "JHN.1.36",
+    "text_id": "sblgnt",
+    "position": 4,
+    "surface": "Ἰησοῦ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.36.sblgnt.w5",
+    "verse_id": "JHN.1.36",
+    "text_id": "sblgnt",
+    "position": 5,
+    "surface": "περιπατοῦντι",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.36.sblgnt.w6",
+    "verse_id": "JHN.1.36",
+    "text_id": "sblgnt",
+    "position": 6,
+    "surface": "λέγει",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.36.sblgnt.w7",
+    "verse_id": "JHN.1.36",
+    "text_id": "sblgnt",
+    "position": 7,
+    "surface": "Ἴδε",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.36.sblgnt.w8",
+    "verse_id": "JHN.1.36",
+    "text_id": "sblgnt",
+    "position": 8,
+    "surface": "ὁ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.36.sblgnt.w9",
+    "verse_id": "JHN.1.36",
+    "text_id": "sblgnt",
+    "position": 9,
+    "surface": "ἀμνὸς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.36.sblgnt.w10",
+    "verse_id": "JHN.1.36",
+    "text_id": "sblgnt",
+    "position": 10,
+    "surface": "τοῦ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.36.sblgnt.w11",
+    "verse_id": "JHN.1.36",
+    "text_id": "sblgnt",
+    "position": 11,
+    "surface": "θεοῦ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.37.sblgnt.w1",
+    "verse_id": "JHN.1.37",
+    "text_id": "sblgnt",
+    "position": 1,
+    "surface": "καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.37.sblgnt.w2",
+    "verse_id": "JHN.1.37",
+    "text_id": "sblgnt",
+    "position": 2,
+    "surface": "ἤκουσαν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.37.sblgnt.w3",
+    "verse_id": "JHN.1.37",
+    "text_id": "sblgnt",
+    "position": 3,
+    "surface": "οἱ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.37.sblgnt.w4",
+    "verse_id": "JHN.1.37",
+    "text_id": "sblgnt",
+    "position": 4,
+    "surface": "δύο",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.37.sblgnt.w5",
+    "verse_id": "JHN.1.37",
+    "text_id": "sblgnt",
+    "position": 5,
+    "surface": "μαθηταὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.37.sblgnt.w6",
+    "verse_id": "JHN.1.37",
+    "text_id": "sblgnt",
+    "position": 6,
+    "surface": "αὐτοῦ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.37.sblgnt.w7",
+    "verse_id": "JHN.1.37",
+    "text_id": "sblgnt",
+    "position": 7,
+    "surface": "λαλοῦντος",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.37.sblgnt.w8",
+    "verse_id": "JHN.1.37",
+    "text_id": "sblgnt",
+    "position": 8,
+    "surface": "καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.37.sblgnt.w9",
+    "verse_id": "JHN.1.37",
+    "text_id": "sblgnt",
+    "position": 9,
+    "surface": "ἠκολούθησαν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.37.sblgnt.w10",
+    "verse_id": "JHN.1.37",
+    "text_id": "sblgnt",
+    "position": 10,
+    "surface": "τῷ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.37.sblgnt.w11",
+    "verse_id": "JHN.1.37",
+    "text_id": "sblgnt",
+    "position": 11,
+    "surface": "Ἰησοῦ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.38.sblgnt.w1",
+    "verse_id": "JHN.1.38",
+    "text_id": "sblgnt",
+    "position": 1,
+    "surface": "στραφεὶς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.38.sblgnt.w2",
+    "verse_id": "JHN.1.38",
+    "text_id": "sblgnt",
+    "position": 2,
+    "surface": "δὲ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.38.sblgnt.w3",
+    "verse_id": "JHN.1.38",
+    "text_id": "sblgnt",
+    "position": 3,
+    "surface": "ὁ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.38.sblgnt.w4",
+    "verse_id": "JHN.1.38",
+    "text_id": "sblgnt",
+    "position": 4,
+    "surface": "Ἰησοῦς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.38.sblgnt.w5",
+    "verse_id": "JHN.1.38",
+    "text_id": "sblgnt",
+    "position": 5,
+    "surface": "καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.38.sblgnt.w6",
+    "verse_id": "JHN.1.38",
+    "text_id": "sblgnt",
+    "position": 6,
+    "surface": "θεασάμενος",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.38.sblgnt.w7",
+    "verse_id": "JHN.1.38",
+    "text_id": "sblgnt",
+    "position": 7,
+    "surface": "αὐτοὺς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.38.sblgnt.w8",
+    "verse_id": "JHN.1.38",
+    "text_id": "sblgnt",
+    "position": 8,
+    "surface": "ἀκολουθοῦντας",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.38.sblgnt.w9",
+    "verse_id": "JHN.1.38",
+    "text_id": "sblgnt",
+    "position": 9,
+    "surface": "λέγει",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.38.sblgnt.w10",
+    "verse_id": "JHN.1.38",
+    "text_id": "sblgnt",
+    "position": 10,
+    "surface": "αὐτοῖς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.38.sblgnt.w11",
+    "verse_id": "JHN.1.38",
+    "text_id": "sblgnt",
+    "position": 11,
+    "surface": "Τί",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.38.sblgnt.w12",
+    "verse_id": "JHN.1.38",
+    "text_id": "sblgnt",
+    "position": 12,
+    "surface": "ζητεῖτε",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.38.sblgnt.w13",
+    "verse_id": "JHN.1.38",
+    "text_id": "sblgnt",
+    "position": 13,
+    "surface": "οἱ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.38.sblgnt.w14",
+    "verse_id": "JHN.1.38",
+    "text_id": "sblgnt",
+    "position": 14,
+    "surface": "δὲ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.38.sblgnt.w15",
+    "verse_id": "JHN.1.38",
+    "text_id": "sblgnt",
+    "position": 15,
+    "surface": "εἶπαν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.38.sblgnt.w16",
+    "verse_id": "JHN.1.38",
+    "text_id": "sblgnt",
+    "position": 16,
+    "surface": "αὐτῷ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.38.sblgnt.w17",
+    "verse_id": "JHN.1.38",
+    "text_id": "sblgnt",
+    "position": 17,
+    "surface": "Ῥαββί",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.38.sblgnt.w18",
+    "verse_id": "JHN.1.38",
+    "text_id": "sblgnt",
+    "position": 18,
+    "surface": "ὃ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.38.sblgnt.w19",
+    "verse_id": "JHN.1.38",
+    "text_id": "sblgnt",
+    "position": 19,
+    "surface": "λέγεται",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.38.sblgnt.w20",
+    "verse_id": "JHN.1.38",
+    "text_id": "sblgnt",
+    "position": 20,
+    "surface": "μεθερμηνευόμενον",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.38.sblgnt.w21",
+    "verse_id": "JHN.1.38",
+    "text_id": "sblgnt",
+    "position": 21,
+    "surface": "Διδάσκαλε",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.38.sblgnt.w22",
+    "verse_id": "JHN.1.38",
+    "text_id": "sblgnt",
+    "position": 22,
+    "surface": "ποῦ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.38.sblgnt.w23",
+    "verse_id": "JHN.1.38",
+    "text_id": "sblgnt",
+    "position": 23,
+    "surface": "μένεις",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.39.sblgnt.w1",
+    "verse_id": "JHN.1.39",
+    "text_id": "sblgnt",
+    "position": 1,
+    "surface": "λέγει",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.39.sblgnt.w2",
+    "verse_id": "JHN.1.39",
+    "text_id": "sblgnt",
+    "position": 2,
+    "surface": "αὐτοῖς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.39.sblgnt.w3",
+    "verse_id": "JHN.1.39",
+    "text_id": "sblgnt",
+    "position": 3,
+    "surface": "Ἔρχεσθε",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.39.sblgnt.w4",
+    "verse_id": "JHN.1.39",
+    "text_id": "sblgnt",
+    "position": 4,
+    "surface": "καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.39.sblgnt.w5",
+    "verse_id": "JHN.1.39",
+    "text_id": "sblgnt",
+    "position": 5,
+    "surface": "ὄψεσθε",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.39.sblgnt.w6",
+    "verse_id": "JHN.1.39",
+    "text_id": "sblgnt",
+    "position": 6,
+    "surface": "ἦλθαν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.39.sblgnt.w7",
+    "verse_id": "JHN.1.39",
+    "text_id": "sblgnt",
+    "position": 7,
+    "surface": "οὖν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.39.sblgnt.w8",
+    "verse_id": "JHN.1.39",
+    "text_id": "sblgnt",
+    "position": 8,
+    "surface": "καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.39.sblgnt.w9",
+    "verse_id": "JHN.1.39",
+    "text_id": "sblgnt",
+    "position": 9,
+    "surface": "εἶδαν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.39.sblgnt.w10",
+    "verse_id": "JHN.1.39",
+    "text_id": "sblgnt",
+    "position": 10,
+    "surface": "ποῦ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.39.sblgnt.w11",
+    "verse_id": "JHN.1.39",
+    "text_id": "sblgnt",
+    "position": 11,
+    "surface": "μένει",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.39.sblgnt.w12",
+    "verse_id": "JHN.1.39",
+    "text_id": "sblgnt",
+    "position": 12,
+    "surface": "καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.39.sblgnt.w13",
+    "verse_id": "JHN.1.39",
+    "text_id": "sblgnt",
+    "position": 13,
+    "surface": "παρʼ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.39.sblgnt.w14",
+    "verse_id": "JHN.1.39",
+    "text_id": "sblgnt",
+    "position": 14,
+    "surface": "αὐτῷ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.39.sblgnt.w15",
+    "verse_id": "JHN.1.39",
+    "text_id": "sblgnt",
+    "position": 15,
+    "surface": "ἔμειναν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.39.sblgnt.w16",
+    "verse_id": "JHN.1.39",
+    "text_id": "sblgnt",
+    "position": 16,
+    "surface": "τὴν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.39.sblgnt.w17",
+    "verse_id": "JHN.1.39",
+    "text_id": "sblgnt",
+    "position": 17,
+    "surface": "ἡμέραν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.39.sblgnt.w18",
+    "verse_id": "JHN.1.39",
+    "text_id": "sblgnt",
+    "position": 18,
+    "surface": "ἐκείνην",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.39.sblgnt.w19",
+    "verse_id": "JHN.1.39",
+    "text_id": "sblgnt",
+    "position": 19,
+    "surface": "ὥρα",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.39.sblgnt.w20",
+    "verse_id": "JHN.1.39",
+    "text_id": "sblgnt",
+    "position": 20,
+    "surface": "ἦν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.39.sblgnt.w21",
+    "verse_id": "JHN.1.39",
+    "text_id": "sblgnt",
+    "position": 21,
+    "surface": "ὡς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.39.sblgnt.w22",
+    "verse_id": "JHN.1.39",
+    "text_id": "sblgnt",
+    "position": 22,
+    "surface": "δεκάτη",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.40.sblgnt.w1",
+    "verse_id": "JHN.1.40",
+    "text_id": "sblgnt",
+    "position": 1,
+    "surface": "ἦν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.40.sblgnt.w2",
+    "verse_id": "JHN.1.40",
+    "text_id": "sblgnt",
+    "position": 2,
+    "surface": "Ἀνδρέας",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.40.sblgnt.w3",
+    "verse_id": "JHN.1.40",
+    "text_id": "sblgnt",
+    "position": 3,
+    "surface": "ὁ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.40.sblgnt.w4",
+    "verse_id": "JHN.1.40",
+    "text_id": "sblgnt",
+    "position": 4,
+    "surface": "ἀδελφὸς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.40.sblgnt.w5",
+    "verse_id": "JHN.1.40",
+    "text_id": "sblgnt",
+    "position": 5,
+    "surface": "Σίμωνος",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.40.sblgnt.w6",
+    "verse_id": "JHN.1.40",
+    "text_id": "sblgnt",
+    "position": 6,
+    "surface": "Πέτρου",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.40.sblgnt.w7",
+    "verse_id": "JHN.1.40",
+    "text_id": "sblgnt",
+    "position": 7,
+    "surface": "εἷς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.40.sblgnt.w8",
+    "verse_id": "JHN.1.40",
+    "text_id": "sblgnt",
+    "position": 8,
+    "surface": "ἐκ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.40.sblgnt.w9",
+    "verse_id": "JHN.1.40",
+    "text_id": "sblgnt",
+    "position": 9,
+    "surface": "τῶν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.40.sblgnt.w10",
+    "verse_id": "JHN.1.40",
+    "text_id": "sblgnt",
+    "position": 10,
+    "surface": "δύο",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.40.sblgnt.w11",
+    "verse_id": "JHN.1.40",
+    "text_id": "sblgnt",
+    "position": 11,
+    "surface": "τῶν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.40.sblgnt.w12",
+    "verse_id": "JHN.1.40",
+    "text_id": "sblgnt",
+    "position": 12,
+    "surface": "ἀκουσάντων",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.40.sblgnt.w13",
+    "verse_id": "JHN.1.40",
+    "text_id": "sblgnt",
+    "position": 13,
+    "surface": "παρὰ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.40.sblgnt.w14",
+    "verse_id": "JHN.1.40",
+    "text_id": "sblgnt",
+    "position": 14,
+    "surface": "Ἰωάννου",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.40.sblgnt.w15",
+    "verse_id": "JHN.1.40",
+    "text_id": "sblgnt",
+    "position": 15,
+    "surface": "καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.40.sblgnt.w16",
+    "verse_id": "JHN.1.40",
+    "text_id": "sblgnt",
+    "position": 16,
+    "surface": "ἀκολουθησάντων",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.40.sblgnt.w17",
+    "verse_id": "JHN.1.40",
+    "text_id": "sblgnt",
+    "position": 17,
+    "surface": "αὐτῷ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.41.sblgnt.w1",
+    "verse_id": "JHN.1.41",
+    "text_id": "sblgnt",
+    "position": 1,
+    "surface": "εὑρίσκει",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.41.sblgnt.w2",
+    "verse_id": "JHN.1.41",
+    "text_id": "sblgnt",
+    "position": 2,
+    "surface": "οὗτος",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.41.sblgnt.w3",
+    "verse_id": "JHN.1.41",
+    "text_id": "sblgnt",
+    "position": 3,
+    "surface": "πρῶτον",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.41.sblgnt.w4",
+    "verse_id": "JHN.1.41",
+    "text_id": "sblgnt",
+    "position": 4,
+    "surface": "τὸν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.41.sblgnt.w5",
+    "verse_id": "JHN.1.41",
+    "text_id": "sblgnt",
+    "position": 5,
+    "surface": "ἀδελφὸν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.41.sblgnt.w6",
+    "verse_id": "JHN.1.41",
+    "text_id": "sblgnt",
+    "position": 6,
+    "surface": "τὸν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.41.sblgnt.w7",
+    "verse_id": "JHN.1.41",
+    "text_id": "sblgnt",
+    "position": 7,
+    "surface": "ἴδιον",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.41.sblgnt.w8",
+    "verse_id": "JHN.1.41",
+    "text_id": "sblgnt",
+    "position": 8,
+    "surface": "Σίμωνα",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.41.sblgnt.w9",
+    "verse_id": "JHN.1.41",
+    "text_id": "sblgnt",
+    "position": 9,
+    "surface": "καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.41.sblgnt.w10",
+    "verse_id": "JHN.1.41",
+    "text_id": "sblgnt",
+    "position": 10,
+    "surface": "λέγει",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.41.sblgnt.w11",
+    "verse_id": "JHN.1.41",
+    "text_id": "sblgnt",
+    "position": 11,
+    "surface": "αὐτῷ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.41.sblgnt.w12",
+    "verse_id": "JHN.1.41",
+    "text_id": "sblgnt",
+    "position": 12,
+    "surface": "Εὑρήκαμεν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.41.sblgnt.w13",
+    "verse_id": "JHN.1.41",
+    "text_id": "sblgnt",
+    "position": 13,
+    "surface": "τὸν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.41.sblgnt.w14",
+    "verse_id": "JHN.1.41",
+    "text_id": "sblgnt",
+    "position": 14,
+    "surface": "Μεσσίαν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.41.sblgnt.w15",
+    "verse_id": "JHN.1.41",
+    "text_id": "sblgnt",
+    "position": 15,
+    "surface": "ὅ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.41.sblgnt.w16",
+    "verse_id": "JHN.1.41",
+    "text_id": "sblgnt",
+    "position": 16,
+    "surface": "ἐστιν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.41.sblgnt.w17",
+    "verse_id": "JHN.1.41",
+    "text_id": "sblgnt",
+    "position": 17,
+    "surface": "μεθερμηνευόμενον",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.41.sblgnt.w18",
+    "verse_id": "JHN.1.41",
+    "text_id": "sblgnt",
+    "position": 18,
+    "surface": "χριστός",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.42.sblgnt.w1",
+    "verse_id": "JHN.1.42",
+    "text_id": "sblgnt",
+    "position": 1,
+    "surface": "ἤγαγεν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.42.sblgnt.w2",
+    "verse_id": "JHN.1.42",
+    "text_id": "sblgnt",
+    "position": 2,
+    "surface": "αὐτὸν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.42.sblgnt.w3",
+    "verse_id": "JHN.1.42",
+    "text_id": "sblgnt",
+    "position": 3,
+    "surface": "πρὸς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.42.sblgnt.w4",
+    "verse_id": "JHN.1.42",
+    "text_id": "sblgnt",
+    "position": 4,
+    "surface": "τὸν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.42.sblgnt.w5",
+    "verse_id": "JHN.1.42",
+    "text_id": "sblgnt",
+    "position": 5,
+    "surface": "Ἰησοῦν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.42.sblgnt.w6",
+    "verse_id": "JHN.1.42",
+    "text_id": "sblgnt",
+    "position": 6,
+    "surface": "ἐμβλέψας",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.42.sblgnt.w7",
+    "verse_id": "JHN.1.42",
+    "text_id": "sblgnt",
+    "position": 7,
+    "surface": "αὐτῷ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.42.sblgnt.w8",
+    "verse_id": "JHN.1.42",
+    "text_id": "sblgnt",
+    "position": 8,
+    "surface": "ὁ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.42.sblgnt.w9",
+    "verse_id": "JHN.1.42",
+    "text_id": "sblgnt",
+    "position": 9,
+    "surface": "Ἰησοῦς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.42.sblgnt.w10",
+    "verse_id": "JHN.1.42",
+    "text_id": "sblgnt",
+    "position": 10,
+    "surface": "εἶπεν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.42.sblgnt.w11",
+    "verse_id": "JHN.1.42",
+    "text_id": "sblgnt",
+    "position": 11,
+    "surface": "Σὺ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.42.sblgnt.w12",
+    "verse_id": "JHN.1.42",
+    "text_id": "sblgnt",
+    "position": 12,
+    "surface": "εἶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.42.sblgnt.w13",
+    "verse_id": "JHN.1.42",
+    "text_id": "sblgnt",
+    "position": 13,
+    "surface": "Σίμων",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.42.sblgnt.w14",
+    "verse_id": "JHN.1.42",
+    "text_id": "sblgnt",
+    "position": 14,
+    "surface": "ὁ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.42.sblgnt.w15",
+    "verse_id": "JHN.1.42",
+    "text_id": "sblgnt",
+    "position": 15,
+    "surface": "υἱὸς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.42.sblgnt.w16",
+    "verse_id": "JHN.1.42",
+    "text_id": "sblgnt",
+    "position": 16,
+    "surface": "Ἰωάννου",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.42.sblgnt.w17",
+    "verse_id": "JHN.1.42",
+    "text_id": "sblgnt",
+    "position": 17,
+    "surface": "σὺ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.42.sblgnt.w18",
+    "verse_id": "JHN.1.42",
+    "text_id": "sblgnt",
+    "position": 18,
+    "surface": "κληθήσῃ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.42.sblgnt.w19",
+    "verse_id": "JHN.1.42",
+    "text_id": "sblgnt",
+    "position": 19,
+    "surface": "Κηφᾶς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.42.sblgnt.w20",
+    "verse_id": "JHN.1.42",
+    "text_id": "sblgnt",
+    "position": 20,
+    "surface": "ὃ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.42.sblgnt.w21",
+    "verse_id": "JHN.1.42",
+    "text_id": "sblgnt",
+    "position": 21,
+    "surface": "ἑρμηνεύεται",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.42.sblgnt.w22",
+    "verse_id": "JHN.1.42",
+    "text_id": "sblgnt",
+    "position": 22,
+    "surface": "Πέτρος",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.43.sblgnt.w1",
+    "verse_id": "JHN.1.43",
+    "text_id": "sblgnt",
+    "position": 1,
+    "surface": "Τῇ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.43.sblgnt.w2",
+    "verse_id": "JHN.1.43",
+    "text_id": "sblgnt",
+    "position": 2,
+    "surface": "ἐπαύριον",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.43.sblgnt.w3",
+    "verse_id": "JHN.1.43",
+    "text_id": "sblgnt",
+    "position": 3,
+    "surface": "ἠθέλησεν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.43.sblgnt.w4",
+    "verse_id": "JHN.1.43",
+    "text_id": "sblgnt",
+    "position": 4,
+    "surface": "ἐξελθεῖν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.43.sblgnt.w5",
+    "verse_id": "JHN.1.43",
+    "text_id": "sblgnt",
+    "position": 5,
+    "surface": "εἰς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.43.sblgnt.w6",
+    "verse_id": "JHN.1.43",
+    "text_id": "sblgnt",
+    "position": 6,
+    "surface": "τὴν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.43.sblgnt.w7",
+    "verse_id": "JHN.1.43",
+    "text_id": "sblgnt",
+    "position": 7,
+    "surface": "Γαλιλαίαν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.43.sblgnt.w8",
+    "verse_id": "JHN.1.43",
+    "text_id": "sblgnt",
+    "position": 8,
+    "surface": "καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.43.sblgnt.w9",
+    "verse_id": "JHN.1.43",
+    "text_id": "sblgnt",
+    "position": 9,
+    "surface": "εὑρίσκει",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.43.sblgnt.w10",
+    "verse_id": "JHN.1.43",
+    "text_id": "sblgnt",
+    "position": 10,
+    "surface": "Φίλιππον",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.43.sblgnt.w11",
+    "verse_id": "JHN.1.43",
+    "text_id": "sblgnt",
+    "position": 11,
+    "surface": "καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.43.sblgnt.w12",
+    "verse_id": "JHN.1.43",
+    "text_id": "sblgnt",
+    "position": 12,
+    "surface": "λέγει",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.43.sblgnt.w13",
+    "verse_id": "JHN.1.43",
+    "text_id": "sblgnt",
+    "position": 13,
+    "surface": "αὐτῷ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.43.sblgnt.w14",
+    "verse_id": "JHN.1.43",
+    "text_id": "sblgnt",
+    "position": 14,
+    "surface": "ὁ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.43.sblgnt.w15",
+    "verse_id": "JHN.1.43",
+    "text_id": "sblgnt",
+    "position": 15,
+    "surface": "Ἰησοῦς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.43.sblgnt.w16",
+    "verse_id": "JHN.1.43",
+    "text_id": "sblgnt",
+    "position": 16,
+    "surface": "Ἀκολούθει",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.43.sblgnt.w17",
+    "verse_id": "JHN.1.43",
+    "text_id": "sblgnt",
+    "position": 17,
+    "surface": "μοι",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.44.sblgnt.w1",
+    "verse_id": "JHN.1.44",
+    "text_id": "sblgnt",
+    "position": 1,
+    "surface": "ἦν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.44.sblgnt.w2",
+    "verse_id": "JHN.1.44",
+    "text_id": "sblgnt",
+    "position": 2,
+    "surface": "δὲ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.44.sblgnt.w3",
+    "verse_id": "JHN.1.44",
+    "text_id": "sblgnt",
+    "position": 3,
+    "surface": "ὁ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.44.sblgnt.w4",
+    "verse_id": "JHN.1.44",
+    "text_id": "sblgnt",
+    "position": 4,
+    "surface": "Φίλιππος",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.44.sblgnt.w5",
+    "verse_id": "JHN.1.44",
+    "text_id": "sblgnt",
+    "position": 5,
+    "surface": "ἀπὸ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.44.sblgnt.w6",
+    "verse_id": "JHN.1.44",
+    "text_id": "sblgnt",
+    "position": 6,
+    "surface": "Βηθσαϊδά",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.44.sblgnt.w7",
+    "verse_id": "JHN.1.44",
+    "text_id": "sblgnt",
+    "position": 7,
+    "surface": "ἐκ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.44.sblgnt.w8",
+    "verse_id": "JHN.1.44",
+    "text_id": "sblgnt",
+    "position": 8,
+    "surface": "τῆς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.44.sblgnt.w9",
+    "verse_id": "JHN.1.44",
+    "text_id": "sblgnt",
+    "position": 9,
+    "surface": "πόλεως",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.44.sblgnt.w10",
+    "verse_id": "JHN.1.44",
+    "text_id": "sblgnt",
+    "position": 10,
+    "surface": "Ἀνδρέου",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.44.sblgnt.w11",
+    "verse_id": "JHN.1.44",
+    "text_id": "sblgnt",
+    "position": 11,
+    "surface": "καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.44.sblgnt.w12",
+    "verse_id": "JHN.1.44",
+    "text_id": "sblgnt",
+    "position": 12,
+    "surface": "Πέτρου",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.45.sblgnt.w1",
+    "verse_id": "JHN.1.45",
+    "text_id": "sblgnt",
+    "position": 1,
+    "surface": "εὑρίσκει",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.45.sblgnt.w2",
+    "verse_id": "JHN.1.45",
+    "text_id": "sblgnt",
+    "position": 2,
+    "surface": "Φίλιππος",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.45.sblgnt.w3",
+    "verse_id": "JHN.1.45",
+    "text_id": "sblgnt",
+    "position": 3,
+    "surface": "τὸν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.45.sblgnt.w4",
+    "verse_id": "JHN.1.45",
+    "text_id": "sblgnt",
+    "position": 4,
+    "surface": "Ναθαναὴλ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.45.sblgnt.w5",
+    "verse_id": "JHN.1.45",
+    "text_id": "sblgnt",
+    "position": 5,
+    "surface": "καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.45.sblgnt.w6",
+    "verse_id": "JHN.1.45",
+    "text_id": "sblgnt",
+    "position": 6,
+    "surface": "λέγει",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.45.sblgnt.w7",
+    "verse_id": "JHN.1.45",
+    "text_id": "sblgnt",
+    "position": 7,
+    "surface": "αὐτῷ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.45.sblgnt.w8",
+    "verse_id": "JHN.1.45",
+    "text_id": "sblgnt",
+    "position": 8,
+    "surface": "Ὃν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.45.sblgnt.w9",
+    "verse_id": "JHN.1.45",
+    "text_id": "sblgnt",
+    "position": 9,
+    "surface": "ἔγραψεν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.45.sblgnt.w10",
+    "verse_id": "JHN.1.45",
+    "text_id": "sblgnt",
+    "position": 10,
+    "surface": "Μωϋσῆς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.45.sblgnt.w11",
+    "verse_id": "JHN.1.45",
+    "text_id": "sblgnt",
+    "position": 11,
+    "surface": "ἐν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.45.sblgnt.w12",
+    "verse_id": "JHN.1.45",
+    "text_id": "sblgnt",
+    "position": 12,
+    "surface": "τῷ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.45.sblgnt.w13",
+    "verse_id": "JHN.1.45",
+    "text_id": "sblgnt",
+    "position": 13,
+    "surface": "νόμῳ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.45.sblgnt.w14",
+    "verse_id": "JHN.1.45",
+    "text_id": "sblgnt",
+    "position": 14,
+    "surface": "καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.45.sblgnt.w15",
+    "verse_id": "JHN.1.45",
+    "text_id": "sblgnt",
+    "position": 15,
+    "surface": "οἱ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.45.sblgnt.w16",
+    "verse_id": "JHN.1.45",
+    "text_id": "sblgnt",
+    "position": 16,
+    "surface": "προφῆται",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.45.sblgnt.w17",
+    "verse_id": "JHN.1.45",
+    "text_id": "sblgnt",
+    "position": 17,
+    "surface": "εὑρήκαμεν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.45.sblgnt.w18",
+    "verse_id": "JHN.1.45",
+    "text_id": "sblgnt",
+    "position": 18,
+    "surface": "Ἰησοῦν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.45.sblgnt.w19",
+    "verse_id": "JHN.1.45",
+    "text_id": "sblgnt",
+    "position": 19,
+    "surface": "υἱὸν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.45.sblgnt.w20",
+    "verse_id": "JHN.1.45",
+    "text_id": "sblgnt",
+    "position": 20,
+    "surface": "τοῦ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.45.sblgnt.w21",
+    "verse_id": "JHN.1.45",
+    "text_id": "sblgnt",
+    "position": 21,
+    "surface": "Ἰωσὴφ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.45.sblgnt.w22",
+    "verse_id": "JHN.1.45",
+    "text_id": "sblgnt",
+    "position": 22,
+    "surface": "τὸν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.45.sblgnt.w23",
+    "verse_id": "JHN.1.45",
+    "text_id": "sblgnt",
+    "position": 23,
+    "surface": "ἀπὸ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.45.sblgnt.w24",
+    "verse_id": "JHN.1.45",
+    "text_id": "sblgnt",
+    "position": 24,
+    "surface": "Ναζαρέτ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.46.sblgnt.w1",
+    "verse_id": "JHN.1.46",
+    "text_id": "sblgnt",
+    "position": 1,
+    "surface": "καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.46.sblgnt.w2",
+    "verse_id": "JHN.1.46",
+    "text_id": "sblgnt",
+    "position": 2,
+    "surface": "εἶπεν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.46.sblgnt.w3",
+    "verse_id": "JHN.1.46",
+    "text_id": "sblgnt",
+    "position": 3,
+    "surface": "αὐτῷ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.46.sblgnt.w4",
+    "verse_id": "JHN.1.46",
+    "text_id": "sblgnt",
+    "position": 4,
+    "surface": "Ναθαναήλ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.46.sblgnt.w5",
+    "verse_id": "JHN.1.46",
+    "text_id": "sblgnt",
+    "position": 5,
+    "surface": "Ἐκ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.46.sblgnt.w6",
+    "verse_id": "JHN.1.46",
+    "text_id": "sblgnt",
+    "position": 6,
+    "surface": "Ναζαρὲτ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.46.sblgnt.w7",
+    "verse_id": "JHN.1.46",
+    "text_id": "sblgnt",
+    "position": 7,
+    "surface": "δύναταί",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.46.sblgnt.w8",
+    "verse_id": "JHN.1.46",
+    "text_id": "sblgnt",
+    "position": 8,
+    "surface": "τι",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.46.sblgnt.w9",
+    "verse_id": "JHN.1.46",
+    "text_id": "sblgnt",
+    "position": 9,
+    "surface": "ἀγαθὸν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.46.sblgnt.w10",
+    "verse_id": "JHN.1.46",
+    "text_id": "sblgnt",
+    "position": 10,
+    "surface": "εἶναι",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.46.sblgnt.w11",
+    "verse_id": "JHN.1.46",
+    "text_id": "sblgnt",
+    "position": 11,
+    "surface": "λέγει",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.46.sblgnt.w12",
+    "verse_id": "JHN.1.46",
+    "text_id": "sblgnt",
+    "position": 12,
+    "surface": "αὐτῷ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.46.sblgnt.w13",
+    "verse_id": "JHN.1.46",
+    "text_id": "sblgnt",
+    "position": 13,
+    "surface": "ὁ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.46.sblgnt.w14",
+    "verse_id": "JHN.1.46",
+    "text_id": "sblgnt",
+    "position": 14,
+    "surface": "Φίλιππος",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.46.sblgnt.w15",
+    "verse_id": "JHN.1.46",
+    "text_id": "sblgnt",
+    "position": 15,
+    "surface": "Ἔρχου",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.46.sblgnt.w16",
+    "verse_id": "JHN.1.46",
+    "text_id": "sblgnt",
+    "position": 16,
+    "surface": "καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.46.sblgnt.w17",
+    "verse_id": "JHN.1.46",
+    "text_id": "sblgnt",
+    "position": 17,
+    "surface": "ἴδε",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.47.sblgnt.w1",
+    "verse_id": "JHN.1.47",
+    "text_id": "sblgnt",
+    "position": 1,
+    "surface": "εἶδεν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.47.sblgnt.w2",
+    "verse_id": "JHN.1.47",
+    "text_id": "sblgnt",
+    "position": 2,
+    "surface": "ὁ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.47.sblgnt.w3",
+    "verse_id": "JHN.1.47",
+    "text_id": "sblgnt",
+    "position": 3,
+    "surface": "Ἰησοῦς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.47.sblgnt.w4",
+    "verse_id": "JHN.1.47",
+    "text_id": "sblgnt",
+    "position": 4,
+    "surface": "τὸν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.47.sblgnt.w5",
+    "verse_id": "JHN.1.47",
+    "text_id": "sblgnt",
+    "position": 5,
+    "surface": "Ναθαναὴλ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.47.sblgnt.w6",
+    "verse_id": "JHN.1.47",
+    "text_id": "sblgnt",
+    "position": 6,
+    "surface": "ἐρχόμενον",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.47.sblgnt.w7",
+    "verse_id": "JHN.1.47",
+    "text_id": "sblgnt",
+    "position": 7,
+    "surface": "πρὸς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.47.sblgnt.w8",
+    "verse_id": "JHN.1.47",
+    "text_id": "sblgnt",
+    "position": 8,
+    "surface": "αὐτὸν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.47.sblgnt.w9",
+    "verse_id": "JHN.1.47",
+    "text_id": "sblgnt",
+    "position": 9,
+    "surface": "καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.47.sblgnt.w10",
+    "verse_id": "JHN.1.47",
+    "text_id": "sblgnt",
+    "position": 10,
+    "surface": "λέγει",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.47.sblgnt.w11",
+    "verse_id": "JHN.1.47",
+    "text_id": "sblgnt",
+    "position": 11,
+    "surface": "περὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.47.sblgnt.w12",
+    "verse_id": "JHN.1.47",
+    "text_id": "sblgnt",
+    "position": 12,
+    "surface": "αὐτοῦ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.47.sblgnt.w13",
+    "verse_id": "JHN.1.47",
+    "text_id": "sblgnt",
+    "position": 13,
+    "surface": "Ἴδε",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.47.sblgnt.w14",
+    "verse_id": "JHN.1.47",
+    "text_id": "sblgnt",
+    "position": 14,
+    "surface": "ἀληθῶς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.47.sblgnt.w15",
+    "verse_id": "JHN.1.47",
+    "text_id": "sblgnt",
+    "position": 15,
+    "surface": "Ἰσραηλίτης",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.47.sblgnt.w16",
+    "verse_id": "JHN.1.47",
+    "text_id": "sblgnt",
+    "position": 16,
+    "surface": "ἐν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.47.sblgnt.w17",
+    "verse_id": "JHN.1.47",
+    "text_id": "sblgnt",
+    "position": 17,
+    "surface": "ᾧ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.47.sblgnt.w18",
+    "verse_id": "JHN.1.47",
+    "text_id": "sblgnt",
+    "position": 18,
+    "surface": "δόλος",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.47.sblgnt.w19",
+    "verse_id": "JHN.1.47",
+    "text_id": "sblgnt",
+    "position": 19,
+    "surface": "οὐκ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.47.sblgnt.w20",
+    "verse_id": "JHN.1.47",
+    "text_id": "sblgnt",
+    "position": 20,
+    "surface": "ἔστιν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.48.sblgnt.w1",
+    "verse_id": "JHN.1.48",
+    "text_id": "sblgnt",
+    "position": 1,
+    "surface": "λέγει",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.48.sblgnt.w2",
+    "verse_id": "JHN.1.48",
+    "text_id": "sblgnt",
+    "position": 2,
+    "surface": "αὐτῷ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.48.sblgnt.w3",
+    "verse_id": "JHN.1.48",
+    "text_id": "sblgnt",
+    "position": 3,
+    "surface": "Ναθαναήλ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.48.sblgnt.w4",
+    "verse_id": "JHN.1.48",
+    "text_id": "sblgnt",
+    "position": 4,
+    "surface": "Πόθεν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.48.sblgnt.w5",
+    "verse_id": "JHN.1.48",
+    "text_id": "sblgnt",
+    "position": 5,
+    "surface": "με",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.48.sblgnt.w6",
+    "verse_id": "JHN.1.48",
+    "text_id": "sblgnt",
+    "position": 6,
+    "surface": "γινώσκεις",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.48.sblgnt.w7",
+    "verse_id": "JHN.1.48",
+    "text_id": "sblgnt",
+    "position": 7,
+    "surface": "ἀπεκρίθη",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.48.sblgnt.w8",
+    "verse_id": "JHN.1.48",
+    "text_id": "sblgnt",
+    "position": 8,
+    "surface": "Ἰησοῦς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.48.sblgnt.w9",
+    "verse_id": "JHN.1.48",
+    "text_id": "sblgnt",
+    "position": 9,
+    "surface": "καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.48.sblgnt.w10",
+    "verse_id": "JHN.1.48",
+    "text_id": "sblgnt",
+    "position": 10,
+    "surface": "εἶπεν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.48.sblgnt.w11",
+    "verse_id": "JHN.1.48",
+    "text_id": "sblgnt",
+    "position": 11,
+    "surface": "αὐτῷ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.48.sblgnt.w12",
+    "verse_id": "JHN.1.48",
+    "text_id": "sblgnt",
+    "position": 12,
+    "surface": "Πρὸ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.48.sblgnt.w13",
+    "verse_id": "JHN.1.48",
+    "text_id": "sblgnt",
+    "position": 13,
+    "surface": "τοῦ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.48.sblgnt.w14",
+    "verse_id": "JHN.1.48",
+    "text_id": "sblgnt",
+    "position": 14,
+    "surface": "σε",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.48.sblgnt.w15",
+    "verse_id": "JHN.1.48",
+    "text_id": "sblgnt",
+    "position": 15,
+    "surface": "Φίλιππον",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.48.sblgnt.w16",
+    "verse_id": "JHN.1.48",
+    "text_id": "sblgnt",
+    "position": 16,
+    "surface": "φωνῆσαι",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.48.sblgnt.w17",
+    "verse_id": "JHN.1.48",
+    "text_id": "sblgnt",
+    "position": 17,
+    "surface": "ὄντα",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.48.sblgnt.w18",
+    "verse_id": "JHN.1.48",
+    "text_id": "sblgnt",
+    "position": 18,
+    "surface": "ὑπὸ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.48.sblgnt.w19",
+    "verse_id": "JHN.1.48",
+    "text_id": "sblgnt",
+    "position": 19,
+    "surface": "τὴν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.48.sblgnt.w20",
+    "verse_id": "JHN.1.48",
+    "text_id": "sblgnt",
+    "position": 20,
+    "surface": "συκῆν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.48.sblgnt.w21",
+    "verse_id": "JHN.1.48",
+    "text_id": "sblgnt",
+    "position": 21,
+    "surface": "εἶδόν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.48.sblgnt.w22",
+    "verse_id": "JHN.1.48",
+    "text_id": "sblgnt",
+    "position": 22,
+    "surface": "σε",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.49.sblgnt.w1",
+    "verse_id": "JHN.1.49",
+    "text_id": "sblgnt",
+    "position": 1,
+    "surface": "ἀπεκρίθη",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.49.sblgnt.w2",
+    "verse_id": "JHN.1.49",
+    "text_id": "sblgnt",
+    "position": 2,
+    "surface": "αὐτῷ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.49.sblgnt.w3",
+    "verse_id": "JHN.1.49",
+    "text_id": "sblgnt",
+    "position": 3,
+    "surface": "Ναθαναήλ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.49.sblgnt.w4",
+    "verse_id": "JHN.1.49",
+    "text_id": "sblgnt",
+    "position": 4,
+    "surface": "Ῥαββί",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.49.sblgnt.w5",
+    "verse_id": "JHN.1.49",
+    "text_id": "sblgnt",
+    "position": 5,
+    "surface": "σὺ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.49.sblgnt.w6",
+    "verse_id": "JHN.1.49",
+    "text_id": "sblgnt",
+    "position": 6,
+    "surface": "εἶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.49.sblgnt.w7",
+    "verse_id": "JHN.1.49",
+    "text_id": "sblgnt",
+    "position": 7,
+    "surface": "ὁ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.49.sblgnt.w8",
+    "verse_id": "JHN.1.49",
+    "text_id": "sblgnt",
+    "position": 8,
+    "surface": "υἱὸς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.49.sblgnt.w9",
+    "verse_id": "JHN.1.49",
+    "text_id": "sblgnt",
+    "position": 9,
+    "surface": "τοῦ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.49.sblgnt.w10",
+    "verse_id": "JHN.1.49",
+    "text_id": "sblgnt",
+    "position": 10,
+    "surface": "θεοῦ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.49.sblgnt.w11",
+    "verse_id": "JHN.1.49",
+    "text_id": "sblgnt",
+    "position": 11,
+    "surface": "σὺ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.49.sblgnt.w12",
+    "verse_id": "JHN.1.49",
+    "text_id": "sblgnt",
+    "position": 12,
+    "surface": "βασιλεὺς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.49.sblgnt.w13",
+    "verse_id": "JHN.1.49",
+    "text_id": "sblgnt",
+    "position": 13,
+    "surface": "εἶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.49.sblgnt.w14",
+    "verse_id": "JHN.1.49",
+    "text_id": "sblgnt",
+    "position": 14,
+    "surface": "τοῦ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.49.sblgnt.w15",
+    "verse_id": "JHN.1.49",
+    "text_id": "sblgnt",
+    "position": 15,
+    "surface": "Ἰσραήλ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.50.sblgnt.w1",
+    "verse_id": "JHN.1.50",
+    "text_id": "sblgnt",
+    "position": 1,
+    "surface": "ἀπεκρίθη",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.50.sblgnt.w2",
+    "verse_id": "JHN.1.50",
+    "text_id": "sblgnt",
+    "position": 2,
+    "surface": "Ἰησοῦς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.50.sblgnt.w3",
+    "verse_id": "JHN.1.50",
+    "text_id": "sblgnt",
+    "position": 3,
+    "surface": "καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.50.sblgnt.w4",
+    "verse_id": "JHN.1.50",
+    "text_id": "sblgnt",
+    "position": 4,
+    "surface": "εἶπεν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.50.sblgnt.w5",
+    "verse_id": "JHN.1.50",
+    "text_id": "sblgnt",
+    "position": 5,
+    "surface": "αὐτῷ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.50.sblgnt.w6",
+    "verse_id": "JHN.1.50",
+    "text_id": "sblgnt",
+    "position": 6,
+    "surface": "Ὅτι",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.50.sblgnt.w7",
+    "verse_id": "JHN.1.50",
+    "text_id": "sblgnt",
+    "position": 7,
+    "surface": "εἶπόν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.50.sblgnt.w8",
+    "verse_id": "JHN.1.50",
+    "text_id": "sblgnt",
+    "position": 8,
+    "surface": "σοι",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.50.sblgnt.w9",
+    "verse_id": "JHN.1.50",
+    "text_id": "sblgnt",
+    "position": 9,
+    "surface": "ὅτι",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.50.sblgnt.w10",
+    "verse_id": "JHN.1.50",
+    "text_id": "sblgnt",
+    "position": 10,
+    "surface": "εἶδόν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.50.sblgnt.w11",
+    "verse_id": "JHN.1.50",
+    "text_id": "sblgnt",
+    "position": 11,
+    "surface": "σε",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.50.sblgnt.w12",
+    "verse_id": "JHN.1.50",
+    "text_id": "sblgnt",
+    "position": 12,
+    "surface": "ὑποκάτω",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.50.sblgnt.w13",
+    "verse_id": "JHN.1.50",
+    "text_id": "sblgnt",
+    "position": 13,
+    "surface": "τῆς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.50.sblgnt.w14",
+    "verse_id": "JHN.1.50",
+    "text_id": "sblgnt",
+    "position": 14,
+    "surface": "συκῆς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.50.sblgnt.w15",
+    "verse_id": "JHN.1.50",
+    "text_id": "sblgnt",
+    "position": 15,
+    "surface": "πιστεύεις",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.50.sblgnt.w16",
+    "verse_id": "JHN.1.50",
+    "text_id": "sblgnt",
+    "position": 16,
+    "surface": "μείζω",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.50.sblgnt.w17",
+    "verse_id": "JHN.1.50",
+    "text_id": "sblgnt",
+    "position": 17,
+    "surface": "τούτων",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.50.sblgnt.w18",
+    "verse_id": "JHN.1.50",
+    "text_id": "sblgnt",
+    "position": 18,
+    "surface": "ὄψῃ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.51.sblgnt.w1",
+    "verse_id": "JHN.1.51",
+    "text_id": "sblgnt",
+    "position": 1,
+    "surface": "καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.51.sblgnt.w2",
+    "verse_id": "JHN.1.51",
+    "text_id": "sblgnt",
+    "position": 2,
+    "surface": "λέγει",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.51.sblgnt.w3",
+    "verse_id": "JHN.1.51",
+    "text_id": "sblgnt",
+    "position": 3,
+    "surface": "αὐτῷ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.51.sblgnt.w4",
+    "verse_id": "JHN.1.51",
+    "text_id": "sblgnt",
+    "position": 4,
+    "surface": "Ἀμὴν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.51.sblgnt.w5",
+    "verse_id": "JHN.1.51",
+    "text_id": "sblgnt",
+    "position": 5,
+    "surface": "ἀμὴν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.51.sblgnt.w6",
+    "verse_id": "JHN.1.51",
+    "text_id": "sblgnt",
+    "position": 6,
+    "surface": "λέγω",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.51.sblgnt.w7",
+    "verse_id": "JHN.1.51",
+    "text_id": "sblgnt",
+    "position": 7,
+    "surface": "ὑμῖν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.51.sblgnt.w8",
+    "verse_id": "JHN.1.51",
+    "text_id": "sblgnt",
+    "position": 8,
+    "surface": "ὄψεσθε",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.51.sblgnt.w9",
+    "verse_id": "JHN.1.51",
+    "text_id": "sblgnt",
+    "position": 9,
+    "surface": "τὸν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.51.sblgnt.w10",
+    "verse_id": "JHN.1.51",
+    "text_id": "sblgnt",
+    "position": 10,
+    "surface": "οὐρανὸν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.51.sblgnt.w11",
+    "verse_id": "JHN.1.51",
+    "text_id": "sblgnt",
+    "position": 11,
+    "surface": "ἀνεῳγότα",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.51.sblgnt.w12",
+    "verse_id": "JHN.1.51",
+    "text_id": "sblgnt",
+    "position": 12,
+    "surface": "καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.51.sblgnt.w13",
+    "verse_id": "JHN.1.51",
+    "text_id": "sblgnt",
+    "position": 13,
+    "surface": "τοὺς",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.51.sblgnt.w14",
+    "verse_id": "JHN.1.51",
+    "text_id": "sblgnt",
+    "position": 14,
+    "surface": "ἀγγέλους",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.51.sblgnt.w15",
+    "verse_id": "JHN.1.51",
+    "text_id": "sblgnt",
+    "position": 15,
+    "surface": "τοῦ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.51.sblgnt.w16",
+    "verse_id": "JHN.1.51",
+    "text_id": "sblgnt",
+    "position": 16,
+    "surface": "θεοῦ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.51.sblgnt.w17",
+    "verse_id": "JHN.1.51",
+    "text_id": "sblgnt",
+    "position": 17,
+    "surface": "ἀναβαίνοντας",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.51.sblgnt.w18",
+    "verse_id": "JHN.1.51",
+    "text_id": "sblgnt",
+    "position": 18,
+    "surface": "καὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.51.sblgnt.w19",
+    "verse_id": "JHN.1.51",
+    "text_id": "sblgnt",
+    "position": 19,
+    "surface": "καταβαίνοντας",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.51.sblgnt.w20",
+    "verse_id": "JHN.1.51",
+    "text_id": "sblgnt",
+    "position": 20,
+    "surface": "ἐπὶ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.51.sblgnt.w21",
+    "verse_id": "JHN.1.51",
+    "text_id": "sblgnt",
+    "position": 21,
+    "surface": "τὸν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.51.sblgnt.w22",
+    "verse_id": "JHN.1.51",
+    "text_id": "sblgnt",
+    "position": 22,
+    "surface": "υἱὸν",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.51.sblgnt.w23",
+    "verse_id": "JHN.1.51",
+    "text_id": "sblgnt",
+    "position": 23,
+    "surface": "τοῦ",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.51.sblgnt.w24",
+    "verse_id": "JHN.1.51",
+    "text_id": "sblgnt",
+    "position": 24,
+    "surface": "ἀνθρώπου",
+    "normalized": null
   }
 ]

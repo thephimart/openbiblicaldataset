@@ -712,6 +712,190 @@
     "normalized": null
   },
   {
+    "word_id": "GEN.1.6.kjv1769.w1",
+    "verse_id": "GEN.1.6",
+    "text_id": "kjv1769",
+    "position": 1,
+    "surface": "And",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.6.kjv1769.w2",
+    "verse_id": "GEN.1.6",
+    "text_id": "kjv1769",
+    "position": 2,
+    "surface": "God",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.6.kjv1769.w3",
+    "verse_id": "GEN.1.6",
+    "text_id": "kjv1769",
+    "position": 3,
+    "surface": "said",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.6.kjv1769.w4",
+    "verse_id": "GEN.1.6",
+    "text_id": "kjv1769",
+    "position": 4,
+    "surface": "Let",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.6.kjv1769.w5",
+    "verse_id": "GEN.1.6",
+    "text_id": "kjv1769",
+    "position": 5,
+    "surface": "there",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.6.kjv1769.w6",
+    "verse_id": "GEN.1.6",
+    "text_id": "kjv1769",
+    "position": 6,
+    "surface": "be",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.6.kjv1769.w7",
+    "verse_id": "GEN.1.6",
+    "text_id": "kjv1769",
+    "position": 7,
+    "surface": "a",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.6.kjv1769.w8",
+    "verse_id": "GEN.1.6",
+    "text_id": "kjv1769",
+    "position": 8,
+    "surface": "firmament",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.6.kjv1769.w9",
+    "verse_id": "GEN.1.6",
+    "text_id": "kjv1769",
+    "position": 9,
+    "surface": "in",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.6.kjv1769.w10",
+    "verse_id": "GEN.1.6",
+    "text_id": "kjv1769",
+    "position": 10,
+    "surface": "the",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.6.kjv1769.w11",
+    "verse_id": "GEN.1.6",
+    "text_id": "kjv1769",
+    "position": 11,
+    "surface": "midst",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.6.kjv1769.w12",
+    "verse_id": "GEN.1.6",
+    "text_id": "kjv1769",
+    "position": 12,
+    "surface": "of",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.6.kjv1769.w13",
+    "verse_id": "GEN.1.6",
+    "text_id": "kjv1769",
+    "position": 13,
+    "surface": "the",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.6.kjv1769.w14",
+    "verse_id": "GEN.1.6",
+    "text_id": "kjv1769",
+    "position": 14,
+    "surface": "waters",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.6.kjv1769.w15",
+    "verse_id": "GEN.1.6",
+    "text_id": "kjv1769",
+    "position": 15,
+    "surface": "and",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.6.kjv1769.w16",
+    "verse_id": "GEN.1.6",
+    "text_id": "kjv1769",
+    "position": 16,
+    "surface": "let",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.6.kjv1769.w17",
+    "verse_id": "GEN.1.6",
+    "text_id": "kjv1769",
+    "position": 17,
+    "surface": "it",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.6.kjv1769.w18",
+    "verse_id": "GEN.1.6",
+    "text_id": "kjv1769",
+    "position": 18,
+    "surface": "divide",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.6.kjv1769.w19",
+    "verse_id": "GEN.1.6",
+    "text_id": "kjv1769",
+    "position": 19,
+    "surface": "the",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.6.kjv1769.w20",
+    "verse_id": "GEN.1.6",
+    "text_id": "kjv1769",
+    "position": 20,
+    "surface": "waters",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.6.kjv1769.w21",
+    "verse_id": "GEN.1.6",
+    "text_id": "kjv1769",
+    "position": 21,
+    "surface": "from",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.6.kjv1769.w22",
+    "verse_id": "GEN.1.6",
+    "text_id": "kjv1769",
+    "position": 22,
+    "surface": "the",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.6.kjv1769.w23",
+    "verse_id": "GEN.1.6",
+    "text_id": "kjv1769",
+    "position": 23,
+    "surface": "waters",
+    "normalized": null
+  },
+  {
     "word_id": "GEN.1.7.kjv1769.w1",
     "verse_id": "GEN.1.7",
     "text_id": "kjv1769",
@@ -1045,6 +1229,206 @@
     "text_id": "kjv1769",
     "position": 16,
     "surface": "day",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.9.kjv1769.w1",
+    "verse_id": "GEN.1.9",
+    "text_id": "kjv1769",
+    "position": 1,
+    "surface": "And",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.9.kjv1769.w2",
+    "verse_id": "GEN.1.9",
+    "text_id": "kjv1769",
+    "position": 2,
+    "surface": "God",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.9.kjv1769.w3",
+    "verse_id": "GEN.1.9",
+    "text_id": "kjv1769",
+    "position": 3,
+    "surface": "said",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.9.kjv1769.w4",
+    "verse_id": "GEN.1.9",
+    "text_id": "kjv1769",
+    "position": 4,
+    "surface": "Let",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.9.kjv1769.w5",
+    "verse_id": "GEN.1.9",
+    "text_id": "kjv1769",
+    "position": 5,
+    "surface": "the",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.9.kjv1769.w6",
+    "verse_id": "GEN.1.9",
+    "text_id": "kjv1769",
+    "position": 6,
+    "surface": "waters",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.9.kjv1769.w7",
+    "verse_id": "GEN.1.9",
+    "text_id": "kjv1769",
+    "position": 7,
+    "surface": "under",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.9.kjv1769.w8",
+    "verse_id": "GEN.1.9",
+    "text_id": "kjv1769",
+    "position": 8,
+    "surface": "the",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.9.kjv1769.w9",
+    "verse_id": "GEN.1.9",
+    "text_id": "kjv1769",
+    "position": 9,
+    "surface": "heaven",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.9.kjv1769.w10",
+    "verse_id": "GEN.1.9",
+    "text_id": "kjv1769",
+    "position": 10,
+    "surface": "be",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.9.kjv1769.w11",
+    "verse_id": "GEN.1.9",
+    "text_id": "kjv1769",
+    "position": 11,
+    "surface": "gathered",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.9.kjv1769.w12",
+    "verse_id": "GEN.1.9",
+    "text_id": "kjv1769",
+    "position": 12,
+    "surface": "together",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.9.kjv1769.w13",
+    "verse_id": "GEN.1.9",
+    "text_id": "kjv1769",
+    "position": 13,
+    "surface": "unto",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.9.kjv1769.w14",
+    "verse_id": "GEN.1.9",
+    "text_id": "kjv1769",
+    "position": 14,
+    "surface": "one",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.9.kjv1769.w15",
+    "verse_id": "GEN.1.9",
+    "text_id": "kjv1769",
+    "position": 15,
+    "surface": "place",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.9.kjv1769.w16",
+    "verse_id": "GEN.1.9",
+    "text_id": "kjv1769",
+    "position": 16,
+    "surface": "and",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.9.kjv1769.w17",
+    "verse_id": "GEN.1.9",
+    "text_id": "kjv1769",
+    "position": 17,
+    "surface": "let",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.9.kjv1769.w18",
+    "verse_id": "GEN.1.9",
+    "text_id": "kjv1769",
+    "position": 18,
+    "surface": "the",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.9.kjv1769.w19",
+    "verse_id": "GEN.1.9",
+    "text_id": "kjv1769",
+    "position": 19,
+    "surface": "dry",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.9.kjv1769.w20",
+    "verse_id": "GEN.1.9",
+    "text_id": "kjv1769",
+    "position": 20,
+    "surface": "land",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.9.kjv1769.w21",
+    "verse_id": "GEN.1.9",
+    "text_id": "kjv1769",
+    "position": 21,
+    "surface": "appear",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.9.kjv1769.w22",
+    "verse_id": "GEN.1.9",
+    "text_id": "kjv1769",
+    "position": 22,
+    "surface": "and",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.9.kjv1769.w23",
+    "verse_id": "GEN.1.9",
+    "text_id": "kjv1769",
+    "position": 23,
+    "surface": "it",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.9.kjv1769.w24",
+    "verse_id": "GEN.1.9",
+    "text_id": "kjv1769",
+    "position": 24,
+    "surface": "was",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.9.kjv1769.w25",
+    "verse_id": "GEN.1.9",
+    "text_id": "kjv1769",
+    "position": 25,
+    "surface": "so",
     "normalized": null
   },
   {
@@ -1853,6 +2237,278 @@
     "text_id": "kjv1769",
     "position": 10,
     "surface": "day",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.kjv1769.w1",
+    "verse_id": "GEN.1.14",
+    "text_id": "kjv1769",
+    "position": 1,
+    "surface": "And",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.kjv1769.w2",
+    "verse_id": "GEN.1.14",
+    "text_id": "kjv1769",
+    "position": 2,
+    "surface": "God",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.kjv1769.w3",
+    "verse_id": "GEN.1.14",
+    "text_id": "kjv1769",
+    "position": 3,
+    "surface": "said",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.kjv1769.w4",
+    "verse_id": "GEN.1.14",
+    "text_id": "kjv1769",
+    "position": 4,
+    "surface": "Let",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.kjv1769.w5",
+    "verse_id": "GEN.1.14",
+    "text_id": "kjv1769",
+    "position": 5,
+    "surface": "there",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.kjv1769.w6",
+    "verse_id": "GEN.1.14",
+    "text_id": "kjv1769",
+    "position": 6,
+    "surface": "be",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.kjv1769.w7",
+    "verse_id": "GEN.1.14",
+    "text_id": "kjv1769",
+    "position": 7,
+    "surface": "lights",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.kjv1769.w8",
+    "verse_id": "GEN.1.14",
+    "text_id": "kjv1769",
+    "position": 8,
+    "surface": "in",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.kjv1769.w9",
+    "verse_id": "GEN.1.14",
+    "text_id": "kjv1769",
+    "position": 9,
+    "surface": "the",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.kjv1769.w10",
+    "verse_id": "GEN.1.14",
+    "text_id": "kjv1769",
+    "position": 10,
+    "surface": "firmament",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.kjv1769.w11",
+    "verse_id": "GEN.1.14",
+    "text_id": "kjv1769",
+    "position": 11,
+    "surface": "of",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.kjv1769.w12",
+    "verse_id": "GEN.1.14",
+    "text_id": "kjv1769",
+    "position": 12,
+    "surface": "the",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.kjv1769.w13",
+    "verse_id": "GEN.1.14",
+    "text_id": "kjv1769",
+    "position": 13,
+    "surface": "heaven",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.kjv1769.w14",
+    "verse_id": "GEN.1.14",
+    "text_id": "kjv1769",
+    "position": 14,
+    "surface": "to",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.kjv1769.w15",
+    "verse_id": "GEN.1.14",
+    "text_id": "kjv1769",
+    "position": 15,
+    "surface": "divide",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.kjv1769.w16",
+    "verse_id": "GEN.1.14",
+    "text_id": "kjv1769",
+    "position": 16,
+    "surface": "the",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.kjv1769.w17",
+    "verse_id": "GEN.1.14",
+    "text_id": "kjv1769",
+    "position": 17,
+    "surface": "day",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.kjv1769.w18",
+    "verse_id": "GEN.1.14",
+    "text_id": "kjv1769",
+    "position": 18,
+    "surface": "from",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.kjv1769.w19",
+    "verse_id": "GEN.1.14",
+    "text_id": "kjv1769",
+    "position": 19,
+    "surface": "the",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.kjv1769.w20",
+    "verse_id": "GEN.1.14",
+    "text_id": "kjv1769",
+    "position": 20,
+    "surface": "night",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.kjv1769.w21",
+    "verse_id": "GEN.1.14",
+    "text_id": "kjv1769",
+    "position": 21,
+    "surface": "and",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.kjv1769.w22",
+    "verse_id": "GEN.1.14",
+    "text_id": "kjv1769",
+    "position": 22,
+    "surface": "let",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.kjv1769.w23",
+    "verse_id": "GEN.1.14",
+    "text_id": "kjv1769",
+    "position": 23,
+    "surface": "them",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.kjv1769.w24",
+    "verse_id": "GEN.1.14",
+    "text_id": "kjv1769",
+    "position": 24,
+    "surface": "be",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.kjv1769.w25",
+    "verse_id": "GEN.1.14",
+    "text_id": "kjv1769",
+    "position": 25,
+    "surface": "for",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.kjv1769.w26",
+    "verse_id": "GEN.1.14",
+    "text_id": "kjv1769",
+    "position": 26,
+    "surface": "signs",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.kjv1769.w27",
+    "verse_id": "GEN.1.14",
+    "text_id": "kjv1769",
+    "position": 27,
+    "surface": "and",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.kjv1769.w28",
+    "verse_id": "GEN.1.14",
+    "text_id": "kjv1769",
+    "position": 28,
+    "surface": "for",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.kjv1769.w29",
+    "verse_id": "GEN.1.14",
+    "text_id": "kjv1769",
+    "position": 29,
+    "surface": "seasons",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.kjv1769.w30",
+    "verse_id": "GEN.1.14",
+    "text_id": "kjv1769",
+    "position": 30,
+    "surface": "and",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.kjv1769.w31",
+    "verse_id": "GEN.1.14",
+    "text_id": "kjv1769",
+    "position": 31,
+    "surface": "for",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.kjv1769.w32",
+    "verse_id": "GEN.1.14",
+    "text_id": "kjv1769",
+    "position": 32,
+    "surface": "days",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.kjv1769.w33",
+    "verse_id": "GEN.1.14",
+    "text_id": "kjv1769",
+    "position": 33,
+    "surface": "and",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.14.kjv1769.w34",
+    "verse_id": "GEN.1.14",
+    "text_id": "kjv1769",
+    "position": 34,
+    "surface": "years",
     "normalized": null
   },
   {
@@ -3416,6 +4072,246 @@
     "normalized": null
   },
   {
+    "word_id": "GEN.1.24.kjv1769.w1",
+    "verse_id": "GEN.1.24",
+    "text_id": "kjv1769",
+    "position": 1,
+    "surface": "And",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.24.kjv1769.w2",
+    "verse_id": "GEN.1.24",
+    "text_id": "kjv1769",
+    "position": 2,
+    "surface": "God",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.24.kjv1769.w3",
+    "verse_id": "GEN.1.24",
+    "text_id": "kjv1769",
+    "position": 3,
+    "surface": "said",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.24.kjv1769.w4",
+    "verse_id": "GEN.1.24",
+    "text_id": "kjv1769",
+    "position": 4,
+    "surface": "Let",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.24.kjv1769.w5",
+    "verse_id": "GEN.1.24",
+    "text_id": "kjv1769",
+    "position": 5,
+    "surface": "the",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.24.kjv1769.w6",
+    "verse_id": "GEN.1.24",
+    "text_id": "kjv1769",
+    "position": 6,
+    "surface": "earth",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.24.kjv1769.w7",
+    "verse_id": "GEN.1.24",
+    "text_id": "kjv1769",
+    "position": 7,
+    "surface": "bring",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.24.kjv1769.w8",
+    "verse_id": "GEN.1.24",
+    "text_id": "kjv1769",
+    "position": 8,
+    "surface": "forth",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.24.kjv1769.w9",
+    "verse_id": "GEN.1.24",
+    "text_id": "kjv1769",
+    "position": 9,
+    "surface": "the",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.24.kjv1769.w10",
+    "verse_id": "GEN.1.24",
+    "text_id": "kjv1769",
+    "position": 10,
+    "surface": "living",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.24.kjv1769.w11",
+    "verse_id": "GEN.1.24",
+    "text_id": "kjv1769",
+    "position": 11,
+    "surface": "creature",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.24.kjv1769.w12",
+    "verse_id": "GEN.1.24",
+    "text_id": "kjv1769",
+    "position": 12,
+    "surface": "after",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.24.kjv1769.w13",
+    "verse_id": "GEN.1.24",
+    "text_id": "kjv1769",
+    "position": 13,
+    "surface": "his",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.24.kjv1769.w14",
+    "verse_id": "GEN.1.24",
+    "text_id": "kjv1769",
+    "position": 14,
+    "surface": "kind",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.24.kjv1769.w15",
+    "verse_id": "GEN.1.24",
+    "text_id": "kjv1769",
+    "position": 15,
+    "surface": "cattle",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.24.kjv1769.w16",
+    "verse_id": "GEN.1.24",
+    "text_id": "kjv1769",
+    "position": 16,
+    "surface": "and",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.24.kjv1769.w17",
+    "verse_id": "GEN.1.24",
+    "text_id": "kjv1769",
+    "position": 17,
+    "surface": "creeping",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.24.kjv1769.w18",
+    "verse_id": "GEN.1.24",
+    "text_id": "kjv1769",
+    "position": 18,
+    "surface": "thing",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.24.kjv1769.w19",
+    "verse_id": "GEN.1.24",
+    "text_id": "kjv1769",
+    "position": 19,
+    "surface": "and",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.24.kjv1769.w20",
+    "verse_id": "GEN.1.24",
+    "text_id": "kjv1769",
+    "position": 20,
+    "surface": "beast",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.24.kjv1769.w21",
+    "verse_id": "GEN.1.24",
+    "text_id": "kjv1769",
+    "position": 21,
+    "surface": "of",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.24.kjv1769.w22",
+    "verse_id": "GEN.1.24",
+    "text_id": "kjv1769",
+    "position": 22,
+    "surface": "the",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.24.kjv1769.w23",
+    "verse_id": "GEN.1.24",
+    "text_id": "kjv1769",
+    "position": 23,
+    "surface": "earth",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.24.kjv1769.w24",
+    "verse_id": "GEN.1.24",
+    "text_id": "kjv1769",
+    "position": 24,
+    "surface": "after",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.24.kjv1769.w25",
+    "verse_id": "GEN.1.24",
+    "text_id": "kjv1769",
+    "position": 25,
+    "surface": "his",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.24.kjv1769.w26",
+    "verse_id": "GEN.1.24",
+    "text_id": "kjv1769",
+    "position": 26,
+    "surface": "kind",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.24.kjv1769.w27",
+    "verse_id": "GEN.1.24",
+    "text_id": "kjv1769",
+    "position": 27,
+    "surface": "and",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.24.kjv1769.w28",
+    "verse_id": "GEN.1.24",
+    "text_id": "kjv1769",
+    "position": 28,
+    "surface": "it",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.24.kjv1769.w29",
+    "verse_id": "GEN.1.24",
+    "text_id": "kjv1769",
+    "position": 29,
+    "surface": "was",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.24.kjv1769.w30",
+    "verse_id": "GEN.1.24",
+    "text_id": "kjv1769",
+    "position": 30,
+    "surface": "so",
+    "normalized": null
+  },
+  {
     "word_id": "GEN.1.25.kjv1769.w1",
     "verse_id": "GEN.1.25",
     "text_id": "kjv1769",
@@ -3685,6 +4581,406 @@
     "text_id": "kjv1769",
     "position": 34,
     "surface": "good",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w1",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 1,
+    "surface": "And",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w2",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 2,
+    "surface": "God",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w3",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 3,
+    "surface": "said",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w4",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 4,
+    "surface": "Let",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w5",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 5,
+    "surface": "us",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w6",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 6,
+    "surface": "make",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w7",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 7,
+    "surface": "man",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w8",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 8,
+    "surface": "in",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w9",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 9,
+    "surface": "our",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w10",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 10,
+    "surface": "image",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w11",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 11,
+    "surface": "after",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w12",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 12,
+    "surface": "our",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w13",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 13,
+    "surface": "likeness",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w14",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 14,
+    "surface": "and",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w15",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 15,
+    "surface": "let",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w16",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 16,
+    "surface": "them",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w17",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 17,
+    "surface": "have",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w18",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 18,
+    "surface": "dominion",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w19",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 19,
+    "surface": "over",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w20",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 20,
+    "surface": "the",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w21",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 21,
+    "surface": "fish",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w22",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 22,
+    "surface": "of",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w23",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 23,
+    "surface": "the",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w24",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 24,
+    "surface": "sea",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w25",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 25,
+    "surface": "and",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w26",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 26,
+    "surface": "over",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w27",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 27,
+    "surface": "the",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w28",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 28,
+    "surface": "fowl",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w29",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 29,
+    "surface": "of",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w30",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 30,
+    "surface": "the",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w31",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 31,
+    "surface": "air",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w32",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 32,
+    "surface": "and",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w33",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 33,
+    "surface": "over",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w34",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 34,
+    "surface": "the",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w35",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 35,
+    "surface": "cattle",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w36",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 36,
+    "surface": "and",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w37",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 37,
+    "surface": "over",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w38",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 38,
+    "surface": "all",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w39",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 39,
+    "surface": "the",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w40",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 40,
+    "surface": "earth",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w41",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 41,
+    "surface": "and",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w42",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 42,
+    "surface": "over",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w43",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 43,
+    "surface": "every",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w44",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 44,
+    "surface": "creeping",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w45",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 45,
+    "surface": "thing",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w46",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 46,
+    "surface": "that",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w47",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 47,
+    "surface": "creepeth",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w48",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 48,
+    "surface": "upon",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w49",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 49,
+    "surface": "the",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.26.kjv1769.w50",
+    "verse_id": "GEN.1.26",
+    "text_id": "kjv1769",
+    "position": 50,
+    "surface": "earth",
     "normalized": null
   },
   {
@@ -4229,6 +5525,342 @@
     "text_id": "kjv1769",
     "position": 46,
     "surface": "earth",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.kjv1769.w1",
+    "verse_id": "GEN.1.29",
+    "text_id": "kjv1769",
+    "position": 1,
+    "surface": "And",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.kjv1769.w2",
+    "verse_id": "GEN.1.29",
+    "text_id": "kjv1769",
+    "position": 2,
+    "surface": "God",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.kjv1769.w3",
+    "verse_id": "GEN.1.29",
+    "text_id": "kjv1769",
+    "position": 3,
+    "surface": "said",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.kjv1769.w4",
+    "verse_id": "GEN.1.29",
+    "text_id": "kjv1769",
+    "position": 4,
+    "surface": "Behold",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.kjv1769.w5",
+    "verse_id": "GEN.1.29",
+    "text_id": "kjv1769",
+    "position": 5,
+    "surface": "I",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.kjv1769.w6",
+    "verse_id": "GEN.1.29",
+    "text_id": "kjv1769",
+    "position": 6,
+    "surface": "have",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.kjv1769.w7",
+    "verse_id": "GEN.1.29",
+    "text_id": "kjv1769",
+    "position": 7,
+    "surface": "given",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.kjv1769.w8",
+    "verse_id": "GEN.1.29",
+    "text_id": "kjv1769",
+    "position": 8,
+    "surface": "you",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.kjv1769.w9",
+    "verse_id": "GEN.1.29",
+    "text_id": "kjv1769",
+    "position": 9,
+    "surface": "every",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.kjv1769.w10",
+    "verse_id": "GEN.1.29",
+    "text_id": "kjv1769",
+    "position": 10,
+    "surface": "herb",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.kjv1769.w11",
+    "verse_id": "GEN.1.29",
+    "text_id": "kjv1769",
+    "position": 11,
+    "surface": "bearing",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.kjv1769.w12",
+    "verse_id": "GEN.1.29",
+    "text_id": "kjv1769",
+    "position": 12,
+    "surface": "seed",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.kjv1769.w13",
+    "verse_id": "GEN.1.29",
+    "text_id": "kjv1769",
+    "position": 13,
+    "surface": "which",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.kjv1769.w14",
+    "verse_id": "GEN.1.29",
+    "text_id": "kjv1769",
+    "position": 14,
+    "surface": "is",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.kjv1769.w15",
+    "verse_id": "GEN.1.29",
+    "text_id": "kjv1769",
+    "position": 15,
+    "surface": "upon",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.kjv1769.w16",
+    "verse_id": "GEN.1.29",
+    "text_id": "kjv1769",
+    "position": 16,
+    "surface": "the",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.kjv1769.w17",
+    "verse_id": "GEN.1.29",
+    "text_id": "kjv1769",
+    "position": 17,
+    "surface": "face",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.kjv1769.w18",
+    "verse_id": "GEN.1.29",
+    "text_id": "kjv1769",
+    "position": 18,
+    "surface": "of",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.kjv1769.w19",
+    "verse_id": "GEN.1.29",
+    "text_id": "kjv1769",
+    "position": 19,
+    "surface": "all",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.kjv1769.w20",
+    "verse_id": "GEN.1.29",
+    "text_id": "kjv1769",
+    "position": 20,
+    "surface": "the",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.kjv1769.w21",
+    "verse_id": "GEN.1.29",
+    "text_id": "kjv1769",
+    "position": 21,
+    "surface": "earth",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.kjv1769.w22",
+    "verse_id": "GEN.1.29",
+    "text_id": "kjv1769",
+    "position": 22,
+    "surface": "and",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.kjv1769.w23",
+    "verse_id": "GEN.1.29",
+    "text_id": "kjv1769",
+    "position": 23,
+    "surface": "every",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.kjv1769.w24",
+    "verse_id": "GEN.1.29",
+    "text_id": "kjv1769",
+    "position": 24,
+    "surface": "tree",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.kjv1769.w25",
+    "verse_id": "GEN.1.29",
+    "text_id": "kjv1769",
+    "position": 25,
+    "surface": "in",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.kjv1769.w26",
+    "verse_id": "GEN.1.29",
+    "text_id": "kjv1769",
+    "position": 26,
+    "surface": "the",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.kjv1769.w27",
+    "verse_id": "GEN.1.29",
+    "text_id": "kjv1769",
+    "position": 27,
+    "surface": "which",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.kjv1769.w28",
+    "verse_id": "GEN.1.29",
+    "text_id": "kjv1769",
+    "position": 28,
+    "surface": "is",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.kjv1769.w29",
+    "verse_id": "GEN.1.29",
+    "text_id": "kjv1769",
+    "position": 29,
+    "surface": "the",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.kjv1769.w30",
+    "verse_id": "GEN.1.29",
+    "text_id": "kjv1769",
+    "position": 30,
+    "surface": "fruit",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.kjv1769.w31",
+    "verse_id": "GEN.1.29",
+    "text_id": "kjv1769",
+    "position": 31,
+    "surface": "of",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.kjv1769.w32",
+    "verse_id": "GEN.1.29",
+    "text_id": "kjv1769",
+    "position": 32,
+    "surface": "a",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.kjv1769.w33",
+    "verse_id": "GEN.1.29",
+    "text_id": "kjv1769",
+    "position": 33,
+    "surface": "tree",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.kjv1769.w34",
+    "verse_id": "GEN.1.29",
+    "text_id": "kjv1769",
+    "position": 34,
+    "surface": "yielding",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.kjv1769.w35",
+    "verse_id": "GEN.1.29",
+    "text_id": "kjv1769",
+    "position": 35,
+    "surface": "seed",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.kjv1769.w36",
+    "verse_id": "GEN.1.29",
+    "text_id": "kjv1769",
+    "position": 36,
+    "surface": "to",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.kjv1769.w37",
+    "verse_id": "GEN.1.29",
+    "text_id": "kjv1769",
+    "position": 37,
+    "surface": "you",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.kjv1769.w38",
+    "verse_id": "GEN.1.29",
+    "text_id": "kjv1769",
+    "position": 38,
+    "surface": "it",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.kjv1769.w39",
+    "verse_id": "GEN.1.29",
+    "text_id": "kjv1769",
+    "position": 39,
+    "surface": "shall",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.kjv1769.w40",
+    "verse_id": "GEN.1.29",
+    "text_id": "kjv1769",
+    "position": 40,
+    "surface": "be",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.kjv1769.w41",
+    "verse_id": "GEN.1.29",
+    "text_id": "kjv1769",
+    "position": 41,
+    "surface": "for",
+    "normalized": null
+  },
+  {
+    "word_id": "GEN.1.29.kjv1769.w42",
+    "verse_id": "GEN.1.29",
+    "text_id": "kjv1769",
+    "position": 42,
+    "surface": "meat",
     "normalized": null
   },
   {
@@ -5269,6 +6901,94 @@
     "text_id": "kjv1769",
     "position": 12,
     "surface": "not",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.6.kjv1769.w1",
+    "verse_id": "JHN.1.6",
+    "text_id": "kjv1769",
+    "position": 1,
+    "surface": "There",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.6.kjv1769.w2",
+    "verse_id": "JHN.1.6",
+    "text_id": "kjv1769",
+    "position": 2,
+    "surface": "was",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.6.kjv1769.w3",
+    "verse_id": "JHN.1.6",
+    "text_id": "kjv1769",
+    "position": 3,
+    "surface": "a",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.6.kjv1769.w4",
+    "verse_id": "JHN.1.6",
+    "text_id": "kjv1769",
+    "position": 4,
+    "surface": "man",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.6.kjv1769.w5",
+    "verse_id": "JHN.1.6",
+    "text_id": "kjv1769",
+    "position": 5,
+    "surface": "sent",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.6.kjv1769.w6",
+    "verse_id": "JHN.1.6",
+    "text_id": "kjv1769",
+    "position": 6,
+    "surface": "from",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.6.kjv1769.w7",
+    "verse_id": "JHN.1.6",
+    "text_id": "kjv1769",
+    "position": 7,
+    "surface": "God",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.6.kjv1769.w8",
+    "verse_id": "JHN.1.6",
+    "text_id": "kjv1769",
+    "position": 8,
+    "surface": "whose",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.6.kjv1769.w9",
+    "verse_id": "JHN.1.6",
+    "text_id": "kjv1769",
+    "position": 9,
+    "surface": "name",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.6.kjv1769.w10",
+    "verse_id": "JHN.1.6",
+    "text_id": "kjv1769",
+    "position": 10,
+    "surface": "was",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.6.kjv1769.w11",
+    "verse_id": "JHN.1.6",
+    "text_id": "kjv1769",
+    "position": 11,
+    "surface": "John",
     "normalized": null
   },
   {
@@ -6496,6 +8216,238 @@
     "normalized": null
   },
   {
+    "word_id": "JHN.1.15.kjv1769.w1",
+    "verse_id": "JHN.1.15",
+    "text_id": "kjv1769",
+    "position": 1,
+    "surface": "John",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.kjv1769.w2",
+    "verse_id": "JHN.1.15",
+    "text_id": "kjv1769",
+    "position": 2,
+    "surface": "bare",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.kjv1769.w3",
+    "verse_id": "JHN.1.15",
+    "text_id": "kjv1769",
+    "position": 3,
+    "surface": "witness",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.kjv1769.w4",
+    "verse_id": "JHN.1.15",
+    "text_id": "kjv1769",
+    "position": 4,
+    "surface": "of",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.kjv1769.w5",
+    "verse_id": "JHN.1.15",
+    "text_id": "kjv1769",
+    "position": 5,
+    "surface": "him",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.kjv1769.w6",
+    "verse_id": "JHN.1.15",
+    "text_id": "kjv1769",
+    "position": 6,
+    "surface": "and",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.kjv1769.w7",
+    "verse_id": "JHN.1.15",
+    "text_id": "kjv1769",
+    "position": 7,
+    "surface": "cried",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.kjv1769.w8",
+    "verse_id": "JHN.1.15",
+    "text_id": "kjv1769",
+    "position": 8,
+    "surface": "saying",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.kjv1769.w9",
+    "verse_id": "JHN.1.15",
+    "text_id": "kjv1769",
+    "position": 9,
+    "surface": "This",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.kjv1769.w10",
+    "verse_id": "JHN.1.15",
+    "text_id": "kjv1769",
+    "position": 10,
+    "surface": "was",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.kjv1769.w11",
+    "verse_id": "JHN.1.15",
+    "text_id": "kjv1769",
+    "position": 11,
+    "surface": "he",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.kjv1769.w12",
+    "verse_id": "JHN.1.15",
+    "text_id": "kjv1769",
+    "position": 12,
+    "surface": "of",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.kjv1769.w13",
+    "verse_id": "JHN.1.15",
+    "text_id": "kjv1769",
+    "position": 13,
+    "surface": "whom",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.kjv1769.w14",
+    "verse_id": "JHN.1.15",
+    "text_id": "kjv1769",
+    "position": 14,
+    "surface": "I",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.kjv1769.w15",
+    "verse_id": "JHN.1.15",
+    "text_id": "kjv1769",
+    "position": 15,
+    "surface": "spake",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.kjv1769.w16",
+    "verse_id": "JHN.1.15",
+    "text_id": "kjv1769",
+    "position": 16,
+    "surface": "He",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.kjv1769.w17",
+    "verse_id": "JHN.1.15",
+    "text_id": "kjv1769",
+    "position": 17,
+    "surface": "that",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.kjv1769.w18",
+    "verse_id": "JHN.1.15",
+    "text_id": "kjv1769",
+    "position": 18,
+    "surface": "cometh",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.kjv1769.w19",
+    "verse_id": "JHN.1.15",
+    "text_id": "kjv1769",
+    "position": 19,
+    "surface": "after",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.kjv1769.w20",
+    "verse_id": "JHN.1.15",
+    "text_id": "kjv1769",
+    "position": 20,
+    "surface": "me",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.kjv1769.w21",
+    "verse_id": "JHN.1.15",
+    "text_id": "kjv1769",
+    "position": 21,
+    "surface": "is",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.kjv1769.w22",
+    "verse_id": "JHN.1.15",
+    "text_id": "kjv1769",
+    "position": 22,
+    "surface": "preferred",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.kjv1769.w23",
+    "verse_id": "JHN.1.15",
+    "text_id": "kjv1769",
+    "position": 23,
+    "surface": "before",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.kjv1769.w24",
+    "verse_id": "JHN.1.15",
+    "text_id": "kjv1769",
+    "position": 24,
+    "surface": "me",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.kjv1769.w25",
+    "verse_id": "JHN.1.15",
+    "text_id": "kjv1769",
+    "position": 25,
+    "surface": "for",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.kjv1769.w26",
+    "verse_id": "JHN.1.15",
+    "text_id": "kjv1769",
+    "position": 26,
+    "surface": "he",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.kjv1769.w27",
+    "verse_id": "JHN.1.15",
+    "text_id": "kjv1769",
+    "position": 27,
+    "surface": "was",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.kjv1769.w28",
+    "verse_id": "JHN.1.15",
+    "text_id": "kjv1769",
+    "position": 28,
+    "surface": "before",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.15.kjv1769.w29",
+    "verse_id": "JHN.1.15",
+    "text_id": "kjv1769",
+    "position": 29,
+    "surface": "me",
+    "normalized": null
+  },
+  {
     "word_id": "JHN.1.16.kjv1769.w1",
     "verse_id": "JHN.1.16",
     "text_id": "kjv1769",
@@ -6901,6 +8853,182 @@
     "text_id": "kjv1769",
     "position": 24,
     "surface": "him",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.19.kjv1769.w1",
+    "verse_id": "JHN.1.19",
+    "text_id": "kjv1769",
+    "position": 1,
+    "surface": "And",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.19.kjv1769.w2",
+    "verse_id": "JHN.1.19",
+    "text_id": "kjv1769",
+    "position": 2,
+    "surface": "this",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.19.kjv1769.w3",
+    "verse_id": "JHN.1.19",
+    "text_id": "kjv1769",
+    "position": 3,
+    "surface": "is",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.19.kjv1769.w4",
+    "verse_id": "JHN.1.19",
+    "text_id": "kjv1769",
+    "position": 4,
+    "surface": "the",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.19.kjv1769.w5",
+    "verse_id": "JHN.1.19",
+    "text_id": "kjv1769",
+    "position": 5,
+    "surface": "record",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.19.kjv1769.w6",
+    "verse_id": "JHN.1.19",
+    "text_id": "kjv1769",
+    "position": 6,
+    "surface": "of",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.19.kjv1769.w7",
+    "verse_id": "JHN.1.19",
+    "text_id": "kjv1769",
+    "position": 7,
+    "surface": "John",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.19.kjv1769.w8",
+    "verse_id": "JHN.1.19",
+    "text_id": "kjv1769",
+    "position": 8,
+    "surface": "when",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.19.kjv1769.w9",
+    "verse_id": "JHN.1.19",
+    "text_id": "kjv1769",
+    "position": 9,
+    "surface": "the",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.19.kjv1769.w10",
+    "verse_id": "JHN.1.19",
+    "text_id": "kjv1769",
+    "position": 10,
+    "surface": "Jews",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.19.kjv1769.w11",
+    "verse_id": "JHN.1.19",
+    "text_id": "kjv1769",
+    "position": 11,
+    "surface": "sent",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.19.kjv1769.w12",
+    "verse_id": "JHN.1.19",
+    "text_id": "kjv1769",
+    "position": 12,
+    "surface": "priests",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.19.kjv1769.w13",
+    "verse_id": "JHN.1.19",
+    "text_id": "kjv1769",
+    "position": 13,
+    "surface": "and",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.19.kjv1769.w14",
+    "verse_id": "JHN.1.19",
+    "text_id": "kjv1769",
+    "position": 14,
+    "surface": "Levites",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.19.kjv1769.w15",
+    "verse_id": "JHN.1.19",
+    "text_id": "kjv1769",
+    "position": 15,
+    "surface": "from",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.19.kjv1769.w16",
+    "verse_id": "JHN.1.19",
+    "text_id": "kjv1769",
+    "position": 16,
+    "surface": "Jerusalem",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.19.kjv1769.w17",
+    "verse_id": "JHN.1.19",
+    "text_id": "kjv1769",
+    "position": 17,
+    "surface": "to",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.19.kjv1769.w18",
+    "verse_id": "JHN.1.19",
+    "text_id": "kjv1769",
+    "position": 18,
+    "surface": "ask",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.19.kjv1769.w19",
+    "verse_id": "JHN.1.19",
+    "text_id": "kjv1769",
+    "position": 19,
+    "surface": "him",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.19.kjv1769.w20",
+    "verse_id": "JHN.1.19",
+    "text_id": "kjv1769",
+    "position": 20,
+    "surface": "Who",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.19.kjv1769.w21",
+    "verse_id": "JHN.1.19",
+    "text_id": "kjv1769",
+    "position": 21,
+    "surface": "art",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.19.kjv1769.w22",
+    "verse_id": "JHN.1.19",
+    "text_id": "kjv1769",
+    "position": 22,
+    "surface": "thou",
     "normalized": null
   },
   {
@@ -8240,6 +10368,198 @@
     "normalized": null
   },
   {
+    "word_id": "JHN.1.29.kjv1769.w1",
+    "verse_id": "JHN.1.29",
+    "text_id": "kjv1769",
+    "position": 1,
+    "surface": "The",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.29.kjv1769.w2",
+    "verse_id": "JHN.1.29",
+    "text_id": "kjv1769",
+    "position": 2,
+    "surface": "next",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.29.kjv1769.w3",
+    "verse_id": "JHN.1.29",
+    "text_id": "kjv1769",
+    "position": 3,
+    "surface": "day",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.29.kjv1769.w4",
+    "verse_id": "JHN.1.29",
+    "text_id": "kjv1769",
+    "position": 4,
+    "surface": "John",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.29.kjv1769.w5",
+    "verse_id": "JHN.1.29",
+    "text_id": "kjv1769",
+    "position": 5,
+    "surface": "seeth",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.29.kjv1769.w6",
+    "verse_id": "JHN.1.29",
+    "text_id": "kjv1769",
+    "position": 6,
+    "surface": "Jesus",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.29.kjv1769.w7",
+    "verse_id": "JHN.1.29",
+    "text_id": "kjv1769",
+    "position": 7,
+    "surface": "coming",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.29.kjv1769.w8",
+    "verse_id": "JHN.1.29",
+    "text_id": "kjv1769",
+    "position": 8,
+    "surface": "unto",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.29.kjv1769.w9",
+    "verse_id": "JHN.1.29",
+    "text_id": "kjv1769",
+    "position": 9,
+    "surface": "him",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.29.kjv1769.w10",
+    "verse_id": "JHN.1.29",
+    "text_id": "kjv1769",
+    "position": 10,
+    "surface": "and",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.29.kjv1769.w11",
+    "verse_id": "JHN.1.29",
+    "text_id": "kjv1769",
+    "position": 11,
+    "surface": "saith",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.29.kjv1769.w12",
+    "verse_id": "JHN.1.29",
+    "text_id": "kjv1769",
+    "position": 12,
+    "surface": "Behold",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.29.kjv1769.w13",
+    "verse_id": "JHN.1.29",
+    "text_id": "kjv1769",
+    "position": 13,
+    "surface": "the",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.29.kjv1769.w14",
+    "verse_id": "JHN.1.29",
+    "text_id": "kjv1769",
+    "position": 14,
+    "surface": "Lamb",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.29.kjv1769.w15",
+    "verse_id": "JHN.1.29",
+    "text_id": "kjv1769",
+    "position": 15,
+    "surface": "of",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.29.kjv1769.w16",
+    "verse_id": "JHN.1.29",
+    "text_id": "kjv1769",
+    "position": 16,
+    "surface": "God",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.29.kjv1769.w17",
+    "verse_id": "JHN.1.29",
+    "text_id": "kjv1769",
+    "position": 17,
+    "surface": "which",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.29.kjv1769.w18",
+    "verse_id": "JHN.1.29",
+    "text_id": "kjv1769",
+    "position": 18,
+    "surface": "taketh",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.29.kjv1769.w19",
+    "verse_id": "JHN.1.29",
+    "text_id": "kjv1769",
+    "position": 19,
+    "surface": "away",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.29.kjv1769.w20",
+    "verse_id": "JHN.1.29",
+    "text_id": "kjv1769",
+    "position": 20,
+    "surface": "the",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.29.kjv1769.w21",
+    "verse_id": "JHN.1.29",
+    "text_id": "kjv1769",
+    "position": 21,
+    "surface": "sin",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.29.kjv1769.w22",
+    "verse_id": "JHN.1.29",
+    "text_id": "kjv1769",
+    "position": 22,
+    "surface": "of",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.29.kjv1769.w23",
+    "verse_id": "JHN.1.29",
+    "text_id": "kjv1769",
+    "position": 23,
+    "surface": "the",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.29.kjv1769.w24",
+    "verse_id": "JHN.1.29",
+    "text_id": "kjv1769",
+    "position": 24,
+    "surface": "world",
+    "normalized": null
+  },
+  {
     "word_id": "JHN.1.30.kjv1769.w1",
     "verse_id": "JHN.1.30",
     "text_id": "kjv1769",
@@ -9173,6 +11493,102 @@
     "text_id": "kjv1769",
     "position": 13,
     "surface": "God",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.35.kjv1769.w1",
+    "verse_id": "JHN.1.35",
+    "text_id": "kjv1769",
+    "position": 1,
+    "surface": "Again",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.35.kjv1769.w2",
+    "verse_id": "JHN.1.35",
+    "text_id": "kjv1769",
+    "position": 2,
+    "surface": "the",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.35.kjv1769.w3",
+    "verse_id": "JHN.1.35",
+    "text_id": "kjv1769",
+    "position": 3,
+    "surface": "next",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.35.kjv1769.w4",
+    "verse_id": "JHN.1.35",
+    "text_id": "kjv1769",
+    "position": 4,
+    "surface": "day",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.35.kjv1769.w5",
+    "verse_id": "JHN.1.35",
+    "text_id": "kjv1769",
+    "position": 5,
+    "surface": "after",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.35.kjv1769.w6",
+    "verse_id": "JHN.1.35",
+    "text_id": "kjv1769",
+    "position": 6,
+    "surface": "John",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.35.kjv1769.w7",
+    "verse_id": "JHN.1.35",
+    "text_id": "kjv1769",
+    "position": 7,
+    "surface": "stood",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.35.kjv1769.w8",
+    "verse_id": "JHN.1.35",
+    "text_id": "kjv1769",
+    "position": 8,
+    "surface": "and",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.35.kjv1769.w9",
+    "verse_id": "JHN.1.35",
+    "text_id": "kjv1769",
+    "position": 9,
+    "surface": "two",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.35.kjv1769.w10",
+    "verse_id": "JHN.1.35",
+    "text_id": "kjv1769",
+    "position": 10,
+    "surface": "of",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.35.kjv1769.w11",
+    "verse_id": "JHN.1.35",
+    "text_id": "kjv1769",
+    "position": 11,
+    "surface": "his",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.35.kjv1769.w12",
+    "verse_id": "JHN.1.35",
+    "text_id": "kjv1769",
+    "position": 12,
+    "surface": "disciples",
     "normalized": null
   },
   {
@@ -10381,6 +12797,150 @@
     "text_id": "kjv1769",
     "position": 31,
     "surface": "stone",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.43.kjv1769.w1",
+    "verse_id": "JHN.1.43",
+    "text_id": "kjv1769",
+    "position": 1,
+    "surface": "The",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.43.kjv1769.w2",
+    "verse_id": "JHN.1.43",
+    "text_id": "kjv1769",
+    "position": 2,
+    "surface": "day",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.43.kjv1769.w3",
+    "verse_id": "JHN.1.43",
+    "text_id": "kjv1769",
+    "position": 3,
+    "surface": "following",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.43.kjv1769.w4",
+    "verse_id": "JHN.1.43",
+    "text_id": "kjv1769",
+    "position": 4,
+    "surface": "Jesus",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.43.kjv1769.w5",
+    "verse_id": "JHN.1.43",
+    "text_id": "kjv1769",
+    "position": 5,
+    "surface": "would",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.43.kjv1769.w6",
+    "verse_id": "JHN.1.43",
+    "text_id": "kjv1769",
+    "position": 6,
+    "surface": "go",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.43.kjv1769.w7",
+    "verse_id": "JHN.1.43",
+    "text_id": "kjv1769",
+    "position": 7,
+    "surface": "forth",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.43.kjv1769.w8",
+    "verse_id": "JHN.1.43",
+    "text_id": "kjv1769",
+    "position": 8,
+    "surface": "into",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.43.kjv1769.w9",
+    "verse_id": "JHN.1.43",
+    "text_id": "kjv1769",
+    "position": 9,
+    "surface": "Galilee",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.43.kjv1769.w10",
+    "verse_id": "JHN.1.43",
+    "text_id": "kjv1769",
+    "position": 10,
+    "surface": "and",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.43.kjv1769.w11",
+    "verse_id": "JHN.1.43",
+    "text_id": "kjv1769",
+    "position": 11,
+    "surface": "findeth",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.43.kjv1769.w12",
+    "verse_id": "JHN.1.43",
+    "text_id": "kjv1769",
+    "position": 12,
+    "surface": "Philip",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.43.kjv1769.w13",
+    "verse_id": "JHN.1.43",
+    "text_id": "kjv1769",
+    "position": 13,
+    "surface": "and",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.43.kjv1769.w14",
+    "verse_id": "JHN.1.43",
+    "text_id": "kjv1769",
+    "position": 14,
+    "surface": "saith",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.43.kjv1769.w15",
+    "verse_id": "JHN.1.43",
+    "text_id": "kjv1769",
+    "position": 15,
+    "surface": "unto",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.43.kjv1769.w16",
+    "verse_id": "JHN.1.43",
+    "text_id": "kjv1769",
+    "position": 16,
+    "surface": "him",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.43.kjv1769.w17",
+    "verse_id": "JHN.1.43",
+    "text_id": "kjv1769",
+    "position": 17,
+    "surface": "Follow",
+    "normalized": null
+  },
+  {
+    "word_id": "JHN.1.43.kjv1769.w18",
+    "verse_id": "JHN.1.43",
+    "text_id": "kjv1769",
+    "position": 18,
+    "surface": "me",
     "normalized": null
   },
   {

@@ -24,6 +24,11 @@ Current example build notes:
 
 - Hebrew lemma surfaces are derived from OSHB morpheme surfaces with
   cantillation marks removed while preserving vowel points.
+- dataset_id is a UUIDv5 derived from a SHA-256 digest of the built dataset
+  files, so identical builds produce an identical identifier.
+- build_timestamp records the source snapshot state (2026-03-14, the shared
+  retrieval date of the source archives) and is therefore deterministic
+  across rebuilds.
 
 All transformations described here are deterministic given the same input
 sources and tool versions.
