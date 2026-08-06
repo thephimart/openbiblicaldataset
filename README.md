@@ -45,9 +45,9 @@ The project is designed as a neutral foundation that can serve as a common stand
 Although no full dataset is currently distributed, you can:
 * Review the formal schema in `/spec/schema.md`
 * Examine validated example outputs in `/examples/`
-* Run the validation tool on sample data:
+* Run the validation tool on the example dataset:
 ```
-  python tools/validate.py examples/
+  python tools/validate.py examples/gen1_jhn1
 ```
 * Use the schema to design or convert your own datasets
 * Prepare tooling for future corpus releases
@@ -266,19 +266,24 @@ practice and as validation targets for tooling.
 
 - **Genesis Chapter 1 (Hebrew/English)**  
   Hebrew: Westminster Leningrad Codex (WLC)  
-  English: King James Version (1769)
+  English: King James Version (1769)  
+  Full coverage: Hebrew and English tokens, words, morphemes, and lemmas;
+  Hebrew/English morpheme alignments.
 
 - **John Chapter 1 (Greek/English)**  
   Greek: SBL Greek New Testament (SBLGNT)  
-  English: King James Version (1769)
+  English: King James Version (1769)  
+  Partial coverage: Greek tokens and words only (word-level); Greek
+  morphology, Greek lemmas, and Greek/English alignments are deferred
+  (backlog item C1). English side is full coverage.
 
-Each reference dataset includes:
+Each reference dataset includes, for the coverage level stated above:
 
 - Structured verse text
 - Tokenized text with positions
-- Morphological and lexical annotations
+- Morphological and lexical annotations where modeled
 - Strong’s identifiers where applicable
-- Alignment groups between languages
+- Alignment groups between languages where modeled
 - Explicit handling of punctuation and markers
 
 ### Purpose

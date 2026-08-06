@@ -1,10 +1,10 @@
-# Source: SBL Greek New Testament (SBLGNT) v1.2
+# Source: SBL Greek New Testament (SBLGNT), commit 736fdc76
 
 ## Upstream
 
 Name: SBL Greek New Testament
 Abbreviation: SBLGNT
-Version: 1.2
+Version: commit 736fdc76 (the repository has no version tags)
 
 Publisher: Society of Biblical Literature
 Distributor: Faithlife

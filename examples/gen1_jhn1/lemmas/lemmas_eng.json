@@ -1,0 +1,4553 @@
+[
+  {
+    "lemma_id": "lemma.eng.a",
+    "language_id": "eng",
+    "surface": "a",
+    "transliteration": "a",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.abode",
+    "language_id": "eng",
+    "surface": "abode",
+    "transliteration": "abode",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.about",
+    "language_id": "eng",
+    "surface": "about",
+    "transliteration": "about",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.above",
+    "language_id": "eng",
+    "surface": "above",
+    "transliteration": "above",
+    "gloss": [
+      "above",
+      "according\n to",
+      "after",
+      "(as) against",
+      "among",
+      "and",
+      "as",
+      "at",
+      "because\n of",
+      "beside",
+      "between",
+      "beyond the time",
+      "both\n and",
+      "by",
+      "had the charge of",
+      "concerning for",
+      "in",
+      "(forth, out) of",
+      "(from) (off)",
+      "(up-)on",
+      "over",
+      "than",
+      "through",
+      "to",
+      "touching",
+      "with"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.abundantly",
+    "language_id": "eng",
+    "surface": "abundantly",
+    "transliteration": "abundantly",
+    "gloss": [
+      "breed",
+      "creep",
+      "move"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.after",
+    "language_id": "eng",
+    "surface": "after",
+    "transliteration": "after",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.again",
+    "language_id": "eng",
+    "surface": "again",
+    "transliteration": "again",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.air",
+    "language_id": "eng",
+    "surface": "air",
+    "transliteration": "air",
+    "gloss": [
+      "air",
+      "astrologer",
+      "heaven"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.all",
+    "language_id": "eng",
+    "surface": "all",
+    "transliteration": "all",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.also",
+    "language_id": "eng",
+    "surface": "also",
+    "transliteration": "also",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.among",
+    "language_id": "eng",
+    "surface": "among",
+    "transliteration": "among",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.an",
+    "language_id": "eng",
+    "surface": "an",
+    "transliteration": "an",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.and",
+    "language_id": "eng",
+    "surface": "and",
+    "transliteration": "and",
+    "gloss": [
+      "as such unrepresented in English)"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.andrew",
+    "language_id": "eng",
+    "surface": "andrew",
+    "transliteration": "andrew",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.angels",
+    "language_id": "eng",
+    "surface": "angels",
+    "transliteration": "angels",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.answer",
+    "language_id": "eng",
+    "surface": "answer",
+    "transliteration": "answer",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.answered",
+    "language_id": "eng",
+    "surface": "answered",
+    "transliteration": "answered",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.any",
+    "language_id": "eng",
+    "surface": "any",
+    "transliteration": "any",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.appear",
+    "language_id": "eng",
+    "surface": "appear",
+    "transliteration": "appear",
+    "gloss": [
+      "advise self",
+      "appear",
+      "approve",
+      "behold",
+      "certainly",
+      "consider",
+      "discern",
+      "(make to) enjoy",
+      "have\n experience",
+      "gaze",
+      "take heed",
+      "indeed",
+      "joyfully",
+      "lo",
+      "look",
+      "mark",
+      "meet",
+      "be near",
+      "perceive",
+      "present",
+      "provide",
+      "regard",
+      "(have) respect",
+      "(fore-, cause to, let) see(-r, -m, one\n another)",
+      "shew",
+      "sight of others",
+      "(e-)spy",
+      "stare",
+      "surely",
+      "think",
+      "view",
+      "visions"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.as",
+    "language_id": "eng",
+    "surface": "as",
+    "transliteration": "as",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.ascending",
+    "language_id": "eng",
+    "surface": "ascending",
+    "transliteration": "ascending",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.ask",
+    "language_id": "eng",
+    "surface": "ask",
+    "transliteration": "ask",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.asked",
+    "language_id": "eng",
+    "surface": "asked",
+    "transliteration": "asked",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.at",
+    "language_id": "eng",
+    "surface": "at",
+    "transliteration": "at",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.away",
+    "language_id": "eng",
+    "surface": "away",
+    "transliteration": "away",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.baptize",
+    "language_id": "eng",
+    "surface": "baptize",
+    "transliteration": "baptize",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.baptizest",
+    "language_id": "eng",
+    "surface": "baptizest",
+    "transliteration": "baptizest",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.baptizeth",
+    "language_id": "eng",
+    "surface": "baptizeth",
+    "transliteration": "baptizeth",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.baptizing",
+    "language_id": "eng",
+    "surface": "baptizing",
+    "transliteration": "baptizing",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.bare",
+    "language_id": "eng",
+    "surface": "bare",
+    "transliteration": "bare",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.be",
+    "language_id": "eng",
+    "surface": "be",
+    "transliteration": "be",
+    "gloss": [
+      "beacon",
+      "altogether",
+      "be",
+      "accomplished",
+      "committed",
+      "like), break, cause, come"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.bear",
+    "language_id": "eng",
+    "surface": "bear",
+    "transliteration": "bear",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.bearing",
+    "language_id": "eng",
+    "surface": "bearing",
+    "transliteration": "bearing",
+    "gloss": [
+      "bear",
+      "conceive seed",
+      "set with sow",
+      "yield"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.beast",
+    "language_id": "eng",
+    "surface": "beast",
+    "transliteration": "beast",
+    "gloss": [
+      "age",
+      "alive",
+      "appetite",
+      "(wild)\n beast",
+      "company",
+      "congregation",
+      "life",
+      "live",
+      "living",
+      "maintenance",
+      "+ merry",
+      "multitude",
+      "+",
+      "quick",
+      "raw",
+      "running",
+      "springing",
+      "troop"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.because",
+    "language_id": "eng",
+    "surface": "because",
+    "transliteration": "because",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.become",
+    "language_id": "eng",
+    "surface": "become",
+    "transliteration": "become",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.before",
+    "language_id": "eng",
+    "surface": "before",
+    "transliteration": "before",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.beginning",
+    "language_id": "eng",
+    "surface": "beginning",
+    "transliteration": "beginning",
+    "gloss": [
+      "beginning",
+      "chief",
+      "first",
+      "principal thing"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.begotten",
+    "language_id": "eng",
+    "surface": "begotten",
+    "transliteration": "begotten",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.beheld",
+    "language_id": "eng",
+    "surface": "beheld",
+    "transliteration": "beheld",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.behold",
+    "language_id": "eng",
+    "surface": "behold",
+    "transliteration": "behold",
+    "gloss": [
+      "behold",
+      "lo",
+      "see"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.being",
+    "language_id": "eng",
+    "surface": "being",
+    "transliteration": "being",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.believe",
+    "language_id": "eng",
+    "surface": "believe",
+    "transliteration": "believe",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.believest",
+    "language_id": "eng",
+    "surface": "believest",
+    "transliteration": "believest",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.bethabara",
+    "language_id": "eng",
+    "surface": "bethabara",
+    "transliteration": "bethabara",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.bethsaida",
+    "language_id": "eng",
+    "surface": "bethsaida",
+    "transliteration": "bethsaida",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.beyond",
+    "language_id": "eng",
+    "surface": "beyond",
+    "transliteration": "beyond",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.blessed",
+    "language_id": "eng",
+    "surface": "blessed",
+    "transliteration": "blessed",
+    "gloss": [
+      "abundantly",
+      "altogether",
+      "at all",
+      "blaspheme",
+      "bless",
+      "congratulate",
+      "curse",
+      "greatly",
+      "indeed",
+      "kneel",
+      "praise",
+      "salute",
+      "still",
+      "thank"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.blood",
+    "language_id": "eng",
+    "surface": "blood",
+    "transliteration": "blood",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.born",
+    "language_id": "eng",
+    "surface": "born",
+    "transliteration": "born",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.bosom",
+    "language_id": "eng",
+    "surface": "bosom",
+    "transliteration": "bosom",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.bring",
+    "language_id": "eng",
+    "surface": "bring",
+    "transliteration": "bring",
+    "gloss": [
+      "bring forth",
+      "spring"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.brother",
+    "language_id": "eng",
+    "surface": "brother",
+    "transliteration": "brother",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.brought",
+    "language_id": "eng",
+    "surface": "brought",
+    "transliteration": "brought",
+    "gloss": [
+      "after",
+      "appear",
+      "assuredly",
+      "bear out",
+      "begotten",
+      "break out",
+      "bring forth",
+      "carry out",
+      "come",
+      "+ be condemned",
+      "depart",
+      "draw forth",
+      "in the end",
+      "escape",
+      "exact",
+      "fail",
+      "fall",
+      "fetch forth",
+      "get away",
+      "(able to, cause to, let) go abroad (forth, on, out)",
+      "going out",
+      "grow",
+      "have forth",
+      "issue out",
+      "lay",
+      "lead out",
+      "pluck out",
+      "proceed",
+      "pull out",
+      "put away",
+      "be risen",
+      "scarce",
+      "send with commandment",
+      "shoot forth",
+      "spread",
+      "spring\n out",
+      "stand out",
+      "still",
+      "surely",
+      "take forth",
+      "at any\n time",
+      "to",
+      "utter"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.but",
+    "language_id": "eng",
+    "surface": "but",
+    "transliteration": "but",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.by",
+    "language_id": "eng",
+    "surface": "by",
+    "transliteration": "by",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.called",
+    "language_id": "eng",
+    "surface": "called",
+    "transliteration": "called",
+    "gloss": [
+      "bewray",
+      "that are bidden",
+      "call",
+      "cry",
+      "(be) famous",
+      "guest",
+      "invite",
+      "mention",
+      "(give) name",
+      "preach",
+      "(make) proclaim(- ation)",
+      "pronounce",
+      "publish",
+      "read",
+      "renowned",
+      "say"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.came",
+    "language_id": "eng",
+    "surface": "came",
+    "transliteration": "came",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.can",
+    "language_id": "eng",
+    "surface": "can",
+    "transliteration": "can",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.cattle",
+    "language_id": "eng",
+    "surface": "cattle",
+    "transliteration": "cattle",
+    "gloss": [
+      "beast",
+      "cattle"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.cephas",
+    "language_id": "eng",
+    "surface": "cephas",
+    "transliteration": "cephas",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.christ",
+    "language_id": "eng",
+    "surface": "christ",
+    "transliteration": "christ",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.city",
+    "language_id": "eng",
+    "surface": "city",
+    "transliteration": "city",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.come",
+    "language_id": "eng",
+    "surface": "come",
+    "transliteration": "come",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.cometh",
+    "language_id": "eng",
+    "surface": "cometh",
+    "transliteration": "cometh",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.coming",
+    "language_id": "eng",
+    "surface": "coming",
+    "transliteration": "coming",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.comprehended",
+    "language_id": "eng",
+    "surface": "comprehended",
+    "transliteration": "comprehended",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.confessed",
+    "language_id": "eng",
+    "surface": "confessed",
+    "transliteration": "confessed",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.created",
+    "language_id": "eng",
+    "surface": "created",
+    "transliteration": "created",
+    "gloss": [
+      "choose",
+      "create",
+      "cut down",
+      "dispatch",
+      "do",
+      "make"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.creature",
+    "language_id": "eng",
+    "surface": "creature",
+    "transliteration": "creature",
+    "gloss": [
+      "any",
+      "appetite",
+      "beast",
+      "body",
+      "breath",
+      "creature",
+      "dead",
+      "desire",
+      "(dis-)contented",
+      "fish",
+      "ghost",
+      "+ greedy",
+      "he",
+      "heart",
+      "(hath, X jeopardy of) life (X in jeopardy)",
+      "lust",
+      "man",
+      "me",
+      "mind",
+      "mortally",
+      "one",
+      "own",
+      "person",
+      "pleasure",
+      "(her-, him-, my-,\n thy-)self",
+      "them",
+      "+ slay",
+      "soul",
+      "+ tablet",
+      "they",
+      "thing",
+      "(X she) will",
+      "would have it"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.creepeth",
+    "language_id": "eng",
+    "surface": "creepeth",
+    "transliteration": "creepeth",
+    "gloss": [
+      "creep",
+      "move"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.creeping",
+    "language_id": "eng",
+    "surface": "creeping",
+    "transliteration": "creeping",
+    "gloss": [
+      "that creepeth",
+      "creeping"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.cried",
+    "language_id": "eng",
+    "surface": "cried",
+    "transliteration": "cried",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.crying",
+    "language_id": "eng",
+    "surface": "crying",
+    "transliteration": "crying",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.darkness",
+    "language_id": "eng",
+    "surface": "darkness",
+    "transliteration": "darkness",
+    "gloss": [
+      "dark",
+      "night",
+      "obscurity"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.day",
+    "language_id": "eng",
+    "surface": "day",
+    "transliteration": "day",
+    "gloss": [
+      "age",
+      "+ always",
+      "+\n chronicals",
+      "continually",
+      "daily",
+      "((birth-), each, to)\n day",
+      "(now a, two) days (agone)",
+      "+ elder",
+      "end",
+      "+ evening",
+      "+",
+      "full",
+      "life",
+      "as"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.days",
+    "language_id": "eng",
+    "surface": "days",
+    "transliteration": "days",
+    "gloss": [
+      "age",
+      "+ always",
+      "+\n chronicals",
+      "continually",
+      "daily",
+      "((birth-), each, to)\n day",
+      "(now a, two) days (agone)",
+      "+ elder",
+      "end",
+      "+ evening",
+      "+",
+      "full",
+      "life",
+      "as"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.declared",
+    "language_id": "eng",
+    "surface": "declared",
+    "transliteration": "declared",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.deep",
+    "language_id": "eng",
+    "surface": "deep",
+    "transliteration": "deep",
+    "gloss": [
+      "deep",
+      "depth"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.denied",
+    "language_id": "eng",
+    "surface": "denied",
+    "transliteration": "denied",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.descending",
+    "language_id": "eng",
+    "surface": "descending",
+    "transliteration": "descending",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.disciples",
+    "language_id": "eng",
+    "surface": "disciples",
+    "transliteration": "disciples",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.divide",
+    "language_id": "eng",
+    "surface": "divide",
+    "transliteration": "divide",
+    "gloss": [
+      "make",
+      "put) difference, divide",
+      "-ation), sever"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.divided",
+    "language_id": "eng",
+    "surface": "divided",
+    "transliteration": "divided",
+    "gloss": [
+      "make",
+      "put) difference, divide",
+      "-ation), sever"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.do",
+    "language_id": "eng",
+    "surface": "do",
+    "transliteration": "do",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.dominion",
+    "language_id": "eng",
+    "surface": "dominion",
+    "transliteration": "dominion",
+    "gloss": [
+      "come to",
+      "make to) have\n dominion, prevail against, reign,",
+      "make to) rule,",
+      "over), take"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.done",
+    "language_id": "eng",
+    "surface": "done",
+    "transliteration": "done",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.dove",
+    "language_id": "eng",
+    "surface": "dove",
+    "transliteration": "dove",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.dry",
+    "language_id": "eng",
+    "surface": "dry",
+    "transliteration": "dry",
+    "gloss": [
+      "dry"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.dwellest",
+    "language_id": "eng",
+    "surface": "dwellest",
+    "transliteration": "dwellest",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.dwelt",
+    "language_id": "eng",
+    "surface": "dwelt",
+    "transliteration": "dwelt",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.earth",
+    "language_id": "eng",
+    "surface": "earth",
+    "transliteration": "earth",
+    "gloss": [
+      "common",
+      "country",
+      "earth",
+      "field",
+      "ground",
+      "land",
+      "natins",
+      "way",
+      "+ wilderness",
+      "world"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.elias",
+    "language_id": "eng",
+    "surface": "elias",
+    "transliteration": "elias",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.esaias",
+    "language_id": "eng",
+    "surface": "esaias",
+    "transliteration": "esaias",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.even",
+    "language_id": "eng",
+    "surface": "even",
+    "transliteration": "even",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.evening",
+    "language_id": "eng",
+    "surface": "evening",
+    "transliteration": "evening",
+    "gloss": [
+      "day",
+      "even",
+      "night"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.every",
+    "language_id": "eng",
+    "surface": "every",
+    "transliteration": "every",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.face",
+    "language_id": "eng",
+    "surface": "face",
+    "transliteration": "face",
+    "gloss": [
+      "accept",
+      "a-",
+      "against",
+      "anger",
+      "as",
+      "at",
+      "+ battle",
+      "+ because",
+      "+ beseech",
+      "countenance",
+      "edge",
+      "+ employ",
+      "endure",
+      "+ enquire",
+      "face",
+      "favour",
+      "fear of",
+      "for",
+      "forefront",
+      "form",
+      "from",
+      "front",
+      "heaviness",
+      "him",
+      "+\n honourable",
+      "+ impudent",
+      "+ in",
+      "it",
+      "look",
+      "me",
+      "+\n meet",
+      "more than",
+      "mouth",
+      "of",
+      "off",
+      "(of) old (time)",
+      "on",
+      "open",
+      "+ out of",
+      "over against",
+      "the partial",
+      "person",
+      "+ please",
+      "presence",
+      "propect",
+      "was purposed",
+      "by reason of",
+      "+ regard",
+      "right\n forth",
+      "+ serve",
+      "shewbread",
+      "sight",
+      "state",
+      "straight",
+      "+ street",
+      "thee",
+      "them",
+      "through",
+      "till",
+      "time",
+      "(un-)to(-ward)",
+      "+ upon",
+      "upside",
+      "with",
+      "ye",
+      "you"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.father",
+    "language_id": "eng",
+    "surface": "father",
+    "transliteration": "father",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.female",
+    "language_id": "eng",
+    "surface": "female",
+    "transliteration": "female",
+    "gloss": [
+      "female"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.fifth",
+    "language_id": "eng",
+    "surface": "fifth",
+    "transliteration": "fifth",
+    "gloss": [
+      "fifth"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.fig",
+    "language_id": "eng",
+    "surface": "fig",
+    "transliteration": "fig",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.fill",
+    "language_id": "eng",
+    "surface": "fill",
+    "transliteration": "fill",
+    "gloss": [
+      "accomplish",
+      "confirm",
+      "+ consecrate",
+      "be at\n an end",
+      "be expired",
+      "be fenced",
+      "fill",
+      "fulfil",
+      "(be, become, X \n draw, give in, go)  full(-ly, -ly set, tale)",
+      "(over-)flow",
+      "fulness",
+      "furnish",
+      "gather",
+      "presume",
+      "replenish",
+      "satisfy",
+      "set",
+      "space",
+      "take a",
+      "+ have\n wholly"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.findeth",
+    "language_id": "eng",
+    "surface": "findeth",
+    "transliteration": "findeth",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.firmament",
+    "language_id": "eng",
+    "surface": "firmament",
+    "transliteration": "firmament",
+    "gloss": [
+      "firmament"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.first",
+    "language_id": "eng",
+    "surface": "first",
+    "transliteration": "first",
+    "gloss": [
+      "a",
+      "alike",
+      "alone",
+      "altogether",
+      "and",
+      "any",
+      "apiece",
+      "a certain",
+      "(dai-)ly",
+      "each",
+      "+\n eleven",
+      "every",
+      "few",
+      "first",
+      "+ highway",
+      "a man",
+      "once",
+      "one",
+      "only",
+      "other",
+      "some",
+      "together",
+      "see HEBREW for 0258"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.fish",
+    "language_id": "eng",
+    "surface": "fish",
+    "transliteration": "fish",
+    "gloss": [
+      "fish"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.flesh",
+    "language_id": "eng",
+    "surface": "flesh",
+    "transliteration": "flesh",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.fly",
+    "language_id": "eng",
+    "surface": "fly",
+    "transliteration": "fly",
+    "gloss": [
+      "brandish",
+      "be",
+      "flee away",
+      "fly",
+      "set",
+      "shine forth",
+      "weary"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.follow",
+    "language_id": "eng",
+    "surface": "follow",
+    "transliteration": "follow",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.followed",
+    "language_id": "eng",
+    "surface": "followed",
+    "transliteration": "followed",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.following",
+    "language_id": "eng",
+    "surface": "following",
+    "transliteration": "following",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.for",
+    "language_id": "eng",
+    "surface": "for",
+    "transliteration": "for",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.form",
+    "language_id": "eng",
+    "surface": "form",
+    "transliteration": "form",
+    "gloss": [
+      "confusion",
+      "empty place",
+      "without form",
+      "nothing",
+      "(thing of) nought",
+      "vain",
+      "vanity",
+      "waste",
+      "wilderness"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.forth",
+    "language_id": "eng",
+    "surface": "forth",
+    "transliteration": "forth",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.found",
+    "language_id": "eng",
+    "surface": "found",
+    "transliteration": "found",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.fourth",
+    "language_id": "eng",
+    "surface": "fourth",
+    "transliteration": "fourth",
+    "gloss": [
+      "foursquare",
+      "fourth"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.fowl",
+    "language_id": "eng",
+    "surface": "fowl",
+    "transliteration": "fowl",
+    "gloss": [
+      "bird",
+      "that flieth",
+      "flying",
+      "fowl"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.from",
+    "language_id": "eng",
+    "surface": "from",
+    "transliteration": "from",
+    "gloss": [
+      "among",
+      "asunder",
+      "at",
+      "between"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.fruit",
+    "language_id": "eng",
+    "surface": "fruit",
+    "transliteration": "fruit",
+    "gloss": [
+      "bough",
+      "((first-)) fruit((-ful))",
+      "reward"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.fruitful",
+    "language_id": "eng",
+    "surface": "fruitful",
+    "transliteration": "fruitful",
+    "gloss": [
+      "bear",
+      "bring forth",
+      "(be, cause to be,\n make) fruitful",
+      "grow",
+      "increase"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.full",
+    "language_id": "eng",
+    "surface": "full",
+    "transliteration": "full",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.fulness",
+    "language_id": "eng",
+    "surface": "fulness",
+    "transliteration": "fulness",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.galilee",
+    "language_id": "eng",
+    "surface": "galilee",
+    "transliteration": "galilee",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.gathered",
+    "language_id": "eng",
+    "surface": "gathered",
+    "transliteration": "gathered",
+    "gloss": [
+      "gather",
+      "look",
+      "patiently",
+      "tarry",
+      "wait"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.gathering",
+    "language_id": "eng",
+    "surface": "gathering",
+    "transliteration": "gathering",
+    "gloss": [
+      "abiding",
+      "gathering together",
+      "hope",
+      "linen yarn",
+      "plenty",
+      "pool"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.gave",
+    "language_id": "eng",
+    "surface": "gave",
+    "transliteration": "gave",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.ghost",
+    "language_id": "eng",
+    "surface": "ghost",
+    "transliteration": "ghost",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.give",
+    "language_id": "eng",
+    "surface": "give",
+    "transliteration": "give",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.given",
+    "language_id": "eng",
+    "surface": "given",
+    "transliteration": "given",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.glory",
+    "language_id": "eng",
+    "surface": "glory",
+    "transliteration": "glory",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.go",
+    "language_id": "eng",
+    "surface": "go",
+    "transliteration": "go",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.god",
+    "language_id": "eng",
+    "surface": "god",
+    "transliteration": "god",
+    "gloss": [
+      "angels",
+      "exceeding",
+      "God",
+      "(very) great",
+      "judges",
+      "mighty"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.good",
+    "language_id": "eng",
+    "surface": "good",
+    "transliteration": "good",
+    "gloss": [
+      "beautiful",
+      "best",
+      "better",
+      "bountiful",
+      "cheerful",
+      "at ease",
+      "fair",
+      "(be in) favour",
+      "fine",
+      "glad",
+      "good",
+      "graciously",
+      "joyful",
+      "kindly",
+      "kindness",
+      "liketh",
+      "loving",
+      "merry",
+      "most",
+      "pleasant",
+      "+ pleaseth",
+      "pleasure",
+      "precious",
+      "prosperity",
+      "ready",
+      "sweet",
+      "wealth",
+      "welfare",
+      "(be) well\n ((-favoured))"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.grace",
+    "language_id": "eng",
+    "surface": "grace",
+    "transliteration": "grace",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.grass",
+    "language_id": "eng",
+    "surface": "grass",
+    "transliteration": "grass",
+    "gloss": [
+      "tender) grass,\n green,"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.great",
+    "language_id": "eng",
+    "surface": "great",
+    "transliteration": "great",
+    "gloss": [
+      "aloud",
+      "elder",
+      "+\n exceeding",
+      "+ far",
+      "(man of) great (man, matter,\n thing,-er,-ness)",
+      "high",
+      "long",
+      "loud",
+      "mighty",
+      "more",
+      "much",
+      "noble",
+      "proud thing",
+      "sore",
+      "(X ) very"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.greater",
+    "language_id": "eng",
+    "surface": "greater",
+    "transliteration": "greater",
+    "gloss": [
+      "aloud",
+      "elder",
+      "+\n exceeding",
+      "+ far",
+      "(man of) great (man, matter,\n thing,-er,-ness)",
+      "high",
+      "long",
+      "loud",
+      "mighty",
+      "more",
+      "much",
+      "noble",
+      "proud thing",
+      "sore",
+      "(X ) very"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.green",
+    "language_id": "eng",
+    "surface": "green",
+    "transliteration": "green",
+    "gloss": [
+      "grass",
+      "green"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.guile",
+    "language_id": "eng",
+    "surface": "guile",
+    "transliteration": "guile",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.have",
+    "language_id": "eng",
+    "surface": "have",
+    "transliteration": "have",
+    "gloss": [
+      "add",
+      "apply",
+      "appoint",
+      "ascribe",
+      "assign",
+      "avenge",
+      "be",
+      "bestow",
+      "bring",
+      "cast",
+      "cause",
+      "charge",
+      "come",
+      "commit",
+      "consider",
+      "count",
+      "+\n cry",
+      "deliver",
+      "direct",
+      "distribute",
+      "do",
+      "doubtless",
+      "without fail",
+      "fasten",
+      "frame",
+      "get",
+      "give",
+      "grant",
+      "hang",
+      "have",
+      "indeed",
+      "lay",
+      "(give) leave",
+      "lend",
+      "let",
+      "+ lie",
+      "lift up",
+      "make",
+      "+ O that",
+      "occupy",
+      "offer",
+      "ordain",
+      "pay",
+      "perform",
+      "place",
+      "pour",
+      "print",
+      "pull",
+      "put",
+      "recompense",
+      "render",
+      "requite",
+      "restore",
+      "send",
+      "set",
+      "shew",
+      "shoot forth",
+      "+ sing",
+      "+ slander",
+      "strike",
+      "(sub-)mit",
+      "suffer",
+      "surely",
+      "take",
+      "thrust",
+      "trade",
+      "turn",
+      "utter",
+      "+ weep",
+      "+ willingly",
+      "+ withdraw",
+      "+ would",
+      "yield"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.he",
+    "language_id": "eng",
+    "surface": "he",
+    "transliteration": "he",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.heard",
+    "language_id": "eng",
+    "surface": "heard",
+    "transliteration": "heard",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.heaven",
+    "language_id": "eng",
+    "surface": "heaven",
+    "transliteration": "heaven",
+    "gloss": [
+      "air",
+      "astrologer",
+      "heaven"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.herb",
+    "language_id": "eng",
+    "surface": "herb",
+    "transliteration": "herb",
+    "gloss": [
+      "grass",
+      "herb"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.hereafter",
+    "language_id": "eng",
+    "surface": "hereafter",
+    "transliteration": "hereafter",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.him",
+    "language_id": "eng",
+    "surface": "him",
+    "transliteration": "him",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.his",
+    "language_id": "eng",
+    "surface": "his",
+    "transliteration": "his",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.holy",
+    "language_id": "eng",
+    "surface": "holy",
+    "transliteration": "holy",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.hour",
+    "language_id": "eng",
+    "surface": "hour",
+    "transliteration": "hour",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.i",
+    "language_id": "eng",
+    "surface": "i",
+    "transliteration": "i",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.if",
+    "language_id": "eng",
+    "surface": "if",
+    "transliteration": "if",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.image",
+    "language_id": "eng",
+    "surface": "image",
+    "transliteration": "image",
+    "gloss": [
+      "image",
+      "vain shew"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.in",
+    "language_id": "eng",
+    "surface": "in",
+    "transliteration": "in",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.indeed",
+    "language_id": "eng",
+    "surface": "indeed",
+    "transliteration": "indeed",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.interpretation",
+    "language_id": "eng",
+    "surface": "interpretation",
+    "transliteration": "interpretation",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.interpreted",
+    "language_id": "eng",
+    "surface": "interpreted",
+    "transliteration": "interpreted",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.into",
+    "language_id": "eng",
+    "surface": "into",
+    "transliteration": "into",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.israel",
+    "language_id": "eng",
+    "surface": "israel",
+    "transliteration": "israel",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.israelite",
+    "language_id": "eng",
+    "surface": "israelite",
+    "transliteration": "israelite",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.it",
+    "language_id": "eng",
+    "surface": "it",
+    "transliteration": "it",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.itself",
+    "language_id": "eng",
+    "surface": "itself",
+    "transliteration": "itself",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.jerusalem",
+    "language_id": "eng",
+    "surface": "jerusalem",
+    "transliteration": "jerusalem",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.jesus",
+    "language_id": "eng",
+    "surface": "jesus",
+    "transliteration": "jesus",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.jews",
+    "language_id": "eng",
+    "surface": "jews",
+    "transliteration": "jews",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.john",
+    "language_id": "eng",
+    "surface": "john",
+    "transliteration": "john",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.jona",
+    "language_id": "eng",
+    "surface": "jona",
+    "transliteration": "jona",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.jordan",
+    "language_id": "eng",
+    "surface": "jordan",
+    "transliteration": "jordan",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.joseph",
+    "language_id": "eng",
+    "surface": "joseph",
+    "transliteration": "joseph",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.kind",
+    "language_id": "eng",
+    "surface": "kind",
+    "transliteration": "kind",
+    "gloss": [
+      "kind"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.king",
+    "language_id": "eng",
+    "surface": "king",
+    "transliteration": "king",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.knew",
+    "language_id": "eng",
+    "surface": "knew",
+    "transliteration": "knew",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.know",
+    "language_id": "eng",
+    "surface": "know",
+    "transliteration": "know",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.knowest",
+    "language_id": "eng",
+    "surface": "knowest",
+    "transliteration": "knowest",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.lamb",
+    "language_id": "eng",
+    "surface": "lamb",
+    "transliteration": "lamb",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.land",
+    "language_id": "eng",
+    "surface": "land",
+    "transliteration": "land",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.latchet",
+    "language_id": "eng",
+    "surface": "latchet",
+    "transliteration": "latchet",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.law",
+    "language_id": "eng",
+    "surface": "law",
+    "transliteration": "law",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.lesser",
+    "language_id": "eng",
+    "surface": "lesser",
+    "transliteration": "lesser",
+    "gloss": [
+      "least",
+      "less",
+      "little",
+      "small",
+      "young"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.let",
+    "language_id": "eng",
+    "surface": "let",
+    "transliteration": "let",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.levites",
+    "language_id": "eng",
+    "surface": "levites",
+    "transliteration": "levites",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.life",
+    "language_id": "eng",
+    "surface": "life",
+    "transliteration": "life",
+    "gloss": [
+      "age",
+      "alive",
+      "appetite",
+      "(wild)\n beast",
+      "company",
+      "congregation",
+      "life",
+      "live",
+      "living",
+      "maintenance",
+      "+ merry",
+      "multitude",
+      "+",
+      "quick",
+      "raw",
+      "running",
+      "springing",
+      "troop"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.light",
+    "language_id": "eng",
+    "surface": "light",
+    "transliteration": "light",
+    "gloss": [
+      "bright",
+      "clear",
+      "+ day",
+      "light",
+      "morning",
+      "sun"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.lighteth",
+    "language_id": "eng",
+    "surface": "lighteth",
+    "transliteration": "lighteth",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.lights",
+    "language_id": "eng",
+    "surface": "lights",
+    "transliteration": "lights",
+    "gloss": [
+      "bright",
+      "light"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.like",
+    "language_id": "eng",
+    "surface": "like",
+    "transliteration": "like",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.likeness",
+    "language_id": "eng",
+    "surface": "likeness",
+    "transliteration": "likeness",
+    "gloss": [
+      "fashion",
+      "like",
+      "manner",
+      "similitude"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.living",
+    "language_id": "eng",
+    "surface": "living",
+    "transliteration": "living",
+    "gloss": [
+      "age",
+      "alive",
+      "appetite",
+      "(wild)\n beast",
+      "company",
+      "congregation",
+      "life",
+      "live",
+      "living",
+      "maintenance",
+      "+ merry",
+      "multitude",
+      "+",
+      "quick",
+      "raw",
+      "running",
+      "springing",
+      "troop"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.looking",
+    "language_id": "eng",
+    "surface": "looking",
+    "transliteration": "looking",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.lord",
+    "language_id": "eng",
+    "surface": "lord",
+    "transliteration": "lord",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.make",
+    "language_id": "eng",
+    "surface": "make",
+    "transliteration": "make",
+    "gloss": [
+      "accomplish",
+      "advance",
+      "appoint",
+      "apt",
+      "be at",
+      "become",
+      "bear",
+      "bestow",
+      "bring forth",
+      "bruise",
+      "be busy",
+      "certainly",
+      "have the charge of",
+      "commit",
+      "deal",
+      "deck",
+      "+ displease",
+      "do",
+      "(ready) dress(-ed)",
+      "(put in)\n execute(-ion)",
+      "exercise",
+      "fashion",
+      "+ feast",
+      "(fight-)ing man",
+      "+\n finish",
+      "fit",
+      "fly",
+      "follow",
+      "fulfill",
+      "furnish",
+      "gather",
+      "get",
+      "go\n about",
+      "govern",
+      "grant",
+      "great",
+      "+ hinder",
+      "hold",
+      "indeed",
+      "+ be industrious",
+      "+ journey",
+      "keep",
+      "labour",
+      "maintain",
+      "make",
+      "be meet",
+      "observe",
+      "be occupied",
+      "offer",
+      "+ officer",
+      "pare",
+      "bring",
+      "perform",
+      "pracise",
+      "prepare",
+      "procure",
+      "provide",
+      "put",
+      "requite",
+      "sacrifice",
+      "serve",
+      "set",
+      "shew",
+      "sin",
+      "spend",
+      "surely",
+      "take",
+      "thoroughly",
+      "trim",
+      "very",
+      "+ vex",
+      "be",
+      "work",
+      "yield",
+      "use"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.male",
+    "language_id": "eng",
+    "surface": "male",
+    "transliteration": "male",
+    "gloss": [
+      "him",
+      "male",
+      "man"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.man",
+    "language_id": "eng",
+    "surface": "man",
+    "transliteration": "man",
+    "gloss": [
+      "another",
+      "+ hypocrite",
+      "+ common\n sort",
+      "low",
+      "man",
+      "person"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.manifest",
+    "language_id": "eng",
+    "surface": "manifest",
+    "transliteration": "manifest",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.many",
+    "language_id": "eng",
+    "surface": "many",
+    "transliteration": "many",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.master",
+    "language_id": "eng",
+    "surface": "master",
+    "transliteration": "master",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.may",
+    "language_id": "eng",
+    "surface": "may",
+    "transliteration": "may",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.me",
+    "language_id": "eng",
+    "surface": "me",
+    "transliteration": "me",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.meat",
+    "language_id": "eng",
+    "surface": "meat",
+    "transliteration": "meat",
+    "gloss": [
+      "consume",
+      "devour",
+      "eat",
+      "food",
+      "meat"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.men",
+    "language_id": "eng",
+    "surface": "men",
+    "transliteration": "men",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.messias",
+    "language_id": "eng",
+    "surface": "messias",
+    "transliteration": "messias",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.midst",
+    "language_id": "eng",
+    "surface": "midst",
+    "transliteration": "midst",
+    "gloss": [
+      "among",
+      "between",
+      "half",
+      "(there- ,where-)",
+      "in",
+      "middle",
+      "mid",
+      "midst",
+      "out",
+      "through",
+      "with"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.might",
+    "language_id": "eng",
+    "surface": "might",
+    "transliteration": "might",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.morning",
+    "language_id": "eng",
+    "surface": "morning",
+    "transliteration": "morning",
+    "gloss": [
+      "day",
+      "early",
+      "morning",
+      "morrow"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.moses",
+    "language_id": "eng",
+    "surface": "moses",
+    "transliteration": "moses",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.moved",
+    "language_id": "eng",
+    "surface": "moved",
+    "transliteration": "moved",
+    "gloss": [
+      "flutter",
+      "move",
+      "shake"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.moveth",
+    "language_id": "eng",
+    "surface": "moveth",
+    "transliteration": "moveth",
+    "gloss": [
+      "creep",
+      "move"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.moving",
+    "language_id": "eng",
+    "surface": "moving",
+    "transliteration": "moving",
+    "gloss": [
+      "creep",
+      "move"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.multiply",
+    "language_id": "eng",
+    "surface": "multiply",
+    "transliteration": "multiply",
+    "gloss": [
+      "bring\n in) abundance",
+      "make) great",
+      "-ly",
+      "-ness), grow up, heap, increase, be long,",
+      "give",
+      "have",
+      "make",
+      "use) many",
+      "be",
+      "give the",
+      "have) more",
+      "be so",
+      "gather",
+      "over",
+      "take",
+      "yield) much",
+      "more),"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.name",
+    "language_id": "eng",
+    "surface": "name",
+    "transliteration": "name",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.nathanael",
+    "language_id": "eng",
+    "surface": "nathanael",
+    "transliteration": "nathanael",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.nazareth",
+    "language_id": "eng",
+    "surface": "nazareth",
+    "transliteration": "nazareth",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.neither",
+    "language_id": "eng",
+    "surface": "neither",
+    "transliteration": "neither",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.next",
+    "language_id": "eng",
+    "surface": "next",
+    "transliteration": "next",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.night",
+    "language_id": "eng",
+    "surface": "night",
+    "transliteration": "night",
+    "gloss": [
+      "mid-))night"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.no",
+    "language_id": "eng",
+    "surface": "no",
+    "transliteration": "no",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.nor",
+    "language_id": "eng",
+    "surface": "nor",
+    "transliteration": "nor",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.not",
+    "language_id": "eng",
+    "surface": "not",
+    "transliteration": "not",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.now",
+    "language_id": "eng",
+    "surface": "now",
+    "transliteration": "now",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.of",
+    "language_id": "eng",
+    "surface": "of",
+    "transliteration": "of",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.on",
+    "language_id": "eng",
+    "surface": "on",
+    "transliteration": "on",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.one",
+    "language_id": "eng",
+    "surface": "one",
+    "transliteration": "one",
+    "gloss": [
+      "a",
+      "alike",
+      "alone",
+      "altogether",
+      "and",
+      "any",
+      "apiece",
+      "a certain",
+      "(dai-)ly",
+      "each",
+      "+\n eleven",
+      "every",
+      "few",
+      "first",
+      "+ highway",
+      "a man",
+      "once",
+      "one",
+      "only",
+      "other",
+      "some",
+      "together",
+      "see HEBREW for 0258"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.only",
+    "language_id": "eng",
+    "surface": "only",
+    "transliteration": "only",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.open",
+    "language_id": "eng",
+    "surface": "open",
+    "transliteration": "open",
+    "gloss": [
+      "accept",
+      "a-",
+      "against",
+      "anger",
+      "as",
+      "at",
+      "+ battle",
+      "+ because",
+      "+ beseech",
+      "countenance",
+      "edge",
+      "+ employ",
+      "endure",
+      "+ enquire",
+      "face",
+      "favour",
+      "fear of",
+      "for",
+      "forefront",
+      "form",
+      "from",
+      "front",
+      "heaviness",
+      "him",
+      "+\n honourable",
+      "+ impudent",
+      "+ in",
+      "it",
+      "look",
+      "me",
+      "+\n meet",
+      "more than",
+      "mouth",
+      "of",
+      "off",
+      "(of) old (time)",
+      "on",
+      "open",
+      "+ out of",
+      "over against",
+      "the partial",
+      "person",
+      "+ please",
+      "presence",
+      "propect",
+      "was purposed",
+      "by reason of",
+      "+ regard",
+      "right\n forth",
+      "+ serve",
+      "shewbread",
+      "sight",
+      "state",
+      "straight",
+      "+ street",
+      "thee",
+      "them",
+      "through",
+      "till",
+      "time",
+      "(un-)to(-ward)",
+      "+ upon",
+      "upside",
+      "with",
+      "ye",
+      "you"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.our",
+    "language_id": "eng",
+    "surface": "our",
+    "transliteration": "our",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.out",
+    "language_id": "eng",
+    "surface": "out",
+    "transliteration": "out",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.over",
+    "language_id": "eng",
+    "surface": "over",
+    "transliteration": "over",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.own",
+    "language_id": "eng",
+    "surface": "own",
+    "transliteration": "own",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.peter",
+    "language_id": "eng",
+    "surface": "peter",
+    "transliteration": "peter",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.pharisees",
+    "language_id": "eng",
+    "surface": "pharisees",
+    "transliteration": "pharisees",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.philip",
+    "language_id": "eng",
+    "surface": "philip",
+    "transliteration": "philip",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.place",
+    "language_id": "eng",
+    "surface": "place",
+    "transliteration": "place",
+    "gloss": [
+      "country",
+      "home",
+      "open",
+      "place",
+      "room",
+      "space",
+      "whither"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.power",
+    "language_id": "eng",
+    "surface": "power",
+    "transliteration": "power",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.preferred",
+    "language_id": "eng",
+    "surface": "preferred",
+    "transliteration": "preferred",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.priests",
+    "language_id": "eng",
+    "surface": "priests",
+    "transliteration": "priests",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.prophet",
+    "language_id": "eng",
+    "surface": "prophet",
+    "transliteration": "prophet",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.prophets",
+    "language_id": "eng",
+    "surface": "prophets",
+    "transliteration": "prophets",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.rabbi",
+    "language_id": "eng",
+    "surface": "rabbi",
+    "transliteration": "rabbi",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.received",
+    "language_id": "eng",
+    "surface": "received",
+    "transliteration": "received",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.record",
+    "language_id": "eng",
+    "surface": "record",
+    "transliteration": "record",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.remaining",
+    "language_id": "eng",
+    "surface": "remaining",
+    "transliteration": "remaining",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.replenish",
+    "language_id": "eng",
+    "surface": "replenish",
+    "transliteration": "replenish",
+    "gloss": [
+      "accomplish",
+      "confirm",
+      "+ consecrate",
+      "be at\n an end",
+      "be expired",
+      "be fenced",
+      "fill",
+      "fulfil",
+      "(be, become, X \n draw, give in, go)  full(-ly, -ly set, tale)",
+      "(over-)flow",
+      "fulness",
+      "furnish",
+      "gather",
+      "presume",
+      "replenish",
+      "satisfy",
+      "set",
+      "space",
+      "take a",
+      "+ have\n wholly"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.rule",
+    "language_id": "eng",
+    "surface": "rule",
+    "transliteration": "rule",
+    "gloss": [
+      "dominion",
+      "government",
+      "power",
+      "to rule"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.s",
+    "language_id": "eng",
+    "surface": "s",
+    "transliteration": "s",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.same",
+    "language_id": "eng",
+    "surface": "same",
+    "transliteration": "same",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.say",
+    "language_id": "eng",
+    "surface": "say",
+    "transliteration": "say",
+    "gloss": [
+      "answer",
+      "appoint",
+      "avouch",
+      "bid",
+      "boast self",
+      "call",
+      "certify",
+      "challenge",
+      "charge",
+      "+",
+      "commune",
+      "consider",
+      "declare",
+      "demand",
+      "desire",
+      "determine",
+      "expressly",
+      "indeed",
+      "intend",
+      "name",
+      "plainly",
+      "promise",
+      "publish",
+      "report",
+      "require",
+      "say",
+      "speak",
+      "still",
+      "suppose",
+      "talk",
+      "tell",
+      "term",
+      "that is",
+      "think",
+      "use",
+      "utter",
+      "verily",
+      "yet"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.saying",
+    "language_id": "eng",
+    "surface": "saying",
+    "transliteration": "saying",
+    "gloss": [
+      "answer",
+      "appoint",
+      "avouch",
+      "bid",
+      "boast self",
+      "call",
+      "certify",
+      "challenge",
+      "charge",
+      "+",
+      "commune",
+      "consider",
+      "declare",
+      "demand",
+      "desire",
+      "determine",
+      "expressly",
+      "indeed",
+      "intend",
+      "name",
+      "plainly",
+      "promise",
+      "publish",
+      "report",
+      "require",
+      "say",
+      "speak",
+      "still",
+      "suppose",
+      "talk",
+      "tell",
+      "term",
+      "that is",
+      "think",
+      "use",
+      "utter",
+      "verily",
+      "yet"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.sea",
+    "language_id": "eng",
+    "surface": "sea",
+    "transliteration": "sea",
+    "gloss": [
+      "sea",
+      "south",
+      "west"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.seas",
+    "language_id": "eng",
+    "surface": "seas",
+    "transliteration": "seas",
+    "gloss": [
+      "sea",
+      "south",
+      "west"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.seasons",
+    "language_id": "eng",
+    "surface": "seasons",
+    "transliteration": "seasons",
+    "gloss": [
+      "appointed",
+      "(place of, solemn) assembly",
+      "congregation",
+      "(set, solemn)\n feast",
+      "(appointed, due) season",
+      "solemn",
+      "synogogue",
+      "(set)\n time (appointed)"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.second",
+    "language_id": "eng",
+    "surface": "second",
+    "transliteration": "second",
+    "gloss": [
+      "again",
+      "either",
+      "(an-)other",
+      "second"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.see",
+    "language_id": "eng",
+    "surface": "see",
+    "transliteration": "see",
+    "gloss": [
+      "advise self",
+      "appear",
+      "approve",
+      "behold",
+      "certainly",
+      "consider",
+      "discern",
+      "(make to) enjoy",
+      "have\n experience",
+      "gaze",
+      "take heed",
+      "indeed",
+      "joyfully",
+      "lo",
+      "look",
+      "mark",
+      "meet",
+      "be near",
+      "perceive",
+      "present",
+      "provide",
+      "regard",
+      "(have) respect",
+      "(fore-, cause to, let) see(-r, -m, one\n another)",
+      "shew",
+      "sight of others",
+      "(e-)spy",
+      "stare",
+      "surely",
+      "think",
+      "view",
+      "visions"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.seed",
+    "language_id": "eng",
+    "surface": "seed",
+    "transliteration": "seed",
+    "gloss": [
+      "carnally",
+      "child",
+      "fruitful",
+      "seed",
+      "sowing-\n time"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.seek",
+    "language_id": "eng",
+    "surface": "seek",
+    "transliteration": "seek",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.seeth",
+    "language_id": "eng",
+    "surface": "seeth",
+    "transliteration": "seeth",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.sent",
+    "language_id": "eng",
+    "surface": "sent",
+    "transliteration": "sent",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.set",
+    "language_id": "eng",
+    "surface": "set",
+    "transliteration": "set",
+    "gloss": [
+      "add",
+      "apply",
+      "appoint",
+      "ascribe",
+      "assign",
+      "avenge",
+      "be",
+      "bestow",
+      "bring",
+      "cast",
+      "cause",
+      "charge",
+      "come",
+      "commit",
+      "consider",
+      "count",
+      "+\n cry",
+      "deliver",
+      "direct",
+      "distribute",
+      "do",
+      "doubtless",
+      "without fail",
+      "fasten",
+      "frame",
+      "get",
+      "give",
+      "grant",
+      "hang",
+      "have",
+      "indeed",
+      "lay",
+      "(give) leave",
+      "lend",
+      "let",
+      "+ lie",
+      "lift up",
+      "make",
+      "+ O that",
+      "occupy",
+      "offer",
+      "ordain",
+      "pay",
+      "perform",
+      "place",
+      "pour",
+      "print",
+      "pull",
+      "put",
+      "recompense",
+      "render",
+      "requite",
+      "restore",
+      "send",
+      "set",
+      "shew",
+      "shoot forth",
+      "+ sing",
+      "+ slander",
+      "strike",
+      "(sub-)mit",
+      "suffer",
+      "surely",
+      "take",
+      "thrust",
+      "trade",
+      "turn",
+      "utter",
+      "+ weep",
+      "+ willingly",
+      "+ withdraw",
+      "+ would",
+      "yield"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.shall",
+    "language_id": "eng",
+    "surface": "shall",
+    "transliteration": "shall",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.shalt",
+    "language_id": "eng",
+    "surface": "shalt",
+    "transliteration": "shalt",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.shineth",
+    "language_id": "eng",
+    "surface": "shineth",
+    "transliteration": "shineth",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.shoe",
+    "language_id": "eng",
+    "surface": "shoe",
+    "transliteration": "shoe",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.should",
+    "language_id": "eng",
+    "surface": "should",
+    "transliteration": "should",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.signs",
+    "language_id": "eng",
+    "surface": "signs",
+    "transliteration": "signs",
+    "gloss": [
+      "mark",
+      "miracle",
+      "(en-)sign",
+      "token"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.simon",
+    "language_id": "eng",
+    "surface": "simon",
+    "transliteration": "simon",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.sin",
+    "language_id": "eng",
+    "surface": "sin",
+    "transliteration": "sin",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.sixth",
+    "language_id": "eng",
+    "surface": "sixth",
+    "transliteration": "sixth",
+    "gloss": [
+      "sixth"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.so",
+    "language_id": "eng",
+    "surface": "so",
+    "transliteration": "so",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.son",
+    "language_id": "eng",
+    "surface": "son",
+    "transliteration": "son",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.sons",
+    "language_id": "eng",
+    "surface": "sons",
+    "transliteration": "sons",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.spake",
+    "language_id": "eng",
+    "surface": "spake",
+    "transliteration": "spake",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.speak",
+    "language_id": "eng",
+    "surface": "speak",
+    "transliteration": "speak",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.spirit",
+    "language_id": "eng",
+    "surface": "spirit",
+    "transliteration": "spirit",
+    "gloss": [
+      "air",
+      "anger",
+      "blast",
+      "breath",
+      "cool",
+      "courage",
+      "mind",
+      "quarter",
+      "side",
+      "spirit",
+      "tempest",
+      "vain",
+      "((whirl-))wind(-y)"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.standeth",
+    "language_id": "eng",
+    "surface": "standeth",
+    "transliteration": "standeth",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.stars",
+    "language_id": "eng",
+    "surface": "stars",
+    "transliteration": "stars",
+    "gloss": [
+      "star"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.stone",
+    "language_id": "eng",
+    "surface": "stone",
+    "transliteration": "stone",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.stood",
+    "language_id": "eng",
+    "surface": "stood",
+    "transliteration": "stood",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.straight",
+    "language_id": "eng",
+    "surface": "straight",
+    "transliteration": "straight",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.subdue",
+    "language_id": "eng",
+    "surface": "subdue",
+    "transliteration": "subdue",
+    "gloss": [
+      "bring\n into bondage",
+      "force",
+      "keep under",
+      "subdue",
+      "bring into\n subjection"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.taketh",
+    "language_id": "eng",
+    "surface": "taketh",
+    "transliteration": "taketh",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.tenth",
+    "language_id": "eng",
+    "surface": "tenth",
+    "transliteration": "tenth",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.than",
+    "language_id": "eng",
+    "surface": "than",
+    "transliteration": "than",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.that",
+    "language_id": "eng",
+    "surface": "that",
+    "transliteration": "that",
+    "gloss": [
+      "and",
+      "+",
+      "assured",
+      "+ but",
+      "certainly",
+      "doubtless",
+      "+ else",
+      "even",
+      "+ except",
+      "for",
+      "how",
+      "(because, in, so, than) that",
+      "+\n nevertheless",
+      "now",
+      "rightly",
+      "seeing",
+      "since",
+      "surely",
+      "then",
+      "therefore",
+      "+ till",
+      "truly",
+      "+ until",
+      "when",
+      "whether",
+      "while",
+      "whom",
+      "yea",
+      "yet"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.the",
+    "language_id": "eng",
+    "surface": "the",
+    "transliteration": "the",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.thee",
+    "language_id": "eng",
+    "surface": "thee",
+    "transliteration": "thee",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.their",
+    "language_id": "eng",
+    "surface": "their",
+    "transliteration": "their",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.them",
+    "language_id": "eng",
+    "surface": "them",
+    "transliteration": "them",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.then",
+    "language_id": "eng",
+    "surface": "then",
+    "transliteration": "then",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.there",
+    "language_id": "eng",
+    "surface": "there",
+    "transliteration": "there",
+    "gloss": [
+      "beacon",
+      "altogether",
+      "be",
+      "accomplished",
+      "committed",
+      "like), break, cause, come"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.therefore",
+    "language_id": "eng",
+    "surface": "therefore",
+    "transliteration": "therefore",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.these",
+    "language_id": "eng",
+    "surface": "these",
+    "transliteration": "these",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.they",
+    "language_id": "eng",
+    "surface": "they",
+    "transliteration": "they",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.thing",
+    "language_id": "eng",
+    "surface": "thing",
+    "transliteration": "thing",
+    "gloss": [
+      "after",
+      "alike",
+      "as",
+      "because",
+      "every",
+      "for",
+      "+ forasmuch",
+      "+\n from whence",
+      "+ how",
+      "if",
+      "(so) that ((thing) which,\n wherein)",
+      "though",
+      "+ until",
+      "+ whatsoever",
+      "when",
+      "where",
+      "which",
+      "whilst",
+      "+\n whither",
+      "who"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.things",
+    "language_id": "eng",
+    "surface": "things",
+    "transliteration": "things",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.third",
+    "language_id": "eng",
+    "surface": "third",
+    "transliteration": "third",
+    "gloss": [
+      "third",
+      "three"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.this",
+    "language_id": "eng",
+    "surface": "this",
+    "transliteration": "this",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.thou",
+    "language_id": "eng",
+    "surface": "thou",
+    "transliteration": "thou",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.through",
+    "language_id": "eng",
+    "surface": "through",
+    "transliteration": "through",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.thyself",
+    "language_id": "eng",
+    "surface": "thyself",
+    "transliteration": "thyself",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.time",
+    "language_id": "eng",
+    "surface": "time",
+    "transliteration": "time",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.to",
+    "language_id": "eng",
+    "surface": "to",
+    "transliteration": "to",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.together",
+    "language_id": "eng",
+    "surface": "together",
+    "transliteration": "together",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.tree",
+    "language_id": "eng",
+    "surface": "tree",
+    "transliteration": "tree",
+    "gloss": [
+      "carpenter",
+      "gallows",
+      "helve",
+      "+ pine",
+      "plank",
+      "staff",
+      "stalk",
+      "stick",
+      "stock",
+      "timber",
+      "tree",
+      "wood"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.true",
+    "language_id": "eng",
+    "surface": "true",
+    "transliteration": "true",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.truth",
+    "language_id": "eng",
+    "surface": "truth",
+    "transliteration": "truth",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.turned",
+    "language_id": "eng",
+    "surface": "turned",
+    "transliteration": "turned",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.two",
+    "language_id": "eng",
+    "surface": "two",
+    "transliteration": "two",
+    "gloss": [
+      "both",
+      "couple",
+      "double",
+      "second",
+      "twain",
+      "+\n twelfth",
+      "+ twelve",
+      "+ twenty",
+      "twice",
+      "two"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.under",
+    "language_id": "eng",
+    "surface": "under",
+    "transliteration": "under",
+    "gloss": [
+      "as",
+      "beneath",
+      "flat",
+      "in",
+      "(same) place (where"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.unloose",
+    "language_id": "eng",
+    "surface": "unloose",
+    "transliteration": "unloose",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.unto",
+    "language_id": "eng",
+    "surface": "unto",
+    "transliteration": "unto",
+    "gloss": [
+      "about",
+      "according to",
+      "after",
+      "against",
+      "among",
+      "as for",
+      "at",
+      "because",
+      "both"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.upon",
+    "language_id": "eng",
+    "surface": "upon",
+    "transliteration": "upon",
+    "gloss": [
+      "above",
+      "according\n to",
+      "after",
+      "(as) against",
+      "among",
+      "and",
+      "as",
+      "at",
+      "because\n of",
+      "beside",
+      "between",
+      "beyond the time",
+      "both\n and",
+      "by",
+      "had the charge of",
+      "concerning for",
+      "in",
+      "(forth, out) of",
+      "(from) (off)",
+      "(up-)on",
+      "over",
+      "than",
+      "through",
+      "to",
+      "touching",
+      "with"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.us",
+    "language_id": "eng",
+    "surface": "us",
+    "transliteration": "us",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.verily",
+    "language_id": "eng",
+    "surface": "verily",
+    "transliteration": "verily",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.very",
+    "language_id": "eng",
+    "surface": "very",
+    "transliteration": "very",
+    "gloss": [
+      "diligently",
+      "especially",
+      "exceeding",
+      "far",
+      "fast",
+      "good",
+      "great",
+      "louder and louder",
+      "might",
+      "(so) much",
+      "quickly",
+      "(so)\n sore",
+      "utterly",
+      "very",
+      "well"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.voice",
+    "language_id": "eng",
+    "surface": "voice",
+    "transliteration": "voice",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.void",
+    "language_id": "eng",
+    "surface": "void",
+    "transliteration": "void",
+    "gloss": [
+      "emptiness",
+      "void"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.walked",
+    "language_id": "eng",
+    "surface": "walked",
+    "transliteration": "walked",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.wast",
+    "language_id": "eng",
+    "surface": "wast",
+    "transliteration": "wast",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.water",
+    "language_id": "eng",
+    "surface": "water",
+    "transliteration": "water",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.waters",
+    "language_id": "eng",
+    "surface": "waters",
+    "transliteration": "waters",
+    "gloss": [
+      "piss",
+      "wasting",
+      "water"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.way",
+    "language_id": "eng",
+    "surface": "way",
+    "transliteration": "way",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.we",
+    "language_id": "eng",
+    "surface": "we",
+    "transliteration": "we",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.whales",
+    "language_id": "eng",
+    "surface": "whales",
+    "transliteration": "whales",
+    "gloss": [
+      "dragon",
+      "sea-monster",
+      "serpent",
+      "whale"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.what",
+    "language_id": "eng",
+    "surface": "what",
+    "transliteration": "what",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.when",
+    "language_id": "eng",
+    "surface": "when",
+    "transliteration": "when",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.whence",
+    "language_id": "eng",
+    "surface": "whence",
+    "transliteration": "whence",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.where",
+    "language_id": "eng",
+    "surface": "where",
+    "transliteration": "where",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.wherein",
+    "language_id": "eng",
+    "surface": "wherein",
+    "transliteration": "wherein",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.which",
+    "language_id": "eng",
+    "surface": "which",
+    "transliteration": "which",
+    "gloss": [
+      "after",
+      "alike",
+      "as",
+      "because",
+      "every",
+      "for",
+      "+ forasmuch",
+      "+\n from whence",
+      "+ how",
+      "if",
+      "(so) that ((thing) which,\n wherein)",
+      "though",
+      "+ until",
+      "+ whatsoever",
+      "when",
+      "where",
+      "which",
+      "whilst",
+      "+\n whither",
+      "who"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.who",
+    "language_id": "eng",
+    "surface": "who",
+    "transliteration": "who",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.whom",
+    "language_id": "eng",
+    "surface": "whom",
+    "transliteration": "whom",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.whose",
+    "language_id": "eng",
+    "surface": "whose",
+    "transliteration": "whose",
+    "gloss": [
+      "after",
+      "alike",
+      "as",
+      "because",
+      "every",
+      "for",
+      "+ forasmuch",
+      "+\n from whence",
+      "+ how",
+      "if",
+      "(so) that ((thing) which,\n wherein)",
+      "though",
+      "+ until",
+      "+ whatsoever",
+      "when",
+      "where",
+      "which",
+      "whilst",
+      "+\n whither",
+      "who"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.why",
+    "language_id": "eng",
+    "surface": "why",
+    "transliteration": "why",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.wilderness",
+    "language_id": "eng",
+    "surface": "wilderness",
+    "transliteration": "wilderness",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.will",
+    "language_id": "eng",
+    "surface": "will",
+    "transliteration": "will",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.winged",
+    "language_id": "eng",
+    "surface": "winged",
+    "transliteration": "winged",
+    "gloss": [
+      "bird",
+      "border",
+      "corner",
+      "end",
+      "feather",
+      "flying",
+      "+",
+      "overspreading",
+      "quarters",
+      "skirt",
+      "sort",
+      "uttermost part",
+      "wing"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.with",
+    "language_id": "eng",
+    "surface": "with",
+    "transliteration": "with",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.without",
+    "language_id": "eng",
+    "surface": "without",
+    "transliteration": "without",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.witness",
+    "language_id": "eng",
+    "surface": "witness",
+    "transliteration": "witness",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.word",
+    "language_id": "eng",
+    "surface": "word",
+    "transliteration": "word",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.world",
+    "language_id": "eng",
+    "surface": "world",
+    "transliteration": "world",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.worthy",
+    "language_id": "eng",
+    "surface": "worthy",
+    "transliteration": "worthy",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.would",
+    "language_id": "eng",
+    "surface": "would",
+    "transliteration": "would",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.write",
+    "language_id": "eng",
+    "surface": "write",
+    "transliteration": "write",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.ye",
+    "language_id": "eng",
+    "surface": "ye",
+    "transliteration": "ye",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.years",
+    "language_id": "eng",
+    "surface": "years",
+    "transliteration": "years",
+    "gloss": [
+      "whole age",
+      "long",
+      "+ old",
+      "year"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.yielding",
+    "language_id": "eng",
+    "surface": "yielding",
+    "transliteration": "yielding",
+    "gloss": [
+      "bear",
+      "conceive seed",
+      "set with sow",
+      "yield"
+    ],
+    "gloss_detail": null,
+    "strongs_id": null
+  },
+  {
+    "lemma_id": "lemma.eng.you",
+    "language_id": "eng",
+    "surface": "you",
+    "transliteration": "you",
+    "gloss": [],
+    "gloss_detail": null,
+    "strongs_id": null
+  }
+]

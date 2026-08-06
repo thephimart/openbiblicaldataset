@@ -30,12 +30,13 @@ This dataset incorporates material from the following third-party sources.
 
 - Publisher: Society of Biblical Literature
 - Distributor: Faithlife
-- Version: 1.2
-- Release: https://github.com/Faithlife/SBLGNT/releases/tag/v1.2
+- Version: pinned to commit 736fdc76 (repository has no version tags)
 - Source URL: https://github.com/Faithlife/SBLGNT
 - Retrieval Date: 2026-03-14
 - Checksum (SHA-256):
-  - xml/ (directory snapshot): 40a7e88f703d5e66e6fa8a49c048fe84371003e94f83a6be3628c7940a723ed6
+  - Per-file checksums of the 28 XML files in `xml/` (see source_texts/sblgnt/xml/SHA256SUMS).
+    An earlier revision declared a directory-snapshot hash (40a7e88f...) that is
+    not reproducible from this content with a documented method; it is retired.
 
 - License:
   Creative Commons Attribution 4.0 International (CC BY 4.0)

@@ -10,14 +10,13 @@ Examples are not normative specifications and must not be treated as authoritati
 
 ## Scope
 
-Each example provides a fully structured dataset for a limited portion of the canon (typically a single chapter), including tokens, lemmas, alignments, and metadata as defined by the schema.
+Each example provides a fully structured dataset for a limited portion of the canon (typically one or two chapters), including tokens, lemmas, alignments, and metadata as defined by the schema.
 
 Examples are designed to be reproducible from publicly documented sources using deterministic processing pipelines.
 
 ## Current Examples
 
-- `gen_1/` — Genesis Chapter 1 (Hebrew/English)
-- `jhn_1/` — John Chapter 1 (Greek/English)
+- `gen1_jhn1/` — Genesis 1 (Hebrew) and John 1 (Greek) with English (KJV 1769), including Hebrew/English morpheme alignments.
 
 ## Purpose
 

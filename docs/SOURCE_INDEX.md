@@ -15,7 +15,7 @@ Open Scriptures Hebrew Bible (OSHB) v2.2
 
 ## Greek New Testament
 
-SBL Greek New Testament (SBLGNT) v1.2  
+SBL Greek New Testament (SBLGNT), commit 736fdc76  
 → `source_texts/sblgnt/SOURCE.md`
 
 ## English Translation

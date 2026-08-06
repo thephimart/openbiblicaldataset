@@ -9,14 +9,14 @@ Schema-aligned validator for datasets following the recommended layout.
 Example:
 
 ```
-python3 tools/validate.py examples/jhn_1_1 examples/gen_1_1
+python3 tools/validate.py examples/gen1_jhn1
 ```
 
 For partial/example datasets (e.g., a single book), suppress canon-order
 contiguity warnings:
 
 ```
-python3 tools/validate.py --partial examples/jhn_1_1 examples/gen_1_1
+python3 tools/validate.py --partial examples/gen1_jhn1
 ```
 
 `--partial` indicates that the dataset does not represent a complete canon or

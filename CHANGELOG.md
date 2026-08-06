@@ -6,7 +6,19 @@ The format loosely follows Keep a Changelog principles.
 
 ## Unreleased
 
-_No changes yet._
+### Changed
+
+- Example dataset (`examples/gen1_jhn1/`) rebuilt so the shipped output
+  matches the 0.2.0 feature claims: token files for Hebrew, Greek, and
+  English; English lemmas; Hebrew/English morpheme alignments with alignment
+  groups and NONE alignments; punctuation, marker, number, and
+  morpheme-only word tokens; Strong's data.
+- The Greek side of the John 1 example remains word-level: Greek morphology,
+  Greek lemmas, and Greek/English alignments are deferred (backlog C1).
+- `data/core/sources.json` populated with the three text sources; the stale
+  SBLGNT provenance (release v1.2, non-reproducible directory hash
+  `40a7e88f...`) is replaced by the commit pin `736fdc76` and per-file
+  checksums. `data/core/dataset.json` now holds descriptor fields only.
 
 ## 0.2.0 — 2026-03-15
 First documentation-complete release with validation tooling and reference examples.
