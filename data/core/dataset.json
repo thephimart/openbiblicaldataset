@@ -3,6 +3,6 @@
   "dataset_name": "OpenBiblicalDataset",
   "dataset_version": "0.1.0",
   "build_timestamp": "2026-03-14T00:00:00Z",
-  "dataset_license": "MIT",
+  "dataset_license": "CC BY-SA 4.0",
   "schema_version": "0.2.0"
 }
