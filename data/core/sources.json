@@ -19,7 +19,7 @@
     "editor_or_compiler": "Michael W. Holmes",
     "year": 2010,
     "license": "CC BY 4.0",
-    "notes": "Faithlife GitHub distribution, pinned to commit 736fdc76 (no release tags). Per-file SHA-256 checksums in source_texts/sblgnt/xml/SHA256SUMS replace the earlier non-reproducible directory-snapshot hash. No lemma or morphology in this source. See source_texts/sblgnt/SOURCE.md."
+    "notes": "MorphGNT (SBLGNT Edition), pinned to commit aaed91e. Text is the SBLGNT (CC BY 4.0); morphology and lemmatization are CC BY-SA 3.0. See source_texts/morphgnt/SOURCE.md."
   },
   {
     "text_id": "kjv1769",

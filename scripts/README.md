@@ -47,17 +47,19 @@ so run this script before `build_example_chapters.py`.
 
 ## diatheke_strongs.sh
 
-Convenience wrapper for querying Strong’s lexicon modules using the
-`diatheke` command-line tool.
+Convenience wrapper for querying the Strong’s Hebrew lexicon module using
+the `diatheke` command-line tool.
 
-The script normalizes keys by stripping any leading `H` or `G`.
+The script normalizes keys by stripping any leading `H`.
 
-Examples:
+Example:
 
 ```
-scripts/diatheke_strongs.sh StrongsGreek G3056
 scripts/diatheke_strongs.sh StrongsHebrew H7225
 ```
+
+The Greek lexicon is not a SWORD module; it is read directly from
+`source_texts/strongs-dictionary-xml/strongsgreek.xml` by the example builder.
 
 ---
 
@@ -72,9 +74,10 @@ examples/gen1_jhn1/
 
 The script:
 
-- Reads OSHB and SBLGNT XML source texts
-- Uses `diatheke` to retrieve KJV verse text
-- Retrieves Strong’s lexicon entries
+- Reads OSHB XML source text (Hebrew)
+- Reads MorphGNT (SBLGNT Edition) TSV source text (Greek)
+- Reads strongs-dictionary-xml (Greek lexicon)
+- Uses `diatheke` to retrieve KJV verse text and Strong’s Hebrew entries
 - Produces schema-aligned JSON output
 
 A prepared SWORD workspace is required at:

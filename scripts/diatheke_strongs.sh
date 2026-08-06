@@ -2,7 +2,7 @@
 set -euo pipefail
 
 if [[ $# -lt 2 ]]; then
-  echo "Usage: $0 <StrongsGreek|StrongsHebrew> <key>" >&2
+  echo "Usage: $0 <StrongsHebrew> <key>" >&2
   exit 1
 fi
 
@@ -10,15 +10,14 @@ module="$1"
 key="$2"
 
 case "${module}" in
-  StrongsGreek|StrongsHebrew) ;;
+  StrongsHebrew) ;;
   *)
-    echo "Unsupported module: ${module}" >&2
+    echo "Unsupported module: ${module} (StrongsHebrew only; Greek lexicon access uses source_texts/strongs-dictionary-xml/strongsgreek.xml)" >&2
     exit 1
     ;;
 esac
 
 normalized_key="${key#H}"
-normalized_key="${normalized_key#G}"
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SWORD_PATH="${repo_root}/tools/sword_modules" \

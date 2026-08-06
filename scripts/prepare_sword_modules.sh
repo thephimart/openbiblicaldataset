@@ -22,7 +22,6 @@ extract_module() {
 
 extract_module "${src_root}/kjv1769/KJV.zip"
 extract_module "${src_root}/strongshebrew/StrongsHebrew.zip"
-extract_module "${src_root}/strongsgreek/StrongsGreek.zip"
 
 if [[ ! -d "${dest_root}/mods.d" ]] || [[ ! -d "${dest_root}/modules" ]]; then
   echo "SWORD workspace is missing mods.d or modules after extraction." >&2

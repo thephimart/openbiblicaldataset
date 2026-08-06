@@ -1,0 +1,6568 @@
+[
+  {
+    "lemma_id": "lemma.grc.en.G1722",
+    "language_id": "grc",
+    "surface": "ἐν",
+    "transliteration": "en",
+    "gloss": [
+      "about",
+      "after",
+      "against",
+      "almost",
+      "altogether",
+      "among",
+      "as",
+      "at",
+      "before",
+      "between",
+      "(here-)by (+\n all means)",
+      "for",
+      "give self wholly to",
+      "(here-)in(-to,\n -wardly)",
+      "mightily",
+      "(because) of",
+      "(up-)on",
+      "(open-)ly",
+      "outwardly",
+      "one",
+      "quickly",
+      "shortly",
+      "(speedi-)ly",
+      "that",
+      "there",
+      "through",
+      "(un-)to(-ward)",
+      "under",
+      "when",
+      "where",
+      "while",
+      "with"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "about",
+        "after",
+        "against",
+        "almost",
+        "altogether",
+        "among",
+        "as",
+        "at",
+        "before",
+        "between",
+        "(here-)by (+ all means)",
+        "for (… sake of)",
+        "give self wholly to",
+        "(here-)in(-to, -wardly)",
+        "mightily",
+        "(because) of",
+        "(up-)on",
+        "(open-)ly",
+        "outwardly",
+        "one",
+        "quickly",
+        "shortly",
+        "(speedi-)ly",
+        "that",
+        "there(-in, -on)",
+        "through(-out)",
+        "(un-)to(-ward)",
+        "under",
+        "when",
+        "where(-with)",
+        "while",
+        "with(-in)"
+      ],
+      "expanded": [
+        "about",
+        "after",
+        "against",
+        "almost",
+        "altogether",
+        "among",
+        "as",
+        "at",
+        "before",
+        "between",
+        "(here-)by (+\n all means)",
+        "for",
+        "for-… sake of",
+        "give self wholly to",
+        "(here-)in(-to,\n -wardly)",
+        "mightily",
+        "(because) of",
+        "(up-)on",
+        "(open-)ly",
+        "outwardly",
+        "one",
+        "quickly",
+        "shortly",
+        "(speedi-)ly",
+        "that",
+        "there",
+        "there-in",
+        "there-on",
+        "through",
+        "through-out",
+        "(un-)to(-ward)",
+        "under",
+        "when",
+        "where",
+        "where-with",
+        "while",
+        "with",
+        "with-in"
+      ]
+    },
+    "strongs_id": "G1722"
+  },
+  {
+    "lemma_id": "lemma.grc.arch.G746",
+    "language_id": "grc",
+    "surface": "ἀρχή",
+    "transliteration": "arch",
+    "gloss": [
+      "beginning",
+      "corner",
+      "(at the, the) first (estate)",
+      "magistrate",
+      "power",
+      "principality",
+      "principle",
+      "rule"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "beginning",
+        "corner",
+        "(at the, the) first (estate)",
+        "magistrate",
+        "power",
+        "principality",
+        "principle",
+        "rule"
+      ],
+      "expanded": [
+        "beginning",
+        "corner",
+        "(at the, the) first (estate)",
+        "magistrate",
+        "power",
+        "principality",
+        "principle",
+        "rule"
+      ]
+    },
+    "strongs_id": "G746"
+  },
+  {
+    "lemma_id": "lemma.grc.eim.G1510",
+    "language_id": "grc",
+    "surface": "εἰμί",
+    "transliteration": "eim",
+    "gloss": [
+      "am",
+      "have been",
+      "it is i",
+      "was"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "am",
+        "have been",
+        "it is i",
+        "was"
+      ],
+      "expanded": [
+        "am",
+        "have been",
+        "it is i",
+        "was"
+      ]
+    },
+    "strongs_id": "G1510"
+  },
+  {
+    "lemma_id": "lemma.grc.ho.G3588",
+    "language_id": "grc",
+    "surface": "ὁ",
+    "transliteration": "ho",
+    "gloss": [
+      "the",
+      "this",
+      "that",
+      "one",
+      "he",
+      "she",
+      "it",
+      "etc"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "the",
+        "this",
+        "that",
+        "one",
+        "he",
+        "she",
+        "it",
+        "etc"
+      ],
+      "expanded": [
+        "the",
+        "this",
+        "that",
+        "one",
+        "he",
+        "she",
+        "it",
+        "etc"
+      ]
+    },
+    "strongs_id": "G3588"
+  },
+  {
+    "lemma_id": "lemma.grc.lgos.G3056",
+    "language_id": "grc",
+    "surface": "λόγος",
+    "transliteration": "lgos",
+    "gloss": [
+      "account",
+      "cause",
+      "communication",
+      "concerning",
+      "doctrine",
+      "fame",
+      "have to do",
+      "intent",
+      "matter",
+      "mouth",
+      "preaching",
+      "question",
+      "reason",
+      "reckon",
+      "remove",
+      "say",
+      "shew",
+      "speaker",
+      "speech",
+      "talk",
+      "thing",
+      "none of these\n things move me",
+      "tidings",
+      "treatise",
+      "utterance",
+      "word",
+      "work"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "account",
+        "cause",
+        "communication",
+        "concerning",
+        "doctrine",
+        "fame",
+        "have to do",
+        "intent",
+        "matter",
+        "mouth",
+        "preaching",
+        "question",
+        "reason",
+        "reckon",
+        "remove",
+        "say(-ing)",
+        "shew",
+        "speaker",
+        "speech",
+        "talk",
+        "thing",
+        "none of these things move me",
+        "tidings",
+        "treatise",
+        "utterance",
+        "word",
+        "work"
+      ],
+      "expanded": [
+        "account",
+        "cause",
+        "communication",
+        "concerning",
+        "doctrine",
+        "fame",
+        "have to do",
+        "intent",
+        "matter",
+        "mouth",
+        "preaching",
+        "question",
+        "reason",
+        "reckon",
+        "remove",
+        "say",
+        "say-ing",
+        "shew",
+        "speaker",
+        "speech",
+        "talk",
+        "thing",
+        "none of these\n things move me",
+        "tidings",
+        "treatise",
+        "utterance",
+        "word",
+        "work"
+      ]
+    },
+    "strongs_id": "G3056"
+  },
+  {
+    "lemma_id": "lemma.grc.ka.G2532",
+    "language_id": "grc",
+    "surface": "καί",
+    "transliteration": "ka",
+    "gloss": [
+      "and",
+      "also",
+      "both",
+      "but",
+      "even",
+      "for",
+      "if",
+      "or",
+      "so",
+      "that",
+      "then",
+      "therefore",
+      "when",
+      "yet"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "and",
+        "also",
+        "both",
+        "but",
+        "even",
+        "for",
+        "if",
+        "or",
+        "so",
+        "that",
+        "then",
+        "therefore",
+        "when",
+        "yet"
+      ],
+      "expanded": [
+        "and",
+        "also",
+        "both",
+        "but",
+        "even",
+        "for",
+        "if",
+        "or",
+        "so",
+        "that",
+        "then",
+        "therefore",
+        "when",
+        "yet"
+      ]
+    },
+    "strongs_id": "G2532"
+  },
+  {
+    "lemma_id": "lemma.grc.prs.G4314",
+    "language_id": "grc",
+    "surface": "πρός",
+    "transliteration": "prs",
+    "gloss": [
+      "about",
+      "according to",
+      "against",
+      "among",
+      "at",
+      "because of",
+      "before",
+      "between",
+      "(where-)by",
+      "for",
+      "at thy house",
+      "in",
+      "for intent",
+      "nigh\n unto",
+      "of",
+      "which pertain to",
+      "that",
+      "to",
+      "together",
+      "unto",
+      "with"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "about",
+        "according to",
+        "against",
+        "among",
+        "at",
+        "because of",
+        "before",
+        "between",
+        "(where-)by",
+        "for",
+        "at thy house",
+        "in",
+        "for intent",
+        "nigh unto",
+        "of",
+        "which pertain to",
+        "that",
+        "to (the end that)",
+        "together",
+        "to (you) -ward",
+        "unto",
+        "with(-in)"
+      ],
+      "expanded": [
+        "about",
+        "according to",
+        "against",
+        "among",
+        "at",
+        "because of",
+        "before",
+        "between",
+        "(where-)by",
+        "for",
+        "at thy house",
+        "in",
+        "for intent",
+        "nigh\n unto",
+        "of",
+        "which pertain to",
+        "that",
+        "to",
+        "to-the end that",
+        "together",
+        "to-you",
+        "unto",
+        "with",
+        "with-in"
+      ]
+    },
+    "strongs_id": "G4314"
+  },
+  {
+    "lemma_id": "lemma.grc.thes.G2316",
+    "language_id": "grc",
+    "surface": "θεός",
+    "transliteration": "thes",
+    "gloss": [
+      "exceeding",
+      "god"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "exceeding",
+        "god",
+        "god(-ly, -ward)"
+      ],
+      "expanded": [
+        "exceeding",
+        "god",
+        "god-ly",
+        "god-ward"
+      ]
+    },
+    "strongs_id": "G2316"
+  },
+  {
+    "lemma_id": "lemma.grc.hotos.G3778",
+    "language_id": "grc",
+    "surface": "οὗτος",
+    "transliteration": "hotos",
+    "gloss": [
+      "he",
+      "hereof",
+      "it",
+      "she",
+      "such as",
+      "the same",
+      "these",
+      "they",
+      "this",
+      "which",
+      "who"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "he (it was that)",
+        "hereof",
+        "it",
+        "she",
+        "such as",
+        "the same",
+        "these",
+        "they",
+        "this (man, same, woman)",
+        "which",
+        "who"
+      ],
+      "expanded": [
+        "he",
+        "he-it was that",
+        "hereof",
+        "it",
+        "she",
+        "such as",
+        "the same",
+        "these",
+        "they",
+        "this",
+        "this-man",
+        "this-same",
+        "this-woman",
+        "which",
+        "who"
+      ]
+    },
+    "strongs_id": "G3778"
+  },
+  {
+    "lemma_id": "lemma.grc.ps.G3956",
+    "language_id": "grc",
+    "surface": "πᾶς",
+    "transliteration": "ps",
+    "gloss": [
+      "all",
+      "alway",
+      "any",
+      "daily",
+      "ever",
+      "every",
+      "as many as",
+      "no",
+      "thoroughly",
+      "whatsoever",
+      "whole",
+      "whosoever"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "all (manner of, means)",
+        "alway(-s)",
+        "any (one)",
+        "daily",
+        "ever",
+        "every (one, way)",
+        "as many as",
+        "no(-thing)",
+        "thoroughly",
+        "whatsoever",
+        "whole",
+        "whosoever"
+      ],
+      "expanded": [
+        "all",
+        "all-manner of",
+        "all-means",
+        "alway",
+        "alway-s",
+        "any",
+        "any-one",
+        "daily",
+        "ever",
+        "every",
+        "every-one",
+        "every-way",
+        "as many as",
+        "no",
+        "no-thing",
+        "thoroughly",
+        "whatsoever",
+        "whole",
+        "whosoever"
+      ]
+    },
+    "strongs_id": "G3956"
+  },
+  {
+    "lemma_id": "lemma.grc.di.G1223",
+    "language_id": "grc",
+    "surface": "διά",
+    "transliteration": "di",
+    "gloss": [
+      "after",
+      "always",
+      "among",
+      "at",
+      "to avoid",
+      "because of",
+      "briefly",
+      "by",
+      "for",
+      "from",
+      "in",
+      "by occasion of",
+      "of",
+      "by reason of",
+      "for sake",
+      "that",
+      "thereby",
+      "therefore",
+      "though",
+      "through",
+      "to",
+      "wherefore",
+      "with"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "after",
+        "always",
+        "among",
+        "at",
+        "to avoid",
+        "because of (that)",
+        "briefly",
+        "by",
+        "for (cause) … fore",
+        "from",
+        "in",
+        "by occasion of",
+        "of",
+        "by reason of",
+        "for sake",
+        "that",
+        "thereby",
+        "therefore",
+        "though",
+        "through(-out)",
+        "to",
+        "wherefore",
+        "with (-in)"
+      ],
+      "expanded": [
+        "after",
+        "always",
+        "among",
+        "at",
+        "to avoid",
+        "because of",
+        "because of-that",
+        "briefly",
+        "by",
+        "for",
+        "for-cause",
+        "from",
+        "in",
+        "by occasion of",
+        "of",
+        "by reason of",
+        "for sake",
+        "that",
+        "thereby",
+        "therefore",
+        "though",
+        "through",
+        "through-out",
+        "to",
+        "wherefore",
+        "with",
+        "with-in"
+      ]
+    },
+    "strongs_id": "G1223"
+  },
+  {
+    "lemma_id": "lemma.grc.auts.G846",
+    "language_id": "grc",
+    "surface": "αὐτός",
+    "transliteration": "auts",
+    "gloss": [
+      "her",
+      "it",
+      "one",
+      "the other",
+      "(mine) own",
+      "said",
+      "(self-)",
+      "the) same,",
+      "(your-)selves",
+      "she",
+      "that",
+      "their",
+      "them",
+      "there",
+      "they",
+      "(these) things",
+      "this",
+      "those",
+      "together",
+      "very",
+      "which"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "her",
+        "it(-self)",
+        "one",
+        "the other",
+        "(mine) own",
+        "said",
+        "(self-)",
+        "the) same, ((him-, my-, thy- )self",
+        "(your-)selves",
+        "she",
+        "that",
+        "their(-s)",
+        "them(-selves)",
+        "there(-at, - by, -in, -into, -of, -on, -with)",
+        "they",
+        "(these) things",
+        "this (man)",
+        "those",
+        "together",
+        "very",
+        "which"
+      ],
+      "expanded": [
+        "her",
+        "it",
+        "it-self",
+        "one",
+        "the other",
+        "(mine) own",
+        "said",
+        "(self-)",
+        "the) same,",
+        "the) same,-(him",
+        "the) same,-my",
+        "the) same,-thy",
+        "(your-)selves",
+        "she",
+        "that",
+        "their",
+        "their-s",
+        "them",
+        "them-selves",
+        "there",
+        "there-at",
+        "there-by",
+        "there-in",
+        "there-into",
+        "there-of",
+        "there-on",
+        "there-with",
+        "they",
+        "(these) things",
+        "this",
+        "this-man",
+        "those",
+        "together",
+        "very",
+        "which"
+      ]
+    },
+    "strongs_id": "G846"
+  },
+  {
+    "lemma_id": "lemma.grc.gnomai.G1096",
+    "language_id": "grc",
+    "surface": "γίνομαι",
+    "transliteration": "gnomai",
+    "gloss": [
+      "arise",
+      "be\n assembled",
+      "be",
+      "be brought",
+      "(be)\n come (to pass)",
+      "continue",
+      "be divided",
+      "draw",
+      "be ended",
+      "fall",
+      "be\n finished",
+      "follow",
+      "be found",
+      "be fulfilled",
+      "god forbid",
+      "grow",
+      "happen",
+      "have",
+      "be kept",
+      "be made",
+      "be married",
+      "be ordained to be",
+      "partake",
+      "pass",
+      "be performed",
+      "be published",
+      "require",
+      "seem",
+      "be showed",
+      "soon as it\n was",
+      "sound",
+      "be taken",
+      "be turned",
+      "use",
+      "wax",
+      "will",
+      "would",
+      "be wrought"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "arise",
+        "be assembled",
+        "be(-come, -fall, -have self)",
+        "be brought (to pass)",
+        "(be) come (to pass)",
+        "continue",
+        "be divided",
+        "draw",
+        "be ended",
+        "fall",
+        "be finished",
+        "follow",
+        "be found",
+        "be fulfilled",
+        "god forbid",
+        "grow",
+        "happen",
+        "have",
+        "be kept",
+        "be made",
+        "be married",
+        "be ordained to be",
+        "partake",
+        "pass",
+        "be performed",
+        "be published",
+        "require",
+        "seem",
+        "be showed",
+        "soon as it was",
+        "sound",
+        "be taken",
+        "be turned",
+        "use",
+        "wax",
+        "will",
+        "would",
+        "be wrought"
+      ],
+      "expanded": [
+        "arise",
+        "be\n assembled",
+        "be",
+        "be-come",
+        "be-fall",
+        "be-have self",
+        "be brought",
+        "be brought-to pass",
+        "(be)\n come (to pass)",
+        "continue",
+        "be divided",
+        "draw",
+        "be ended",
+        "fall",
+        "be\n finished",
+        "follow",
+        "be found",
+        "be fulfilled",
+        "god forbid",
+        "grow",
+        "happen",
+        "have",
+        "be kept",
+        "be made",
+        "be married",
+        "be ordained to be",
+        "partake",
+        "pass",
+        "be performed",
+        "be published",
+        "require",
+        "seem",
+        "be showed",
+        "soon as it\n was",
+        "sound",
+        "be taken",
+        "be turned",
+        "use",
+        "wax",
+        "will",
+        "would",
+        "be wrought"
+      ]
+    },
+    "strongs_id": "G1096"
+  },
+  {
+    "lemma_id": "lemma.grc.chrs.G5565",
+    "language_id": "grc",
+    "surface": "χωρίς",
+    "transliteration": "chrs",
+    "gloss": [
+      "beside",
+      "by itself",
+      "without"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "beside",
+        "by itself",
+        "without"
+      ],
+      "expanded": [
+        "beside",
+        "by itself",
+        "without"
+      ]
+    },
+    "strongs_id": "G5565"
+  },
+  {
+    "lemma_id": "lemma.grc.oud.G3761",
+    "language_id": "grc",
+    "surface": "οὐδέ",
+    "transliteration": "oud",
+    "gloss": [
+      "neither",
+      "never",
+      "no",
+      "nor",
+      "(also, even, then)\n not (even, so much as)",
+      "nothing",
+      "so much as"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "neither (indeed)",
+        "never",
+        "no (more, nor, not)",
+        "nor (yet)",
+        "(also, even, then) not (even, so much as)",
+        "nothing",
+        "so much as"
+      ],
+      "expanded": [
+        "neither",
+        "neither-indeed",
+        "never",
+        "no",
+        "no-more",
+        "no-nor",
+        "no-not",
+        "nor",
+        "nor-yet",
+        "(also, even, then)\n not (even, so much as)",
+        "nothing",
+        "so much as"
+      ]
+    },
+    "strongs_id": "G3761"
+  },
+  {
+    "lemma_id": "lemma.grc.hes.G1520",
+    "language_id": "grc",
+    "surface": "εἷς",
+    "transliteration": "hes",
+    "gloss": [
+      "a",
+      "abundantly",
+      "man",
+      "one",
+      "only",
+      "other",
+      "some"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "a(-n, -ny, certain)",
+        "abundantly",
+        "man",
+        "one (another)",
+        "only",
+        "other",
+        "some"
+      ],
+      "expanded": [
+        "a",
+        "a-n",
+        "a-ny",
+        "a-certain",
+        "abundantly",
+        "man",
+        "one",
+        "one-another",
+        "only",
+        "other",
+        "some"
+      ]
+    },
+    "strongs_id": "G1520"
+  },
+  {
+    "lemma_id": "lemma.grc.hs.G3739",
+    "language_id": "grc",
+    "surface": "ὅς",
+    "transliteration": "hs",
+    "gloss": [
+      "one",
+      "(an-, the) other",
+      "some",
+      "that",
+      "what",
+      "which",
+      "who",
+      "etc"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "one",
+        "(an-, the) other",
+        "some",
+        "that",
+        "what",
+        "which",
+        "who(-m, -se)",
+        "etc"
+      ],
+      "expanded": [
+        "one",
+        "(an-, the) other",
+        "some",
+        "that",
+        "what",
+        "which",
+        "who",
+        "who-m",
+        "who-se",
+        "etc"
+      ]
+    },
+    "strongs_id": "G3739"
+  },
+  {
+    "lemma_id": "lemma.grc.z.G2222",
+    "language_id": "grc",
+    "surface": "ζωή",
+    "transliteration": "z",
+    "gloss": [
+      "life"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "life(-time)"
+      ],
+      "expanded": [
+        "life",
+        "life-time"
+      ]
+    },
+    "strongs_id": "G2222"
+  },
+  {
+    "lemma_id": "lemma.grc.phs.G5457",
+    "language_id": "grc",
+    "surface": "φῶς",
+    "transliteration": "phs",
+    "gloss": [
+      "fire",
+      "light"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "fire",
+        "light"
+      ],
+      "expanded": [
+        "fire",
+        "light"
+      ]
+    },
+    "strongs_id": "G5457"
+  },
+  {
+    "lemma_id": "lemma.grc.nthrpos.G444",
+    "language_id": "grc",
+    "surface": "ἄνθρωπος",
+    "transliteration": "nthrpos",
+    "gloss": [
+      "certain",
+      "man"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "certain",
+        "man"
+      ],
+      "expanded": [
+        "certain",
+        "man"
+      ]
+    },
+    "strongs_id": "G444"
+  },
+  {
+    "lemma_id": "lemma.grc.skota.G4653",
+    "language_id": "grc",
+    "surface": "σκοτία",
+    "transliteration": "skota",
+    "gloss": [
+      "dark"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "dark(-ness)"
+      ],
+      "expanded": [
+        "dark",
+        "dark-ness"
+      ]
+    },
+    "strongs_id": "G4653"
+  },
+  {
+    "lemma_id": "lemma.grc.phan.G5316",
+    "language_id": "grc",
+    "surface": "φαίνω",
+    "transliteration": "phan",
+    "gloss": [
+      "appear",
+      "seem",
+      "be seen",
+      "shine",
+      "think"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "appear",
+        "seem",
+        "be seen",
+        "shine",
+        "think"
+      ],
+      "expanded": [
+        "appear",
+        "seem",
+        "be seen",
+        "shine",
+        "think"
+      ]
+    },
+    "strongs_id": "G5316"
+  },
+  {
+    "lemma_id": "lemma.grc.ou.G3756",
+    "language_id": "grc",
+    "surface": "οὐ",
+    "transliteration": "ou",
+    "gloss": [
+      "long",
+      "nay",
+      "neither",
+      "never",
+      "no",
+      "none",
+      "(can-)not",
+      "nothing",
+      "special",
+      "un",
+      "when",
+      "without",
+      "yet but"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "long",
+        "nay",
+        "neither",
+        "never",
+        "no (x man)",
+        "none",
+        "(can-)not",
+        "nothing",
+        "special",
+        "un(-worthy)",
+        "when",
+        "without",
+        "yet but"
+      ],
+      "expanded": [
+        "long",
+        "nay",
+        "neither",
+        "never",
+        "no",
+        "no-man",
+        "none",
+        "(can-)not",
+        "nothing",
+        "special",
+        "un",
+        "un-worthy",
+        "when",
+        "without",
+        "yet but"
+      ]
+    },
+    "strongs_id": "G3756"
+  },
+  {
+    "lemma_id": "lemma.grc.katalambn.G2638",
+    "language_id": "grc",
+    "surface": "καταλαμβάνω",
+    "transliteration": "katalambn",
+    "gloss": [
+      "apprehend",
+      "attain",
+      "come upon",
+      "comprehend",
+      "find",
+      "obtain",
+      "perceive",
+      "(over-)take"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "apprehend",
+        "attain",
+        "come upon",
+        "comprehend",
+        "find",
+        "obtain",
+        "perceive",
+        "(over-)take"
+      ],
+      "expanded": [
+        "apprehend",
+        "attain",
+        "come upon",
+        "comprehend",
+        "find",
+        "obtain",
+        "perceive",
+        "(over-)take"
+      ]
+    },
+    "strongs_id": "G2638"
+  },
+  {
+    "lemma_id": "lemma.grc.apostll.G649",
+    "language_id": "grc",
+    "surface": "ἀποστέλλω",
+    "transliteration": "apostll",
+    "gloss": [
+      "put in",
+      "send",
+      "set"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "put in",
+        "send (away, forth, out)",
+        "set (at liberty)"
+      ],
+      "expanded": [
+        "put in",
+        "send",
+        "send-away",
+        "send-forth",
+        "send-out",
+        "set",
+        "set-at liberty"
+      ]
+    },
+    "strongs_id": "G649"
+  },
+  {
+    "lemma_id": "lemma.grc.par.G3844",
+    "language_id": "grc",
+    "surface": "παρά",
+    "transliteration": "par",
+    "gloss": [
+      "above",
+      "against",
+      "among",
+      "at",
+      "before",
+      "by",
+      "contrary to",
+      "friend",
+      "from",
+      "give",
+      "that",
+      "his",
+      "in",
+      "more than",
+      "nigh unto",
+      "(out) of",
+      "past",
+      "save",
+      "side…by",
+      "in the sight of",
+      "than",
+      "(there-)fore",
+      "with"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "above",
+        "against",
+        "among",
+        "at",
+        "before",
+        "by",
+        "contrary to",
+        "friend",
+        "from",
+        "give (such things as they)",
+        "that (she) had",
+        "his",
+        "in",
+        "more than",
+        "nigh unto",
+        "(out) of",
+        "past",
+        "save",
+        "side…by",
+        "in the sight of",
+        "than",
+        "(there-)fore",
+        "with"
+      ],
+      "expanded": [
+        "above",
+        "against",
+        "among",
+        "at",
+        "before",
+        "by",
+        "contrary to",
+        "friend",
+        "from",
+        "give",
+        "give-such things as they",
+        "that",
+        "that-she",
+        "his",
+        "in",
+        "more than",
+        "nigh unto",
+        "(out) of",
+        "past",
+        "save",
+        "side…by",
+        "in the sight of",
+        "than",
+        "(there-)fore",
+        "with"
+      ]
+    },
+    "strongs_id": "G3844"
+  },
+  {
+    "lemma_id": "lemma.grc.noma.G3686",
+    "language_id": "grc",
+    "surface": "ὄνομα",
+    "transliteration": "noma",
+    "gloss": [
+      "called",
+      "(+\n sur-)name(-d)"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "called",
+        "(+ sur-)name(-d)"
+      ],
+      "expanded": [
+        "called",
+        "(+\n sur-)name(-d)"
+      ]
+    },
+    "strongs_id": "G3686"
+  },
+  {
+    "lemma_id": "lemma.grc.inns.G2491",
+    "language_id": "grc",
+    "surface": "Ἰωάννης",
+    "transliteration": "inns",
+    "gloss": [
+      "john"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "john"
+      ],
+      "expanded": [
+        "john"
+      ]
+    },
+    "strongs_id": "G2491"
+  },
+  {
+    "lemma_id": "lemma.grc.rchomai.G2064",
+    "language_id": "grc",
+    "surface": "ἔρχομαι",
+    "transliteration": "rchomai",
+    "gloss": [
+      "accompany",
+      "appear",
+      "bring",
+      "come",
+      "enter",
+      "fall out",
+      "go",
+      "grow",
+      "light",
+      "next",
+      "pass",
+      "resort",
+      "be set"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "accompany",
+        "appear",
+        "bring",
+        "come",
+        "enter",
+        "fall out",
+        "go",
+        "grow",
+        "light",
+        "next",
+        "pass",
+        "resort",
+        "be set"
+      ],
+      "expanded": [
+        "accompany",
+        "appear",
+        "bring",
+        "come",
+        "enter",
+        "fall out",
+        "go",
+        "grow",
+        "light",
+        "next",
+        "pass",
+        "resort",
+        "be set"
+      ]
+    },
+    "strongs_id": "G2064"
+  },
+  {
+    "lemma_id": "lemma.grc.eis.G1519",
+    "language_id": "grc",
+    "surface": "εἰς",
+    "transliteration": "eis",
+    "gloss": [
+      "abundant-)ly, against, among, as, at,",
+      "purpose), fore,\n + forth, in",
+      "at",
+      "unto",
+      "-so much that",
+      "-to), to the\n intent that, + of one mind, + never, of,",
+      "the\n end",
+      "-ward),"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "abundant-)ly, against, among, as, at, (back-)ward, before, by, concerning, + continual, + far more exceeding, for (intent",
+        "purpose), fore, + forth, in (among",
+        "at",
+        "unto",
+        "-so much that",
+        "-to), to the intent that, + of one mind, + never, of, (up-)on, + perish, + set at one again, (so) that, therefore(-unto), throughout, til, to (be",
+        "the end",
+        "-ward), (here-)until(-to), …ward, (where-)fore, with"
+      ],
+      "expanded": [
+        "abundant-)ly, against, among, as, at,",
+        "abundant-)ly, against, among, as, at,-back",
+        "purpose), fore,\n + forth, in (among",
+        "at",
+        "unto",
+        "-so much that",
+        "-to), to the\n intent that, + of one mind, + never, of,",
+        "-to), to the\n intent that, + of one mind, + never, of,-up",
+        "the\n end",
+        "-ward),",
+        "-ward),-here"
+      ]
+    },
+    "strongs_id": "G1519"
+  },
+  {
+    "lemma_id": "lemma.grc.martyra.G3141",
+    "language_id": "grc",
+    "surface": "μαρτυρία",
+    "transliteration": "martyra",
+    "gloss": [
+      "record",
+      "report",
+      "testimony",
+      "witness"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "record",
+        "report",
+        "testimony",
+        "witness"
+      ],
+      "expanded": [
+        "record",
+        "report",
+        "testimony",
+        "witness"
+      ]
+    },
+    "strongs_id": "G3141"
+  },
+  {
+    "lemma_id": "lemma.grc.hna.G2443",
+    "language_id": "grc",
+    "surface": "ἵνα",
+    "transliteration": "hna",
+    "gloss": [
+      "albeit",
+      "because",
+      "to the intent",
+      "lest",
+      "so as",
+      "(so) that",
+      "(for) to"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "albeit",
+        "because",
+        "to the intent (that)",
+        "lest",
+        "so as",
+        "(so) that",
+        "(for) to"
+      ],
+      "expanded": [
+        "albeit",
+        "because",
+        "to the intent",
+        "to the intent-that",
+        "lest",
+        "so as",
+        "(so) that",
+        "(for) to"
+      ]
+    },
+    "strongs_id": "G2443"
+  },
+  {
+    "lemma_id": "lemma.grc.martyr.G3140",
+    "language_id": "grc",
+    "surface": "μαρτυρέω",
+    "transliteration": "martyr",
+    "gloss": [
+      "charge",
+      "give",
+      "bear record",
+      "have",
+      "be well reported of",
+      "testify",
+      "(be, bear, give, obtain) witness"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "charge",
+        "give (evidence)",
+        "bear record",
+        "have (obtain, of) good (honest) report",
+        "be well reported of",
+        "testify",
+        "give (have) testimony",
+        "(be, bear, give, obtain) witness"
+      ],
+      "expanded": [
+        "charge",
+        "give",
+        "give-evidence",
+        "bear record",
+        "have",
+        "have-obtain",
+        "have-of",
+        "be well reported of",
+        "testify",
+        "give-have",
+        "(be, bear, give, obtain) witness"
+      ]
+    },
+    "strongs_id": "G3140"
+  },
+  {
+    "lemma_id": "lemma.grc.per.G4012",
+    "language_id": "grc",
+    "surface": "περί",
+    "transliteration": "per",
+    "gloss": [
+      "there-)about, above,\n against, at, on behalf of, x and his company, which concern,"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "there-)about, above, against, at, on behalf of, x and his company, which concern, (as) concerning, for, x how it will go with, ((there-, where-)) of, on, over, pertaining (to), for sake, x (e-)state, (as) touching, (where-)by (in), with"
+      ],
+      "expanded": [
+        "there-)about, above,\n against, at, on behalf of, x and his company, which concern,",
+        "there-)about, above,\n against, at, on behalf of, x and his company, which concern,-as"
+      ]
+    },
+    "strongs_id": "G4012"
+  },
+  {
+    "lemma_id": "lemma.grc.piste.G4100",
+    "language_id": "grc",
+    "surface": "πιστεύω",
+    "transliteration": "piste",
+    "gloss": [
+      "believe",
+      "commit",
+      "put\n in trust with"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "believe(-r)",
+        "commit (to trust)",
+        "put in trust with"
+      ],
+      "expanded": [
+        "believe",
+        "believe-r",
+        "commit",
+        "commit-to trust",
+        "put\n in trust with"
+      ]
+    },
+    "strongs_id": "G4100"
+  },
+  {
+    "lemma_id": "lemma.grc.ekenos.G1565",
+    "language_id": "grc",
+    "surface": "ἐκεῖνος",
+    "transliteration": "ekenos",
+    "gloss": [
+      "he",
+      "it",
+      "the other",
+      "selfsame",
+      "that",
+      "their",
+      "them",
+      "they",
+      "this",
+      "those"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "he",
+        "it",
+        "the other (same)",
+        "selfsame",
+        "that (same, very)",
+        "their",
+        "them",
+        "they",
+        "this",
+        "those"
+      ],
+      "expanded": [
+        "he",
+        "it",
+        "the other",
+        "the other-same",
+        "selfsame",
+        "that",
+        "that-same",
+        "that-very",
+        "their",
+        "them",
+        "they",
+        "this",
+        "those"
+      ]
+    },
+    "strongs_id": "G1565"
+  },
+  {
+    "lemma_id": "lemma.grc.all.G235",
+    "language_id": "grc",
+    "surface": "ἀλλά",
+    "transliteration": "all",
+    "gloss": [
+      "and",
+      "but",
+      "howbeit",
+      "indeed",
+      "nay",
+      "nevertheless",
+      "no",
+      "notwithstanding",
+      "save",
+      "therefore",
+      "yea",
+      "yet"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "and",
+        "but (even)",
+        "howbeit",
+        "indeed",
+        "nay",
+        "nevertheless",
+        "no",
+        "notwithstanding",
+        "save",
+        "therefore",
+        "yea",
+        "yet"
+      ],
+      "expanded": [
+        "and",
+        "but",
+        "but-even",
+        "howbeit",
+        "indeed",
+        "nay",
+        "nevertheless",
+        "no",
+        "notwithstanding",
+        "save",
+        "therefore",
+        "yea",
+        "yet"
+      ]
+    },
+    "strongs_id": "G235"
+  },
+  {
+    "lemma_id": "lemma.grc.althins.G228",
+    "language_id": "grc",
+    "surface": "ἀληθινός",
+    "transliteration": "althins",
+    "gloss": [
+      "true"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "true"
+      ],
+      "expanded": [
+        "true"
+      ]
+    },
+    "strongs_id": "G228"
+  },
+  {
+    "lemma_id": "lemma.grc.phtz.G5461",
+    "language_id": "grc",
+    "surface": "φωτίζω",
+    "transliteration": "phtz",
+    "gloss": [
+      "enlighten",
+      "illuminate",
+      "(bring to,\n give) light",
+      "make to see"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "enlighten",
+        "illuminate",
+        "(bring to, give) light",
+        "make to see"
+      ],
+      "expanded": [
+        "enlighten",
+        "illuminate",
+        "(bring to,\n give) light",
+        "make to see"
+      ]
+    },
+    "strongs_id": "G5461"
+  },
+  {
+    "lemma_id": "lemma.grc.ksmos.G2889",
+    "language_id": "grc",
+    "surface": "κόσμος",
+    "transliteration": "ksmos",
+    "gloss": [
+      "adorning",
+      "world"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "adorning",
+        "world"
+      ],
+      "expanded": [
+        "adorning",
+        "world"
+      ]
+    },
+    "strongs_id": "G2889"
+  },
+  {
+    "lemma_id": "lemma.grc.ginsk.G1097",
+    "language_id": "grc",
+    "surface": "γινώσκω",
+    "transliteration": "ginsk",
+    "gloss": [
+      "allow",
+      "be aware",
+      "feel",
+      "(have) know(-ledge)",
+      "perceived",
+      "be resolved",
+      "can speak",
+      "be sure",
+      "understand"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "allow",
+        "be aware (of)",
+        "feel",
+        "(have) know(-ledge)",
+        "perceived",
+        "be resolved",
+        "can speak",
+        "be sure",
+        "understand"
+      ],
+      "expanded": [
+        "allow",
+        "be aware",
+        "be aware-of",
+        "feel",
+        "(have) know(-ledge)",
+        "perceived",
+        "be resolved",
+        "can speak",
+        "be sure",
+        "understand"
+      ]
+    },
+    "strongs_id": "G1097"
+  },
+  {
+    "lemma_id": "lemma.grc.dios.G2398",
+    "language_id": "grc",
+    "surface": "ἴδιος",
+    "transliteration": "dios",
+    "gloss": [
+      "his acquaintance",
+      "when they were\n alone",
+      "apart",
+      "aside",
+      "due",
+      "his",
+      "home",
+      "(her, our,\n thine, your) own (business)",
+      "private",
+      "proper",
+      "severally",
+      "their"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "his acquaintance",
+        "when they were alone",
+        "apart",
+        "aside",
+        "due",
+        "his (own, proper, several)",
+        "home",
+        "(her, our, thine, your) own (business)",
+        "private(-ly)",
+        "proper",
+        "severally",
+        "their (own)"
+      ],
+      "expanded": [
+        "his acquaintance",
+        "when they were\n alone",
+        "apart",
+        "aside",
+        "due",
+        "his",
+        "his-own",
+        "his-proper",
+        "his-several",
+        "home",
+        "(her, our,\n thine, your) own (business)",
+        "private",
+        "private-ly",
+        "proper",
+        "severally",
+        "their",
+        "their-own"
+      ]
+    },
+    "strongs_id": "G2398"
+  },
+  {
+    "lemma_id": "lemma.grc.paralambn.G3880",
+    "language_id": "grc",
+    "surface": "παραλαμβάνω",
+    "transliteration": "paralambn",
+    "gloss": [
+      "receive",
+      "take"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "receive",
+        "take (unto, with)"
+      ],
+      "expanded": [
+        "receive",
+        "take",
+        "take-unto",
+        "take-with"
+      ]
+    },
+    "strongs_id": "G3880"
+  },
+  {
+    "lemma_id": "lemma.grc.hsos.G3745",
+    "language_id": "grc",
+    "surface": "ὅσος",
+    "transliteration": "hsos",
+    "gloss": [
+      "all",
+      "as",
+      "how great",
+      "(in-)asmuch as",
+      "so many as",
+      "that",
+      "the more",
+      "those things",
+      "what",
+      "wheresoever",
+      "wherewithsoever",
+      "which",
+      "while",
+      "who"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "all (that)",
+        "as (long, many, much) (as)",
+        "how great (many, much)",
+        "(in-)asmuch as",
+        "so many as",
+        "that (ever)",
+        "the more",
+        "those things",
+        "what (great, -soever)",
+        "wheresoever",
+        "wherewithsoever",
+        "which",
+        "while",
+        "who(-soever)"
+      ],
+      "expanded": [
+        "all",
+        "all-that",
+        "as",
+        "as-long",
+        "as-many",
+        "as-much",
+        "how great",
+        "how great-many",
+        "how great-much",
+        "(in-)asmuch as",
+        "so many as",
+        "that",
+        "that-ever",
+        "the more",
+        "those things",
+        "what",
+        "what-great",
+        "what-soever",
+        "wheresoever",
+        "wherewithsoever",
+        "which",
+        "while",
+        "who",
+        "who-soever"
+      ]
+    },
+    "strongs_id": "G3745"
+  },
+  {
+    "lemma_id": "lemma.grc.d.G1161",
+    "language_id": "grc",
+    "surface": "δέ",
+    "transliteration": "d",
+    "gloss": [
+      "also",
+      "and",
+      "but",
+      "moreover",
+      "now"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "also",
+        "and",
+        "but",
+        "moreover",
+        "now (often unexpressed in english)"
+      ],
+      "expanded": [
+        "also",
+        "and",
+        "but",
+        "moreover",
+        "now",
+        "now-often unexpressed in english"
+      ]
+    },
+    "strongs_id": "G1161"
+  },
+  {
+    "lemma_id": "lemma.grc.lambn.G2983",
+    "language_id": "grc",
+    "surface": "λαμβάνω",
+    "transliteration": "lambn",
+    "gloss": [
+      "accept",
+      "be amazed",
+      "assay",
+      "attain",
+      "bring",
+      "when i call",
+      "catch",
+      "come on",
+      "forget",
+      "have",
+      "hold",
+      "obtain",
+      "receive",
+      "take"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "accept",
+        "be amazed",
+        "assay",
+        "attain",
+        "bring",
+        "when i call",
+        "catch",
+        "come on (x unto)",
+        "forget",
+        "have",
+        "hold",
+        "obtain",
+        "receive (x after)",
+        "take (away, up)"
+      ],
+      "expanded": [
+        "accept",
+        "be amazed",
+        "assay",
+        "attain",
+        "bring",
+        "when i call",
+        "catch",
+        "come on",
+        "come on-unto",
+        "forget",
+        "have",
+        "hold",
+        "obtain",
+        "receive",
+        "receive-after",
+        "take",
+        "take-away",
+        "take-up"
+      ]
+    },
+    "strongs_id": "G2983"
+  },
+  {
+    "lemma_id": "lemma.grc.ddmi.G1325",
+    "language_id": "grc",
+    "surface": "δίδωμι",
+    "transliteration": "ddmi",
+    "gloss": [
+      "adventure",
+      "bestow",
+      "bring forth",
+      "commit",
+      "deliver",
+      "give",
+      "grant",
+      "hinder",
+      "make",
+      "minister",
+      "number",
+      "offer",
+      "have\n power",
+      "put",
+      "receive",
+      "set",
+      "shew",
+      "smite",
+      "strike",
+      "suffer",
+      "take",
+      "utter",
+      "yield"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "adventure",
+        "bestow",
+        "bring forth",
+        "commit",
+        "deliver (up)",
+        "give",
+        "grant",
+        "hinder",
+        "make",
+        "minister",
+        "number",
+        "offer",
+        "have power",
+        "put",
+        "receive",
+        "set",
+        "shew",
+        "smite (+ with the hand)",
+        "strike (+ with the palm of the hand)",
+        "suffer",
+        "take",
+        "utter",
+        "yield"
+      ],
+      "expanded": [
+        "adventure",
+        "bestow",
+        "bring forth",
+        "commit",
+        "deliver",
+        "deliver-up",
+        "give",
+        "grant",
+        "hinder",
+        "make",
+        "minister",
+        "number",
+        "offer",
+        "have\n power",
+        "put",
+        "receive",
+        "set",
+        "shew",
+        "smite",
+        "smite-+ with the hand",
+        "strike",
+        "strike-+\n with the palm of the hand",
+        "suffer",
+        "take",
+        "utter",
+        "yield"
+      ]
+    },
+    "strongs_id": "G1325"
+  },
+  {
+    "lemma_id": "lemma.grc.exousa.G1849",
+    "language_id": "grc",
+    "surface": "ἐξουσία",
+    "transliteration": "exousa",
+    "gloss": [
+      "authority",
+      "jurisdiction",
+      "liberty",
+      "power",
+      "right",
+      "strength"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "authority",
+        "jurisdiction",
+        "liberty",
+        "power",
+        "right",
+        "strength"
+      ],
+      "expanded": [
+        "authority",
+        "jurisdiction",
+        "liberty",
+        "power",
+        "right",
+        "strength"
+      ]
+    },
+    "strongs_id": "G1849"
+  },
+  {
+    "lemma_id": "lemma.grc.tknon.G5043",
+    "language_id": "grc",
+    "surface": "τέκνον",
+    "transliteration": "tknon",
+    "gloss": [
+      "child",
+      "daughter",
+      "son"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "child",
+        "daughter",
+        "son"
+      ],
+      "expanded": [
+        "child",
+        "daughter",
+        "son"
+      ]
+    },
+    "strongs_id": "G5043"
+  },
+  {
+    "lemma_id": "lemma.grc.ek.G1537",
+    "language_id": "grc",
+    "surface": "ἐκ",
+    "transliteration": "ek",
+    "gloss": [
+      "after",
+      "among",
+      "are",
+      "at",
+      "betwixt",
+      "by",
+      "exceedingly",
+      "(+ abundantly above)",
+      "for",
+      "from",
+      "grudgingly",
+      "heartily",
+      "heavenly",
+      "hereby",
+      "very highly",
+      "in",
+      "…ly",
+      "(because, by reason) of",
+      "off",
+      "on",
+      "out among",
+      "over",
+      "since",
+      "thenceforth",
+      "through",
+      "unto",
+      "vehemently",
+      "with"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "after",
+        "among",
+        "are",
+        "at",
+        "betwixt(-yond)",
+        "by (the means of)",
+        "exceedingly",
+        "(+ abundantly above)",
+        "for(- th)",
+        "from (among, forth, up)",
+        "grudgingly",
+        "heartily",
+        "heavenly",
+        "hereby",
+        "very highly",
+        "in",
+        "…ly",
+        "(because, by reason) of",
+        "off (from)",
+        "on",
+        "out among (from, of)",
+        "over",
+        "since",
+        "thenceforth",
+        "through",
+        "unto",
+        "vehemently",
+        "with(-out)"
+      ],
+      "expanded": [
+        "after",
+        "among",
+        "are",
+        "at",
+        "betwixt",
+        "betwixt-yond",
+        "by",
+        "by-the means of",
+        "exceedingly",
+        "(+ abundantly above)",
+        "for",
+        "for-th",
+        "from",
+        "from-among",
+        "from-forth",
+        "from-up",
+        "grudgingly",
+        "heartily",
+        "heavenly",
+        "hereby",
+        "very highly",
+        "in",
+        "…ly",
+        "(because, by reason) of",
+        "off",
+        "off-from",
+        "on",
+        "out among",
+        "out among-from",
+        "out among-of",
+        "over",
+        "since",
+        "thenceforth",
+        "through",
+        "unto",
+        "vehemently",
+        "with",
+        "with-out"
+      ]
+    },
+    "strongs_id": "G1537"
+  },
+  {
+    "lemma_id": "lemma.grc.hama.G129",
+    "language_id": "grc",
+    "surface": "αἷμα",
+    "transliteration": "hama",
+    "gloss": [
+      "blood"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "blood"
+      ],
+      "expanded": [
+        "blood"
+      ]
+    },
+    "strongs_id": "G129"
+  },
+  {
+    "lemma_id": "lemma.grc.thlma.G2307",
+    "language_id": "grc",
+    "surface": "θέλημα",
+    "transliteration": "thlma",
+    "gloss": [
+      "desire",
+      "pleasure",
+      "will"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "desire",
+        "pleasure",
+        "will"
+      ],
+      "expanded": [
+        "desire",
+        "pleasure",
+        "will"
+      ]
+    },
+    "strongs_id": "G2307"
+  },
+  {
+    "lemma_id": "lemma.grc.srx.G4561",
+    "language_id": "grc",
+    "surface": "σάρξ",
+    "transliteration": "srx",
+    "gloss": [
+      "carnal",
+      "flesh"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "carnal(-ly, + -ly minded)",
+        "flesh(-ly)"
+      ],
+      "expanded": [
+        "carnal",
+        "carnal-ly",
+        "carnal-+ -ly minded",
+        "flesh",
+        "flesh-ly"
+      ]
+    },
+    "strongs_id": "G4561"
+  },
+  {
+    "lemma_id": "lemma.grc.anr.G435",
+    "language_id": "grc",
+    "surface": "ἀνήρ",
+    "transliteration": "anr",
+    "gloss": [
+      "fellow",
+      "husband",
+      "man",
+      "sir"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "fellow",
+        "husband",
+        "man",
+        "sir"
+      ],
+      "expanded": [
+        "fellow",
+        "husband",
+        "man",
+        "sir"
+      ]
+    },
+    "strongs_id": "G435"
+  },
+  {
+    "lemma_id": "lemma.grc.genn.G1080",
+    "language_id": "grc",
+    "surface": "γεννάω",
+    "transliteration": "genn",
+    "gloss": [
+      "bear",
+      "beget",
+      "be born",
+      "bring forth",
+      "conceive",
+      "be delivered of",
+      "gender",
+      "make",
+      "spring"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "bear",
+        "beget",
+        "be born",
+        "bring forth",
+        "conceive",
+        "be delivered of",
+        "gender",
+        "make",
+        "spring"
+      ],
+      "expanded": [
+        "bear",
+        "beget",
+        "be born",
+        "bring forth",
+        "conceive",
+        "be delivered of",
+        "gender",
+        "make",
+        "spring"
+      ]
+    },
+    "strongs_id": "G1080"
+  },
+  {
+    "lemma_id": "lemma.grc.skn.G4637",
+    "language_id": "grc",
+    "surface": "σκηνόω",
+    "transliteration": "skn",
+    "gloss": [
+      "dwell"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "dwell"
+      ],
+      "expanded": [
+        "dwell"
+      ]
+    },
+    "strongs_id": "G4637"
+  },
+  {
+    "lemma_id": "lemma.grc.eg.G1473",
+    "language_id": "grc",
+    "surface": "ἐγώ",
+    "transliteration": "eg",
+    "gloss": [
+      "i",
+      "me"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "i",
+        "me"
+      ],
+      "expanded": [
+        "i",
+        "me"
+      ]
+    },
+    "strongs_id": "G1473"
+  },
+  {
+    "lemma_id": "lemma.grc.theomai.G2300",
+    "language_id": "grc",
+    "surface": "θεάομαι",
+    "transliteration": "theomai",
+    "gloss": [
+      "behold",
+      "look",
+      "see"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "behold",
+        "look (upon)",
+        "see"
+      ],
+      "expanded": [
+        "behold",
+        "look",
+        "look-upon",
+        "see"
+      ]
+    },
+    "strongs_id": "G2300"
+  },
+  {
+    "lemma_id": "lemma.grc.dxa.G1391",
+    "language_id": "grc",
+    "surface": "δόξα",
+    "transliteration": "dxa",
+    "gloss": [
+      "dignity",
+      "glory",
+      "honour",
+      "praise",
+      "worship"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "dignity",
+        "glory(-ious)",
+        "honour",
+        "praise",
+        "worship"
+      ],
+      "expanded": [
+        "dignity",
+        "glory",
+        "glory-ious",
+        "honour",
+        "praise",
+        "worship"
+      ]
+    },
+    "strongs_id": "G1391"
+  },
+  {
+    "lemma_id": "lemma.grc.hs.G5613",
+    "language_id": "grc",
+    "surface": "ὡς",
+    "transliteration": "hs",
+    "gloss": [
+      "about",
+      "after",
+      "(according) as (it had been, it were)",
+      "as soon",
+      "even as",
+      "for",
+      "how",
+      "like",
+      "since",
+      "so",
+      "that",
+      "to wit",
+      "unto",
+      "when",
+      "while",
+      "with all speed"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "about",
+        "after (that)",
+        "(according) as (it had been, it were)",
+        "as soon (as)",
+        "even as (like)",
+        "for",
+        "how (greatly)",
+        "like (as, unto)",
+        "since",
+        "so (that)",
+        "that",
+        "to wit",
+        "unto",
+        "when(-soever)",
+        "while",
+        "with all speed"
+      ],
+      "expanded": [
+        "about",
+        "after",
+        "after-that",
+        "(according) as (it had been, it were)",
+        "as soon",
+        "as soon-as",
+        "even as",
+        "even as-like",
+        "for",
+        "how",
+        "how-greatly",
+        "like",
+        "like-as",
+        "like-unto",
+        "since",
+        "so",
+        "so-that",
+        "that",
+        "to wit",
+        "unto",
+        "when",
+        "when-soever",
+        "while",
+        "with all speed"
+      ]
+    },
+    "strongs_id": "G5613"
+  },
+  {
+    "lemma_id": "lemma.grc.monogens.G3439",
+    "language_id": "grc",
+    "surface": "μονογενής",
+    "transliteration": "monogens",
+    "gloss": [
+      "only"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "only (begotten, child)"
+      ],
+      "expanded": [
+        "only",
+        "only-begotten",
+        "only-child"
+      ]
+    },
+    "strongs_id": "G3439"
+  },
+  {
+    "lemma_id": "lemma.grc.patr.G3962",
+    "language_id": "grc",
+    "surface": "πατήρ",
+    "transliteration": "patr",
+    "gloss": [
+      "father",
+      "parent"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "father",
+        "parent"
+      ],
+      "expanded": [
+        "father",
+        "parent"
+      ]
+    },
+    "strongs_id": "G3962"
+  },
+  {
+    "lemma_id": "lemma.grc.plrs.G4134",
+    "language_id": "grc",
+    "surface": "πλήρης",
+    "transliteration": "plrs",
+    "gloss": [
+      "full"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "full"
+      ],
+      "expanded": [
+        "full"
+      ]
+    },
+    "strongs_id": "G4134"
+  },
+  {
+    "lemma_id": "lemma.grc.chris.G5485",
+    "language_id": "grc",
+    "surface": "χάρις",
+    "transliteration": "chris",
+    "gloss": [
+      "acceptable",
+      "benefit",
+      "favour",
+      "gift",
+      "grace",
+      "joy",
+      "liberality",
+      "pleasure",
+      "thank"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "acceptable",
+        "benefit",
+        "favour",
+        "gift",
+        "grace(- ious)",
+        "joy",
+        "liberality",
+        "pleasure",
+        "thank(-s, -worthy)"
+      ],
+      "expanded": [
+        "acceptable",
+        "benefit",
+        "favour",
+        "gift",
+        "grace",
+        "grace-ious",
+        "joy",
+        "liberality",
+        "pleasure",
+        "thank",
+        "thank-s",
+        "thank-worthy"
+      ]
+    },
+    "strongs_id": "G5485"
+  },
+  {
+    "lemma_id": "lemma.grc.altheia.G225",
+    "language_id": "grc",
+    "surface": "ἀλήθεια",
+    "transliteration": "altheia",
+    "gloss": [
+      "true",
+      "truly",
+      "truth",
+      "verity"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "true",
+        "truly",
+        "truth",
+        "verity"
+      ],
+      "expanded": [
+        "true",
+        "truly",
+        "truth",
+        "verity"
+      ]
+    },
+    "strongs_id": "G225"
+  },
+  {
+    "lemma_id": "lemma.grc.krz.G2896",
+    "language_id": "grc",
+    "surface": "κράζω",
+    "transliteration": "krz",
+    "gloss": [
+      "cry"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "cry (out)"
+      ],
+      "expanded": [
+        "cry",
+        "cry-out"
+      ]
+    },
+    "strongs_id": "G2896"
+  },
+  {
+    "lemma_id": "lemma.grc.lg.G3004",
+    "language_id": "grc",
+    "surface": "λέγω",
+    "transliteration": "lg",
+    "gloss": [
+      "ask",
+      "bid",
+      "boast",
+      "call",
+      "describe",
+      "give out",
+      "name",
+      "put forth",
+      "say",
+      "shew",
+      "speak",
+      "tell",
+      "utter"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "ask",
+        "bid",
+        "boast",
+        "call",
+        "describe",
+        "give out",
+        "name",
+        "put forth",
+        "say(-ing, on)",
+        "shew",
+        "speak",
+        "tell",
+        "utter"
+      ],
+      "expanded": [
+        "ask",
+        "bid",
+        "boast",
+        "call",
+        "describe",
+        "give out",
+        "name",
+        "put forth",
+        "say",
+        "say-ing",
+        "say-on",
+        "shew",
+        "speak",
+        "tell",
+        "utter"
+      ]
+    },
+    "strongs_id": "G3004"
+  },
+  {
+    "lemma_id": "lemma.grc.ops.G3694",
+    "language_id": "grc",
+    "surface": "ὀπίσω",
+    "transliteration": "ops",
+    "gloss": [
+      "after",
+      "back",
+      "(+ get) behind",
+      "follow"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "after",
+        "back(-ward)",
+        "(+ get) behind",
+        "follow"
+      ],
+      "expanded": [
+        "after",
+        "back",
+        "back-ward",
+        "(+ get) behind",
+        "follow"
+      ]
+    },
+    "strongs_id": "G3694"
+  },
+  {
+    "lemma_id": "lemma.grc.mprosthen.G1715",
+    "language_id": "grc",
+    "surface": "ἔμπροσθεν",
+    "transliteration": "mprosthen",
+    "gloss": [
+      "against",
+      "at",
+      "before",
+      "(in presence, sight) of"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "against",
+        "at",
+        "before",
+        "(in presence, sight) of"
+      ],
+      "expanded": [
+        "against",
+        "at",
+        "before",
+        "(in presence, sight) of"
+      ]
+    },
+    "strongs_id": "G1715"
+  },
+  {
+    "lemma_id": "lemma.grc.hti.G3754",
+    "language_id": "grc",
+    "surface": "ὅτι",
+    "transliteration": "hti",
+    "gloss": [
+      "as concerning that",
+      "as though",
+      "because",
+      "for",
+      "how",
+      "(in) that",
+      "though",
+      "why"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "as concerning that",
+        "as though",
+        "because (that)",
+        "for (that)",
+        "how (that)",
+        "(in) that",
+        "though",
+        "why"
+      ],
+      "expanded": [
+        "as concerning that",
+        "as though",
+        "because",
+        "because-that",
+        "for",
+        "for-that",
+        "how",
+        "how-that",
+        "(in) that",
+        "though",
+        "why"
+      ]
+    },
+    "strongs_id": "G3754"
+  },
+  {
+    "lemma_id": "lemma.grc.prtos.G4413",
+    "language_id": "grc",
+    "surface": "πρῶτος",
+    "transliteration": "prtos",
+    "gloss": [
+      "before",
+      "beginning",
+      "best",
+      "chief",
+      "first",
+      "former"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "before",
+        "beginning",
+        "best",
+        "chief(-est)",
+        "first (of all)",
+        "former"
+      ],
+      "expanded": [
+        "before",
+        "beginning",
+        "best",
+        "chief",
+        "chief-est",
+        "first",
+        "first-of all",
+        "former"
+      ]
+    },
+    "strongs_id": "G4413"
+  },
+  {
+    "lemma_id": "lemma.grc.plrma.G4138",
+    "language_id": "grc",
+    "surface": "πλήρωμα",
+    "transliteration": "plrma",
+    "gloss": [
+      "which is put in to\n fill up",
+      "piece that filled up",
+      "fulfilling",
+      "full",
+      "fulness"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "which is put in to fill up",
+        "piece that filled up",
+        "fulfilling",
+        "full",
+        "fulness"
+      ],
+      "expanded": [
+        "which is put in to\n fill up",
+        "piece that filled up",
+        "fulfilling",
+        "full",
+        "fulness"
+      ]
+    },
+    "strongs_id": "G4138"
+  },
+  {
+    "lemma_id": "lemma.grc.ant.G473",
+    "language_id": "grc",
+    "surface": "ἀντί",
+    "transliteration": "ant",
+    "gloss": [
+      "for",
+      "in the room of"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "for",
+        "in the room of"
+      ],
+      "expanded": [
+        "for",
+        "in the room of"
+      ]
+    },
+    "strongs_id": "G473"
+  },
+  {
+    "lemma_id": "lemma.grc.nmos.G3551",
+    "language_id": "grc",
+    "surface": "νόμος",
+    "transliteration": "nmos",
+    "gloss": [
+      "law"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "law"
+      ],
+      "expanded": [
+        "law"
+      ]
+    },
+    "strongs_id": "G3551"
+  },
+  {
+    "lemma_id": "lemma.grc.mses.G3475",
+    "language_id": "grc",
+    "surface": "Μωϋσῆς",
+    "transliteration": "mses",
+    "gloss": [
+      "moses"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "moses"
+      ],
+      "expanded": [
+        "moses"
+      ]
+    },
+    "strongs_id": "G3475"
+  },
+  {
+    "lemma_id": "lemma.grc.isos.G2424",
+    "language_id": "grc",
+    "surface": "Ἰησοῦς",
+    "transliteration": "isos",
+    "gloss": [
+      "jesus"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "jesus"
+      ],
+      "expanded": [
+        "jesus"
+      ]
+    },
+    "strongs_id": "G2424"
+  },
+  {
+    "lemma_id": "lemma.grc.christs.G5547",
+    "language_id": "grc",
+    "surface": "Χριστός",
+    "transliteration": "christs",
+    "gloss": [
+      "christ"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "christ"
+      ],
+      "expanded": [
+        "christ"
+      ]
+    },
+    "strongs_id": "G5547"
+  },
+  {
+    "lemma_id": "lemma.grc.oudes.G3762",
+    "language_id": "grc",
+    "surface": "οὐδείς",
+    "transliteration": "oudes",
+    "gloss": [
+      "any",
+      "aught",
+      "man",
+      "neither any",
+      "never",
+      "no",
+      "none",
+      "not",
+      "nought"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "any (man)",
+        "aught",
+        "man",
+        "neither any (thing)",
+        "never (man)",
+        "no (man)",
+        "none (+ of these things)",
+        "not (any, at all, -thing)",
+        "nought"
+      ],
+      "expanded": [
+        "any",
+        "any-man",
+        "aught",
+        "man",
+        "neither any",
+        "neither any-thing",
+        "never",
+        "never-man",
+        "no",
+        "no-man",
+        "none",
+        "none-+ of these things",
+        "not",
+        "not-any",
+        "not-at all",
+        "not-thing",
+        "nought"
+      ]
+    },
+    "strongs_id": "G3762"
+  },
+  {
+    "lemma_id": "lemma.grc.hor.G3708",
+    "language_id": "grc",
+    "surface": "ὁράω",
+    "transliteration": "hor",
+    "gloss": [
+      "behold",
+      "perceive",
+      "see",
+      "take heed"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "behold",
+        "perceive",
+        "see",
+        "take heed"
+      ],
+      "expanded": [
+        "behold",
+        "perceive",
+        "see",
+        "take heed"
+      ]
+    },
+    "strongs_id": "G3708"
+  },
+  {
+    "lemma_id": "lemma.grc.ppote.G4455",
+    "language_id": "grc",
+    "surface": "πώποτε",
+    "transliteration": "ppote",
+    "gloss": [
+      "at any time",
+      "never",
+      "yet",
+      "never man"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "at any time",
+        "never (…to any man)",
+        "yet",
+        "never man"
+      ],
+      "expanded": [
+        "at any time",
+        "never",
+        "never-…to any man",
+        "yet",
+        "never man"
+      ]
+    },
+    "strongs_id": "G4455"
+  },
+  {
+    "lemma_id": "lemma.grc.klpos.G2859",
+    "language_id": "grc",
+    "surface": "κόλπος",
+    "transliteration": "klpos",
+    "gloss": [
+      "bosom",
+      "creek"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "bosom",
+        "creek"
+      ],
+      "expanded": [
+        "bosom",
+        "creek"
+      ]
+    },
+    "strongs_id": "G2859"
+  },
+  {
+    "lemma_id": "lemma.grc.exgomai.G1834",
+    "language_id": "grc",
+    "surface": "ἐξηγέομαι",
+    "transliteration": "exgomai",
+    "gloss": [
+      "declare",
+      "tell"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "declare",
+        "tell"
+      ],
+      "expanded": [
+        "declare",
+        "tell"
+      ]
+    },
+    "strongs_id": "G1834"
+  },
+  {
+    "lemma_id": "lemma.grc.hte.G3753",
+    "language_id": "grc",
+    "surface": "ὅτε",
+    "transliteration": "hte",
+    "gloss": [
+      "after",
+      "as\n soon as",
+      "that",
+      "when",
+      "while"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "after (that)",
+        "as soon as",
+        "that",
+        "when",
+        "while"
+      ],
+      "expanded": [
+        "after",
+        "after-that",
+        "as\n soon as",
+        "that",
+        "when",
+        "while"
+      ]
+    },
+    "strongs_id": "G3753"
+  },
+  {
+    "lemma_id": "lemma.grc.ioudaos.G2453",
+    "language_id": "grc",
+    "surface": "Ἰουδαῖος",
+    "transliteration": "ioudaos",
+    "gloss": [
+      "jew",
+      "of judæa"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "jew(-ess)",
+        "of judæa"
+      ],
+      "expanded": [
+        "jew",
+        "jew-ess",
+        "of judæa"
+      ]
+    },
+    "strongs_id": "G2453"
+  },
+  {
+    "lemma_id": "lemma.grc.hieroslyma.G2414",
+    "language_id": "grc",
+    "surface": "Ἱεροσόλυμα",
+    "transliteration": "hieroslyma",
+    "gloss": [
+      "jerusalem"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "jerusalem"
+      ],
+      "expanded": [
+        "jerusalem"
+      ]
+    },
+    "strongs_id": "G2414"
+  },
+  {
+    "lemma_id": "lemma.grc.hieres.G2409",
+    "language_id": "grc",
+    "surface": "ἱερεύς",
+    "transliteration": "hieres",
+    "gloss": [
+      "high) priest"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "high) priest"
+      ],
+      "expanded": [
+        "high) priest"
+      ]
+    },
+    "strongs_id": "G2409"
+  },
+  {
+    "lemma_id": "lemma.grc.leuts.G3019",
+    "language_id": "grc",
+    "surface": "Λευίτης",
+    "transliteration": "leuts",
+    "gloss": [
+      "levite"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "levite"
+      ],
+      "expanded": [
+        "levite"
+      ]
+    },
+    "strongs_id": "G3019"
+  },
+  {
+    "lemma_id": "lemma.grc.ert.G2065",
+    "language_id": "grc",
+    "surface": "ἐρωτάω",
+    "transliteration": "ert",
+    "gloss": [
+      "ask",
+      "beseech",
+      "desire",
+      "intreat",
+      "pray"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "ask",
+        "beseech",
+        "desire",
+        "intreat",
+        "pray"
+      ],
+      "expanded": [
+        "ask",
+        "beseech",
+        "desire",
+        "intreat",
+        "pray"
+      ]
+    },
+    "strongs_id": "G2065"
+  },
+  {
+    "lemma_id": "lemma.grc.s.G4771",
+    "language_id": "grc",
+    "surface": "σύ",
+    "transliteration": "s",
+    "gloss": [
+      "thou"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "thou"
+      ],
+      "expanded": [
+        "thou"
+      ]
+    },
+    "strongs_id": "G4771"
+  },
+  {
+    "lemma_id": "lemma.grc.ts.G5101",
+    "language_id": "grc",
+    "surface": "τίς",
+    "transliteration": "ts",
+    "gloss": [
+      "every man",
+      "how",
+      "no",
+      "what",
+      "where",
+      "whether",
+      "which",
+      "who",
+      "why"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "every man",
+        "how (much)",
+        "no(-ne, thing)",
+        "what (manner, thing)",
+        "where (-by, -fore, -of, -unto, - with, -withal)",
+        "whether",
+        "which",
+        "who(-m, -se)",
+        "why"
+      ],
+      "expanded": [
+        "every man",
+        "how",
+        "how-much",
+        "no",
+        "no-ne",
+        "no-thing",
+        "what",
+        "what-manner",
+        "what-thing",
+        "where",
+        "where-by",
+        "where-fore",
+        "where-of",
+        "where-unto",
+        "where-with",
+        "where-withal",
+        "whether",
+        "which",
+        "who",
+        "who-m",
+        "who-se",
+        "why"
+      ]
+    },
+    "strongs_id": "G5101"
+  },
+  {
+    "lemma_id": "lemma.grc.homolog.G3670",
+    "language_id": "grc",
+    "surface": "ὁμολογέω",
+    "transliteration": "homolog",
+    "gloss": [
+      "con-",
+      "confession is made",
+      "give\n thanks",
+      "promise"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "con- (pro-)fess",
+        "confession is made",
+        "give thanks",
+        "promise"
+      ],
+      "expanded": [
+        "con",
+        "con-pro",
+        "confession is made",
+        "give\n thanks",
+        "promise"
+      ]
+    },
+    "strongs_id": "G3670"
+  },
+  {
+    "lemma_id": "lemma.grc.arnomai.G720",
+    "language_id": "grc",
+    "surface": "ἀρνέομαι",
+    "transliteration": "arnomai",
+    "gloss": [
+      "deny",
+      "refuse"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "deny",
+        "refuse"
+      ],
+      "expanded": [
+        "deny",
+        "refuse"
+      ]
+    },
+    "strongs_id": "G720"
+  },
+  {
+    "lemma_id": "lemma.grc.on.G3767",
+    "language_id": "grc",
+    "surface": "οὖν",
+    "transliteration": "on",
+    "gloss": [
+      "and",
+      "but",
+      "now",
+      "so",
+      "then",
+      "therefore",
+      "verily",
+      "wherefore"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "and (so, truly)",
+        "but",
+        "now (then)",
+        "so (likewise then)",
+        "then",
+        "therefore",
+        "verily",
+        "wherefore"
+      ],
+      "expanded": [
+        "and",
+        "and-so",
+        "and-truly",
+        "but",
+        "now",
+        "now-then",
+        "so",
+        "so-likewise then",
+        "then",
+        "therefore",
+        "verily",
+        "wherefore"
+      ]
+    },
+    "strongs_id": "G3767"
+  },
+  {
+    "lemma_id": "lemma.grc.hlas.G2243",
+    "language_id": "grc",
+    "surface": "Ἠλίας",
+    "transliteration": "hlas",
+    "gloss": [
+      "elias"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "elias"
+      ],
+      "expanded": [
+        "elias"
+      ]
+    },
+    "strongs_id": "G2243"
+  },
+  {
+    "lemma_id": "lemma.grc.prophts.G4396",
+    "language_id": "grc",
+    "surface": "προφήτης",
+    "transliteration": "prophts",
+    "gloss": [
+      "prophet"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "prophet"
+      ],
+      "expanded": [
+        "prophet"
+      ]
+    },
+    "strongs_id": "G4396"
+  },
+  {
+    "lemma_id": "lemma.grc.apokrnomai.G611",
+    "language_id": "grc",
+    "surface": "ἀποκρίνομαι",
+    "transliteration": "apokrnomai",
+    "gloss": [
+      "answer"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "answer"
+      ],
+      "expanded": [
+        "answer"
+      ]
+    },
+    "strongs_id": "G611"
+  },
+  {
+    "lemma_id": "lemma.grc.ou.G3756.2",
+    "language_id": "grc",
+    "surface": "οὔ",
+    "transliteration": "ou",
+    "gloss": [
+      "long",
+      "nay",
+      "neither",
+      "never",
+      "no",
+      "none",
+      "(can-)not",
+      "nothing",
+      "special",
+      "un",
+      "when",
+      "without",
+      "yet but"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "long",
+        "nay",
+        "neither",
+        "never",
+        "no (x man)",
+        "none",
+        "(can-)not",
+        "nothing",
+        "special",
+        "un(-worthy)",
+        "when",
+        "without",
+        "yet but"
+      ],
+      "expanded": [
+        "long",
+        "nay",
+        "neither",
+        "never",
+        "no",
+        "no-man",
+        "none",
+        "(can-)not",
+        "nothing",
+        "special",
+        "un",
+        "un-worthy",
+        "when",
+        "without",
+        "yet but"
+      ]
+    },
+    "strongs_id": "G3756"
+  },
+  {
+    "lemma_id": "lemma.grc.apkrisis.G612",
+    "language_id": "grc",
+    "surface": "ἀπόκρισις",
+    "transliteration": "apkrisis",
+    "gloss": [
+      "answer"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "answer"
+      ],
+      "expanded": [
+        "answer"
+      ]
+    },
+    "strongs_id": "G612"
+  },
+  {
+    "lemma_id": "lemma.grc.pmp.G3992",
+    "language_id": "grc",
+    "surface": "πέμπω",
+    "transliteration": "pmp",
+    "gloss": [
+      "send",
+      "thrust in"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "send",
+        "thrust in"
+      ],
+      "expanded": [
+        "send",
+        "thrust in"
+      ]
+    },
+    "strongs_id": "G3992"
+  },
+  {
+    "lemma_id": "lemma.grc.seauto.G4572",
+    "language_id": "grc",
+    "surface": "σεαυτοῦ",
+    "transliteration": "seauto",
+    "gloss": [
+      "thee",
+      "thine own self",
+      "(thou) thy(-self)"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "thee",
+        "thine own self",
+        "(thou) thy(-self)"
+      ],
+      "expanded": [
+        "thee",
+        "thine own self",
+        "(thou) thy(-self)"
+      ]
+    },
+    "strongs_id": "G4572"
+  },
+  {
+    "lemma_id": "lemma.grc.phm.G5346",
+    "language_id": "grc",
+    "surface": "φημί",
+    "transliteration": "phm",
+    "gloss": [
+      "affirm",
+      "say"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "affirm",
+        "say"
+      ],
+      "expanded": [
+        "affirm",
+        "say"
+      ]
+    },
+    "strongs_id": "G5346"
+  },
+  {
+    "lemma_id": "lemma.grc.phn.G5456",
+    "language_id": "grc",
+    "surface": "φωνή",
+    "transliteration": "phn",
+    "gloss": [
+      "noise",
+      "sound",
+      "voice"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "noise",
+        "sound",
+        "voice"
+      ],
+      "expanded": [
+        "noise",
+        "sound",
+        "voice"
+      ]
+    },
+    "strongs_id": "G5456"
+  },
+  {
+    "lemma_id": "lemma.grc.bo.G994",
+    "language_id": "grc",
+    "surface": "βοάω",
+    "transliteration": "bo",
+    "gloss": [
+      "cry"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "cry"
+      ],
+      "expanded": [
+        "cry"
+      ]
+    },
+    "strongs_id": "G994"
+  },
+  {
+    "lemma_id": "lemma.grc.rmos.G2048",
+    "language_id": "grc",
+    "surface": "ἔρημος",
+    "transliteration": "rmos",
+    "gloss": [
+      "desert",
+      "desolate",
+      "solitary",
+      "wilderness"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "desert",
+        "desolate",
+        "solitary",
+        "wilderness"
+      ],
+      "expanded": [
+        "desert",
+        "desolate",
+        "solitary",
+        "wilderness"
+      ]
+    },
+    "strongs_id": "G2048"
+  },
+  {
+    "lemma_id": "lemma.grc.euthn.G2116",
+    "language_id": "grc",
+    "surface": "εὐθύνω",
+    "transliteration": "euthn",
+    "gloss": [
+      "governor",
+      "make straight"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "governor",
+        "make straight"
+      ],
+      "expanded": [
+        "governor",
+        "make straight"
+      ]
+    },
+    "strongs_id": "G2116"
+  },
+  {
+    "lemma_id": "lemma.grc.hods.G3598",
+    "language_id": "grc",
+    "surface": "ὁδός",
+    "transliteration": "hods",
+    "gloss": [
+      "journey",
+      "(high-)way"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "journey",
+        "(high-)way"
+      ],
+      "expanded": [
+        "journey",
+        "(high-)way"
+      ]
+    },
+    "strongs_id": "G3598"
+  },
+  {
+    "lemma_id": "lemma.grc.krios.G2962",
+    "language_id": "grc",
+    "surface": "κύριος",
+    "transliteration": "krios",
+    "gloss": [
+      "god",
+      "lord",
+      "master",
+      "sir"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "god",
+        "lord",
+        "master",
+        "sir"
+      ],
+      "expanded": [
+        "god",
+        "lord",
+        "master",
+        "sir"
+      ]
+    },
+    "strongs_id": "G2962"
+  },
+  {
+    "lemma_id": "lemma.grc.kaths.G2531",
+    "language_id": "grc",
+    "surface": "καθώς",
+    "transliteration": "kaths",
+    "gloss": [
+      "according to",
+      "(according, even) as",
+      "how",
+      "when"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "according to",
+        "(according, even) as",
+        "how",
+        "when"
+      ],
+      "expanded": [
+        "according to",
+        "(according, even) as",
+        "how",
+        "when"
+      ]
+    },
+    "strongs_id": "G2531"
+  },
+  {
+    "lemma_id": "lemma.grc.hsaas.G2268",
+    "language_id": "grc",
+    "surface": "Ἠσαΐας",
+    "transliteration": "hsaas",
+    "gloss": [
+      "esaias"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "esaias"
+      ],
+      "expanded": [
+        "esaias"
+      ]
+    },
+    "strongs_id": "G2268"
+  },
+  {
+    "lemma_id": "lemma.grc.pharisaos.G5330",
+    "language_id": "grc",
+    "surface": "Φαρισαῖος",
+    "transliteration": "pharisaos",
+    "gloss": [
+      "pharisee"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "pharisee"
+      ],
+      "expanded": [
+        "pharisee"
+      ]
+    },
+    "strongs_id": "G5330"
+  },
+  {
+    "lemma_id": "lemma.grc.baptz.G907",
+    "language_id": "grc",
+    "surface": "βαπτίζω",
+    "transliteration": "baptz",
+    "gloss": [
+      "baptist",
+      "baptize",
+      "wash"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "baptist",
+        "baptize",
+        "wash"
+      ],
+      "expanded": [
+        "baptist",
+        "baptize",
+        "wash"
+      ]
+    },
+    "strongs_id": "G907"
+  },
+  {
+    "lemma_id": "lemma.grc.ei.G1487",
+    "language_id": "grc",
+    "surface": "εἰ",
+    "transliteration": "ei",
+    "gloss": [
+      "forasmuch as",
+      "if",
+      "that",
+      "(al-)though",
+      "whether"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "forasmuch as",
+        "if",
+        "that",
+        "(al-)though",
+        "whether"
+      ],
+      "expanded": [
+        "forasmuch as",
+        "if",
+        "that",
+        "(al-)though",
+        "whether"
+      ]
+    },
+    "strongs_id": "G1487"
+  },
+  {
+    "lemma_id": "lemma.grc.hdr.G5204",
+    "language_id": "grc",
+    "surface": "ὕδωρ",
+    "transliteration": "hdr",
+    "gloss": [
+      "water"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "water"
+      ],
+      "expanded": [
+        "water"
+      ]
+    },
+    "strongs_id": "G5204"
+  },
+  {
+    "lemma_id": "lemma.grc.msos.G3319",
+    "language_id": "grc",
+    "surface": "μέσος",
+    "transliteration": "msos",
+    "gloss": [
+      "among",
+      "before\n them",
+      "between",
+      "forth",
+      "mid",
+      "midst",
+      "way"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "among",
+        "before them",
+        "between",
+        "forth",
+        "mid(-day, -night)",
+        "midst",
+        "way"
+      ],
+      "expanded": [
+        "among",
+        "before\n them",
+        "between",
+        "forth",
+        "mid",
+        "mid-day",
+        "mid-night",
+        "midst",
+        "way"
+      ]
+    },
+    "strongs_id": "G3319"
+  },
+  {
+    "lemma_id": "lemma.grc.hstmi.G2476",
+    "language_id": "grc",
+    "surface": "ἵστημι",
+    "transliteration": "hstmi",
+    "gloss": [
+      "abide",
+      "appoint",
+      "bring",
+      "continue",
+      "covenant",
+      "establish",
+      "hold up",
+      "lay",
+      "present",
+      "set",
+      "stanch",
+      "stand"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "abide",
+        "appoint",
+        "bring",
+        "continue",
+        "covenant",
+        "establish",
+        "hold up",
+        "lay",
+        "present",
+        "set (up)",
+        "stanch",
+        "stand (by, forth, still, up)"
+      ],
+      "expanded": [
+        "abide",
+        "appoint",
+        "bring",
+        "continue",
+        "covenant",
+        "establish",
+        "hold up",
+        "lay",
+        "present",
+        "set",
+        "set-up",
+        "stanch",
+        "stand",
+        "stand-by",
+        "stand-forth",
+        "stand-still",
+        "stand-up"
+      ]
+    },
+    "strongs_id": "G2476"
+  },
+  {
+    "lemma_id": "lemma.grc.ed.G1492",
+    "language_id": "grc",
+    "surface": "οἶδα",
+    "transliteration": "ed",
+    "gloss": [
+      "be aware",
+      "behold",
+      "can",
+      "consider",
+      "(have)\n know(-ledge)",
+      "look",
+      "perceive",
+      "see",
+      "be sure",
+      "tell",
+      "understand",
+      "wish",
+      "wot"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "be aware",
+        "behold",
+        "can (+ not tell)",
+        "consider",
+        "(have) know(-ledge)",
+        "look (on)",
+        "perceive",
+        "see",
+        "be sure",
+        "tell",
+        "understand",
+        "wish",
+        "wot"
+      ],
+      "expanded": [
+        "be aware",
+        "behold",
+        "can",
+        "can-+ not tell",
+        "consider",
+        "(have)\n know(-ledge)",
+        "look",
+        "look-on",
+        "perceive",
+        "see",
+        "be sure",
+        "tell",
+        "understand",
+        "wish",
+        "wot"
+      ]
+    },
+    "strongs_id": "G1492"
+  },
+  {
+    "lemma_id": "lemma.grc.xios.G514",
+    "language_id": "grc",
+    "surface": "ἄξιος",
+    "transliteration": "xios",
+    "gloss": [
+      "due reward",
+      "meet",
+      "(un-)worthy"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "due reward",
+        "meet",
+        "(un-)worthy"
+      ],
+      "expanded": [
+        "due reward",
+        "meet",
+        "(un-)worthy"
+      ]
+    },
+    "strongs_id": "G514"
+  },
+  {
+    "lemma_id": "lemma.grc.l.G3089",
+    "language_id": "grc",
+    "surface": "λύω",
+    "transliteration": "l",
+    "gloss": [
+      "break",
+      "destroy",
+      "dissolve",
+      "(un-)loose",
+      "melt",
+      "put off"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "break (up)",
+        "destroy",
+        "dissolve",
+        "(un-)loose",
+        "melt",
+        "put off"
+      ],
+      "expanded": [
+        "break",
+        "break-up",
+        "destroy",
+        "dissolve",
+        "(un-)loose",
+        "melt",
+        "put off"
+      ]
+    },
+    "strongs_id": "G3089"
+  },
+  {
+    "lemma_id": "lemma.grc.hims.G2438",
+    "language_id": "grc",
+    "surface": "ἱμάς",
+    "transliteration": "hims",
+    "gloss": [
+      "latchet",
+      "thong"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "latchet",
+        "thong"
+      ],
+      "expanded": [
+        "latchet",
+        "thong"
+      ]
+    },
+    "strongs_id": "G2438"
+  },
+  {
+    "lemma_id": "lemma.grc.hypdma.G5266",
+    "language_id": "grc",
+    "surface": "ὑπόδημα",
+    "transliteration": "hypdma",
+    "gloss": [
+      "shoe"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "shoe"
+      ],
+      "expanded": [
+        "shoe"
+      ]
+    },
+    "strongs_id": "G5266"
+  },
+  {
+    "lemma_id": "lemma.grc.bthana.G963",
+    "language_id": "grc",
+    "surface": "Βηθανία",
+    "transliteration": "bthana",
+    "gloss": [
+      "bethany"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "bethany"
+      ],
+      "expanded": [
+        "bethany"
+      ]
+    },
+    "strongs_id": "G963"
+  },
+  {
+    "lemma_id": "lemma.grc.pran.G4008",
+    "language_id": "grc",
+    "surface": "πέραν",
+    "transliteration": "pran",
+    "gloss": [
+      "beyond",
+      "farther",
+      "over"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "beyond",
+        "farther (other) side",
+        "over"
+      ],
+      "expanded": [
+        "beyond",
+        "farther",
+        "farther-other",
+        "over"
+      ]
+    },
+    "strongs_id": "G4008"
+  },
+  {
+    "lemma_id": "lemma.grc.iordns.G2446",
+    "language_id": "grc",
+    "surface": "Ἰορδάνης",
+    "transliteration": "iordns",
+    "gloss": [
+      "jordan"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "jordan"
+      ],
+      "expanded": [
+        "jordan"
+      ]
+    },
+    "strongs_id": "G2446"
+  },
+  {
+    "lemma_id": "lemma.grc.hpou.G3699",
+    "language_id": "grc",
+    "surface": "ὅπου",
+    "transliteration": "hpou",
+    "gloss": [
+      "in\n what place",
+      "where",
+      "whither"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "in what place",
+        "where(-as, -soever)",
+        "whither (+ soever)"
+      ],
+      "expanded": [
+        "in\n what place",
+        "where",
+        "where-as",
+        "where-soever",
+        "whither",
+        "whither-+ soever"
+      ]
+    },
+    "strongs_id": "G3699"
+  },
+  {
+    "lemma_id": "lemma.grc.eparion.G1887",
+    "language_id": "grc",
+    "surface": "ἐπαύριον",
+    "transliteration": "eparion",
+    "gloss": [
+      "day following",
+      "morrow",
+      "next day"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "day following",
+        "morrow",
+        "next day (after)"
+      ],
+      "expanded": [
+        "day following",
+        "morrow",
+        "next day",
+        "next day-after"
+      ]
+    },
+    "strongs_id": "G1887"
+  },
+  {
+    "lemma_id": "lemma.grc.blp.G991",
+    "language_id": "grc",
+    "surface": "βλέπω",
+    "transliteration": "blp",
+    "gloss": [
+      "behold",
+      "beware",
+      "lie",
+      "look",
+      "perceive",
+      "regard",
+      "see",
+      "sight",
+      "take heed"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "behold",
+        "beware",
+        "lie",
+        "look (on, to)",
+        "perceive",
+        "regard",
+        "see",
+        "sight",
+        "take heed"
+      ],
+      "expanded": [
+        "behold",
+        "beware",
+        "lie",
+        "look",
+        "look-on",
+        "look-to",
+        "perceive",
+        "regard",
+        "see",
+        "sight",
+        "take heed"
+      ]
+    },
+    "strongs_id": "G991"
+  },
+  {
+    "lemma_id": "lemma.grc.de.G2396",
+    "language_id": "grc",
+    "surface": "ἴδε",
+    "transliteration": "de",
+    "gloss": [
+      "behold",
+      "lo",
+      "see"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "behold",
+        "lo",
+        "see"
+      ],
+      "expanded": [
+        "behold",
+        "lo",
+        "see"
+      ]
+    },
+    "strongs_id": "G2396"
+  },
+  {
+    "lemma_id": "lemma.grc.amns.G286",
+    "language_id": "grc",
+    "surface": "ἀμνός",
+    "transliteration": "amns",
+    "gloss": [
+      "lamb"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "lamb"
+      ],
+      "expanded": [
+        "lamb"
+      ]
+    },
+    "strongs_id": "G286"
+  },
+  {
+    "lemma_id": "lemma.grc.ar.G142",
+    "language_id": "grc",
+    "surface": "αἴρω",
+    "transliteration": "ar",
+    "gloss": [
+      "away with",
+      "bear",
+      "carry",
+      "lift up",
+      "loose",
+      "make to doubt",
+      "put away",
+      "remove",
+      "take"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "away with",
+        "bear (up)",
+        "carry",
+        "lift up",
+        "loose",
+        "make to doubt",
+        "put away",
+        "remove",
+        "take (away, up)"
+      ],
+      "expanded": [
+        "away with",
+        "bear",
+        "bear-up",
+        "carry",
+        "lift up",
+        "loose",
+        "make to doubt",
+        "put away",
+        "remove",
+        "take",
+        "take-away",
+        "take-up"
+      ]
+    },
+    "strongs_id": "G142"
+  },
+  {
+    "lemma_id": "lemma.grc.hamarta.G266",
+    "language_id": "grc",
+    "surface": "ἁμαρτία",
+    "transliteration": "hamarta",
+    "gloss": [
+      "offence",
+      "sin"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "offence",
+        "sin(-ful)"
+      ],
+      "expanded": [
+        "offence",
+        "sin",
+        "sin-ful"
+      ]
+    },
+    "strongs_id": "G266"
+  },
+  {
+    "lemma_id": "lemma.grc.hypr.G5228",
+    "language_id": "grc",
+    "surface": "ὑπέρ",
+    "transliteration": "hypr",
+    "gloss": [
+      "exceeding",
+      "abundantly) above, in",
+      "-ly), for, + very highly, more"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "exceeding",
+        "abundantly) above, in (on) behalf of, beyond, by, + very chiefest, concerning, exceeding (above",
+        "-ly), for, + very highly, more (than), of, over, on the part of, for sake of, in stead, than, to(-ward), very"
+      ],
+      "expanded": [
+        "exceeding",
+        "abundantly) above, in",
+        "abundantly) above, in-on",
+        "-ly), for, + very highly, more",
+        "-ly), for, + very highly, more-than"
+      ]
+    },
+    "strongs_id": "G5228"
+  },
+  {
+    "lemma_id": "lemma.grc.kag.G2504",
+    "language_id": "grc",
+    "surface": "κἀγώ",
+    "transliteration": "kag",
+    "gloss": [
+      "and",
+      "even",
+      "even so",
+      "so) i",
+      "in like wise), both me, me also"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "and",
+        "even",
+        "even so",
+        "so) i (also",
+        "in like wise), both me, me also"
+      ],
+      "expanded": [
+        "and",
+        "even",
+        "even so",
+        "so) i \n (also",
+        "in like wise), both me, me also"
+      ]
+    },
+    "strongs_id": "G2504"
+  },
+  {
+    "lemma_id": "lemma.grc.phaner.G5319",
+    "language_id": "grc",
+    "surface": "φανερόω",
+    "transliteration": "phaner",
+    "gloss": [
+      "appear",
+      "manifestly declare",
+      "(make) manifest (forth)",
+      "shew"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "appear",
+        "manifestly declare",
+        "(make) manifest (forth)",
+        "shew (self)"
+      ],
+      "expanded": [
+        "appear",
+        "manifestly declare",
+        "(make) manifest (forth)",
+        "shew",
+        "shew-self"
+      ]
+    },
+    "strongs_id": "G5319"
+  },
+  {
+    "lemma_id": "lemma.grc.isral.G2474",
+    "language_id": "grc",
+    "surface": "Ἰσραήλ",
+    "transliteration": "isral",
+    "gloss": [
+      "israel"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "israel"
+      ],
+      "expanded": [
+        "israel"
+      ]
+    },
+    "strongs_id": "G2474"
+  },
+  {
+    "lemma_id": "lemma.grc.pnema.G4151",
+    "language_id": "grc",
+    "surface": "πνεῦμα",
+    "transliteration": "pnema",
+    "gloss": [
+      "ghost",
+      "life",
+      "spirit",
+      "mind"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "ghost",
+        "life",
+        "spirit(-ual, -ually)",
+        "mind"
+      ],
+      "expanded": [
+        "ghost",
+        "life",
+        "spirit",
+        "spirit-ual",
+        "spirit-ually",
+        "mind"
+      ]
+    },
+    "strongs_id": "G4151"
+  },
+  {
+    "lemma_id": "lemma.grc.kataban.G2597",
+    "language_id": "grc",
+    "surface": "καταβαίνω",
+    "transliteration": "kataban",
+    "gloss": [
+      "come",
+      "fall"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "come (get, go, step) down",
+        "fall (down)"
+      ],
+      "expanded": [
+        "come",
+        "come-get",
+        "come-go",
+        "come-step",
+        "fall",
+        "fall-down"
+      ]
+    },
+    "strongs_id": "G2597"
+  },
+  {
+    "lemma_id": "lemma.grc.perister.G4058",
+    "language_id": "grc",
+    "surface": "περιστερά",
+    "transliteration": "perister",
+    "gloss": [
+      "dove",
+      "pigeon"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "dove",
+        "pigeon"
+      ],
+      "expanded": [
+        "dove",
+        "pigeon"
+      ]
+    },
+    "strongs_id": "G4058"
+  },
+  {
+    "lemma_id": "lemma.grc.ourans.G3772",
+    "language_id": "grc",
+    "surface": "οὐρανός",
+    "transliteration": "ourans",
+    "gloss": [
+      "air",
+      "heaven",
+      "sky"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "air",
+        "heaven(-ly)",
+        "sky"
+      ],
+      "expanded": [
+        "air",
+        "heaven",
+        "heaven-ly",
+        "sky"
+      ]
+    },
+    "strongs_id": "G3772"
+  },
+  {
+    "lemma_id": "lemma.grc.mn.G3306",
+    "language_id": "grc",
+    "surface": "μένω",
+    "transliteration": "mn",
+    "gloss": [
+      "abide",
+      "continue",
+      "dwell",
+      "endure",
+      "be present",
+      "remain",
+      "stand",
+      "tarry",
+      "thine own"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "abide",
+        "continue",
+        "dwell",
+        "endure",
+        "be present",
+        "remain",
+        "stand",
+        "tarry (for)",
+        "thine own"
+      ],
+      "expanded": [
+        "abide",
+        "continue",
+        "dwell",
+        "endure",
+        "be present",
+        "remain",
+        "stand",
+        "tarry",
+        "tarry-for",
+        "thine own"
+      ]
+    },
+    "strongs_id": "G3306"
+  },
+  {
+    "lemma_id": "lemma.grc.ep.G1909",
+    "language_id": "grc",
+    "surface": "ἐπί",
+    "transliteration": "ep",
+    "gloss": [
+      "about",
+      "above",
+      "after",
+      "against",
+      "among",
+      "as long as",
+      "at",
+      "beside",
+      "have charge of",
+      "(be-, (where-))fore",
+      "in",
+      "(because) of",
+      "(up-)on (behalf\n of)",
+      "over",
+      "(by, for) the space of",
+      "through",
+      "(un-)to(-ward)",
+      "with"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "about (the times)",
+        "above",
+        "after",
+        "against",
+        "among",
+        "as long as (touching)",
+        "at",
+        "beside",
+        "have charge of",
+        "(be-, (where-))fore",
+        "in (a place, as much as, the time of, -to)",
+        "(because) of",
+        "(up-)on (behalf of)",
+        "over",
+        "(by, for) the space of",
+        "through(-out)",
+        "(un-)to(-ward)",
+        "with"
+      ],
+      "expanded": [
+        "about",
+        "about-the times",
+        "above",
+        "after",
+        "against",
+        "among",
+        "as long as",
+        "as long as-touching",
+        "at",
+        "beside",
+        "have charge of",
+        "(be-, (where-))fore",
+        "in",
+        "in-a\n place",
+        "in-as much as",
+        "in-the time of",
+        "in-to",
+        "(because) of",
+        "(up-)on (behalf\n of)",
+        "over",
+        "(by, for) the space of",
+        "through",
+        "through-out",
+        "(un-)to(-ward)",
+        "with"
+      ]
+    },
+    "strongs_id": "G1909"
+  },
+  {
+    "lemma_id": "lemma.grc.n.G302",
+    "language_id": "grc",
+    "surface": "ἄν",
+    "transliteration": "n",
+    "gloss": [
+      "what-",
+      "where-",
+      "wither-",
+      "who-)soever"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "what-",
+        "where-",
+        "wither-",
+        "who-)soever"
+      ],
+      "expanded": [
+        "what-",
+        "where-",
+        "wither-",
+        "who-)soever"
+      ]
+    },
+    "strongs_id": "G302"
+  },
+  {
+    "lemma_id": "lemma.grc.hgios.G40",
+    "language_id": "grc",
+    "surface": "ἅγιος",
+    "transliteration": "hgios",
+    "gloss": [
+      "most) holy",
+      "thing), saint"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "most) holy (one",
+        "thing), saint"
+      ],
+      "expanded": [
+        "most) holy (one",
+        "thing), saint"
+      ]
+    },
+    "strongs_id": "G40"
+  },
+  {
+    "lemma_id": "lemma.grc.eklekts.G1588",
+    "language_id": "grc",
+    "surface": "ἐκλεκτός",
+    "transliteration": "eklekts",
+    "gloss": [
+      "chosen",
+      "elect"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "chosen",
+        "elect"
+      ],
+      "expanded": [
+        "chosen",
+        "elect"
+      ]
+    },
+    "strongs_id": "G1588"
+  },
+  {
+    "lemma_id": "lemma.grc.plin.G3825",
+    "language_id": "grc",
+    "surface": "πάλιν",
+    "transliteration": "plin",
+    "gloss": [
+      "again"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "again"
+      ],
+      "expanded": [
+        "again"
+      ]
+    },
+    "strongs_id": "G3825"
+  },
+  {
+    "lemma_id": "lemma.grc.mathts.G3101",
+    "language_id": "grc",
+    "surface": "μαθητής",
+    "transliteration": "mathts",
+    "gloss": [
+      "disciple"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "disciple"
+      ],
+      "expanded": [
+        "disciple"
+      ]
+    },
+    "strongs_id": "G3101"
+  },
+  {
+    "lemma_id": "lemma.grc.do.G1417",
+    "language_id": "grc",
+    "surface": "δύο",
+    "transliteration": "do",
+    "gloss": [
+      "both",
+      "twain",
+      "two"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "both",
+        "twain",
+        "two"
+      ],
+      "expanded": [
+        "both",
+        "twain",
+        "two"
+      ]
+    },
+    "strongs_id": "G1417"
+  },
+  {
+    "lemma_id": "lemma.grc.emblp.G1689",
+    "language_id": "grc",
+    "surface": "ἐμβλέπω",
+    "transliteration": "emblp",
+    "gloss": [
+      "behold",
+      "gaze up",
+      "look upon",
+      "(could) see"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "behold",
+        "gaze up",
+        "look upon",
+        "(could) see"
+      ],
+      "expanded": [
+        "behold",
+        "gaze up",
+        "look upon",
+        "(could) see"
+      ]
+    },
+    "strongs_id": "G1689"
+  },
+  {
+    "lemma_id": "lemma.grc.peripat.G4043",
+    "language_id": "grc",
+    "surface": "περιπατέω",
+    "transliteration": "peripat",
+    "gloss": [
+      "go",
+      "be occupied with",
+      "walk"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "go",
+        "be occupied with",
+        "walk (about)"
+      ],
+      "expanded": [
+        "go",
+        "be occupied with",
+        "walk",
+        "walk-about"
+      ]
+    },
+    "strongs_id": "G4043"
+  },
+  {
+    "lemma_id": "lemma.grc.ako.G191",
+    "language_id": "grc",
+    "surface": "ἀκούω",
+    "transliteration": "ako",
+    "gloss": [
+      "give",
+      "come",
+      "(shall) hear(-er, -ken)",
+      "be noised",
+      "be\n reported",
+      "understand"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "give (in the) audience (of)",
+        "come (to the ears)",
+        "(shall) hear(-er, -ken)",
+        "be noised",
+        "be reported",
+        "understand"
+      ],
+      "expanded": [
+        "give",
+        "give-in the",
+        "come",
+        "come-to the ears",
+        "(shall) hear(-er, -ken)",
+        "be noised",
+        "be\n reported",
+        "understand"
+      ]
+    },
+    "strongs_id": "G191"
+  },
+  {
+    "lemma_id": "lemma.grc.lal.G2980",
+    "language_id": "grc",
+    "surface": "λαλέω",
+    "transliteration": "lal",
+    "gloss": [
+      "preach",
+      "say",
+      "speak",
+      "talk",
+      "tell",
+      "utter"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "preach",
+        "say",
+        "speak (after)",
+        "talk",
+        "tell",
+        "utter"
+      ],
+      "expanded": [
+        "preach",
+        "say",
+        "speak",
+        "speak-after",
+        "talk",
+        "tell",
+        "utter"
+      ]
+    },
+    "strongs_id": "G2980"
+  },
+  {
+    "lemma_id": "lemma.grc.akolouth.G190",
+    "language_id": "grc",
+    "surface": "ἀκολουθέω",
+    "transliteration": "akolouth",
+    "gloss": [
+      "follow",
+      "reach"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "follow",
+        "reach"
+      ],
+      "expanded": [
+        "follow",
+        "reach"
+      ]
+    },
+    "strongs_id": "G190"
+  },
+  {
+    "lemma_id": "lemma.grc.strph.G4762",
+    "language_id": "grc",
+    "surface": "στρέφω",
+    "transliteration": "strph",
+    "gloss": [
+      "convert",
+      "turn"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "convert",
+        "turn (again, back again, self, self about)"
+      ],
+      "expanded": [
+        "convert",
+        "turn",
+        "turn-again",
+        "turn-back\n again",
+        "turn-self",
+        "turn-self about"
+      ]
+    },
+    "strongs_id": "G4762"
+  },
+  {
+    "lemma_id": "lemma.grc.zt.G2212",
+    "language_id": "grc",
+    "surface": "ζητέω",
+    "transliteration": "zt",
+    "gloss": [
+      "be",
+      "desire",
+      "endeavour",
+      "enquire",
+      "require",
+      "(x\n will) seek (after, for, means)"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "be (go) about",
+        "desire",
+        "endeavour",
+        "enquire (for)",
+        "require",
+        "(x will) seek (after, for, means)"
+      ],
+      "expanded": [
+        "be",
+        "be-go",
+        "desire",
+        "endeavour",
+        "enquire",
+        "enquire-for",
+        "require",
+        "(x\n will) seek (after, for, means)"
+      ]
+    },
+    "strongs_id": "G2212"
+  },
+  {
+    "lemma_id": "lemma.grc.rhabb.G4461",
+    "language_id": "grc",
+    "surface": "ῥαββί",
+    "transliteration": "rhabb",
+    "gloss": [
+      "master",
+      "rabbi"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "master",
+        "rabbi"
+      ],
+      "expanded": [
+        "master",
+        "rabbi"
+      ]
+    },
+    "strongs_id": "G4461"
+  },
+  {
+    "lemma_id": "lemma.grc.methermne.G3177",
+    "language_id": "grc",
+    "surface": "μεθερμηνεύω",
+    "transliteration": "methermne",
+    "gloss": [
+      "by)\n interpret"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "by) interpret(-ation)"
+      ],
+      "expanded": [
+        "by)\n interpret",
+        "by)\n interpret-ation"
+      ]
+    },
+    "strongs_id": "G3177"
+  },
+  {
+    "lemma_id": "lemma.grc.didskalos.G1320",
+    "language_id": "grc",
+    "surface": "διδάσκαλος",
+    "transliteration": "didskalos",
+    "gloss": [
+      "doctor",
+      "master",
+      "teacher"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "doctor",
+        "master",
+        "teacher"
+      ],
+      "expanded": [
+        "doctor",
+        "master",
+        "teacher"
+      ]
+    },
+    "strongs_id": "G1320"
+  },
+  {
+    "lemma_id": "lemma.grc.po.G4226",
+    "language_id": "grc",
+    "surface": "ποῦ",
+    "transliteration": "po",
+    "gloss": [
+      "where",
+      "whither"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "where",
+        "whither"
+      ],
+      "expanded": [
+        "where",
+        "whither"
+      ]
+    },
+    "strongs_id": "G4226"
+  },
+  {
+    "lemma_id": "lemma.grc.hmra.G2250",
+    "language_id": "grc",
+    "surface": "ἡμέρα",
+    "transliteration": "hmra",
+    "gloss": [
+      "age",
+      "alway",
+      "(mid-)day (by day, (-ly))",
+      "for ever",
+      "judgment",
+      "(day) time",
+      "while",
+      "years"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "age",
+        "alway",
+        "(mid-)day (by day, (-ly))",
+        "for ever",
+        "judgment",
+        "(day) time",
+        "while",
+        "years"
+      ],
+      "expanded": [
+        "age",
+        "alway",
+        "(mid-)day (by day, (-ly))",
+        "for ever",
+        "judgment",
+        "(day) time",
+        "while",
+        "years"
+      ]
+    },
+    "strongs_id": "G2250"
+  },
+  {
+    "lemma_id": "lemma.grc.hra.G5610",
+    "language_id": "grc",
+    "surface": "ὥρα",
+    "transliteration": "hra",
+    "gloss": [
+      "day",
+      "hour",
+      "instant",
+      "season",
+      "short",
+      "(even-)tide",
+      "(high) time"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "day",
+        "hour",
+        "instant",
+        "season",
+        "short",
+        "(even-)tide",
+        "(high) time"
+      ],
+      "expanded": [
+        "day",
+        "hour",
+        "instant",
+        "season",
+        "short",
+        "(even-)tide",
+        "(high) time"
+      ]
+    },
+    "strongs_id": "G5610"
+  },
+  {
+    "lemma_id": "lemma.grc.dkatos.G1182",
+    "language_id": "grc",
+    "surface": "δέκατος",
+    "transliteration": "dkatos",
+    "gloss": [
+      "tenth"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "tenth"
+      ],
+      "expanded": [
+        "tenth"
+      ]
+    },
+    "strongs_id": "G1182"
+  },
+  {
+    "lemma_id": "lemma.grc.andras.G406",
+    "language_id": "grc",
+    "surface": "Ἀνδρέας",
+    "transliteration": "andras",
+    "gloss": [
+      "andrew"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "andrew"
+      ],
+      "expanded": [
+        "andrew"
+      ]
+    },
+    "strongs_id": "G406"
+  },
+  {
+    "lemma_id": "lemma.grc.adelphs.G80",
+    "language_id": "grc",
+    "surface": "ἀδελφός",
+    "transliteration": "adelphs",
+    "gloss": [
+      "brother"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "brother"
+      ],
+      "expanded": [
+        "brother"
+      ]
+    },
+    "strongs_id": "G80"
+  },
+  {
+    "lemma_id": "lemma.grc.smn.G4613",
+    "language_id": "grc",
+    "surface": "Σίμων",
+    "transliteration": "smn",
+    "gloss": [
+      "simon"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "simon"
+      ],
+      "expanded": [
+        "simon"
+      ]
+    },
+    "strongs_id": "G4613"
+  },
+  {
+    "lemma_id": "lemma.grc.ptros.G4074",
+    "language_id": "grc",
+    "surface": "Πέτρος",
+    "transliteration": "ptros",
+    "gloss": [
+      "peter",
+      "rock"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "peter",
+        "rock"
+      ],
+      "expanded": [
+        "peter",
+        "rock"
+      ]
+    },
+    "strongs_id": "G4074"
+  },
+  {
+    "lemma_id": "lemma.grc.heursk.G2147",
+    "language_id": "grc",
+    "surface": "εὑρίσκω",
+    "transliteration": "heursk",
+    "gloss": [
+      "find",
+      "get",
+      "obtain",
+      "perceive",
+      "see"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "find",
+        "get",
+        "obtain",
+        "perceive",
+        "see"
+      ],
+      "expanded": [
+        "find",
+        "get",
+        "obtain",
+        "perceive",
+        "see"
+      ]
+    },
+    "strongs_id": "G2147"
+  },
+  {
+    "lemma_id": "lemma.grc.messas.G3323",
+    "language_id": "grc",
+    "surface": "Μεσσίας",
+    "transliteration": "messas",
+    "gloss": [
+      "messias"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "messias"
+      ],
+      "expanded": [
+        "messias"
+      ]
+    },
+    "strongs_id": "G3323"
+  },
+  {
+    "lemma_id": "lemma.grc.g.G71",
+    "language_id": "grc",
+    "surface": "ἄγω",
+    "transliteration": "g",
+    "gloss": [
+      "be",
+      "bring",
+      "carry",
+      "(let) go",
+      "keep",
+      "lead away",
+      "be open"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "be",
+        "bring (forth)",
+        "carry",
+        "(let) go",
+        "keep",
+        "lead away",
+        "be open"
+      ],
+      "expanded": [
+        "be",
+        "bring",
+        "bring-forth",
+        "carry",
+        "(let) go",
+        "keep",
+        "lead away",
+        "be open"
+      ]
+    },
+    "strongs_id": "G71"
+  },
+  {
+    "lemma_id": "lemma.grc.huis.G5207",
+    "language_id": "grc",
+    "surface": "υἱός",
+    "transliteration": "huis",
+    "gloss": [
+      "child",
+      "foal",
+      "son"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "child",
+        "foal",
+        "son"
+      ],
+      "expanded": [
+        "child",
+        "foal",
+        "son"
+      ]
+    },
+    "strongs_id": "G5207"
+  },
+  {
+    "lemma_id": "lemma.grc.kal.G2564",
+    "language_id": "grc",
+    "surface": "καλέω",
+    "transliteration": "kal",
+    "gloss": [
+      "bid",
+      "call",
+      "(whose, whose sur-)name (was (called))"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "bid",
+        "call (forth)",
+        "(whose, whose sur-)name (was (called))"
+      ],
+      "expanded": [
+        "bid",
+        "call",
+        "call-forth",
+        "(whose, whose sur-)name (was (called))"
+      ]
+    },
+    "strongs_id": "G2564"
+  },
+  {
+    "lemma_id": "lemma.grc.kphs.G2786",
+    "language_id": "grc",
+    "surface": "Κηφᾶς",
+    "transliteration": "kphs",
+    "gloss": [
+      "cephas"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "cephas"
+      ],
+      "expanded": [
+        "cephas"
+      ]
+    },
+    "strongs_id": "G2786"
+  },
+  {
+    "lemma_id": "lemma.grc.hermne.G2059",
+    "language_id": "grc",
+    "surface": "ἑρμηνεύω",
+    "transliteration": "hermne",
+    "gloss": [
+      "interpret"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "interpret"
+      ],
+      "expanded": [
+        "interpret"
+      ]
+    },
+    "strongs_id": "G2059"
+  },
+  {
+    "lemma_id": "lemma.grc.thl.G2309",
+    "language_id": "grc",
+    "surface": "θέλω",
+    "transliteration": "thl",
+    "gloss": [
+      "desire",
+      "be disposed",
+      "intend",
+      "list",
+      "love",
+      "mean",
+      "please",
+      "have rather",
+      "(be) will (have, -ling, - ling(-ly))"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "desire",
+        "be disposed (forward)",
+        "intend",
+        "list",
+        "love",
+        "mean",
+        "please",
+        "have rather",
+        "(be) will (have, -ling, - ling(-ly))"
+      ],
+      "expanded": [
+        "desire",
+        "be disposed",
+        "be disposed-forward",
+        "intend",
+        "list",
+        "love",
+        "mean",
+        "please",
+        "have rather",
+        "(be) will (have, -ling, - ling(-ly))"
+      ]
+    },
+    "strongs_id": "G2309"
+  },
+  {
+    "lemma_id": "lemma.grc.exrchomai.G1831",
+    "language_id": "grc",
+    "surface": "ἐξέρχομαι",
+    "transliteration": "exrchomai",
+    "gloss": [
+      "come",
+      "depart",
+      "escape",
+      "get out",
+      "go",
+      "proceed",
+      "spread abroad"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "come (forth, out)",
+        "depart (out of)",
+        "escape",
+        "get out",
+        "go (abroad, away, forth, out, thence)",
+        "proceed (forth)",
+        "spread abroad"
+      ],
+      "expanded": [
+        "come",
+        "come-forth",
+        "come-out",
+        "depart",
+        "depart-out of",
+        "escape",
+        "get out",
+        "go",
+        "go-abroad",
+        "go-away",
+        "go-forth",
+        "go-out",
+        "go-thence",
+        "proceed",
+        "proceed-forth",
+        "spread abroad"
+      ]
+    },
+    "strongs_id": "G1831"
+  },
+  {
+    "lemma_id": "lemma.grc.galilaa.G1056",
+    "language_id": "grc",
+    "surface": "Γαλιλαία",
+    "transliteration": "galilaa",
+    "gloss": [
+      "galilee"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "galilee"
+      ],
+      "expanded": [
+        "galilee"
+      ]
+    },
+    "strongs_id": "G1056"
+  },
+  {
+    "lemma_id": "lemma.grc.phlippos.G5376",
+    "language_id": "grc",
+    "surface": "Φίλιππος",
+    "transliteration": "phlippos",
+    "gloss": [
+      "philip"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "philip"
+      ],
+      "expanded": [
+        "philip"
+      ]
+    },
+    "strongs_id": "G5376"
+  },
+  {
+    "lemma_id": "lemma.grc.ap.G575",
+    "language_id": "grc",
+    "surface": "ἀπό",
+    "transliteration": "ap",
+    "gloss": [
+      "here-)after, ago, at, because of, before, by"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "here-)after, ago, at, because of, before, by (the space of), for(-th), from, in, (out) of, off, (up-)on(-ce), since, with"
+      ],
+      "expanded": [
+        "here-)after, ago, at, because of, before, by",
+        "here-)after, ago, at, because of, before, by-the space of"
+      ]
+    },
+    "strongs_id": "G575"
+  },
+  {
+    "lemma_id": "lemma.grc.bthsad.G966",
+    "language_id": "grc",
+    "surface": "Βηθσαϊδά",
+    "transliteration": "bthsad",
+    "gloss": [
+      "bethsaida"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "bethsaida"
+      ],
+      "expanded": [
+        "bethsaida"
+      ]
+    },
+    "strongs_id": "G966"
+  },
+  {
+    "lemma_id": "lemma.grc.plis.G4172",
+    "language_id": "grc",
+    "surface": "πόλις",
+    "transliteration": "plis",
+    "gloss": [
+      "city"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "city"
+      ],
+      "expanded": [
+        "city"
+      ]
+    },
+    "strongs_id": "G4172"
+  },
+  {
+    "lemma_id": "lemma.grc.nathanal.G3482",
+    "language_id": "grc",
+    "surface": "Ναθαναήλ",
+    "transliteration": "nathanal",
+    "gloss": [
+      "nathanael"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "nathanael"
+      ],
+      "expanded": [
+        "nathanael"
+      ]
+    },
+    "strongs_id": "G3482"
+  },
+  {
+    "lemma_id": "lemma.grc.grph.G1125",
+    "language_id": "grc",
+    "surface": "γράφω",
+    "transliteration": "grph",
+    "gloss": [
+      "describe",
+      "write"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "describe",
+        "write(-ing, -ten)"
+      ],
+      "expanded": [
+        "describe",
+        "write",
+        "write-ing",
+        "write-ten"
+      ]
+    },
+    "strongs_id": "G1125"
+  },
+  {
+    "lemma_id": "lemma.grc.isph.G2501",
+    "language_id": "grc",
+    "surface": "Ἰωσήφ",
+    "transliteration": "isph",
+    "gloss": [
+      "joseph"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "joseph"
+      ],
+      "expanded": [
+        "joseph"
+      ]
+    },
+    "strongs_id": "G2501"
+  },
+  {
+    "lemma_id": "lemma.grc.nazarth.G3478",
+    "language_id": "grc",
+    "surface": "Ναζαρέτ",
+    "transliteration": "nazarth",
+    "gloss": [
+      "nazareth"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "nazareth"
+      ],
+      "expanded": [
+        "nazareth"
+      ]
+    },
+    "strongs_id": "G3478"
+  },
+  {
+    "lemma_id": "lemma.grc.dnamai.G1410",
+    "language_id": "grc",
+    "surface": "δύναμαι",
+    "transliteration": "dnamai",
+    "gloss": [
+      "be able",
+      "can",
+      "could",
+      "may",
+      "might",
+      "be possible",
+      "be of power"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "be able",
+        "can (do, + -not)",
+        "could",
+        "may",
+        "might",
+        "be possible",
+        "be of power"
+      ],
+      "expanded": [
+        "be able",
+        "can",
+        "can-do",
+        "can-+\n -not",
+        "could",
+        "may",
+        "might",
+        "be possible",
+        "be of power"
+      ]
+    },
+    "strongs_id": "G1410"
+  },
+  {
+    "lemma_id": "lemma.grc.ts.G5100",
+    "language_id": "grc",
+    "surface": "τις",
+    "transliteration": "ts",
+    "gloss": [
+      "a",
+      "any",
+      "certain",
+      "divers",
+      "he",
+      "one",
+      "ought",
+      "partly",
+      "some",
+      "(+ that no-)thing",
+      "what",
+      "wherewith",
+      "whom",
+      "whose"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "a (kind of)",
+        "any (man, thing, thing at all)",
+        "certain (thing)",
+        "divers",
+        "he (every) man",
+        "one (x thing)",
+        "ought",
+        "partly",
+        "some (man, -body, - thing, -what)",
+        "(+ that no-)thing",
+        "what(-soever)",
+        "wherewith",
+        "whom(-soever)",
+        "whose(-soever)"
+      ],
+      "expanded": [
+        "a",
+        "a-kind\n of",
+        "any",
+        "any-man",
+        "any-thing",
+        "any-thing at all",
+        "certain",
+        "certain-thing",
+        "divers",
+        "he",
+        "he-every",
+        "one",
+        "one-thing",
+        "ought",
+        "partly",
+        "some",
+        "some-man",
+        "some-body",
+        "some-thing",
+        "some-what",
+        "(+ that no-)thing",
+        "what",
+        "what-soever",
+        "wherewith",
+        "whom",
+        "whom-soever",
+        "whose",
+        "whose-soever"
+      ]
+    },
+    "strongs_id": "G5100"
+  },
+  {
+    "lemma_id": "lemma.grc.agaths.G18",
+    "language_id": "grc",
+    "surface": "ἀγαθός",
+    "transliteration": "agaths",
+    "gloss": [
+      "benefit",
+      "good",
+      "well"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "benefit",
+        "good(-s, things)",
+        "well"
+      ],
+      "expanded": [
+        "benefit",
+        "good",
+        "good-s",
+        "good-things",
+        "well"
+      ]
+    },
+    "strongs_id": "G18"
+  },
+  {
+    "lemma_id": "lemma.grc.alths.G230",
+    "language_id": "grc",
+    "surface": "ἀληθῶς",
+    "transliteration": "alths",
+    "gloss": [
+      "indeed",
+      "surely",
+      "of a surety",
+      "truly",
+      "of a",
+      "verily",
+      "very"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "indeed",
+        "surely",
+        "of a surety",
+        "truly",
+        "of a (in) truth",
+        "verily",
+        "very"
+      ],
+      "expanded": [
+        "indeed",
+        "surely",
+        "of a surety",
+        "truly",
+        "of a",
+        "of a-in",
+        "verily",
+        "very"
+      ]
+    },
+    "strongs_id": "G230"
+  },
+  {
+    "lemma_id": "lemma.grc.isralts.G2475",
+    "language_id": "grc",
+    "surface": "Ἰσραηλίτης",
+    "transliteration": "isralts",
+    "gloss": [
+      "israelite"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "israelite"
+      ],
+      "expanded": [
+        "israelite"
+      ]
+    },
+    "strongs_id": "G2475"
+  },
+  {
+    "lemma_id": "lemma.grc.dlos.G1388",
+    "language_id": "grc",
+    "surface": "δόλος",
+    "transliteration": "dlos",
+    "gloss": [
+      "craft",
+      "deceit",
+      "guile",
+      "subtilty"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "craft",
+        "deceit",
+        "guile",
+        "subtilty"
+      ],
+      "expanded": [
+        "craft",
+        "deceit",
+        "guile",
+        "subtilty"
+      ]
+    },
+    "strongs_id": "G1388"
+  },
+  {
+    "lemma_id": "lemma.grc.pthen.G4159",
+    "language_id": "grc",
+    "surface": "πόθεν",
+    "transliteration": "pthen",
+    "gloss": [
+      "whence"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "whence"
+      ],
+      "expanded": [
+        "whence"
+      ]
+    },
+    "strongs_id": "G4159"
+  },
+  {
+    "lemma_id": "lemma.grc.pr.G4253",
+    "language_id": "grc",
+    "surface": "πρό",
+    "transliteration": "pr",
+    "gloss": [
+      "above",
+      "ago",
+      "before",
+      "or ever"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "above",
+        "ago",
+        "before",
+        "or ever"
+      ],
+      "expanded": [
+        "above",
+        "ago",
+        "before",
+        "or ever"
+      ]
+    },
+    "strongs_id": "G4253"
+  },
+  {
+    "lemma_id": "lemma.grc.phn.G5455",
+    "language_id": "grc",
+    "surface": "φωνέω",
+    "transliteration": "phn",
+    "gloss": [
+      "call",
+      "crow",
+      "cry"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "call (for)",
+        "crow",
+        "cry"
+      ],
+      "expanded": [
+        "call",
+        "call-for",
+        "crow",
+        "cry"
+      ]
+    },
+    "strongs_id": "G5455"
+  },
+  {
+    "lemma_id": "lemma.grc.hyp.G5259",
+    "language_id": "grc",
+    "surface": "ὑπό",
+    "transliteration": "hyp",
+    "gloss": [
+      "among",
+      "by",
+      "from",
+      "in",
+      "of",
+      "under",
+      "with"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "among",
+        "by",
+        "from",
+        "in",
+        "of",
+        "under",
+        "with"
+      ],
+      "expanded": [
+        "among",
+        "by",
+        "from",
+        "in",
+        "of",
+        "under",
+        "with"
+      ]
+    },
+    "strongs_id": "G5259"
+  },
+  {
+    "lemma_id": "lemma.grc.syk.G4808",
+    "language_id": "grc",
+    "surface": "συκῆ",
+    "transliteration": "syk",
+    "gloss": [
+      "fig tree"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "fig tree"
+      ],
+      "expanded": [
+        "fig tree"
+      ]
+    },
+    "strongs_id": "G4808"
+  },
+  {
+    "lemma_id": "lemma.grc.basiles.G935",
+    "language_id": "grc",
+    "surface": "βασιλεύς",
+    "transliteration": "basiles",
+    "gloss": [
+      "king"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "king"
+      ],
+      "expanded": [
+        "king"
+      ]
+    },
+    "strongs_id": "G935"
+  },
+  {
+    "lemma_id": "lemma.grc.hypokt.G5270",
+    "language_id": "grc",
+    "surface": "ὑποκάτω",
+    "transliteration": "hypokt",
+    "gloss": [
+      "under"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "under"
+      ],
+      "expanded": [
+        "under"
+      ]
+    },
+    "strongs_id": "G5270"
+  },
+  {
+    "lemma_id": "lemma.grc.mgas.G3173",
+    "language_id": "grc",
+    "surface": "μέγας",
+    "transliteration": "mgas",
+    "gloss": [
+      "fear) exceedingly,\n great"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "fear) exceedingly, great(-est), high, large, loud, mighty, + (be) sore (afraid), strong, x to years"
+      ],
+      "expanded": [
+        "fear) exceedingly,\n great",
+        "fear) exceedingly,\n great-est"
+      ]
+    },
+    "strongs_id": "G3173"
+  },
+  {
+    "lemma_id": "lemma.grc.amn.G281",
+    "language_id": "grc",
+    "surface": "ἀμήν",
+    "transliteration": "amn",
+    "gloss": [
+      "amen",
+      "verily"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "amen",
+        "verily"
+      ],
+      "expanded": [
+        "amen",
+        "verily"
+      ]
+    },
+    "strongs_id": "G281"
+  },
+  {
+    "lemma_id": "lemma.grc.anog.G455",
+    "language_id": "grc",
+    "surface": "ἀνοίγω",
+    "transliteration": "anog",
+    "gloss": [
+      "open"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "open"
+      ],
+      "expanded": [
+        "open"
+      ]
+    },
+    "strongs_id": "G455"
+  },
+  {
+    "lemma_id": "lemma.grc.ngelos.G32",
+    "language_id": "grc",
+    "surface": "ἄγγελος",
+    "transliteration": "ngelos",
+    "gloss": [
+      "angel",
+      "messenger"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "angel",
+        "messenger"
+      ],
+      "expanded": [
+        "angel",
+        "messenger"
+      ]
+    },
+    "strongs_id": "G32"
+  },
+  {
+    "lemma_id": "lemma.grc.anaban.G305",
+    "language_id": "grc",
+    "surface": "ἀναβαίνω",
+    "transliteration": "anaban",
+    "gloss": [
+      "arise",
+      "ascend",
+      "climb",
+      "come"
+    ],
+    "gloss_detail": {
+      "source": "strongs-dictionary-xml",
+      "raw": [
+        "arise",
+        "ascend (up)",
+        "climb (go, grow, rise, spring) up",
+        "come (up)"
+      ],
+      "expanded": [
+        "arise",
+        "ascend",
+        "ascend-up",
+        "climb",
+        "climb-go",
+        "climb-grow",
+        "climb-rise",
+        "climb-spring",
+        "come",
+        "come-up"
+      ]
+    },
+    "strongs_id": "G305"
+  }
+]

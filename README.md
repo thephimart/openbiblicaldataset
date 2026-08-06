@@ -271,11 +271,12 @@ practice and as validation targets for tooling.
   Hebrew/English morpheme alignments.
 
 - **John Chapter 1 (Greek/English)**  
-  Greek: SBL Greek New Testament (SBLGNT)  
+  Greek: SBL Greek New Testament (SBLGNT) via MorphGNT (text + morphology
+  + lemmatization)  
   English: King James Version (1769)  
-  Partial coverage: Greek tokens and words only (word-level); Greek
-  morphology, Greek lemmas, and Greek/English alignments are deferred
-  (backlog item C1). English side is full coverage.
+  Full coverage: Greek tokens, words, morphemes, and lemmas (joined to
+  Strong’s Greek identifiers and glosses); Greek/English morpheme
+  alignments. English side is full coverage.
 
 Each reference dataset includes, for the coverage level stated above:
 
@@ -325,12 +326,13 @@ standard repository layout. See the `examples/README` for details.
 The planned initial dataset will incorporate material derived from multiple third-party textual resources, including:
 
 * Open Scriptures Hebrew Bible (OSHB)
-* SBL Greek New Testament (SBLGNT)
+* SBL Greek New Testament (SBLGNT) via MorphGNT
 * King James Version (1769) with Strong’s numbers
 * Strong’s Hebrew Dictionary (1890)
 * Strong’s Greek Dictionary (1890)
+* Strong’s Greek Dictionary XML (strongs-dictionary-xml)
 
-Several of these resources are distributed via modules from the CrossWire Bible Society (SWORD Project). The SBLGNT source is distributed separately via the Faithlife GitHub repository.
+Several of these resources are distributed via modules from the CrossWire Bible Society (SWORD Project). The SBLGNT text, morphology, and lemmatization come from the MorphGNT project; the Greek lexicon is the public-domain strongs-dictionary-xml (CC0) rather than a SWORD module.
 
 Comprehensive source attribution, provenance, licensing terms, and required acknowledgments are documented in [ATTRIBUTION.md](ATTRIBUTION.md).
 
@@ -491,7 +493,12 @@ Organizations or individuals interested in supporting its development, maintenan
 
 ## License
 
-See [LICENSE](LICENSE) file for details.
+The repository code is licensed under the MIT License (see [LICENSE](LICENSE)).
+
+Dataset content (structural data, annotations, and alignments) is released
+under the Creative Commons Attribution-ShareAlike 4.0 International License
+(CC BY-SA 4.0). See [Source Data Licensing](#source-data-licensing) for how
+third-party source texts are licensed independently.
 
 [↑ Back to contents](#contents)
 
@@ -501,7 +508,7 @@ See [LICENSE](LICENSE) file for details.
 
 OpenBiblicalDataset redistributes texts and reference data derived from sources believed to be in the public domain or otherwise legally redistributable.
 
-Not all external source texts are licensed under MIT.
+Not all external source texts are licensed under the dataset license.
 
 Licensing of redistributed source texts is independent of the license applied to the structural dataset produced by this project.
 
@@ -509,7 +516,8 @@ Where applicable:
 
 * Original source texts may have their own public-domain status or licensing terms
 * This project does not claim copyright over the underlying ancient texts
-* Newly created structural data (identifiers, segmentation, annotations, alignments, etc.) is released under the MIT License
+* The structural dataset (identifiers, segmentation, annotations, alignments, and other newly created content) is released under the Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0)
+* The repository code is released under the MIT License (see LICENSE)
 
 Users are responsible for ensuring compliance with any applicable terms when combining this dataset with other resources.
 
@@ -526,9 +534,9 @@ Redistribution rights vary by source and jurisdiction.
 The initial dataset release is intended to be constructed from the following textual sources and reference works:
 
 * **Hebrew Bible** — Open Scriptures Hebrew Bible (WLC-based)
-* **Greek New Testament** — SBL Greek New Testament (Faithlife GitHub distribution, CC BY 4.0)
+* **Greek New Testament** — SBL Greek New Testament via MorphGNT (text CC BY 4.0; morphology and lemmatization CC BY-SA 3.0)
 * **English** — King James Version (1769, CrossWire module)
-* **Lexical Reference** — Strong’s Hebrew Dictionary and Strong’s Greek Dictionary (Strong’s Exhaustive Concordance, 1890, CrossWire modules)
+* **Lexical Reference** — Strong’s Hebrew Dictionary (1890, CrossWire module) and Strong’s Greek Dictionary (1890, strongs-dictionary-xml, CC0)
 
 This stack represents a foundational multilingual corpus suitable for alignment, linguistic analysis, and cross-language study.
 

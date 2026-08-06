@@ -15,8 +15,8 @@ Open Scriptures Hebrew Bible (OSHB) v2.2
 
 ## Greek New Testament
 
-SBL Greek New Testament (SBLGNT), commit 736fdc76  
-→ `source_texts/sblgnt/SOURCE.md`
+MorphGNT (SBLGNT Edition) v6.12, commit aaed91e  
+→ `source_texts/morphgnt/SOURCE.md`
 
 ## English Translation
 
@@ -28,8 +28,8 @@ King James Version (1769) SWORD module
 Strong’s Hebrew Dictionary (1890)  
 → `source_texts/strongshebrew/SOURCE.md`
 
-Strong’s Greek Dictionary (1890)  
-→ `source_texts/strongsgreek/SOURCE.md`
+Strong’s Greek Dictionary (strongs-dictionary-xml, v1.9)  
+→ `source_texts/strongs-dictionary-xml/SOURCE.md`
 
 ## Notes
 

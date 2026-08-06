@@ -5,6 +5,7 @@ import os
 import re
 import shutil
 import subprocess
+import unicodedata
 import uuid
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -50,6 +51,21 @@ FUNCTION_LEXICON = {
 # source morpheme).
 FUNCTION_STRONGS = {"H853"}
 
+# MorphGNT lemma -> Strong's number overrides. The strongs-dictionary-xml
+# headwords use different spellings than the MorphGNT dictionary forms for a
+# small set of John 1 lemmas, so the de-accented join cannot resolve them:
+#   Μωϋσῆς (MorphGNT) vs Μωσεύς (G3475) — inner-nun spelling
+#   Ναζαρέτ (MorphGNT) vs Ναζαρέθ (G3478) — final tau vs theta
+#   οἶδα (MorphGNT)    vs εἴδω   (G1492) — perfect paradigm head
+# The strip-deaccent keys below are the lookup keys used at build time.
+MORPHGNT_STRONGS_OVERRIDES = {
+    "μωυσης": "G3475",
+    "ναζαρετ": "G3478",
+    "οιδα": "G1492",
+    "ου": "G3756",
+    "τις": "G5100",
+}
+
 # Strong's numbers for Hebrew numeral roots. Words whose root lemma carries
 # one of these are tokenized with token_type = "number".
 NUMERAL_STRONGS = {
@@ -71,6 +87,7 @@ IRREGULAR_ENGLISH = {
 }
 
 _STRONGS_CACHE = {}
+_STRONGS_GREEK_CACHE = {}
 
 
 def write_json(path: Path, data):
@@ -100,6 +117,103 @@ def cached_strongs(number: int):
     if number not in _STRONGS_CACHE:
         _STRONGS_CACHE[number] = parse_strongs_hebrew(number)
     return _STRONGS_CACHE[number]
+
+
+_STRONGS_GREEK_XML = None
+
+
+def load_strongs_greek_xml():
+    """Load strongs-dictionary-xml (CC0) once; return {int strongs: entry}."""
+    global _STRONGS_GREEK_XML
+    if _STRONGS_GREEK_XML is None:
+        path = (
+            REPO_ROOT / "source_texts" / "strongs-dictionary-xml" / "strongsgreek.xml"
+        )
+        root = ET.parse(path).getroot()
+        _STRONGS_GREEK_XML = {}
+        for entry in root.findall(".//entry"):
+            num = int(entry.get("strongs"))
+            greek = entry.find("greek")
+            kjv_def = entry.find("kjv_def")
+            if greek is not None and kjv_def is not None and kjv_def.text:
+                _STRONGS_GREEK_XML[num] = {
+                    "unicode": greek.get("unicode"),
+                    "translit": greek.get("translit"),
+                    "kjv_def": kjv_def.text,
+                }
+    return _STRONGS_GREEK_XML
+
+
+def parse_strongs_greek(number: int):
+    """Parse one Greek Strong's entry from strongs-dictionary-xml (CC0).
+
+    The XML gloss format is the same ':--' list used by the Hebrew SWORD
+    module, so the gloss splitting helpers are reused. A leading '+'
+    marker (cross-reference to another entry) is stripped like the 'x' one.
+    """
+    xml = load_strongs_greek_xml()
+    entry = xml.get(number)
+    if not entry:
+        return None, [], [], []
+
+    translit = normalize_transliteration(entry["translit"] or "")
+    raw_glosses = []
+    gloss_normalized = []
+    expanded_glosses = []
+
+    gloss_part = entry["kjv_def"]
+    if ":--" in gloss_part:
+        gloss_part = gloss_part.split(":--", 1)[1]
+        gloss_part = gloss_part.split(".")[0]
+        gloss_part = gloss_part.strip()
+        if gloss_part:
+            gloss_part = re.sub(r"^[^A-Za-z]+", "", gloss_part)
+            for token in split_strongs_glosses(gloss_part):
+                token = token.strip()
+                if not token:
+                    continue
+                raw_clean = token.lower()
+                raw_clean = re.sub(r"^x\s+", "", raw_clean)
+                raw_clean = re.sub(r"^\+\s*", "", raw_clean)
+                raw_clean = re.sub(r"\s+", " ", raw_clean).strip()
+                if raw_clean:
+                    raw_glosses.append(raw_clean)
+                normalized = normalize_strongs_gloss(token)
+                normalized = re.sub(r"^\+\s*", "", normalized)
+                normalized = normalized.lower()
+                if normalized and normalized not in gloss_normalized:
+                    gloss_normalized.append(normalized)
+                for e in expand_strongs_gloss(token):
+                    e = e.lower()
+                    e = re.sub(r"^x\s*", "", e)
+                    e = re.sub(r"^\+\s*", "", e)
+                    e = e.strip()
+                    if e and e not in expanded_glosses:
+                        expanded_glosses.append(e)
+
+    return translit, raw_glosses, gloss_normalized, expanded_glosses
+
+
+def cached_strongs_greek(number: int):
+    if number not in _STRONGS_GREEK_CACHE:
+        _STRONGS_GREEK_CACHE[number] = parse_strongs_greek(number)
+    return _STRONGS_GREEK_CACHE[number]
+
+
+def strongs_lookup(strong_id: str):
+    """Route a prefixed Strong's id ('H7225' / 'G3056') to its parser."""
+    number = int(strong_id[1:])
+    if strong_id.startswith("G"):
+        return cached_strongs_greek(number)
+    return cached_strongs(number)
+
+
+def deaccent(value: str) -> str:
+    """Strip polytonic accent marks and canonize apostrophes for joining."""
+    value = unicodedata.normalize("NFC", value)
+    value = value.replace("\u02bc", "'").replace("\u2019", "'")
+    value = unicodedata.normalize("NFD", value)
+    return "".join(ch for ch in value if not unicodedata.combining(ch)).lower()
 
 
 def parse_strongs_hebrew(number: int):
@@ -485,78 +599,194 @@ def parse_oshb_genesis():
     return words, morphemes, tokens, list(lemmas.values()), list(strongs_entries.values())
 
 
-def parse_sblgnt_john():
-    path = REPO_ROOT / "source_texts" / "sblgnt" / "xml" / "John.xml"
-    root = ET.parse(path).getroot()
-    verse_re = re.compile(r"John (\d+):(\d+)$")
+def parse_morphgnt_john():
+    """Parse the MorphGNT SBLGNT edition (Jn-morphgnt.txt, 7-column TSV) into
+    words, morphemes, tokens, lemmas, and Greek Strong's entries.
+
+    The text column carries the word plus any attached punctuation and text
+    critical signs; the word column is clean. Punctuation is emitted as
+    separate tokens around the word token, preserving reading order.
+
+    Lemma -> Strong's numbers resolve through a strip-deaccent join against
+    strongs-dictionary-xml (CC0), with MORPHGNT_STRONGS_OVERRIDES for the
+    lemmas whose dictionary form differs from the lexicon headword.
+    """
+    path = REPO_ROOT / "source_texts" / "morphgnt" / "Jn-morphgnt.txt"
+    xml = load_strongs_greek_xml()
+
+    index = {}
+    for num, entry in xml.items():
+        index.setdefault(deaccent(entry["unicode"]), []).append(num)
+
+    def resolve_strongs(lemma: str):
+        key = deaccent(lemma)
+        nums = index.get(key, [])
+        if not nums:
+            return MORPHGNT_STRONGS_OVERRIDES.get(key)
+        if len(nums) == 1:
+            return f"G{nums[0]}"
+        exact = [
+            n for n in nums
+            if unicodedata.normalize("NFC", xml[n]["unicode"]).replace("\u02bc", "'")
+            .replace("\u2019", "'") == unicodedata.normalize("NFC", lemma)
+            .replace("\u02bc", "'").replace("\u2019", "'")
+        ]
+        if len(exact) == 1:
+            return f"G{exact[0]}"
+        return MORPHGNT_STRONGS_OVERRIDES.get(key)
 
     words = []
+    morphemes = []
     tokens = []
-    current_verse = None
+    lemmas = {}
+    strongs_entries = {}
+    lemma_key_counts = {}
+    lemma_key_to_id = {}
+
+    verse_id = None
     word_pos = 0
     token_pos = 0
 
-    for pnode in root.findall(".//p"):
-        for el in list(pnode):
-            if el.tag == "verse-number":
-                m = verse_re.match(el.attrib.get("id", ""))
-                if not m or int(m.group(1)) != 1:
-                    current_verse = None
-                    word_pos = 0
-                    token_pos = 0
-                    continue
-                current_verse = f"JHN.1.{int(m.group(2))}"
+    with path.open(encoding="utf-8") as f:
+        for line in f:
+            parts = line.split()
+            if len(parts) != 7 or not parts[0].startswith("0401"):
+                continue
+            ref, pos, parse, text, word, normalized, lemma = parts
+            current_verse = f"JHN.1.{int(ref[4:6])}"
+            if current_verse != verse_id:
+                verse_id = current_verse
                 word_pos = 0
                 token_pos = 0
-                continue
-            if not current_verse:
-                continue
-            if el.tag == "w":
-                surface = (el.text or "").strip()
-                if not surface:
-                    continue
-                word_pos += 1
-                words.append(
-                    {
-                        "word_id": f"{current_verse}.sblgnt.w{word_pos}",
-                        "verse_id": current_verse,
-                        "text_id": "sblgnt",
-                        "position": word_pos,
-                        "surface": surface,
-                        "normalized": None,
-                    }
+
+            word_pos += 1
+            word_id = f"{verse_id}.sblgnt.w{word_pos}"
+            words.append({
+                "word_id": word_id,
+                "verse_id": verse_id,
+                "text_id": "sblgnt",
+                "position": word_pos,
+                "surface": word,
+                "normalized": None,
+            })
+
+            gid = resolve_strongs(lemma)
+            translit = None
+            gloss_normalized = []
+            raw_glosses = []
+            expanded_glosses = []
+            if gid:
+                translit, raw_glosses, gloss_normalized, expanded_glosses = (
+                    cached_strongs_greek(int(gid[1:]))
                 )
+            if not translit:
+                translit = normalize_transliteration(deaccent(lemma))
+                translit = translit or "x"
+
+            lemma_id_base = f"lemma.grc.{translit}"
+            if gid:
+                lemma_id_base = f"{lemma_id_base}.{gid}"
+            lemma_key = (lemma, translit, gid)
+            if lemma_key in lemma_key_to_id:
+                lemma_id = lemma_key_to_id[lemma_key]
+            else:
+                count = lemma_key_counts.get(lemma_id_base, 0)
+                lemma_key_counts[lemma_id_base] = count + 1
+                lemma_id = lemma_id_base if count == 0 else f"{lemma_id_base}.{count+1}"
+                lemma_key_to_id[lemma_key] = lemma_id
+
+            if lemma_id not in lemmas:
+                lemmas[lemma_id] = {
+                    "lemma_id": lemma_id,
+                    "language_id": "grc",
+                    "surface": lemma,
+                    "transliteration": translit,
+                    "gloss": gloss_normalized,
+                    "gloss_detail": {
+                        "source": "strongs-dictionary-xml",
+                        "raw": raw_glosses,
+                        "expanded": expanded_glosses,
+                    } if raw_glosses else None,
+                    "strongs_id": gid,
+                }
+
+            if gid and gid not in strongs_entries:
+                strongs_entries[gid] = {
+                    "strongs_id": gid,
+                    "language_id": "grc",
+                    "lemma": xml[int(gid[1:])]["unicode"],
+                    "gloss": gloss_normalized,
+                    "gloss_detail": {
+                        "source": "strongs-dictionary-xml",
+                        "raw": raw_glosses,
+                        "expanded": expanded_glosses,
+                    } if raw_glosses else None,
+                }
+
+            morpheme_id = f"{verse_id}.sblgnt.m{word_pos}"
+            morphemes.append({
+                "morpheme_id": morpheme_id,
+                "word_id": word_id,
+                "verse_id": verse_id,
+                "text_id": "sblgnt",
+                "position": word_pos,
+                "position_in_word": 1,
+                "surface": word,
+                "lemma_id": lemma_id,
+                "type": None,
+                "pos": pos,
+            })
+
+            start = text.find(word)
+            prefix = text[:start]
+            suffix = text[start + len(word):]
+
+            for ch in prefix:
+                if ch.isspace():
+                    continue
                 token_pos += 1
                 tokens.append({
-                    "token_id": f"{current_verse}.sblgnt.t{token_pos}",
-                    "verse_id": current_verse,
+                    "token_id": f"{verse_id}.sblgnt.t{token_pos}",
+                    "verse_id": verse_id,
                     "text_id": "sblgnt",
                     "position": token_pos,
-                    "surface": surface,
-                    "token_type": "word",
+                    "surface": ch,
+                    "token_type": "punctuation",
                     "lemma_id": None,
-                    "word_id": f"{current_verse}.sblgnt.w{word_pos}",
+                    "word_id": None,
                     "morpheme_id": None,
                 })
-            elif el.tag == "suffix":
-                suffix_text = (el.text or "").strip()
-                for ch in suffix_text:
-                    if ch.isspace():
-                        continue
-                    token_pos += 1
-                    tokens.append({
-                        "token_id": f"{current_verse}.sblgnt.t{token_pos}",
-                        "verse_id": current_verse,
-                        "text_id": "sblgnt",
-                        "position": token_pos,
-                        "surface": ch,
-                        "token_type": "punctuation",
-                        "lemma_id": None,
-                        "word_id": None,
-                        "morpheme_id": None,
-                    })
 
-    return words, tokens
+            token_pos += 1
+            tokens.append({
+                "token_id": f"{verse_id}.sblgnt.t{token_pos}",
+                "verse_id": verse_id,
+                "text_id": "sblgnt",
+                "position": token_pos,
+                "surface": word,
+                "token_type": "word",
+                "lemma_id": lemma_id,
+                "word_id": word_id,
+                "morpheme_id": morpheme_id,
+            })
+
+            for ch in suffix:
+                if ch.isspace():
+                    continue
+                token_pos += 1
+                tokens.append({
+                    "token_id": f"{verse_id}.sblgnt.t{token_pos}",
+                    "verse_id": verse_id,
+                    "text_id": "sblgnt",
+                    "position": token_pos,
+                    "surface": ch,
+                    "token_type": "punctuation",
+                    "lemma_id": None,
+                    "word_id": None,
+                    "morpheme_id": None,
+                })
+
+    return words, morphemes, tokens, list(lemmas.values()), list(strongs_entries.values())
 
 
 def tokenize_english(text: str):
@@ -656,7 +886,7 @@ def clean_chunk_word(word: str) -> str:
 
 def parse_kjv_raw(book: str, chapter: int):
     """Parse the KJV module's Raw output into per-verse word chunks with
-    Strong's numbers (normalized to bare integers)."""
+    prefixed Strong's numbers ('H7225' / 'G3056')."""
     key = f"{KJV_BOOKS[book]} {chapter}"
     text = diatheke("KJV", key, fmt="Raw")
     header_re = re.compile(r"^" + KJV_BOOKS[book] + r"\s+\d+:\d+:")
@@ -676,7 +906,7 @@ def parse_kjv_raw(book: str, chapter: int):
         chunks = []
         for m in chunk_re.finditer(body):
             words = [clean_chunk_word(w) for w in m.group(1).split()]
-            strongs = [int(x) for x in re.findall(r"strong:H(\d+)", m.group(0))]
+            strongs = [f"{l}{int(n)}" for l, n in re.findall(r"strong:([HG])(\d+)", m.group(0))]
             if words:
                 chunks.append({"words": [w for w in words if w], "strongs": strongs})
         result[verse_id] = chunks
@@ -717,8 +947,8 @@ def stem_english(word: str) -> str:
     return w
 
 
-def gloss_match(content_words: list, strong_int: int):
-    _, _, gloss_normalized, expanded = cached_strongs(strong_int)
+def gloss_match(content_words: list, strong_id: str):
+    _, _, gloss_normalized, expanded = strongs_lookup(strong_id)
     tokens = expanded or gloss_normalized
     stems = [stem_english(t) for t in tokens]
     for w in content_words:
@@ -736,7 +966,7 @@ def gloss_match(content_words: list, strong_int: int):
 def attribute_chunk(chunk: dict):
     """Attribute a chunk's Strong's numbers to individual English words.
 
-    Returns (word -> [strong ints], cleaned chunk words).
+    Returns (word -> [strong ids], cleaned chunk words).
     Single-strong chunks assign to the (single) content word, falling back to
     the last word. Multi-strong chunks assign via gloss matching, then to any
     leftover content words. Unmatched Strong's numbers are left unassigned.
@@ -795,7 +1025,11 @@ def build_english_lemmas(eng_words: list, attribution: dict):
         lid = f"lemma.eng.{normalize_transliteration(base)}"
         gloss = []
         if strongs:
-            _, _, gloss_normalized, _ = cached_strongs(max(set(strongs), key=strongs.count))
+            most = min(
+                strongs,
+                key=lambda s: (-strongs.count(s), strongs.index(s)),
+            )
+            _, _, gloss_normalized, _ = strongs_lookup(most)
             gloss = gloss_normalized
         lemmas[lid] = {
             "lemma_id": lid,
@@ -902,9 +1136,8 @@ def build_alignments(heb_morphemes: list, eng_words: list, eng_morphemes: list,
             lemma = heb_lemmas.get(hm["lemma_id"], {})
             sid = lemma.get("strongs_id")
             if sid and sid not in FUNCTION_STRONGS:
-                s = int(sid[1:])
                 word_targets[hm["word_id"]] = [
-                    w for w in eng_ws if s in attr.get(w["surface"], [])
+                    w for w in eng_ws if sid in attr.get(w["surface"], [])
                 ]
 
         verse_records = []
@@ -923,7 +1156,6 @@ def build_alignments(heb_morphemes: list, eng_words: list, eng_morphemes: list,
                         "confidence": 0.7,
                     })
                 elif sid:
-                    s = int(sid[1:])
                     cands = [
                         w for w in word_targets.get(hm["word_id"], [])
                         if w["word_id"] not in used
@@ -933,7 +1165,7 @@ def build_alignments(heb_morphemes: list, eng_words: list, eng_morphemes: list,
                         uniq.setdefault(w["surface"], w)
                     best = None
                     for c in uniq.values():
-                        if gloss_match([c["surface"]], s):
+                        if gloss_match([c["surface"]], sid):
                             best = c
                             break
                     if best is None and uniq:
@@ -1019,6 +1251,116 @@ def build_alignments(heb_morphemes: list, eng_words: list, eng_morphemes: list,
                 "alignment_group_id": r.get("alignment_group_id"),
                 "verse_id": verse_id,
                 "source_text_id": "wlc",
+                "target_text_id": "kjv1769",
+                "source_morpheme_id": r["source_morpheme_id"],
+                "target_morpheme_id": r["target_morpheme_id"],
+                "source_token_id": None,
+                "target_token_id": None,
+                "confidence": r["confidence"],
+                "alignment_type": r["alignment_type"],
+            })
+
+    return records
+
+
+def build_greek_alignments(grc_morphemes: list, grc_lemmas: dict, eng_words: list,
+                           eng_morphemes: list, raw_chunks: dict) -> list:
+    """Build Greek->English morpheme alignments for John 1.
+
+    Greek morphemes are one-per-word, so the Hebrew prefix-morpheme machinery
+    does not apply. Each Greek morpheme is aligned to an English word via
+    Strong's number bridging: the KJV Raw chunk attribution assigns G-codes to
+    English words, then a supplementary gloss pass lets unassigned G-codes
+    claim stopword targets (e.g. the Greek article -> "the"). Greek words with
+    no English correspondence (TR/SBLGNT divergences, untranslated articles)
+    receive a NONE alignment to their closest structural English morpheme.
+    """
+    verse_ids = sorted(
+        {m["verse_id"] for m in grc_morphemes if m["verse_id"].startswith("JHN.")},
+        key=lambda x: tuple(map(int, x.split(".")[1:])),
+    )
+    eng_by_verse = {}
+    for w in eng_words:
+        if w["verse_id"].startswith("JHN."):
+            eng_by_verse.setdefault(w["verse_id"], []).append(w)
+    eng_morph_by_verse = {}
+    for em in eng_morphemes:
+        if em["verse_id"].startswith("JHN."):
+            eng_morph_by_verse.setdefault(em["verse_id"], []).append(em)
+    grc_by_verse = {}
+    for m in grc_morphemes:
+        if m["verse_id"].startswith("JHN."):
+            grc_by_verse.setdefault(m["verse_id"], []).append(m)
+
+    records = []
+    for verse_id in verse_ids:
+        grc_morphs = sorted(grc_by_verse[verse_id], key=lambda m: m["position"])
+        eng_ws = sorted(eng_by_verse.get(verse_id, []), key=lambda w: w["position"])
+        eng_ms = sorted(eng_morph_by_verse.get(verse_id, []), key=lambda m: m["position"])
+        chunks = raw_chunks.get(verse_id, [])
+
+        attr = {}
+        assigned = set()
+        for chunk in chunks:
+            chunk_attr, clean = attribute_chunk(chunk)
+            for word, strongs in chunk_attr.items():
+                attr.setdefault(word, []).extend(strongs)
+                assigned.update(strongs)
+            for s in chunk.get("strongs", []):
+                if s in assigned:
+                    continue
+                for w in clean:
+                    if w in attr:
+                        continue
+                    if gloss_match([w], s):
+                        attr.setdefault(w, []).append(s)
+                        assigned.add(s)
+                        break
+
+        used = set()
+        verse_records = []
+        for gm in grc_morphs:
+            lemma = grc_lemmas.get(gm["lemma_id"], {})
+            sid = lemma.get("strongs_id")
+            if sid:
+                cands = [
+                    w for w in eng_ws
+                    if sid in attr.get(w["surface"], []) and w["word_id"] not in used
+                ]
+                uniq = {}
+                for w in cands:
+                    uniq.setdefault(w["surface"], w)
+                best = None
+                for c in uniq.values():
+                    if gloss_match([c["surface"]], sid):
+                        best = c
+                        break
+                if best is None and uniq:
+                    best = next(iter(uniq.values()))
+                if best:
+                    verse_records.append({
+                        "source_morpheme_id": gm["morpheme_id"],
+                        "target_morpheme_id": _eng_morph_id(best, eng_ms),
+                        "word_id": gm["word_id"],
+                        "alignment_type": "translation",
+                        "confidence": 0.9,
+                    })
+                    used.add(best["word_id"])
+                    continue
+            verse_records.append({
+                "source_morpheme_id": gm["morpheme_id"],
+                "target_morpheme_id": _closest_eng_morph(gm, grc_morphs, eng_ms),
+                "word_id": gm["word_id"],
+                "alignment_type": "none",
+                "confidence": 0.7,
+            })
+
+        for i, r in enumerate(verse_records, 1):
+            records.append({
+                "alignment_id": f"align.{verse_id}.sblgnt-kjv1769.{i:02d}",
+                "alignment_group_id": None,
+                "verse_id": verse_id,
+                "source_text_id": "sblgnt",
                 "target_text_id": "kjv1769",
                 "source_morpheme_id": r["source_morpheme_id"],
                 "target_morpheme_id": r["target_morpheme_id"],
@@ -1184,7 +1526,8 @@ def main():
     languages, books, chapters, verses, traditions, sources = build_core()
 
     heb_words, heb_morphemes, heb_tokens, heb_lemmas, strongs_entries = parse_oshb_genesis()
-    grc_words, grc_tokens = parse_sblgnt_john()
+    grc_words, grc_morphemes, grc_tokens, grc_lemmas, grc_strongs_entries = parse_morphgnt_john()
+    strongs_entries.extend(grc_strongs_entries)
     eng_words_gen, eng_tokens_gen, eng_verse_texts_gen = parse_kjv("GEN", 1)
     eng_words_jhn, eng_tokens_jhn, eng_verse_texts_jhn = parse_kjv("JHN", 1)
     eng_words = eng_words_gen + eng_words_jhn
@@ -1192,8 +1535,10 @@ def main():
     eng_verse_texts = {**eng_verse_texts_gen, **eng_verse_texts_jhn}
 
     heb_lemma_map = {l["lemma_id"]: l for l in heb_lemmas}
+    grc_lemma_map = {l["lemma_id"]: l for l in grc_lemmas}
 
     gen_chunks = parse_kjv_raw("GEN", 1)
+    jhn_chunks = parse_kjv_raw("JHN", 1)
     eng_attribution = {}
     for verse_chunks in gen_chunks.values():
         for chunk in verse_chunks:
@@ -1207,6 +1552,9 @@ def main():
     alignments = build_alignments(
         heb_morphemes, eng_words, eng_morphemes, heb_lemma_map, gen_chunks
     )
+    grc_alignments = build_greek_alignments(
+        grc_morphemes, grc_lemma_map, eng_words, eng_morphemes, jhn_chunks
+    )
 
     # core
     write_json(EXAMPLES_ROOT / "core" / "languages.json", languages)
@@ -1219,6 +1567,7 @@ def main():
 
     # lemmas
     write_json(EXAMPLES_ROOT / "lemmas" / "lemmas_heb.json", heb_lemmas)
+    write_json(EXAMPLES_ROOT / "lemmas" / "lemmas_grc.json", grc_lemmas)
     write_json(EXAMPLES_ROOT / "lemmas" / "lemmas_eng.json", eng_lemmas)
 
     # texts
@@ -1226,6 +1575,7 @@ def main():
     write_json(EXAMPLES_ROOT / "texts" / "heb" / "wlc" / "morphemes.json", heb_morphemes)
     write_json(EXAMPLES_ROOT / "texts" / "heb" / "wlc" / "tokens.json", heb_tokens)
     write_json(EXAMPLES_ROOT / "texts" / "grc" / "sblgnt" / "words.json", grc_words)
+    write_json(EXAMPLES_ROOT / "texts" / "grc" / "sblgnt" / "morphemes.json", grc_morphemes)
     write_json(EXAMPLES_ROOT / "texts" / "grc" / "sblgnt" / "tokens.json", grc_tokens)
     write_json(EXAMPLES_ROOT / "texts" / "eng" / "kjv1769" / "words.json", eng_words)
     write_json(EXAMPLES_ROOT / "texts" / "eng" / "kjv1769" / "morphemes.json", eng_morphemes)
@@ -1244,6 +1594,7 @@ def main():
 
     # alignments
     write_json(EXAMPLES_ROOT / "alignments" / "wlc-kjv1769.json", alignments)
+    write_json(EXAMPLES_ROOT / "alignments" / "sblgnt-kjv1769.json", grc_alignments)
 
     digest = hashlib.sha256()
     for path in sorted(EXAMPLES_ROOT.rglob("*.json")):
@@ -1256,7 +1607,7 @@ def main():
         "dataset_name": "OpenBiblicalDataset Examples (Gen 1, John 1)",
         "dataset_version": "0.1.0-example",
         "build_timestamp": "2026-03-14T00:00:00Z",
-        "dataset_license": "MIT",
+        "dataset_license": "CC BY-SA 4.0",
         "schema_version": "0.2.0",
     }
     write_json(EXAMPLES_ROOT / "core" / "dataset.json", dataset_descriptor)

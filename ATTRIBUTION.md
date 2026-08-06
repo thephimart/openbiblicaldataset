@@ -26,27 +26,37 @@ This dataset incorporates material from the following third-party sources.
 
 ---
 
-## SBL Greek New Testament (SBLGNT)
+## MorphGNT (SBLGNT Edition)
 
-- Publisher: Society of Biblical Literature
-- Distributor: Faithlife
-- Version: pinned to commit 736fdc76 (repository has no version tags)
-- Source URL: https://github.com/Faithlife/SBLGNT
+- Publisher: James Tauber (MorphGNT project)
+- Version: pinned to commit aaed91e57c8e4a8dc9a2383e129ca5e75fe6393d (repository has no version tags)
+- Source URL: https://github.com/morphgnt/sblgnt
 - Retrieval Date: 2026-03-14
 - Checksum (SHA-256):
-  - Per-file checksums of the 28 XML files in `xml/` (see source_texts/sblgnt/xml/SHA256SUMS).
-    An earlier revision declared a directory-snapshot hash (40a7e88f...) that is
-    not reproducible from this content with a documented method; it is retired.
+  - Per-file checksums of the retrieved TSV files (see source_texts/morphgnt/SHA256SUMS).
 
 - License:
-  Creative Commons Attribution 4.0 International (CC BY 4.0)
+  The Greek text is the SBL Greek New Testament (SBLGNT), licensed under
+  the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+  The morphological tagging and lemmatization are licensed under the
+  Creative Commons Attribution-ShareAlike 3.0 Unported License (CC BY-SA 3.0).
 
 - Copyright:
-  © 2010 Society of Biblical Literature
+  SBLGNT text © 2010 Society of Biblical Literature.
 
 - Required attribution text:
 
   "SBL Greek New Testament. Copyright © 2010 Society of Biblical Literature."
+
+- Citation:
+  James K. Tauber, MorphGNT: SBLGNT Edition, v6.12,
+  https://doi.org/10.5281/zenodo.376200
+
+- Notes:
+  MorphGNT provides token-level morphology and lemmatization for the
+  SBLGNT. The dataset applies the CC BY-SA 4.0 license to derived content,
+  which is a compatible upgrade of the upstream CC BY-SA 3.0 morphology and
+  lemmatization license.
 
 ---
 
@@ -89,17 +99,19 @@ This dataset incorporates material from the following third-party sources.
 
 ---
 
-## Strong’s Greek Dictionary (1890)
+## Strong’s Greek Dictionary (strongs-dictionary-xml)
 
 - Author: James Strong
 - Source: Strong’s Exhaustive Concordance of the Bible (1890)
-- Module Source: CrossWire Bible Society (SWORD Project)
-- Source URL: https://www.crosswire.org
-- Module Version: StrongsGreek v2.0
+- XML Encoding: morphgnt/strongs-dictionary-xml
+- Source URL: https://github.com/morphgnt/strongs-dictionary-xml
+- Version: pinned to commit dd6758b82f46b620804a8ea677d715844679eea1 (v1.9)
 - Retrieval Date: 2026-03-14
 - Checksum (SHA-256):
-  - StrongsGreek.zip: 38f7d29db912d7c6a416cf19bfdefd9bdb9882193634229210a0d10b5cccc434
+  - Per-file checksums (see source_texts/strongs-dictionary-xml/SHA256SUMS).
 
-- License: Public Domain — Copy Freely
+- License: CC0 1.0 Universal Public Domain Dedication
 - Notes:
-  Dictionary of Greek words derived from Strong’s Concordance.
+  XML representation of Strong’s Greek dictionary. The underlying lexical
+  content is derived from Strong’s 1890 concordance, which is in the public
+  domain due to age.

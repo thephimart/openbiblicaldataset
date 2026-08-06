@@ -16,7 +16,7 @@ Examples are designed to be reproducible from publicly documented sources using 
 
 ## Current Examples
 
-- `gen1_jhn1/` — Genesis 1 (Hebrew) and John 1 (Greek) with English (KJV 1769), including Hebrew/English morpheme alignments.
+- `gen1_jhn1/` — Genesis 1 (Hebrew) and John 1 (Greek) with English (KJV 1769), including Hebrew/English and Greek/English morpheme alignments.
 
 ## Purpose
 

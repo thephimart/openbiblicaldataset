@@ -8,17 +8,34 @@ The format loosely follows Keep a Changelog principles.
 
 ### Changed
 
+- Greek New Testament source replaced: the Faithlife SBLGNT XML and the
+  CrossWire StrongsGreek SWORD module are removed. The single Greek NT
+  source is now MorphGNT (SBLGNT Edition, commit `aaed91e`): text,
+  morphology, and lemmatization in one TSV. Greek lemmas are joined to
+  Strong's identifiers via `morphgnt/strongs-dictionary-xml` (CC0, commit
+  `dd6758b`, v1.9). See `source_texts/morphgnt/SOURCE.md` and
+  `source_texts/strongs-dictionary-xml/SOURCE.md`.
+- The John 1 example now has full Greek coverage: tokens, words, morphemes
+  (with MorphGNT part of speech), Greek lemmas, Greek Strong's entries, and
+  Greek/English morpheme alignments (`alignments/sblgnt-kjv1769.json`)
+  bridged via `strong:G` codes in the KJV Raw output. Backlog item C1 is
+  complete.
+- License-first change: the dataset content is now declared under
+  CC BY-SA 4.0 (structural data); the repository code remains MIT.
+  `data/core/dataset.json` and the builder descriptor reflect the new
+  dataset license.
+- `scripts/diatheke_strongs.sh` now supports StrongsHebrew only; Greek
+  lexicon access reads `source_texts/strongs-dictionary-xml/strongsgreek.xml`
+  directly in the builder.
 - Example dataset (`examples/gen1_jhn1/`) rebuilt so the shipped output
   matches the 0.2.0 feature claims: token files for Hebrew, Greek, and
   English; English lemmas; Hebrew/English morpheme alignments with alignment
   groups and NONE alignments; punctuation, marker, number, and
   morpheme-only word tokens; Strong's data.
-- The Greek side of the John 1 example remains word-level: Greek morphology,
-  Greek lemmas, and Greek/English alignments are deferred (backlog C1).
 - `data/core/sources.json` populated with the three text sources; the stale
   SBLGNT provenance (release v1.2, non-reproducible directory hash
-  `40a7e88f...`) is replaced by the commit pin `736fdc76` and per-file
-  checksums. `data/core/dataset.json` now holds descriptor fields only.
+  `40a7e88f...`) is replaced by the MorphGNT commit pin. `data/core/dataset.json`
+  now holds descriptor fields only.
 
 ## 0.2.0 — 2026-03-15
 First documentation-complete release with validation tooling and reference examples.

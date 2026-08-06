@@ -55,11 +55,14 @@ rebuilt at any time.
 
 ## Strong's Key Normalization
 
-Diatheke expects numeric keys for Strong's lexicons. Use the helper script
-below to normalize H/G-prefixed keys:
+Diatheke expects numeric keys for the Strong's Hebrew lexicon. Use the helper
+script below to normalize H-prefixed keys:
 
 ```
-scripts/diatheke_strongs.sh StrongsGreek G3056
 scripts/diatheke_strongs.sh StrongsHebrew H7225
 ```
+
+The Greek Strong's lexicon is read directly from
+`source_texts/strongs-dictionary-xml/strongsgreek.xml` and does not use
+diatheke.
 ```
