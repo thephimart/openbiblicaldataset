@@ -14,7 +14,8 @@ Language: Koine Greek
 Format: XML files (per book)
 
 Repository: https://github.com/Faithlife/SBLGNT
-Release: https://github.com/Faithlife/SBLGNT/releases/tag/v1.2
+Commit: 736fdc76 (data/sblgnt/xml state at retrieval). The repository has no
+version tags, so the content is pinned by commit rather than by release.
 
 Retrieved: 2026-03-14
 
@@ -24,10 +25,13 @@ Retrieved: 2026-03-14
 
 Algorithm: SHA-256
 
-Scope: Directory snapshot of `xml/` containing all book XML files
+Scope: per-file checksums of the 28 XML files in `xml/`
 
-SHA256:
-40a7e88f703d5e66e6fa8a49c048fe84371003e94f83a6be3628c7940a723ed6
+File: SHA256SUMS (in this directory)
+
+Note: an earlier revision declared a directory-snapshot hash (40a7e88f...)
+that is not reproducible from this content with a documented method. Per-file
+checksums replace it.
 
 ---
 

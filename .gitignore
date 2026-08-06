@@ -90,6 +90,7 @@ AGENTS.md
 source_texts/**
 !source_texts/**/
 !source_texts/**/SOURCE.md
+!source_texts/**/SHA256SUMS
 !source_texts/README.md
 
 # Local SWORD module builds / downloads

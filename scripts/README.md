@@ -32,6 +32,19 @@ The workspace directory is not tracked and can be regenerated at any time.
 
 ---
 
+## extract_oshb.sh
+
+Extracts the OSHB source archive into per-book XML files under:
+
+```
+source_texts/oshb/xml-extracted/
+```
+
+The example build reads `source_texts/oshb/xml-extracted/Gen.xml` directly,
+so run this script before `build_example_chapters.py`.
+
+---
+
 ## diatheke_strongs.sh
 
 Convenience wrapper for querying Strong’s lexicon modules using the
@@ -69,6 +82,17 @@ A prepared SWORD workspace is required at:
 ```
 tools/sword_modules/
 ```
+
+---
+
+## Preparation sequence
+
+To reproduce the example build from the source artifacts:
+
+1. Obtain the source artifacts per the SOURCE.md files under `source_texts/`.
+2. Run `scripts/extract_oshb.sh`.
+3. Run `scripts/prepare_sword_modules.sh`.
+4. Run `scripts/build_example_chapters.py`.
 
 ---
 
