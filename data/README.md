@@ -15,7 +15,12 @@ Files present here are structural placeholders intended to:
 * Support tooling and schema development
 * Enable future dataset builds to be committed without restructuring
 
-They should not be interpreted as valid data.
+The remaining placeholder files should not be interpreted as valid
+data. One exception: `core/books.json` now contains the populated
+canonical 66-book registry (39 OT + 27 NT, canonical order) prepared
+for dataset production. It is canonical reference metadata, not
+corpus content; this directory still does not contain a complete
+dataset.
 
 ## Example Outputs
 

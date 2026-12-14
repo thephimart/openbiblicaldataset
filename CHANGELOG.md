@@ -41,6 +41,13 @@ The format loosely follows Keep a Changelog principles.
   the supported schema (0.2.0), and a missing `dataset_license` is warned
   about. Sources that declare `books_included` are cross-checked against the
   books present on disk.
+- `data/core/books.json` populated with the canonical 66-book registry
+  (39 OT + 27 NT, canonical order), using the six schema-defined Book
+  fields; `canonical_name` is null throughout pending a future naming
+  decision. Registry population for dataset production only: this is
+  not a dataset release, schema change, or version change.
+  `data/README.md` updated to reflect that the book registry is no
+  longer a placeholder.
 
 ### Known Limitations
 

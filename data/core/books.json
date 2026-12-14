@@ -1,1 +1,530 @@
-[]
+[
+  {
+    "book_id": "GEN",
+    "name": "Genesis",
+    "abbreviation": "Gen",
+    "canonical_name": null,
+    "canon_order": 1,
+    "testament": "OT"
+  },
+  {
+    "book_id": "EXO",
+    "name": "Exodus",
+    "abbreviation": "Exo",
+    "canonical_name": null,
+    "canon_order": 2,
+    "testament": "OT"
+  },
+  {
+    "book_id": "LEV",
+    "name": "Leviticus",
+    "abbreviation": "Lev",
+    "canonical_name": null,
+    "canon_order": 3,
+    "testament": "OT"
+  },
+  {
+    "book_id": "NUM",
+    "name": "Numbers",
+    "abbreviation": "Num",
+    "canonical_name": null,
+    "canon_order": 4,
+    "testament": "OT"
+  },
+  {
+    "book_id": "DEU",
+    "name": "Deuteronomy",
+    "abbreviation": "Deu",
+    "canonical_name": null,
+    "canon_order": 5,
+    "testament": "OT"
+  },
+  {
+    "book_id": "JOS",
+    "name": "Joshua",
+    "abbreviation": "Jos",
+    "canonical_name": null,
+    "canon_order": 6,
+    "testament": "OT"
+  },
+  {
+    "book_id": "JDG",
+    "name": "Judges",
+    "abbreviation": "Judg",
+    "canonical_name": null,
+    "canon_order": 7,
+    "testament": "OT"
+  },
+  {
+    "book_id": "RUT",
+    "name": "Ruth",
+    "abbreviation": "Rut",
+    "canonical_name": null,
+    "canon_order": 8,
+    "testament": "OT"
+  },
+  {
+    "book_id": "1SA",
+    "name": "1 Samuel",
+    "abbreviation": "1Sa",
+    "canonical_name": null,
+    "canon_order": 9,
+    "testament": "OT"
+  },
+  {
+    "book_id": "2SA",
+    "name": "2 Samuel",
+    "abbreviation": "2Sa",
+    "canonical_name": null,
+    "canon_order": 10,
+    "testament": "OT"
+  },
+  {
+    "book_id": "1KI",
+    "name": "1 Kings",
+    "abbreviation": "1Ki",
+    "canonical_name": null,
+    "canon_order": 11,
+    "testament": "OT"
+  },
+  {
+    "book_id": "2KI",
+    "name": "2 Kings",
+    "abbreviation": "2Ki",
+    "canonical_name": null,
+    "canon_order": 12,
+    "testament": "OT"
+  },
+  {
+    "book_id": "1CH",
+    "name": "1 Chronicles",
+    "abbreviation": "1Ch",
+    "canonical_name": null,
+    "canon_order": 13,
+    "testament": "OT"
+  },
+  {
+    "book_id": "2CH",
+    "name": "2 Chronicles",
+    "abbreviation": "2Ch",
+    "canonical_name": null,
+    "canon_order": 14,
+    "testament": "OT"
+  },
+  {
+    "book_id": "EZR",
+    "name": "Ezra",
+    "abbreviation": "Ezr",
+    "canonical_name": null,
+    "canon_order": 15,
+    "testament": "OT"
+  },
+  {
+    "book_id": "NEH",
+    "name": "Nehemiah",
+    "abbreviation": "Neh",
+    "canonical_name": null,
+    "canon_order": 16,
+    "testament": "OT"
+  },
+  {
+    "book_id": "EST",
+    "name": "Esther",
+    "abbreviation": "Esth",
+    "canonical_name": null,
+    "canon_order": 17,
+    "testament": "OT"
+  },
+  {
+    "book_id": "JOB",
+    "name": "Job",
+    "abbreviation": "Job",
+    "canonical_name": null,
+    "canon_order": 18,
+    "testament": "OT"
+  },
+  {
+    "book_id": "PSA",
+    "name": "Psalms",
+    "abbreviation": "Ps",
+    "canonical_name": null,
+    "canon_order": 19,
+    "testament": "OT"
+  },
+  {
+    "book_id": "PRO",
+    "name": "Proverbs",
+    "abbreviation": "Prov",
+    "canonical_name": null,
+    "canon_order": 20,
+    "testament": "OT"
+  },
+  {
+    "book_id": "ECC",
+    "name": "Ecclesiastes",
+    "abbreviation": "Eccl",
+    "canonical_name": null,
+    "canon_order": 21,
+    "testament": "OT"
+  },
+  {
+    "book_id": "SNG",
+    "name": "Song of Songs",
+    "abbreviation": "Song",
+    "canonical_name": null,
+    "canon_order": 22,
+    "testament": "OT"
+  },
+  {
+    "book_id": "ISA",
+    "name": "Isaiah",
+    "abbreviation": "Isa",
+    "canonical_name": null,
+    "canon_order": 23,
+    "testament": "OT"
+  },
+  {
+    "book_id": "JER",
+    "name": "Jeremiah",
+    "abbreviation": "Jer",
+    "canonical_name": null,
+    "canon_order": 24,
+    "testament": "OT"
+  },
+  {
+    "book_id": "LAM",
+    "name": "Lamentations",
+    "abbreviation": "Lam",
+    "canonical_name": null,
+    "canon_order": 25,
+    "testament": "OT"
+  },
+  {
+    "book_id": "EZK",
+    "name": "Ezekiel",
+    "abbreviation": "Ezek",
+    "canonical_name": null,
+    "canon_order": 26,
+    "testament": "OT"
+  },
+  {
+    "book_id": "DAN",
+    "name": "Daniel",
+    "abbreviation": "Dan",
+    "canonical_name": null,
+    "canon_order": 27,
+    "testament": "OT"
+  },
+  {
+    "book_id": "HOS",
+    "name": "Hosea",
+    "abbreviation": "Hos",
+    "canonical_name": null,
+    "canon_order": 28,
+    "testament": "OT"
+  },
+  {
+    "book_id": "JIL",
+    "name": "Joel",
+    "abbreviation": "Joel",
+    "canonical_name": null,
+    "canon_order": 29,
+    "testament": "OT"
+  },
+  {
+    "book_id": "AMO",
+    "name": "Amos",
+    "abbreviation": "Amos",
+    "canonical_name": null,
+    "canon_order": 30,
+    "testament": "OT"
+  },
+  {
+    "book_id": "OBA",
+    "name": "Obadiah",
+    "abbreviation": "Obad",
+    "canonical_name": null,
+    "canon_order": 31,
+    "testament": "OT"
+  },
+  {
+    "book_id": "JON",
+    "name": "Jonah",
+    "abbreviation": "Jonah",
+    "canonical_name": null,
+    "canon_order": 32,
+    "testament": "OT"
+  },
+  {
+    "book_id": "MIC",
+    "name": "Micah",
+    "abbreviation": "Micah",
+    "canonical_name": null,
+    "canon_order": 33,
+    "testament": "OT"
+  },
+  {
+    "book_id": "NAM",
+    "name": "Nahum",
+    "abbreviation": "Nahum",
+    "canonical_name": null,
+    "canon_order": 34,
+    "testament": "OT"
+  },
+  {
+    "book_id": "HAB",
+    "name": "Habakkuk",
+    "abbreviation": "Hab",
+    "canonical_name": null,
+    "canon_order": 35,
+    "testament": "OT"
+  },
+  {
+    "book_id": "ZEP",
+    "name": "Zephaniah",
+    "abbreviation": "Zeph",
+    "canonical_name": null,
+    "canon_order": 36,
+    "testament": "OT"
+  },
+  {
+    "book_id": "HAG",
+    "name": "Haggai",
+    "abbreviation": "Haggai",
+    "canonical_name": null,
+    "canon_order": 37,
+    "testament": "OT"
+  },
+  {
+    "book_id": "ZEC",
+    "name": "Zechariah",
+    "abbreviation": "Zech",
+    "canonical_name": null,
+    "canon_order": 38,
+    "testament": "OT"
+  },
+  {
+    "book_id": "MAL",
+    "name": "Malachi",
+    "abbreviation": "Mal",
+    "canonical_name": null,
+    "canon_order": 39,
+    "testament": "OT"
+  },
+  {
+    "book_id": "MAT",
+    "name": "Matthew",
+    "abbreviation": "Mt",
+    "canonical_name": null,
+    "canon_order": 40,
+    "testament": "NT"
+  },
+  {
+    "book_id": "MRK",
+    "name": "Mark",
+    "abbreviation": "Mk",
+    "canonical_name": null,
+    "canon_order": 41,
+    "testament": "NT"
+  },
+  {
+    "book_id": "LUK",
+    "name": "Luke",
+    "abbreviation": "Lk",
+    "canonical_name": null,
+    "canon_order": 42,
+    "testament": "NT"
+  },
+  {
+    "book_id": "JHN",
+    "name": "John",
+    "abbreviation": "Jn",
+    "canonical_name": null,
+    "canon_order": 43,
+    "testament": "NT"
+  },
+  {
+    "book_id": "ACT",
+    "name": "Acts",
+    "abbreviation": "Ac",
+    "canonical_name": null,
+    "canon_order": 44,
+    "testament": "NT"
+  },
+  {
+    "book_id": "ROM",
+    "name": "Romans",
+    "abbreviation": "Ro",
+    "canonical_name": null,
+    "canon_order": 45,
+    "testament": "NT"
+  },
+  {
+    "book_id": "1CO",
+    "name": "1 Corinthians",
+    "abbreviation": "1Co",
+    "canonical_name": null,
+    "canon_order": 46,
+    "testament": "NT"
+  },
+  {
+    "book_id": "2CO",
+    "name": "2 Corinthians",
+    "abbreviation": "2Co",
+    "canonical_name": null,
+    "canon_order": 47,
+    "testament": "NT"
+  },
+  {
+    "book_id": "GAL",
+    "name": "Galatians",
+    "abbreviation": "Ga",
+    "canonical_name": null,
+    "canon_order": 48,
+    "testament": "NT"
+  },
+  {
+    "book_id": "EPH",
+    "name": "Ephesians",
+    "abbreviation": "Eph",
+    "canonical_name": null,
+    "canon_order": 49,
+    "testament": "NT"
+  },
+  {
+    "book_id": "PHP",
+    "name": "Philippians",
+    "abbreviation": "Php",
+    "canonical_name": null,
+    "canon_order": 50,
+    "testament": "NT"
+  },
+  {
+    "book_id": "COL",
+    "name": "Colossians",
+    "abbreviation": "Col",
+    "canonical_name": null,
+    "canon_order": 51,
+    "testament": "NT"
+  },
+  {
+    "book_id": "1TH",
+    "name": "1 Thessalonians",
+    "abbreviation": "1Th",
+    "canonical_name": null,
+    "canon_order": 52,
+    "testament": "NT"
+  },
+  {
+    "book_id": "2TH",
+    "name": "2 Thessalonians",
+    "abbreviation": "2Th",
+    "canonical_name": null,
+    "canon_order": 53,
+    "testament": "NT"
+  },
+  {
+    "book_id": "1TI",
+    "name": "1 Timothy",
+    "abbreviation": "1Ti",
+    "canonical_name": null,
+    "canon_order": 54,
+    "testament": "NT"
+  },
+  {
+    "book_id": "2TI",
+    "name": "2 Timothy",
+    "abbreviation": "2Ti",
+    "canonical_name": null,
+    "canon_order": 55,
+    "testament": "NT"
+  },
+  {
+    "book_id": "TIT",
+    "name": "Titus",
+    "abbreviation": "Tit",
+    "canonical_name": null,
+    "canon_order": 56,
+    "testament": "NT"
+  },
+  {
+    "book_id": "PHM",
+    "name": "Philemon",
+    "abbreviation": "Phm",
+    "canonical_name": null,
+    "canon_order": 57,
+    "testament": "NT"
+  },
+  {
+    "book_id": "HEB",
+    "name": "Hebrews",
+    "abbreviation": "Heb",
+    "canonical_name": null,
+    "canon_order": 58,
+    "testament": "NT"
+  },
+  {
+    "book_id": "JAS",
+    "name": "James",
+    "abbreviation": "Jas",
+    "canonical_name": null,
+    "canon_order": 59,
+    "testament": "NT"
+  },
+  {
+    "book_id": "1PE",
+    "name": "1 Peter",
+    "abbreviation": "1Pe",
+    "canonical_name": null,
+    "canon_order": 60,
+    "testament": "NT"
+  },
+  {
+    "book_id": "2PE",
+    "name": "2 Peter",
+    "abbreviation": "2Pe",
+    "canonical_name": null,
+    "canon_order": 61,
+    "testament": "NT"
+  },
+  {
+    "book_id": "1JN",
+    "name": "1 John",
+    "abbreviation": "1Jn",
+    "canonical_name": null,
+    "canon_order": 62,
+    "testament": "NT"
+  },
+  {
+    "book_id": "2JN",
+    "name": "2 John",
+    "abbreviation": "2Jn",
+    "canonical_name": null,
+    "canon_order": 63,
+    "testament": "NT"
+  },
+  {
+    "book_id": "3JN",
+    "name": "3 John",
+    "abbreviation": "3Jn",
+    "canonical_name": null,
+    "canon_order": 64,
+    "testament": "NT"
+  },
+  {
+    "book_id": "JUD",
+    "name": "Jude",
+    "abbreviation": "Jud",
+    "canonical_name": null,
+    "canon_order": 65,
+    "testament": "NT"
+  },
+  {
+    "book_id": "REV",
+    "name": "Revelation",
+    "abbreviation": "Re",
+    "canonical_name": null,
+    "canon_order": 66,
+    "testament": "NT"
+  }
+]
