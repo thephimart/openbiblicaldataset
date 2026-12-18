@@ -6,6 +6,19 @@ The format loosely follows Keep a Changelog principles.
 
 ## Unreleased
 
+### Added
+
+- Full-build pipeline (v1.0, Act B): production package `scripts/obd/`
+  and entry point `scripts/obd_build.py` implementing ingestion (S1),
+  evidence joins and tiered alignment with the Q9 fixing-record
+  assertion (S2), the morpheme/entity layer with C3 word-level
+  anchors, the P1 provenance extension, and the decision-2 English
+  lemma contract (S3), deterministic serialization and output-tree
+  emission (S4), the §10.2 validator inventory, and the S5
+  build-comparison harness. Fixture-based test suite in
+  `scripts/tests/` (synthetic fixtures only; no corpus content).
+  Derivation documentation draft: `docs/DERIVATION-draft-v1.0.md`.
+
 ### Changed
 
 - Greek New Testament source replaced: the Faithlife SBLGNT XML and the

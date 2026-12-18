@@ -76,6 +76,9 @@ Raw source materials may be subject to separate licensing terms.
 Non-spec materials that provide context or operational guidance.
 
 - [docs/README.md](/docs/README.md) — Overview of supplemental documentation
+- [docs/DERIVATION-draft-v1.0.md](/docs/DERIVATION-draft-v1.0.md) — Derivation
+  record draft for the v1.0 full build (additive; the root
+  `DERIVATION.md` remains the record for shipped builds)
 - Additional files in `docs/` as needed
 
 ---
@@ -84,7 +87,9 @@ Non-spec materials that provide context or operational guidance.
 
 Documentation related to scripts and utilities.
 
-- [scripts/README.md](/scripts/README.md) — Data preparation and generation scripts
+- [scripts/README.md](/scripts/README.md) — Data preparation and generation
+  scripts, including the v1.0 full-build pipeline (`scripts/obd_build.py`,
+  `scripts/obd/`, fixture tests in `scripts/tests/`)
 - [tools/README.md](/tools/README.md) — Validation tools and auxiliary utilities
 
 These components support reproducible workflows but do not define

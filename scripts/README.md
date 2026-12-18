@@ -11,6 +11,46 @@ Some scripts depend on external tools (such as the SWORD Project utilities).
 
 ---
 
+## obd_build.py — full-build pipeline (v1.0)
+
+Entry point for the v1.0 full-build pipeline. The production package
+lives in `scripts/obd/`; stage execution is owner-gated (manifest
+verification and acquisition precede every content stage).
+
+```
+python3 scripts/obd_build.py manifest      # write the build manifest skeleton
+python3 scripts/obd_build.py verify        # verify manifest checksum pins
+python3 scripts/obd_build.py checksums     # per-script SHA-256 record
+python3 scripts/obd_build.py stages        # list stages + prerequisites
+```
+
+Package layout (`scripts/obd/`):
+
+| Module | Role |
+| --- | --- |
+| `normalize.py` | DR-2 normalization (per language) |
+| `books.py`, `ids.py` | Book registry, ID construction |
+| `q10.py` | Q10 English tokenization rules |
+| `cache.py`, `manifest.py` | Ingestion cache (D-17), manifest validation |
+| `harness.py` | S0 verification, checksums, retry |
+| `ingest_kjv.py`, `ingest_morphgnt.py`, `ingest_oshb.py`, `ingest_lexicon.py` | S1 ingestion (fail-closed parsers) |
+| `join.py` | Decision-3 evidence joins |
+| `align.py` | S2 alignment tiers, Q9 assertion, classification |
+| `morphemes.py` | S3 morpheme/entity layer, C3 anchors, P1 extension, decision-2 English lemma contract |
+| `serialize.py`, `emit.py` | Deterministic serialization, output-tree emission, core tables, dataset.json |
+| `validate.py` | §10.2 validator inventory |
+| `repro.py` | S5 build comparison |
+
+Tests are fixture-based (synthetic fixtures only — no corpus content):
+
+```
+python3 -m unittest discover -s scripts/tests -t .
+```
+
+Derivation documentation draft: `docs/DERIVATION-draft-v1.0.md`.
+
+---
+
 ## prepare_sword_modules.sh
 
 Builds a local SWORD workspace containing the modules required for

@@ -1,0 +1,264 @@
+"""Morpheme-entity layer: WLC 1:1 + C3 anchors + P1 extension,
+SBLGNT 1:1, KJV derived morphemes, decision-2 lemma contract."""
+
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from scripts.obd import ingest_kjv, ingest_morphgnt, ingest_oshb, \
+    morphemes
+from scripts.tests import fixtures
+
+REG = fixtures.registry()
+
+
+def wlc_inputs():
+    words, morphs, _stats = ingest_oshb.parse_book(
+        fixtures.OSHB_TSA_VALID, REG, "TSA")
+    return words, morphs
+
+
+class TestWlcMorphemes(unittest.TestCase):
+    def setUp(self):
+        self.words, self.morphs = wlc_inputs()
+        # No alignments -> no join-bearing words.
+        self.w, self.m, self.l, self.obs = morphemes.build_family(
+            "wlc", self.words, self.morphs, {})
+
+    def test_one_entity_per_word(self):
+        # Primary output morpheme population: one entity per word.
+        self.assertEqual(len(self.m), len(self.words))
+        self.assertEqual(len(self.w), 4)
+
+    def test_single_segment_no_extension(self):
+        singles = [m for m in self.m
+                   if m["morpheme_id"] == "TSA.1.1.wlc.m1"]
+        self.assertEqual(len(singles), 1)
+        self.assertNotIn("x_obd_provenance", singles[0])
+
+    def test_multi_segment_anchor_shape(self):
+        # TSA.1.1 word 3 (בֵּ/ית) is multi-segment -> C3 anchor.
+        anchor = [m for m in self.m
+                  if m["morpheme_id"] == "TSA.1.1.wlc.m3"][0]
+        ext = anchor["x_obd_provenance"]
+        self.assertEqual(ext["derivation"],
+                         "word-level-alignment-anchor")
+        self.assertEqual(ext["summary"], morphemes.ANCHOR_SUMMARY)
+        self.assertEqual(ext["word"], {
+            "text_id": "wlc", "verse_id": "TSA.1.1",
+            "word_position": 3, "surface": self.words[2]["surface"]})
+        self.assertEqual(ext["native_segment_count"],
+                         len(ext["native_segments"]))
+        self.assertEqual([seg["morpheme_index"]
+                          for seg in ext["native_segments"]], [1, 2])
+        # Concatenation check (delegated spec §1.5 item 2).
+        rejoined = "/".join(seg["surface"]
+                            for seg in ext["native_segments"])
+        self.assertEqual(rejoined, ext["word"]["surface"])
+        # Surface is the verbatim whole word, not a segment.
+        self.assertEqual(anchor["surface"], self.words[2]["surface"])
+        self.assertEqual(ext["build_reference"], {
+            "ir_family": "wlc-morphemes", "verse_id": "TSA.1.1",
+            "word_position": 3})
+
+    def test_anchor_count_observation(self):
+        self.assertEqual(self.obs["c3_anchors"], 2)  # w3 + verse-1.2 w1
+
+    def test_lemma_id_from_oshb_attribute(self):
+        m1 = [m for m in self.m if m["morpheme_id"] == "TSA.1.1.wlc.m1"][0]
+        self.assertEqual(m1["lemma_id"], "lemma.heb.b.1")
+        ids_out = {l["lemma_id"] for l in self.l}
+        # OSHB attribute class: b/1, 2, c/4, 3 -> deterministic IDs.
+        self.assertEqual(ids_out, {"lemma.heb.b.1", "lemma.heb.2",
+                                   "lemma.heb.c.4", "lemma.heb.3"})
+        # Lemma entity shape: source-provided, gloss empty, no
+        # strongs (never fabricated).
+        ent = [l for l in self.l if l["lemma_id"] == "lemma.heb.b.1"][0]
+        self.assertEqual(ent["language_id"], "heb")
+        self.assertEqual(ent["gloss"], [])
+        self.assertIsNone(ent["gloss_detail"])
+        self.assertNotIn("strongs_id", ent)
+
+    def test_join_bearing_null_lemma_hard_stop(self):
+        # A T2-referenced multi-segment word without a lemma attribute
+        # is a hard stop (delegated spec §1.6).
+        words, morphs = wlc_inputs()
+        for w in words:
+            if w["position"] == 3 and w["verse_id"] == "TSA.1.1":
+                w["lemma"] = None
+        alignments = {"TSA.1.1": [{
+            "tier": "T2",
+            "source_refs": [{"source_id": "wlc", "position": 3}],
+        }]}
+        with self.assertRaises(morphemes.MorphemeError):
+            morphemes.build_family("wlc", words, morphs, alignments)
+
+
+class TestSblgntMorphemes(unittest.TestCase):
+    def test_one_to_one_from_word_records(self):
+        records, _stats = ingest_morphgnt.parse_file(
+            fixtures.MORPHGNT_TSB, REG)
+        # No frozen SBL transliterator -> fail-closed named dependency.
+        with self.assertRaises(morphemes.MorphemeError):
+            morphemes.build_family("sblgnt", records)
+
+    def test_with_transliterator(self):
+        records, _stats = ingest_morphgnt.parse_file(
+            fixtures.MORPHGNT_TSB, REG)
+        # Synthetic fixture transliterator (tests only — production
+        # requires the frozen SBL asset).
+        table = {
+            "\u03b5\u1f36\u03bc\u03af": "eimi",
+            "\u1f00\u03c1\u03c7\u03ae": "arche",
+            "\u1f41": "ho",
+            "\u03bb\u03cd\u03c9": "lyo",
+        }
+        w, m, l, obs = morphemes.build_family(
+            "sblgnt", records, transliterator=table.get)
+        self.assertEqual(len(w), len(records))
+        self.assertEqual(len(m), len(records))
+        self.assertEqual(m[0]["morpheme_id"], "TSB.1.1.sblgnt.m1")
+        self.assertEqual(m[0]["position"], 1)
+        self.assertEqual(m[0]["lemma_id"], "lemma.grc.eimi")
+        by_id = {x["lemma_id"]: x for x in l}
+        self.assertEqual(by_id["lemma.grc.eimi"]["surface"],
+                         "\u03b5\u1f36\u03bc\u03af")
+        self.assertNotIn("x_obd_provenance", m[0])
+
+
+class TestEnglishLemmaContract(unittest.TestCase):
+    def setUp(self):
+        self.contract = morphemes.EnglishLemmaContract(
+            table={"was": "was", "were": "were", "am": "be"},
+            rules=[{"suffix": "s", "guards": ["his", "is", "this"],
+                    "min_remainder": 2}])
+
+    def test_table_mechanism(self):
+        self.assertEqual(self.contract.derive("was", set()),
+                         ("was", "table"))
+        self.assertEqual(self.contract.derive("WAS", set()),
+                         ("was", "table"))  # step 3 case
+
+    def test_rule_plus_attestation(self):
+        attested = {"god"}
+        self.assertEqual(self.contract.derive("gods", attested),
+                         ("god", "rule+attestation"))
+
+    def test_attestation_gate_failure_is_unknown(self):
+        # Not attested, not a table base: unknown, never forced.
+        self.assertEqual(self.contract.derive("gods", set()),
+                         (None, "unknown"))
+
+    def test_guard_prevents_rule_then_default(self):
+        # "his" is guarded: the rule does not apply; the token
+        # proceeds to the default rule (guard != unknown).
+        self.assertEqual(self.contract.derive("his", set()),
+                         ("his", "default"))
+        # Minimum-remainder block likewise proceeds to default.
+        self.assertEqual(self.contract.derive("as", set()),
+                         ("as", "default"))
+
+    def test_default_rule(self):
+        self.assertEqual(self.contract.derive("God", set()),
+                         ("god", "default"))
+
+    def test_unknown_conditions(self):
+        # Step 1: unit validity (digits).
+        self.assertEqual(self.contract.derive("abc123", set()),
+                         (None, "unknown"))
+        # Step 2: internal apostrophe (U+2019 and U+0027).
+        self.assertEqual(self.contract.derive("don\u2019t", set()),
+                         (None, "unknown"))
+        self.assertEqual(self.contract.derive("god's", set()),
+                         (None, "unknown"))
+
+    def test_missing_frozen_asset_fail_closed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(
+                    morphemes.EnglishLemmaContractError):
+                morphemes.EnglishLemmaContract.load(
+                    str(Path(tmp) / "missing-table.json"),
+                    str(Path(tmp) / "missing-rules.json"))
+
+
+class TestKjvDerivedMorphemes(unittest.TestCase):
+    def setUp(self):
+        self.kjv = ingest_kjv.parse_raw_book(fixtures.KJV_RAW_TSA,
+                                             "Tsa", "TSA")
+        self.contract = morphemes.EnglishLemmaContract(
+            table={"don": "do"}, rules=[])
+        self.surfaces = {"In", "the", "beginning", "God", "said",
+                         "don\u2019t"}
+
+    def test_derivation_and_positions(self):
+        w, m, l, obs = morphemes.build_family(
+            "kjv1769", self.kjv, english_contract=self.contract,
+            corpus_surfaces=self.surfaces)
+        # Word entities mirror source elements (6).
+        self.assertEqual(len(w), 6)
+        # Derived morphemes: verse 1.1 -> In(1), the(2), beginning(3),
+        # God(4); empty element -> none; said(5); verse 1.2 -> don't(1).
+        self.assertEqual(len(m), 6)
+        self.assertEqual([x["position"] for x in m
+                          if x["verse_id"] == "TSA.1.1"], [1, 2, 3, 4, 5])
+        self.assertEqual([x["position"] for x in m
+                          if x["verse_id"] == "TSA.1.2"], [1])
+
+    def test_empty_element_creates_nothing(self):
+        w, m, l, obs = morphemes.build_family(
+            "kjv1769", self.kjv, english_contract=self.contract,
+            corpus_surfaces=self.surfaces)
+        self.assertEqual(obs["empty_elements"], 1)
+        # No morpheme references the empty element's word.
+        empty_word = "TSA.1.1.kjv1769.w3"
+        self.assertFalse(any(x["word_id"] == empty_word for x in m))
+
+    def test_split_marker_uniform(self):
+        # The x-split element derives exactly its orthographic words;
+        # the marker creates no additional morphemes.
+        w, m, l, obs = morphemes.build_family(
+            "kjv1769", self.kjv, english_contract=self.contract,
+            corpus_surfaces=self.surfaces)
+        god = [x for x in m if x["surface"] == "God"]
+        self.assertEqual(len(god), 1)
+        self.assertEqual(god[0]["position_in_word"], 1)
+        self.assertEqual(god[0]["word_id"], "TSA.1.1.kjv1769.w4")
+
+    def test_u2019_surface_verbatim(self):
+        w, m, l, obs = morphemes.build_family(
+            "kjv1769", self.kjv, english_contract=self.contract,
+            corpus_surfaces=self.surfaces)
+        dont = [x for x in m if x["verse_id"] == "TSA.1.2"][0]
+        self.assertEqual(dont["surface"], "don\u2019t")
+        # Internal apostrophe -> unknown -> null lemma_id (evidence
+        # statement, never a defect).
+        self.assertIsNone(dont["lemma_id"])
+
+    def test_lemma_mechanisms_reported(self):
+        w, m, l, obs = morphemes.build_family(
+            "kjv1769", self.kjv, english_contract=self.contract,
+            corpus_surfaces=self.surfaces)
+        # Fixture tokens: plain forms -> default; "don't" -> unknown
+        # (internal apostrophe). No fixture token hits the table.
+        self.assertIn("default", obs["lemma_mechanisms"])
+        self.assertIn("unknown", obs["lemma_mechanisms"])
+        self.assertNotIn("table", obs["lemma_mechanisms"])
+        # Unknown lemma_id is null on the morpheme; no Lemma entity.
+        dont = [x for x in m if x["verse_id"] == "TSA.1.2"][0]
+        self.assertIsNone(dont["lemma_id"])
+        self.assertFalse(any(x["surface"] == "don\u2019t" for x in l))
+
+    def test_requires_contract(self):
+        with self.assertRaises(morphemes.MorphemeError):
+            morphemes.build_family("kjv1769", self.kjv)
+
+    def test_no_extension_on_kjv_morphemes(self):
+        w, m, l, obs = morphemes.build_family(
+            "kjv1769", self.kjv, english_contract=self.contract,
+            corpus_surfaces=self.surfaces)
+        self.assertFalse(any("x_obd_provenance" in x for x in m))
+
+
+if __name__ == "__main__":
+    unittest.main()
