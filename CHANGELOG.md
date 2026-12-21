@@ -18,7 +18,7 @@ The format loosely follows Keep a Changelog principles.
   build-comparison harness. Fixture-based test suite in
   `scripts/tests/` (synthetic fixtures only; no corpus content).
   Derivation documentation draft: `docs/DERIVATION-draft-v1.0.md`.
-- Decision-2 English lemma contract finalized (2026-12-20): frozen
+- Decision-2 English lemma contract finalized (2026-12-21): frozen
   assets placed at `scripts/obd/assets/` (table 235 entries, five
   guarded suffix rules with 63 guards, annotations, and the eight
   unresolved owner decisions — byte-identical to the verified

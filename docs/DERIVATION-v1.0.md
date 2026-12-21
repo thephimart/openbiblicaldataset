@@ -1,6 +1,7 @@
 # Derivation Record — v1.0 Full Build
 
-Status: **canonical v1.0 derivation record — finalized 2026-12-20.** This
+Status: **canonical v1.0 derivation record — finalized 2026-12-21
+(under owner authorization of 2026-12-20).** This
 file (finalized from the Act B draft `docs/DERIVATION-draft-v1.0.md`,
 renamed on finalization) is the authoritative derivation contract for
 the v1.0 full build. The root `DERIVATION.md` remains unchanged as the
@@ -80,7 +81,7 @@ pipeline is exercised end-to-end by fixture-based tests
 
 ## Decision-2 frozen English lemma contract
 
-Finalized 2026-12-20. The frozen assets are placed at
+Finalized 2026-12-21. The frozen assets are placed at
 `scripts/obd/assets/`, co-located with the consuming code
 (`scripts/obd/morphemes.py`), byte-identical copies of the verified
 proposal baseline. They are project-owned production inputs, distinct
@@ -181,7 +182,7 @@ unimplemented ambiguity-resolution system.
   exists yet; `greek_lemma_id` fails closed without one. This is a
   named dependency for Act C, not a code defect.
 - The English lemma table and rule contents are now frozen and placed
-  (2026-12-20, above); the eight owner decisions recorded in the
+  (2026-12-21, above); the eight owner decisions recorded in the
   owner-decisions asset remain unresolved (owner-judgment).
 - `Lemma.gloss` remains empty for lexicon entries without a lawful
   gloss source (per the gloss policy).

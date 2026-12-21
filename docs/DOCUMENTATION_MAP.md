@@ -77,7 +77,7 @@ Non-spec materials that provide context or operational guidance.
 
 - [docs/README.md](/docs/README.md) — Overview of supplemental documentation
 - [docs/DERIVATION-v1.0.md](/docs/DERIVATION-v1.0.md) — Canonical
-  derivation record for the v1.0 full build (finalized 2026-12-20;
+  derivation record for the v1.0 full build (finalized 2026-12-21;
   additive — the root `DERIVATION.md` remains the record for shipped
   builds); records the frozen decision-2 assets under
   `scripts/obd/assets/`
