@@ -1,0 +1,94 @@
+[
+ {
+  "suffix": "s",
+  "guards": [
+   "ass",
+   "ammonitess",
+   "amos",
+   "barabbas",
+   "bless",
+   "brass",
+   "canaanitess",
+   "cross",
+   "darkness",
+   "glass",
+   "grass",
+   "hiss",
+   "his",
+   "jesus",
+   "loss",
+   "moses",
+   "moabitess",
+   "nevertheless",
+   "news",
+   "pass",
+   "possess",
+   "precious",
+   "princess",
+   "righteous",
+   "righteousness",
+   "themselves",
+   "this",
+   "thomas",
+   "trespass",
+   "thus",
+   "wilderness",
+   "witness",
+   "wickedness",
+   "yes",
+   "yourselves"
+  ],
+  "min_remainder": 2
+ },
+ {
+  "suffix": "ed",
+  "guards": [
+   "ashamed",
+   "beloved",
+   "deed",
+   "feed",
+   "heed",
+   "hundred",
+   "indeed",
+   "naked",
+   "need",
+   "seed",
+   "speed",
+   "wicked"
+  ],
+  "min_remainder": 2
+ },
+ {
+  "suffix": "ing",
+  "guards": [
+   "according",
+   "bring",
+   "darling",
+   "evening",
+   "everlasting",
+   "morning",
+   "nothing",
+   "sling",
+   "something",
+   "sting",
+   "string",
+   "thing",
+   "wring"
+  ],
+  "min_remainder": 2
+ },
+ {
+  "suffix": "eth",
+  "guards": [],
+  "min_remainder": 2
+ },
+ {
+  "suffix": "est",
+  "guards": [
+   "forest",
+   "harvest",
+   "priest"
+  ],
+  "min_remainder": 2
+ }
+]

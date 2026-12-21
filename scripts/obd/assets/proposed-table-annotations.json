@@ -1,0 +1,5492 @@
+{
+ "seed_provenance": "historical seed: IRREGULAR_ENGLISH in scripts/build_example_chapters.py, project repository; git blob d61bd3533dc60bb560eb9bc056f041b0f704db1c at commit b132a10, unchanged through HEAD e513d38; file sha256 44d3ab496ae72bd560ad174db3109229ac18c8ee716342980a39a07d4a97b102; count confirmed by filed decision-2 G1 (26 entries) and pilot d2_g1_g8.json (irregular_map_entries: 26)",
+ "removed_seed_entries": {
+  "beest": "seed entry REMOVED in reconciliation: 0 occurrences in the full corpus (U3 corpus enumeration) and rule-redundant (the -est rule independently derives beest -> 'be', 'be' attested); excluded from the proposed table, documented rather than silently discarded"
+ },
+ "entries": {
+  "abode": {
+   "class": "weak-irregular past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 69,
+    "examples": [
+     "1KI.17.19",
+     "1SA.1.23",
+     "1SA.7.2"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 82,
+    "examples": [
+     "1CO.3.14",
+     "1CO.7.8",
+     "1CO.7.20"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; weak irregular (vowel/consonant-change past), decision-2 step 4 'KJV strong and weak irregulars' class"
+  },
+  "am": {
+   "class": "seed",
+   "status": "evidence-backed (historical seed)",
+   "surface_evidence": {
+    "attested": true,
+    "count": 874,
+    "examples": [
+     "1CH.17.16",
+     "1CH.21.13",
+     "1CH.29.14"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 7012,
+    "examples": [
+     "1CH.1.10",
+     "1CH.4.10",
+     "1CH.5.1"
+    ]
+   },
+   "provenance": "historical seed: IRREGULAR_ENGLISH in scripts/build_example_chapters.py, project repository; git blob d61bd3533dc60bb560eb9bc056f041b0f704db1c at commit b132a10, unchanged through HEAD e513d38; file sha256 44d3ab496ae72bd560ad174db3109229ac18c8ee716342980a39a07d4a97b102; count confirmed by filed decision-2 G1 (26 entries) and pilot d2_g1_g8.json (irregular_map_entries: 26)",
+   "note": "seed entry; corpus attestation as recorded"
+  },
+  "are": {
+   "class": "seed",
+   "status": "evidence-backed (historical seed)",
+   "surface_evidence": {
+    "attested": true,
+    "count": 2949,
+    "examples": [
+     "1CH.1.29",
+     "1CH.1.31",
+     "1CH.1.33"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 7012,
+    "examples": [
+     "1CH.1.10",
+     "1CH.4.10",
+     "1CH.5.1"
+    ]
+   },
+   "provenance": "historical seed: IRREGULAR_ENGLISH in scripts/build_example_chapters.py, project repository; git blob d61bd3533dc60bb560eb9bc056f041b0f704db1c at commit b132a10, unchanged through HEAD e513d38; file sha256 44d3ab496ae72bd560ad174db3109229ac18c8ee716342980a39a07d4a97b102; count confirmed by filed decision-2 G1 (26 entries) and pilot d2_g1_g8.json (irregular_map_entries: 26)",
+   "note": "seed entry; corpus attestation as recorded"
+  },
+  "arose": {
+   "class": "irregular gap (attested base)",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 173,
+    "examples": [
+     "1CH.10.12",
+     "1CH.20.4",
+     "1KI.1.50"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 149,
+    "examples": [
+     "1CH.22.16",
+     "1CH.22.19",
+     "1KI.3.12"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "corpus-enumerated irregular past/participle the seed missed; default-path false claim closed; base attested."
+  },
+  "art": {
+   "class": "seed",
+   "status": "evidence-backed (historical seed)",
+   "surface_evidence": {
+    "attested": true,
+    "count": 495,
+    "examples": [
+     "1CH.17.26",
+     "1CH.29.11",
+     "1CO.7.21"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 7012,
+    "examples": [
+     "1CH.1.10",
+     "1CH.4.10",
+     "1CH.5.1"
+    ]
+   },
+   "provenance": "historical seed: IRREGULAR_ENGLISH in scripts/build_example_chapters.py, project repository; git blob d61bd3533dc60bb560eb9bc056f041b0f704db1c at commit b132a10, unchanged through HEAD e513d38; file sha256 44d3ab496ae72bd560ad174db3109229ac18c8ee716342980a39a07d4a97b102; count confirmed by filed decision-2 G1 (26 entries) and pilot d2_g1_g8.json (irregular_map_entries: 26)",
+   "note": "seed entry; corpus attestation as recorded"
+  },
+  "assured": {
+   "class": "silent-e truncation",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 3,
+    "examples": [
+     "2TI.3.14",
+     "JER.14.13",
+     "LEV.27.19"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 1,
+    "examples": [
+     "1JN.3.19"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "rule-correction: the -ed rule derives the attested homograph stem without the final -e; the table (step 4) preempts the rule and supplies the true base 'assure' (attested). Resolves the silent-e owner item; accept-rule was rejected by the corruption-scan philosophy."
+  },
+  "ate": {
+   "class": "strong-verb past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 3,
+    "examples": [
+     "DAN.10.3",
+     "PSA.106.28",
+     "REV.10.10"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 655,
+    "examples": [
+     "1CH.29.22",
+     "1CO.5.11",
+     "1CO.8.7"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; standard English strong-verb morphology class, inclusion conditioned on corpus attestation"
+  },
+  "awoke": {
+   "class": "irregular gap (attested base)",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 8,
+    "examples": [
+     "1KI.3.15",
+     "GEN.9.24",
+     "GEN.41.4"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 42,
+    "examples": [
+     "1CO.15.34",
+     "DAN.12.2",
+     "EPH.5.14"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "corpus-enumerated irregular past/participle the seed missed; default-path false claim closed; base attested."
+  },
+  "bade": {
+   "class": "archaic strong past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 18,
+    "examples": [
+     "1SA.24.10",
+     "2CH.10.12",
+     "2SA.1.18"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 17,
+    "examples": [
+     "1CO.10.27",
+     "1SA.9.27",
+     "2JN.1.10"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "corpus-enumerated irregular past/participle the seed missed; default-path false claim closed; base attested."
+  },
+  "baken": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 9,
+    "examples": [
+     "1KI.19.6",
+     "LEV.2.4",
+     "LEV.2.5"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 9,
+    "examples": [
+     "1SA.28.24",
+     "2SA.13.8",
+     "EXO.16.23"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "completes the seed's -n/-en strong-participle class; archaic strong participle with attested base; default-path false claim closed."
+  },
+  "bathed": {
+   "class": "silent-e truncation",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 1,
+    "examples": [
+     "ISA.34.5"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 18,
+    "examples": [
+     "LEV.15.5",
+     "LEV.15.6",
+     "LEV.15.7"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "rule-correction: the -ed rule derives the attested homograph stem without the final -e; the table (step 4) preempts the rule and supplies the true base 'bathe' (attested). Resolves the silent-e owner item; accept-rule was rejected by the corruption-scan philosophy."
+  },
+  "beaten": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 40,
+    "examples": [
+     "1KI.10.16",
+     "1KI.10.17",
+     "2CH.2.10"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 36,
+    "examples": [
+     "2KI.3.25",
+     "2KI.13.25",
+     "2KI.23.12"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "completes the seed's -n/-en strong-participle class; archaic strong participle with attested base; default-path false claim closed."
+  },
+  "been": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 331,
+    "examples": [
+     "1CH.17.8",
+     "1CH.28.3",
+     "1CH.29.25"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 7012,
+    "examples": [
+     "1CH.1.10",
+     "1CH.4.10",
+     "1CH.5.1"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "completes the seed's -n/-en strong-participle class; archaic strong participle with attested base; default-path false claim closed."
+  },
+  "befallen": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 7,
+    "examples": [
+     "1SA.20.26",
+     "DEU.31.21",
+     "EST.6.13"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 9,
+    "examples": [
+     "ACT.20.22",
+     "DAN.10.14",
+     "DEU.31.17"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "completes the seed's -n/-en strong-participle class; archaic strong participle with attested base; default-path false claim closed."
+  },
+  "began": {
+   "class": "strong-verb past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 179,
+    "examples": [
+     "1CH.1.10",
+     "1CH.27.24",
+     "1KI.6.1"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 27,
+    "examples": [
+     "1PE.4.17",
+     "1PE.4.17",
+     "1SA.3.12"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; standard English strong-verb morphology class, inclusion conditioned on corpus attestation"
+  },
+  "begotten": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 24,
+    "examples": [
+     "1CO.4.15",
+     "1JN.4.9",
+     "1JN.5.1"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 10,
+    "examples": [
+     "2KI.20.18",
+     "DEU.4.25",
+     "DEU.28.41"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "completes the seed's -n/-en strong-participle class; archaic strong participle with attested base; default-path false claim closed."
+  },
+  "begun": {
+   "class": "irregular past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 12,
+    "examples": [
+     "1TI.5.11",
+     "2CO.8.6",
+     "2CO.8.10"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 27,
+    "examples": [
+     "1PE.4.17",
+     "1PE.4.17",
+     "1SA.3.12"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "corpus-enumerated irregular past/participle the seed missed; default-path false claim closed; base attested."
+  },
+  "besought": {
+   "class": "-ought/-aught strong past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 44,
+    "examples": [
+     "1KI.13.6",
+     "1TI.1.3",
+     "2CH.33.12"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 67,
+    "examples": [
+     "1CH.21.8",
+     "1CO.1.10",
+     "1CO.4.16"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; decision-2 G5 class (brought was one of the seven G5-observed forms)"
+  },
+  "best": {
+   "class": "comparative/superlative",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 25,
+    "examples": [
+     "1CO.12.31",
+     "1KI.10.18",
+     "1SA.8.14"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 720,
+    "examples": [
+     "1CH.4.40",
+     "1CH.13.2",
+     "1CH.16.3"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; decision-2 step 4 irregular comparative/superlative class",
+   "note": "table entry preempts the -est rule (remainder 'b' unattested)"
+  },
+  "better": {
+   "class": "comparative/superlative",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 117,
+    "examples": [
+     "1CO.7.9",
+     "1CO.7.38",
+     "1CO.8.8"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 720,
+    "examples": [
+     "1CH.4.40",
+     "1CH.13.2",
+     "1CH.16.3"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; decision-2 step 4 irregular comparative/superlative class"
+  },
+  "bidden": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 14,
+    "examples": [
+     "1SA.9.13",
+     "1SA.9.22",
+     "2SA.16.11"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 17,
+    "examples": [
+     "1CO.10.27",
+     "1SA.9.27",
+     "2JN.1.10"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "completes the seed's -n/-en strong-participle class; archaic strong participle with attested base; default-path false claim closed."
+  },
+  "bit": {
+   "class": "homograph (verbal resolution)",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 3,
+    "examples": [
+     "AMO.5.19",
+     "NUM.21.6",
+     "PSA.32.9"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 7,
+    "examples": [
+     "AMO.9.3",
+     "ECC.10.8",
+     "ECC.10.11"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "U5 homograph merge resolved on verbal/structural evidence: bit = bite-past x2 (Amos 5:19, Num 21:6, H05391) + noun x1 (Ps 32:9); 2:1 verb-dominant. POS-agnostic merge documented; no part-of-speech claim."
+  },
+  "biteth": {
+   "class": "silent-e truncation",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 2,
+    "examples": [
+     "GEN.49.17",
+     "PRO.23.32"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 7,
+    "examples": [
+     "AMO.9.3",
+     "ECC.10.8",
+     "ECC.10.11"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "rule-correction: the -eth rule derives the attested homograph stem without the final -e; the table (step 4) preempts the rule and supplies the true base 'bite' (attested). Resolves the silent-e owner item; accept-rule was rejected by the corruption-scan philosophy."
+  },
+  "bitten": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 2,
+    "examples": [
+     "NUM.21.8",
+     "NUM.21.9"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 7,
+    "examples": [
+     "AMO.9.3",
+     "ECC.10.8",
+     "ECC.10.11"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "completes the seed's -n/-en strong-participle class; archaic strong participle with attested base; default-path false claim closed."
+  },
+  "blown": {
+   "class": "irregular gap (attested base)",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 4,
+    "examples": [
+     "AMO.3.6",
+     "EZK.7.14",
+     "ISA.27.13"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 39,
+    "examples": [
+     "1CH.15.24",
+     "1KI.1.34",
+     "EXO.15.10"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "corpus-enumerated irregular past/participle the seed missed; default-path false claim closed; base attested."
+  },
+  "born": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 154,
+    "examples": [
+     "1CH.1.19",
+     "1CH.2.3",
+     "1CH.2.9"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 215,
+    "examples": [
+     "1CH.5.18",
+     "1CO.3.2",
+     "1CO.10.13"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; standard English strong-verb morphology class, inclusion conditioned on corpus attestation"
+  },
+  "borne": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 31,
+    "examples": [
+     "1CO.15.49",
+     "3JN.1.6",
+     "ACT.21.35"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 215,
+    "examples": [
+     "1CH.5.18",
+     "1CO.3.2",
+     "1CO.10.13"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; standard English strong-verb morphology class, inclusion conditioned on corpus attestation"
+  },
+  "bought": {
+   "class": "-ought/-aught strong past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 44,
+    "examples": [
+     "1CO.6.20",
+     "1CO.7.23",
+     "1KI.16.24"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 56,
+    "examples": [
+     "1CH.21.24",
+     "1CO.7.30",
+     "2CH.34.11"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; decision-2 G5 class (brought was one of the seven G5-observed forms)"
+  },
+  "brake": {
+   "class": "homograph (verbal resolution)",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 73,
+    "examples": [
+     "1CH.11.18",
+     "1CO.11.24",
+     "1KI.19.11"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 140,
+    "examples": [
+     "1CO.10.16",
+     "1KI.15.19",
+     "1SA.25.10"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "U5 homograph merge resolved on verbal/structural evidence: brake contexts are all break-verb (H07565 family); no bruise/tool-noun lexeme attested. POS-agnostic merge documented; no part-of-speech claim."
+  },
+  "breathed": {
+   "class": "silent-e truncation",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 4,
+    "examples": [
+     "1KI.15.29",
+     "GEN.2.7",
+     "JHN.20.22"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 4,
+    "examples": [
+     "EZK.37.9",
+     "JOS.11.11",
+     "JOS.11.14"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "rule-correction: the -ed rule derives the attested homograph stem without the final -e; the table (step 4) preempts the rule and supplies the true base 'breathe' (attested). Resolves the silent-e owner item; accept-rule was rejected by the corruption-scan philosophy."
+  },
+  "breatheth": {
+   "class": "silent-e truncation",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 1,
+    "examples": [
+     "DEU.20.16"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 4,
+    "examples": [
+     "EZK.37.9",
+     "JOS.11.11",
+     "JOS.11.14"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "rule-correction: the -eth rule derives the attested homograph stem without the final -e; the table (step 4) preempts the rule and supplies the true base 'breathe' (attested). Resolves the silent-e owner item; accept-rule was rejected by the corruption-scan philosophy."
+  },
+  "bred": {
+   "class": "weak-irregular past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 1,
+    "examples": [
+     "EXO.16.20"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 2,
+    "examples": [
+     "DEU.32.14",
+     "GEN.8.17"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "weak-irregular past of breed; remainder 'br' unattested so the -ed gate blocks; base attested. Resolves the base-form owner item."
+  },
+  "brethren": {
+   "class": "irregular plural",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 564,
+    "examples": [
+     "1CH.4.9",
+     "1CH.4.27",
+     "1CH.5.2"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 402,
+    "examples": [
+     "1CH.1.19",
+     "1CH.2.32",
+     "1CH.2.42"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; decision-2 step 4 irregular-plural class"
+  },
+  "broken": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 186,
+    "examples": [
+     "1CH.14.11",
+     "1CO.11.24",
+     "1KI.18.30"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 140,
+    "examples": [
+     "1CO.10.16",
+     "1KI.15.19",
+     "1SA.25.10"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; standard English strong-verb morphology class, inclusion conditioned on corpus attestation"
+  },
+  "brought": {
+   "class": "-ought/-aught strong past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 864,
+    "examples": [
+     "1CH.5.26",
+     "1CH.10.12",
+     "1CH.11.18"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 750,
+    "examples": [
+     "1CH.9.28",
+     "1CH.13.3",
+     "1CH.13.5"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; decision-2 G5 class (brought was one of the seven G5-observed forms)"
+  },
+  "broughtest": {
+   "class": "one-step archaic 2sg",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 13,
+    "examples": [
+     "1CH.11.2",
+     "1KI.8.51",
+     "1KI.8.53"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 750,
+    "examples": [
+     "1CH.9.28",
+     "1CH.13.3",
+     "1CH.13.5"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "direct entry to the infinitive: the -est rule yields the irregular past stem, but stems are not lemmas (seed precedent saw -> see); the contract applies no chains. Resolves the one-step owner item."
+  },
+  "built": {
+   "class": "weak-irregular past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 170,
+    "examples": [
+     "1CH.6.10",
+     "1CH.6.32",
+     "1CH.7.24"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 162,
+    "examples": [
+     "1CH.14.1",
+     "1CH.17.4",
+     "1CH.17.10"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "weak-irregular past of build (same class as fed/led/felt); base attested; default-path false claim closed"
+  },
+  "came": {
+   "class": "strong-verb past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 2125,
+    "examples": [
+     "1CH.1.12",
+     "1CH.2.53",
+     "1CH.2.55"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 1979,
+    "examples": [
+     "1CH.9.25",
+     "1CH.10.4",
+     "1CH.11.5"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; standard English strong-verb morphology class, inclusion conditioned on corpus attestation"
+  },
+  "canst": {
+   "class": "archaic 2sg -st",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 51,
+    "examples": [
+     "1SA.30.15",
+     "2KI.8.1",
+     "ACT.21.37"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 235,
+    "examples": [
+     "1CH.17.18",
+     "1CO.2.14",
+     "1CO.3.11"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "default-path closure: archaic 2sg -st form not covered by any of the five contract suffixes; without this entry the token falls to default as surface-as-lemma (decision-2 lines 236-240). Resolves the -st owner item."
+  },
+  "cared": {
+   "class": "silent-e truncation",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 3,
+    "examples": [
+     "ACT.18.17",
+     "JHN.12.6",
+     "PSA.142.4"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 20,
+    "examples": [
+     "1CO.7.21",
+     "1CO.9.9",
+     "1CO.12.25"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "rule-correction: the -ed rule derives the attested homograph stem without the final -e; the table (step 4) preempts the rule and supplies the true base 'care' (attested). Resolves the silent-e owner item; accept-rule was rejected by the corruption-scan philosophy."
+  },
+  "careth": {
+   "class": "silent-e truncation",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 7,
+    "examples": [
+     "1CO.7.32",
+     "1CO.7.33",
+     "1CO.7.34"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 20,
+    "examples": [
+     "1CO.7.21",
+     "1CO.9.9",
+     "1CO.12.25"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "rule-correction: the -eth rule derives the attested homograph stem without the final -e; the table (step 4) preempts the rule and supplies the true base 'care' (attested). Resolves the silent-e owner item; accept-rule was rejected by the corruption-scan philosophy."
+  },
+  "caught": {
+   "class": "-ought/-aught strong past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 37,
+    "examples": [
+     "1KI.1.50",
+     "1KI.1.51",
+     "1KI.2.28"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 15,
+    "examples": [
+     "1KI.20.33",
+     "2KI.7.12",
+     "EXO.22.6"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; decision-2 G5 class (brought was one of the seven G5-observed forms)"
+  },
+  "children": {
+   "class": "irregular plural",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 1822,
+    "examples": [
+     "1CH.1.43",
+     "1CH.2.10",
+     "1CH.2.18"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 205,
+    "examples": [
+     "1CO.13.11",
+     "1CO.13.11",
+     "1CO.13.11"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; decision-2 step 4 irregular-plural class"
+  },
+  "chose": {
+   "class": "strong-verb past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 29,
+    "examples": [
+     "1CH.19.10",
+     "1CH.28.4",
+     "1KI.8.16"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 59,
+    "examples": [
+     "1CH.21.10",
+     "1CH.21.11",
+     "1KI.14.21"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; standard English strong-verb morphology class, inclusion conditioned on corpus attestation"
+  },
+  "chosen": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 123,
+    "examples": [
+     "1CH.9.22",
+     "1CH.15.2",
+     "1CH.16.13"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 59,
+    "examples": [
+     "1CH.21.10",
+     "1CH.21.11",
+     "1KI.14.21"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "completes the seed's -n/-en strong-participle class; archaic strong participle with attested base; default-path false claim closed."
+  },
+  "clad": {
+   "class": "weak-irregular past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 2,
+    "examples": [
+     "1KI.11.29",
+     "ISA.59.17"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 16,
+    "examples": [
+     "EST.4.4",
+     "EXO.40.14",
+     "EZK.26.16"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "weak-irregular past/participle of clothe; both clad contexts are verbal (refuting the adjectival concern); base attested. Resolves the base-form owner item."
+  },
+  "clave": {
+   "class": "irregular gap (attested base)",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 14,
+    "examples": [
+     "1KI.11.2",
+     "1SA.6.14",
+     "2KI.18.6"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 30,
+    "examples": [
+     "2KI.5.27",
+     "ACT.11.23",
+     "DAN.2.43"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "corpus-enumerated irregular past/participle the seed missed; default-path false claim closed; base attested."
+  },
+  "clothed": {
+   "class": "silent-e truncation",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 73,
+    "examples": [
+     "1CH.15.27",
+     "1CH.21.16",
+     "1PE.5.5"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 16,
+    "examples": [
+     "EST.4.4",
+     "EXO.40.14",
+     "EZK.26.16"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "rule-correction: the -ed rule derives the attested homograph stem without the final -e; the table (step 4) preempts the rule and supplies the true base 'clothe' (attested). Resolves the silent-e owner item; accept-rule was rejected by the corruption-scan philosophy."
+  },
+  "cloven": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 2,
+    "examples": [
+     "ACT.2.3",
+     "DEU.14.7"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 30,
+    "examples": [
+     "2KI.5.27",
+     "ACT.11.23",
+     "DAN.2.43"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "completes the seed's -n/-en strong-participle class; archaic strong participle with attested base; default-path false claim closed."
+  },
+  "did": {
+   "class": "seed",
+   "status": "evidence-backed (historical seed)",
+   "surface_evidence": {
+    "attested": true,
+    "count": 1006,
+    "examples": [
+     "1CH.4.27",
+     "1CH.9.22",
+     "1CH.11.19"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 1368,
+    "examples": [
+     "1CH.11.19",
+     "1CH.12.32",
+     "1CH.13.4"
+    ]
+   },
+   "provenance": "historical seed: IRREGULAR_ENGLISH in scripts/build_example_chapters.py, project repository; git blob d61bd3533dc60bb560eb9bc056f041b0f704db1c at commit b132a10, unchanged through HEAD e513d38; file sha256 44d3ab496ae72bd560ad174db3109229ac18c8ee716342980a39a07d4a97b102; count confirmed by filed decision-2 G1 (26 entries) and pilot d2_g1_g8.json (irregular_map_entries: 26)",
+   "note": "seed entry; corpus attestation as recorded"
+  },
+  "didst": {
+   "class": "archaic 2sg -st",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 122,
+    "examples": [
+     "1CH.17.22",
+     "1CO.4.7",
+     "1CO.4.7"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 1368,
+    "examples": [
+     "1CH.11.19",
+     "1CH.12.32",
+     "1CH.13.4"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "default-path closure: archaic 2sg -st form not covered by any of the five contract suffixes; without this entry the token falls to default as surface-as-lemma (decision-2 lines 236-240). Resolves the -st owner item."
+  },
+  "diest": {
+   "class": "archaic 2sg -est (unknown-path rescue)",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 1,
+    "examples": [
+     "RUT.1.17"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 321,
+    "examples": [
+     "1CO.9.15",
+     "1CO.15.22",
+     "1CO.15.31"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "unknown-path rescue: the -est rule matches but the gate blocks (stem unattested), so without an entry the token is unknown. Follows the seed's own precedent (fled/felt/sped are gate-blocked unknown-path rescues already in the table). Resolves the -st owner item for sittest; the wider -est 2sg paradigm is disclosed for owner v2."
+  },
+  "doest": {
+   "class": "seed",
+   "status": "evidence-backed (historical seed)",
+   "surface_evidence": {
+    "attested": true,
+    "count": 45,
+    "examples": [
+     "1KI.2.3",
+     "1KI.19.9",
+     "1KI.19.13"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 1368,
+    "examples": [
+     "1CH.11.19",
+     "1CH.12.32",
+     "1CH.13.4"
+    ]
+   },
+   "provenance": "historical seed: IRREGULAR_ENGLISH in scripts/build_example_chapters.py, project repository; git blob d61bd3533dc60bb560eb9bc056f041b0f704db1c at commit b132a10, unchanged through HEAD e513d38; file sha256 44d3ab496ae72bd560ad174db3109229ac18c8ee716342980a39a07d4a97b102; count confirmed by filed decision-2 G1 (26 entries) and pilot d2_g1_g8.json (irregular_map_entries: 26)",
+   "note": "seed entry; corpus attestation as recorded; lemma-redundant: the -est/-eth rule independently derives doest -> 'do' (identical lemma; only the mechanism label differs); retained for seed fidelity, operationally inert, owner may prune"
+  },
+  "doeth": {
+   "class": "seed",
+   "status": "evidence-backed (historical seed)",
+   "surface_evidence": {
+    "attested": true,
+    "count": 96,
+    "examples": [
+     "1CO.6.18",
+     "1CO.7.37",
+     "1CO.7.38"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 1368,
+    "examples": [
+     "1CH.11.19",
+     "1CH.12.32",
+     "1CH.13.4"
+    ]
+   },
+   "provenance": "historical seed: IRREGULAR_ENGLISH in scripts/build_example_chapters.py, project repository; git blob d61bd3533dc60bb560eb9bc056f041b0f704db1c at commit b132a10, unchanged through HEAD e513d38; file sha256 44d3ab496ae72bd560ad174db3109229ac18c8ee716342980a39a07d4a97b102; count confirmed by filed decision-2 G1 (26 entries) and pilot d2_g1_g8.json (irregular_map_entries: 26)",
+   "note": "seed entry; corpus attestation as recorded; lemma-redundant: the -est/-eth rule independently derives doeth -> 'do' (identical lemma; only the mechanism label differs); retained for seed fidelity, operationally inert, owner may prune"
+  },
+  "done": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 565,
+    "examples": [
+     "1CH.10.11",
+     "1CH.11.22",
+     "1CH.16.12"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 1368,
+    "examples": [
+     "1CH.11.19",
+     "1CH.12.32",
+     "1CH.13.4"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; standard English strong-verb morphology class, inclusion conditioned on corpus attestation"
+  },
+  "dost": {
+   "class": "archaic 2sg -st",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 56,
+    "examples": [
+     "1CO.4.7",
+     "1KI.2.22",
+     "1KI.21.7"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 1368,
+    "examples": [
+     "1CH.11.19",
+     "1CH.12.32",
+     "1CH.13.4"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "default-path closure: archaic 2sg -st form not covered by any of the five contract suffixes; without this entry the token falls to default as surface-as-lemma (decision-2 lines 236-240). Resolves the -st owner item."
+  },
+  "doth": {
+   "class": "seed",
+   "status": "evidence-backed (historical seed)",
+   "surface_evidence": {
+    "attested": true,
+    "count": 212,
+    "examples": [
+     "1CH.19.3",
+     "1CH.21.3",
+     "1CO.9.9"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 1368,
+    "examples": [
+     "1CH.11.19",
+     "1CH.12.32",
+     "1CH.13.4"
+    ]
+   },
+   "provenance": "historical seed: IRREGULAR_ENGLISH in scripts/build_example_chapters.py, project repository; git blob d61bd3533dc60bb560eb9bc056f041b0f704db1c at commit b132a10, unchanged through HEAD e513d38; file sha256 44d3ab496ae72bd560ad174db3109229ac18c8ee716342980a39a07d4a97b102; count confirmed by filed decision-2 G1 (26 entries) and pilot d2_g1_g8.json (irregular_map_entries: 26)",
+   "note": "seed entry; corpus attestation as recorded"
+  },
+  "drank": {
+   "class": "strong-verb past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 19,
+    "examples": [
+     "1CO.10.4",
+     "1KI.13.19",
+     "1KI.17.6"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 369,
+    "examples": [
+     "1CH.11.17",
+     "1CH.11.18",
+     "1CH.11.19"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; standard English strong-verb morphology class, inclusion conditioned on corpus attestation"
+  },
+  "drew": {
+   "class": "strong-verb past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 85,
+    "examples": [
+     "1CH.11.18",
+     "1CH.19.14",
+     "1CH.19.16"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 76,
+    "examples": [
+     "1CH.10.4",
+     "1SA.9.11",
+     "1SA.14.36"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; standard English strong-verb morphology class, inclusion conditioned on corpus attestation"
+  },
+  "drewest": {
+   "class": "one-step archaic 2sg",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 1,
+    "examples": [
+     "LAM.3.57"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 76,
+    "examples": [
+     "1CH.10.4",
+     "1SA.9.11",
+     "1SA.14.36"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "direct entry to the infinitive: the -est rule yields the irregular past stem, but stems are not lemmas (seed precedent saw -> see); the contract applies no chains. Resolves the one-step owner item."
+  },
+  "driven": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 49,
+    "examples": [
+     "1SA.26.19",
+     "ACT.27.17",
+     "ACT.27.27"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 57,
+    "examples": [
+     "2CH.20.7",
+     "2KI.4.24",
+     "ACT.27.15"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "completes the seed's -n/-en strong-participle class; archaic strong participle with attested base; default-path false claim closed."
+  },
+  "drunk": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 30,
+    "examples": [
+     "1KI.13.22",
+     "1KI.13.23",
+     "1KI.16.9"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 369,
+    "examples": [
+     "1CH.11.17",
+     "1CH.11.18",
+     "1CH.11.19"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; standard English strong-verb morphology class, inclusion conditioned on corpus attestation"
+  },
+  "drunken": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 33,
+    "examples": [
+     "1CO.11.21",
+     "1SA.1.13",
+     "1SA.1.14"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 369,
+    "examples": [
+     "1CH.11.17",
+     "1CH.11.18",
+     "1CH.11.19"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "corpus-enumerated irregular past/participle the seed missed; default-path false claim closed; base attested."
+  },
+  "durst": {
+   "class": "weak-irregular past (archaic)",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 9,
+    "examples": [
+     "ACT.5.13",
+     "ACT.7.32",
+     "EST.7.5"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 5,
+    "examples": [
+     "1CO.6.1",
+     "2CO.10.12",
+     "JOB.41.10"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "corpus-enumerated irregular past/participle the seed missed; default-path false claim closed; base attested."
+  },
+  "eaten": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 105,
+    "examples": [
+     "1KI.13.22",
+     "1KI.13.23",
+     "1KI.13.28"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 655,
+    "examples": [
+     "1CH.29.22",
+     "1CO.5.11",
+     "1CO.8.7"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; standard English strong-verb morphology class, inclusion conditioned on corpus attestation"
+  },
+  "elder": {
+   "class": "comparative/superlative",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 20,
+    "examples": [
+     "1KI.2.22",
+     "1PE.5.1",
+     "1PE.5.5"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 380,
+    "examples": [
+     "1CH.2.21",
+     "1CH.4.40",
+     "1CH.23.1"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; decision-2 step 4 irregular comparative/superlative class"
+  },
+  "eldest": {
+   "class": "comparative/superlative",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 14,
+    "examples": [
+     "1SA.17.13",
+     "1SA.17.14",
+     "1SA.17.28"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 380,
+    "examples": [
+     "1CH.2.21",
+     "1CH.4.40",
+     "1CH.23.1"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; decision-2 step 4 irregular comparative/superlative class"
+  },
+  "engraven": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 1,
+    "examples": [
+     "2CO.3.7"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 2,
+    "examples": [
+     "EXO.28.11",
+     "ZEC.3.9"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "completes the seed's -n/-en strong-participle class; archaic strong participle with attested base; default-path false claim closed."
+  },
+  "fallen": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 79,
+    "examples": [
+     "1CH.10.8",
+     "1CO.15.6",
+     "1CO.15.18"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 252,
+    "examples": [
+     "1CH.12.19",
+     "1CH.21.13",
+     "1CH.21.13"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; standard English strong-verb morphology class, inclusion conditioned on corpus attestation"
+  },
+  "fared": {
+   "class": "silent-e truncation",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 1,
+    "examples": [
+     "LUK.16.19"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 3,
+    "examples": [
+     "1SA.17.18",
+     "ACT.15.29",
+     "JON.1.3"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "rule-correction: the -ed rule derives the attested homograph stem without the final -e; the table (step 4) preempts the rule and supplies the true base 'fare' (attested). Resolves the silent-e owner item; accept-rule was rejected by the corruption-scan philosophy."
+  },
+  "farther": {
+   "class": "comparative/superlative",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 1,
+    "examples": [
+     "MRK.10.1"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 173,
+    "examples": [
+     "1KI.8.41",
+     "1KI.8.46",
+     "1SA.2.30"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; decision-2 step 4 irregular comparative/superlative class"
+  },
+  "fed": {
+   "class": "weak-irregular past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 31,
+    "examples": [
+     "1CH.27.29",
+     "1CO.3.2",
+     "1KI.18.4"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 81,
+    "examples": [
+     "1CH.11.2",
+     "1CH.17.6",
+     "1CO.13.3"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; weak irregular (vowel/consonant-change past), decision-2 step 4 'KJV strong and weak irregulars' class"
+  },
+  "feet": {
+   "class": "irregular plural",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 256,
+    "examples": [
+     "1CH.28.2",
+     "1CO.12.21",
+     "1CO.15.25"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 95,
+    "examples": [
+     "1CH.20.6",
+     "1CO.12.15",
+     "2CH.33.8"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; decision-2 step 4 irregular-plural class"
+  },
+  "fell": {
+   "class": "homograph (verbal resolution)",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 243,
+    "examples": [
+     "1CH.5.10",
+     "1CH.5.22",
+     "1CH.10.1"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 252,
+    "examples": [
+     "1CH.12.19",
+     "1CH.21.13",
+     "1CH.21.13"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "U5 homograph merge resolved on verbal/structural evidence: fell contexts are all fall-family (H05307/G4098); H05308 contexts also verbal ('fell down'). POS-agnostic merge documented; no part-of-speech claim."
+  },
+  "felt": {
+   "class": "weak-irregular past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 5,
+    "examples": [
+     "ACT.28.5",
+     "EXO.10.21",
+     "GEN.27.22"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 7,
+    "examples": [
+     "ACT.17.27",
+     "ECC.8.5",
+     "GEN.27.12"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; weak irregular (vowel/consonant-change past), decision-2 step 4 'KJV strong and weak irregulars' class"
+  },
+  "fled": {
+   "class": "weak-irregular past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 163,
+    "examples": [
+     "1CH.10.1",
+     "1CH.10.7",
+     "1CH.10.7"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 105,
+    "examples": [
+     "1CO.6.18",
+     "1CO.10.14",
+     "1KI.12.18"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; weak irregular (vowel/consonant-change past), decision-2 step 4 'KJV strong and weak irregulars' class"
+  },
+  "flew": {
+   "class": "strong-verb past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 2,
+    "examples": [
+     "1SA.14.32",
+     "ISA.6.6"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 25,
+    "examples": [
+     "1SA.15.19",
+     "2SA.22.11",
+     "DAN.9.21"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; standard English strong-verb morphology class, inclusion conditioned on corpus attestation"
+  },
+  "forbidden": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 3,
+    "examples": [
+     "ACT.16.6",
+     "DEU.4.23",
+     "LEV.5.17"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 37,
+    "examples": [
+     "1CH.11.19",
+     "1CO.6.15",
+     "1CO.14.39"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "completes the seed's -n/-en strong-participle class; archaic strong participle with attested base; default-path false claim closed."
+  },
+  "foreknew": {
+   "class": "irregular past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 1,
+    "examples": [
+     "ROM.11.2"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 1,
+    "examples": [
+     "ROM.8.29"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "corpus-enumerated irregular past/participle the seed missed; default-path false claim closed; base attested."
+  },
+  "forgiven": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 42,
+    "examples": [
+     "1JN.2.12",
+     "ACT.8.22",
+     "COL.2.13"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 56,
+    "examples": [
+     "1JN.1.9",
+     "1KI.8.30",
+     "1KI.8.34"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "completes the seed's -n/-en strong-participle class; archaic strong participle with attested base; default-path false claim closed."
+  },
+  "forgotten": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 46,
+    "examples": [
+     "2PE.1.9",
+     "DEU.26.13",
+     "DEU.31.21"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 54,
+    "examples": [
+     "1SA.1.11",
+     "2KI.17.38",
+     "AMO.8.7"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "completes the seed's -n/-en strong-participle class; archaic strong participle with attested base; default-path false claim closed."
+  },
+  "forsaken": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 76,
+    "examples": [
+     "1KI.11.33",
+     "1KI.18.18",
+     "1KI.19.10"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 58,
+    "examples": [
+     "1CH.28.9",
+     "1CH.28.20",
+     "1KI.6.13"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "completes the seed's -n/-en strong-participle class; archaic strong participle with attested base; default-path false claim closed."
+  },
+  "forsook": {
+   "class": "irregular past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 24,
+    "examples": [
+     "1CH.10.7",
+     "1KI.9.9",
+     "1KI.12.8"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 58,
+    "examples": [
+     "1CH.28.9",
+     "1CH.28.20",
+     "1KI.6.13"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "corpus-enumerated irregular past/participle the seed missed; default-path false claim closed; base attested."
+  },
+  "fought": {
+   "class": "-ought/-aught strong past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 64,
+    "examples": [
+     "1CH.10.1",
+     "1CH.18.10",
+     "1CH.19.17"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 107,
+    "examples": [
+     "1CO.9.26",
+     "1KI.12.21",
+     "1KI.12.24"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; decision-2 G5 class (brought was one of the seven G5-observed forms)"
+  },
+  "found": {
+   "class": "weak-irregular past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 403,
+    "examples": [
+     "1CH.4.40",
+     "1CH.4.41",
+     "1CH.10.8"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 156,
+    "examples": [
+     "1KI.18.5",
+     "1KI.18.12",
+     "1SA.1.18"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; weak irregular (vowel/consonant-change past), decision-2 step 4 'KJV strong and weak irregulars' class"
+  },
+  "foundest": {
+   "class": "one-step archaic 2sg",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 1,
+    "examples": [
+     "NEH.9.8"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 156,
+    "examples": [
+     "1KI.18.5",
+     "1KI.18.12",
+     "1SA.1.18"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "direct entry to the infinitive: the -est rule yields the irregular past stem, but stems are not lemmas (seed precedent saw -> see); the contract applies no chains. Resolves the one-step owner item."
+  },
+  "further": {
+   "class": "comparative/superlative",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 24,
+    "examples": [
+     "1SA.10.22",
+     "2TI.3.9",
+     "ACT.4.17"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 173,
+    "examples": [
+     "1KI.8.41",
+     "1KI.8.46",
+     "1SA.2.30"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; decision-2 step 4 irregular comparative/superlative class"
+  },
+  "gat": {
+   "class": "strong-verb past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 20,
+    "examples": [
+     "1KI.1.1",
+     "1SA.13.15",
+     "1SA.24.22"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 118,
+    "examples": [
+     "1KI.1.2",
+     "1KI.1.13",
+     "1KI.2.26"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; standard English strong-verb morphology class, inclusion conditioned on corpus attestation"
+  },
+  "gave": {
+   "class": "strong-verb past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 465,
+    "examples": [
+     "1CH.2.35",
+     "1CH.6.55",
+     "1CH.6.56"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 880,
+    "examples": [
+     "1CH.11.17",
+     "1CH.16.8",
+     "1CH.16.18"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; standard English strong-verb morphology class, inclusion conditioned on corpus attestation"
+  },
+  "gavest": {
+   "class": "archaic 2sg -est (unknown-path rescue)",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 34,
+    "examples": [
+     "1KI.8.34",
+     "1KI.8.40",
+     "1KI.8.48"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 880,
+    "examples": [
+     "1CH.11.17",
+     "1CH.16.8",
+     "1CH.16.18"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "unknown-path rescue: the -est rule matches but the gate blocks (stem unattested), so without an entry the token is unknown. Follows the seed's own precedent (fled/felt/sped are gate-blocked unknown-path rescues already in the table). Resolves the -st owner item for sittest; the wider -est 2sg paradigm is disclosed for owner v2."
+  },
+  "girt": {
+   "class": "irregular gap (attested base)",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 4,
+    "examples": [
+     "2KI.1.8",
+     "EPH.6.14",
+     "JHN.21.7"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 27,
+    "examples": [
+     "1PE.1.13",
+     "1SA.25.13",
+     "2KI.4.29"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "corpus-enumerated irregular past/participle the seed missed; default-path false claim closed; base attested."
+  },
+  "given": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 498,
+    "examples": [
+     "1CH.5.1",
+     "1CH.6.61",
+     "1CH.6.63"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 880,
+    "examples": [
+     "1CH.11.17",
+     "1CH.16.8",
+     "1CH.16.18"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; standard English strong-verb morphology class, inclusion conditioned on corpus attestation"
+  },
+  "goest": {
+   "class": "seed",
+   "status": "evidence-backed (historical seed)",
+   "surface_evidence": {
+    "attested": true,
+    "count": 46,
+    "examples": [
+     "1KI.2.37",
+     "1KI.2.42",
+     "1SA.27.8"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 1492,
+    "examples": [
+     "1CH.7.11",
+     "1CH.14.10",
+     "1CH.14.10"
+    ]
+   },
+   "provenance": "historical seed: IRREGULAR_ENGLISH in scripts/build_example_chapters.py, project repository; git blob d61bd3533dc60bb560eb9bc056f041b0f704db1c at commit b132a10, unchanged through HEAD e513d38; file sha256 44d3ab496ae72bd560ad174db3109229ac18c8ee716342980a39a07d4a97b102; count confirmed by filed decision-2 G1 (26 entries) and pilot d2_g1_g8.json (irregular_map_entries: 26)",
+   "note": "seed entry; corpus attestation as recorded; lemma-redundant: the -est/-eth rule independently derives goest -> 'go' (identical lemma; only the mechanism label differs); retained for seed fidelity, operationally inert, owner may prune"
+  },
+  "goeth": {
+   "class": "seed",
+   "status": "evidence-backed (historical seed)",
+   "surface_evidence": {
+    "attested": true,
+    "count": 135,
+    "examples": [
+     "1CO.6.6",
+     "1CO.9.7",
+     "1JN.2.11"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 1492,
+    "examples": [
+     "1CH.7.11",
+     "1CH.14.10",
+     "1CH.14.10"
+    ]
+   },
+   "provenance": "historical seed: IRREGULAR_ENGLISH in scripts/build_example_chapters.py, project repository; git blob d61bd3533dc60bb560eb9bc056f041b0f704db1c at commit b132a10, unchanged through HEAD e513d38; file sha256 44d3ab496ae72bd560ad174db3109229ac18c8ee716342980a39a07d4a97b102; count confirmed by filed decision-2 G1 (26 entries) and pilot d2_g1_g8.json (irregular_map_entries: 26)",
+   "note": "seed entry; corpus attestation as recorded; lemma-redundant: the -est/-eth rule independently derives goeth -> 'go' (identical lemma; only the mechanism label differs); retained for seed fidelity, operationally inert, owner may prune"
+  },
+  "gone": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 231,
+    "examples": [
+     "1CH.14.15",
+     "1CH.17.5",
+     "1JN.4.1"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 1492,
+    "examples": [
+     "1CH.7.11",
+     "1CH.14.10",
+     "1CH.14.10"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; standard English strong-verb morphology class, inclusion conditioned on corpus attestation"
+  },
+  "got": {
+   "class": "strong-verb past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 7,
+    "examples": [
+     "ECC.2.7",
+     "GEN.36.6",
+     "GEN.39.12"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 118,
+    "examples": [
+     "1KI.1.2",
+     "1KI.1.13",
+     "1KI.2.26"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; standard English strong-verb morphology class, inclusion conditioned on corpus attestation"
+  },
+  "gotten": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 25,
+    "examples": [
+     "2SA.17.13",
+     "ACT.21.1",
+     "DAN.9.15"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 118,
+    "examples": [
+     "1KI.1.2",
+     "1KI.1.13",
+     "1KI.2.26"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "completes the seed's -n/-en strong-participle class; archaic strong participle with attested base; default-path false claim closed."
+  },
+  "greater": {
+   "class": "comparative/superlative",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 77,
+    "examples": [
+     "1CH.11.9",
+     "1CH.11.9",
+     "1CO.14.5"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 962,
+    "examples": [
+     "1CH.11.14",
+     "1CH.11.23",
+     "1CH.12.22"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; decision-2 step 4 irregular comparative/superlative class"
+  },
+  "grew": {
+   "class": "strong-verb past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 28,
+    "examples": [
+     "1SA.2.21",
+     "1SA.2.26",
+     "1SA.3.19"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 38,
+    "examples": [
+     "1PE.2.2",
+     "2KI.19.29",
+     "2PE.3.18"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; standard English strong-verb morphology class, inclusion conditioned on corpus attestation"
+  },
+  "had": {
+   "class": "seed",
+   "status": "evidence-backed (historical seed)",
+   "surface_evidence": {
+    "attested": true,
+    "count": 2046,
+    "examples": [
+     "1CH.2.22",
+     "1CH.2.26",
+     "1CH.2.34"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 3905,
+    "examples": [
+     "1CH.11.19",
+     "1CH.15.12",
+     "1CH.17.5"
+    ]
+   },
+   "provenance": "historical seed: IRREGULAR_ENGLISH in scripts/build_example_chapters.py, project repository; git blob d61bd3533dc60bb560eb9bc056f041b0f704db1c at commit b132a10, unchanged through HEAD e513d38; file sha256 44d3ab496ae72bd560ad174db3109229ac18c8ee716342980a39a07d4a97b102; count confirmed by filed decision-2 G1 (26 entries) and pilot d2_g1_g8.json (irregular_map_entries: 26)",
+   "note": "seed entry; corpus attestation as recorded"
+  },
+  "hadst": {
+   "class": "archaic 2sg -st",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 22,
+    "examples": [
+     "1CO.4.7",
+     "1SA.25.34",
+     "2KI.13.19"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 3905,
+    "examples": [
+     "1CH.11.19",
+     "1CH.15.12",
+     "1CH.17.5"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "default-path closure: archaic 2sg -st form not covered by any of the five contract suffixes; without this entry the token falls to default as surface-as-lemma (decision-2 lines 236-240). Resolves the -st owner item."
+  },
+  "hast": {
+   "class": "seed",
+   "status": "evidence-backed (historical seed)",
+   "surface_evidence": {
+    "attested": true,
+    "count": 1071,
+    "examples": [
+     "1CH.17.8",
+     "1CH.17.16",
+     "1CH.17.17"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 3905,
+    "examples": [
+     "1CH.11.19",
+     "1CH.15.12",
+     "1CH.17.5"
+    ]
+   },
+   "provenance": "historical seed: IRREGULAR_ENGLISH in scripts/build_example_chapters.py, project repository; git blob d61bd3533dc60bb560eb9bc056f041b0f704db1c at commit b132a10, unchanged through HEAD e513d38; file sha256 44d3ab496ae72bd560ad174db3109229ac18c8ee716342980a39a07d4a97b102; count confirmed by filed decision-2 G1 (26 entries) and pilot d2_g1_g8.json (irregular_map_entries: 26)",
+   "note": "seed entry; corpus attestation as recorded"
+  },
+  "hasted": {
+   "class": "silent-e truncation",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 24,
+    "examples": [
+     "1KI.20.41",
+     "1SA.17.48",
+     "1SA.25.23"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 55,
+    "examples": [
+     "1SA.9.12",
+     "1SA.20.38",
+     "1SA.21.8"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "rule-correction: the -ed rule derives the attested homograph stem without the final -e; the table (step 4) preempts the rule and supplies the true base 'haste' (attested). Resolves the silent-e owner item; accept-rule was rejected by the corruption-scan philosophy."
+  },
+  "hasteth": {
+   "class": "silent-e truncation",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 9,
+    "examples": [
+     "ECC.1.5",
+     "HAB.1.8",
+     "JER.48.16"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 55,
+    "examples": [
+     "1SA.9.12",
+     "1SA.20.38",
+     "1SA.21.8"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "rule-correction: the -eth rule derives the attested homograph stem without the final -e; the table (step 4) preempts the rule and supplies the true base 'haste' (attested). Resolves the silent-e owner item; accept-rule was rejected by the corruption-scan philosophy."
+  },
+  "hatest": {
+   "class": "archaic 2sg -est (unknown-path rescue)",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 6,
+    "examples": [
+     "2SA.19.6",
+     "EZK.23.28",
+     "PSA.5.5"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 87,
+    "examples": [
+     "1JN.3.13",
+     "1KI.22.8",
+     "2CH.18.7"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "unknown-path rescue: the -est rule matches but the gate blocks (stem unattested), so without an entry the token is unknown. Follows the seed's own precedent (fled/felt/sped are gate-blocked unknown-path rescues already in the table). Resolves the -st owner item for sittest; the wider -est 2sg paradigm is disclosed for owner v2."
+  },
+  "hath": {
+   "class": "seed",
+   "status": "evidence-backed (historical seed)",
+   "surface_evidence": {
+    "attested": true,
+    "count": 2263,
+    "examples": [
+     "1CH.14.11",
+     "1CH.15.2",
+     "1CH.16.12"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 3905,
+    "examples": [
+     "1CH.11.19",
+     "1CH.15.12",
+     "1CH.17.5"
+    ]
+   },
+   "provenance": "historical seed: IRREGULAR_ENGLISH in scripts/build_example_chapters.py, project repository; git blob d61bd3533dc60bb560eb9bc056f041b0f704db1c at commit b132a10, unchanged through HEAD e513d38; file sha256 44d3ab496ae72bd560ad174db3109229ac18c8ee716342980a39a07d4a97b102; count confirmed by filed decision-2 G1 (26 entries) and pilot d2_g1_g8.json (irregular_map_entries: 26)",
+   "note": "seed entry; corpus attestation as recorded"
+  },
+  "heard": {
+   "class": "weak-irregular past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 641,
+    "examples": [
+     "1CH.10.11",
+     "1CH.14.8",
+     "1CH.14.8"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 550,
+    "examples": [
+     "1CH.14.15",
+     "1CH.28.2",
+     "1CO.11.18"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; weak irregular (vowel/consonant-change past), decision-2 step 4 'KJV strong and weak irregulars' class"
+  },
+  "heardest": {
+   "class": "one-step archaic 2sg",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 12,
+    "examples": [
+     "2CH.34.27",
+     "2KI.22.19",
+     "DEU.4.36"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 550,
+    "examples": [
+     "1CH.14.15",
+     "1CH.28.2",
+     "1CO.11.18"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "direct entry to the infinitive: the -est rule yields the irregular past stem, but stems are not lemmas (seed precedent saw -> see); the contract applies no chains. Resolves the one-step owner item."
+  },
+  "held": {
+   "class": "weak-irregular past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 52,
+    "examples": [
+     "1KI.8.65",
+     "1SA.10.27",
+     "1SA.25.36"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 185,
+    "examples": [
+     "1CH.11.16",
+     "1CH.12.8",
+     "1CH.12.16"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; weak irregular (vowel/consonant-change past), decision-2 step 4 'KJV strong and weak irregulars' class"
+  },
+  "hewn": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 17,
+    "examples": [
+     "2CH.34.11",
+     "2KI.22.6",
+     "AMO.5.11"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 12,
+    "examples": [
+     "1CH.22.2",
+     "1KI.5.6",
+     "1KI.5.6"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; standard English strong-verb morphology class, inclusion conditioned on corpus attestation"
+  },
+  "hid": {
+   "class": "strong-verb past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 129,
+    "examples": [
+     "1CH.21.20",
+     "1KI.10.3",
+     "1KI.18.4"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 88,
+    "examples": [
+     "1KI.17.3",
+     "1KI.22.25",
+     "1SA.3.17"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; standard English strong-verb morphology class, inclusion conditioned on corpus attestation"
+  },
+  "hidden": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 17,
+    "examples": [
+     "1CO.2.7",
+     "1CO.4.5",
+     "1PE.3.4"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 88,
+    "examples": [
+     "1KI.17.3",
+     "1KI.22.25",
+     "1SA.3.17"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "completes the seed's -n/-en strong-participle class; archaic strong participle with attested base; default-path false claim closed."
+  },
+  "hidest": {
+   "class": "one-step archaic 2sg",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 6,
+    "examples": [
+     "ISA.45.15",
+     "JOB.13.24",
+     "PSA.10.1"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 88,
+    "examples": [
+     "1KI.17.3",
+     "1KI.22.25",
+     "1SA.3.17"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "direct entry to the infinitive: the -est rule yields the irregular past stem, but stems are not lemmas (seed precedent saw -> see); the contract applies no chains. Resolves the one-step owner item."
+  },
+  "hideth": {
+   "class": "silent-e truncation",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 16,
+    "examples": [
+     "1SA.23.23",
+     "ISA.8.17",
+     "JOB.23.9"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 88,
+    "examples": [
+     "1KI.17.3",
+     "1KI.22.25",
+     "1SA.3.17"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "rule-correction: the -eth rule derives the attested homograph stem without the final -e; the table (step 4) preempts the rule and supplies the true base 'hide' (attested). Resolves the silent-e owner item; accept-rule was rejected by the corruption-scan philosophy."
+  },
+  "holden": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 12,
+    "examples": [
+     "2KI.23.22",
+     "2KI.23.23",
+     "ACT.2.24"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 185,
+    "examples": [
+     "1CH.11.16",
+     "1CH.12.8",
+     "1CH.12.16"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "completes the seed's -n/-en strong-participle class; archaic strong participle with attested base; default-path false claim closed."
+  },
+  "holpen": {
+   "class": "irregular gap (attested base)",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 5,
+    "examples": [
+     "DAN.11.34",
+     "ISA.31.3",
+     "LUK.1.54"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 126,
+    "examples": [
+     "1CH.12.17",
+     "1CH.12.22",
+     "1CH.18.5"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "corpus-enumerated irregular past/participle the seed missed; default-path false claim closed; base attested."
+  },
+  "is": {
+   "class": "seed",
+   "status": "evidence-backed (historical seed)",
+   "surface_evidence": {
+    "attested": true,
+    "count": 7025,
+    "examples": [
+     "1CH.1.27",
+     "1CH.5.1",
+     "1CH.6.10"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 7012,
+    "examples": [
+     "1CH.1.10",
+     "1CH.4.10",
+     "1CH.5.1"
+    ]
+   },
+   "provenance": "historical seed: IRREGULAR_ENGLISH in scripts/build_example_chapters.py, project repository; git blob d61bd3533dc60bb560eb9bc056f041b0f704db1c at commit b132a10, unchanged through HEAD e513d38; file sha256 44d3ab496ae72bd560ad174db3109229ac18c8ee716342980a39a07d4a97b102; count confirmed by filed decision-2 G1 (26 entries) and pilot d2_g1_g8.json (irregular_map_entries: 26)",
+   "note": "seed entry; corpus attestation as recorded"
+  },
+  "kept": {
+   "class": "weak-irregular past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 175,
+    "examples": [
+     "1CH.10.13",
+     "1CH.12.1",
+     "1CH.12.29"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 362,
+    "examples": [
+     "1CH.4.10",
+     "1CH.12.33",
+     "1CH.12.38"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; weak irregular (vowel/consonant-change past), decision-2 step 4 'KJV strong and weak irregulars' class"
+  },
+  "kine": {
+   "class": "irregular plural (archaic)",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 24,
+    "examples": [
+     "1SA.6.7",
+     "1SA.6.7",
+     "1SA.6.10"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 7,
+    "examples": [
+     "AMO.4.3",
+     "EZK.4.15",
+     "ISA.7.21"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "archaic collective plural of cow/cow-kind; base attested. Resolves the base-form owner item."
+  },
+  "knew": {
+   "class": "strong-verb past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 169,
+    "examples": [
+     "1CO.1.21",
+     "1CO.2.8",
+     "1JN.3.1"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 763,
+    "examples": [
+     "1CH.12.32",
+     "1CH.21.2",
+     "1CH.28.9"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; standard English strong-verb morphology class, inclusion conditioned on corpus attestation"
+  },
+  "knewest": {
+   "class": "one-step archaic 2sg",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 10,
+    "examples": [
+     "DAN.5.22",
+     "DEU.8.3",
+     "ISA.48.8"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 763,
+    "examples": [
+     "1CH.12.32",
+     "1CH.21.2",
+     "1CH.28.9"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "direct entry to the infinitive: the -est rule yields the irregular past stem, but stems are not lemmas (seed precedent saw -> see); the contract applies no chains. Resolves the one-step owner item."
+  },
+  "knives": {
+   "class": "irregular plural",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 5,
+    "examples": [
+     "1KI.18.28",
+     "EZR.1.9",
+     "JOS.5.2"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 6,
+    "examples": [
+     "EZK.5.1",
+     "EZK.5.2",
+     "GEN.22.6"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; decision-2 step 4 irregular-plural class",
+   "note": "table entry required: the -s rule remainder 'kive' is unattested, so without a table entry knives falls to default"
+  },
+  "known": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 222,
+    "examples": [
+     "1CH.16.8",
+     "1CH.17.19",
+     "1CO.2.8"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 763,
+    "examples": [
+     "1CH.12.32",
+     "1CH.21.2",
+     "1CH.28.9"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; standard English strong-verb morphology class, inclusion conditioned on corpus attestation"
+  },
+  "laded": {
+   "class": "silent-e truncation",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 4,
+    "examples": [
+     "ACT.28.10",
+     "GEN.42.26",
+     "GEN.44.13"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 3,
+    "examples": [
+     "1KI.12.11",
+     "GEN.45.17",
+     "LUK.11.46"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "rule-correction: the -ed rule derives the attested homograph stem without the final -e; the table (step 4) preempts the rule and supplies the true base 'lade' (attested). Resolves the silent-e owner item; accept-rule was rejected by the corruption-scan philosophy."
+  },
+  "ladeth": {
+   "class": "silent-e truncation",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 1,
+    "examples": [
+     "HAB.2.6"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 3,
+    "examples": [
+     "1KI.12.11",
+     "GEN.45.17",
+     "LUK.11.46"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "rule-correction: the -eth rule derives the attested homograph stem without the final -e; the table (step 4) preempts the rule and supplies the true base 'lade' (attested). Resolves the silent-e owner item; accept-rule was rejected by the corruption-scan philosophy."
+  },
+  "least": {
+   "class": "comparative/superlative",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 39,
+    "examples": [
+     "1CH.12.14",
+     "1CO.6.4",
+     "1CO.15.9"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 242,
+    "examples": [
+     "1CO.5.6",
+     "1JN.2.1",
+     "1JN.2.12"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; decision-2 step 4 irregular comparative/superlative class",
+   "note": "table entry also preempts the -est rule (remainder 'lea' is unattested, so the gate would rescue, but the table is the correct mechanism)"
+  },
+  "leaves": {
+   "class": "irregular plural",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 19,
+    "examples": [
+     "1KI.6.34",
+     "1KI.6.34",
+     "DAN.4.12"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 11,
+    "examples": [
+     "EZK.47.12",
+     "EZK.47.12",
+     "GEN.8.11"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; decision-2 step 4 irregular-plural class",
+   "note": "table entry required: the -s rule would derive leaves -> 'leave' (attested), a homograph corruption; the table (step 4) preempts the rule"
+  },
+  "led": {
+   "class": "weak-irregular past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 68,
+    "examples": [
+     "1CH.20.1",
+     "1CO.12.2",
+     "1KI.8.48"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 60,
+    "examples": [
+     "1CO.9.5",
+     "1SA.30.22",
+     "1TI.2.2"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; weak irregular (vowel/consonant-change past), decision-2 step 4 'KJV strong and weak irregulars' class"
+  },
+  "left": {
+   "class": "weak-irregular past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 348,
+    "examples": [
+     "1CH.6.44",
+     "1CH.6.61",
+     "1CH.12.2"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 115,
+    "examples": [
+     "1CH.28.8",
+     "1CO.7.13",
+     "1KI.8.57"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; weak irregular (vowel/consonant-change past), decision-2 step 4 'KJV strong and weak irregulars' class"
+  },
+  "leftest": {
+   "class": "one-step archaic 2sg",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 1,
+    "examples": [
+     "NEH.9.28"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 115,
+    "examples": [
+     "1CH.28.8",
+     "1CO.7.13",
+     "1KI.8.57"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "direct entry to the infinitive: the -est rule yields the irregular past stem, but stems are not lemmas (seed precedent saw -> see); the contract applies no chains. Resolves the one-step owner item."
+  },
+  "lent": {
+   "class": "weak-irregular past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 7,
+    "examples": [
+     "1SA.1.28",
+     "1SA.1.28",
+     "1SA.2.20"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 16,
+    "examples": [
+     "DEU.15.6",
+     "DEU.15.8",
+     "DEU.23.19"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; weak irregular (vowel/consonant-change past), decision-2 step 4 'KJV strong and weak irregulars' class"
+  },
+  "less": {
+   "class": "comparative/superlative",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 27,
+    "examples": [
+     "1CO.12.23",
+     "1KI.8.27",
+     "1SA.22.15"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 242,
+    "examples": [
+     "1CO.5.6",
+     "1JN.2.1",
+     "1JN.2.12"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; decision-2 step 4 irregular comparative/superlative class"
+  },
+  "lives": {
+   "class": "irregular plural (f/v mutation)",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 28,
+    "examples": [
+     "1CH.11.19",
+     "1CH.11.19",
+     "1JN.3.16"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 450,
+    "examples": [
+     "1CO.3.22",
+     "1CO.6.3",
+     "1CO.6.4"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "all 28 occurrences nominal (H05315 nephesh x18, G5590 psych\u0113 x5+, nominal syntax); verbal 3sg absent (KJV uses liveth); belongs to the f/v-mutation irregular-plural class alongside wives->wife / knives->knife / leaves->leaf. Resolves the base-form owner item."
+  },
+  "lost": {
+   "class": "weak-irregular past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 33,
+    "examples": [
+     "1KI.20.25",
+     "1SA.9.3",
+     "1SA.9.20"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 24,
+    "examples": [
+     "1KI.18.5",
+     "2JN.1.8",
+     "ECC.3.6"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "corpus-enumerated irregular past/participle the seed missed; default-path false claim closed; base attested."
+  },
+  "lovedst": {
+   "class": "archaic 2sg -st",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 2,
+    "examples": [
+     "ISA.57.8",
+     "JHN.17.24"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 311,
+    "examples": [
+     "1CO.2.9",
+     "1CO.4.21",
+     "1CO.8.3"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "default-path closure: archaic 2sg -st form not covered by any of the five contract suffixes; without this entry the token falls to default as surface-as-lemma (decision-2 lines 236-240). Resolves the -st owner item."
+  },
+  "lovest": {
+   "class": "archaic 2sg -est (unknown-path rescue)",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 12,
+    "examples": [
+     "2SA.19.6",
+     "ECC.9.9",
+     "GEN.22.2"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 311,
+    "examples": [
+     "1CO.2.9",
+     "1CO.4.21",
+     "1CO.8.3"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "unknown-path rescue: the -est rule matches but the gate blocks (stem unattested), so without an entry the token is unknown. Follows the seed's own precedent (fled/felt/sped are gate-blocked unknown-path rescues already in the table). Resolves the -st owner item for sittest; the wider -est 2sg paradigm is disclosed for owner v2."
+  },
+  "made": {
+   "class": "seed",
+   "status": "evidence-backed (historical seed)",
+   "surface_evidence": {
+    "attested": true,
+    "count": 1406,
+    "examples": [
+     "1CH.5.10",
+     "1CH.5.19",
+     "1CH.9.30"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 1055,
+    "examples": [
+     "1CH.6.49",
+     "1CH.11.10",
+     "1CH.12.31"
+    ]
+   },
+   "provenance": "historical seed: IRREGULAR_ENGLISH in scripts/build_example_chapters.py, project repository; git blob d61bd3533dc60bb560eb9bc056f041b0f704db1c at commit b132a10, unchanged through HEAD e513d38; file sha256 44d3ab496ae72bd560ad174db3109229ac18c8ee716342980a39a07d4a97b102; count confirmed by filed decision-2 G1 (26 entries) and pilot d2_g1_g8.json (irregular_map_entries: 26)",
+   "note": "seed entry; corpus attestation as recorded"
+  },
+  "makest": {
+   "class": "seed",
+   "status": "evidence-backed (historical seed)",
+   "surface_evidence": {
+    "attested": true,
+    "count": 26,
+    "examples": [
+     "EZK.16.31",
+     "HAB.1.14",
+     "HAB.2.15"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 1055,
+    "examples": [
+     "1CH.6.49",
+     "1CH.11.10",
+     "1CH.12.31"
+    ]
+   },
+   "provenance": "historical seed: IRREGULAR_ENGLISH in scripts/build_example_chapters.py, project repository; git blob d61bd3533dc60bb560eb9bc056f041b0f704db1c at commit b132a10, unchanged through HEAD e513d38; file sha256 44d3ab496ae72bd560ad174db3109229ac18c8ee716342980a39a07d4a97b102; count confirmed by filed decision-2 G1 (26 entries) and pilot d2_g1_g8.json (irregular_map_entries: 26)",
+   "note": "seed entry; corpus attestation as recorded"
+  },
+  "maketh": {
+   "class": "seed",
+   "status": "evidence-backed (historical seed)",
+   "surface_evidence": {
+    "attested": true,
+    "count": 126,
+    "examples": [
+     "1CO.4.7",
+     "1SA.2.6",
+     "1SA.2.7"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 1055,
+    "examples": [
+     "1CH.6.49",
+     "1CH.11.10",
+     "1CH.12.31"
+    ]
+   },
+   "provenance": "historical seed: IRREGULAR_ENGLISH in scripts/build_example_chapters.py, project repository; git blob d61bd3533dc60bb560eb9bc056f041b0f704db1c at commit b132a10, unchanged through HEAD e513d38; file sha256 44d3ab496ae72bd560ad174db3109229ac18c8ee716342980a39a07d4a97b102; count confirmed by filed decision-2 G1 (26 entries) and pilot d2_g1_g8.json (irregular_map_entries: 26)",
+   "note": "seed entry; corpus attestation as recorded"
+  },
+  "meant": {
+   "class": "weak-irregular past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 3,
+    "examples": [
+     "GEN.50.20",
+     "LUK.15.26",
+     "LUK.18.36"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 22,
+    "examples": [
+     "1KI.18.45",
+     "2CO.8.13",
+     "ACT.10.17"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; weak irregular (vowel/consonant-change past), decision-2 step 4 'KJV strong and weak irregulars' class"
+  },
+  "men": {
+   "class": "irregular plural",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 1677,
+    "examples": [
+     "1CH.4.12",
+     "1CH.4.22",
+     "1CH.4.42"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 2752,
+    "examples": [
+     "1CH.11.22",
+     "1CH.11.23",
+     "1CH.12.4"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; decision-2 step 4 irregular-plural class"
+  },
+  "met": {
+   "class": "weak-irregular past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 45,
+    "examples": [
+     "1KI.13.24",
+     "1KI.18.7",
+     "1SA.10.10"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 132,
+    "examples": [
+     "1CH.12.17",
+     "1CH.19.5",
+     "1CO.15.9"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; weak irregular (vowel/consonant-change past), decision-2 step 4 'KJV strong and weak irregulars' class"
+  },
+  "meted": {
+   "class": "silent-e truncation",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 3,
+    "examples": [
+     "ISA.18.2",
+     "ISA.18.7",
+     "ISA.40.12"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 6,
+    "examples": [
+     "EXO.16.18",
+     "LUK.6.38",
+     "MAT.7.2"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "rule-correction: the -ed rule derives the attested homograph stem without the final -e; the table (step 4) preempts the rule and supplies the true base 'mete' (attested). Resolves the silent-e owner item; accept-rule was rejected by the corruption-scan philosophy."
+  },
+  "mice": {
+   "class": "irregular plural",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 4,
+    "examples": [
+     "1SA.6.4",
+     "1SA.6.5",
+     "1SA.6.11"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 2,
+    "examples": [
+     "ISA.66.17",
+     "LEV.11.29"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; decision-2 step 4 irregular-plural class"
+  },
+  "molten": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 39,
+    "examples": [
+     "1KI.7.16",
+     "1KI.7.23",
+     "1KI.7.30"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 17,
+    "examples": [
+     "2PE.3.10",
+     "2PE.3.12",
+     "2SA.17.10"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "completes the seed's -n/-en strong-participle class; archaic strong participle with attested base; default-path false claim closed."
+  },
+  "nearer": {
+   "class": "comparative/superlative",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 2,
+    "examples": [
+     "ROM.13.11",
+     "RUT.3.12"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 211,
+    "examples": [
+     "1KI.8.46",
+     "1KI.18.30",
+     "1KI.18.30"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; decision-2 step 4 irregular comparative/superlative class"
+  },
+  "noted": {
+   "class": "silent-e truncation",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 1,
+    "examples": [
+     "DAN.10.21"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 3,
+    "examples": [
+     "2TH.3.14",
+     "ISA.30.8",
+     "ROM.16.7"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "rule-correction: the -ed rule derives the attested homograph stem without the final -e; the table (step 4) preempts the rule and supplies the true base 'note' (attested). Resolves the silent-e owner item; accept-rule was rejected by the corruption-scan philosophy."
+  },
+  "oxen": {
+   "class": "irregular plural",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 102,
+    "examples": [
+     "1CH.12.40",
+     "1CH.12.40",
+     "1CH.13.9"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 64,
+    "examples": [
+     "1CO.9.9",
+     "1SA.12.3",
+     "1SA.14.34"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; decision-2 step 4 irregular-plural class"
+  },
+  "pineth": {
+   "class": "silent-e truncation",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 1,
+    "examples": [
+     "MRK.9.18"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 8,
+    "examples": [
+     "EZK.24.23",
+     "EZK.33.10",
+     "ISA.41.19"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "rule-correction: the -eth rule derives the attested homograph stem without the final -e; the table (step 4) preempts the rule and supplies the true base 'pine' (attested). Resolves the silent-e owner item; accept-rule was rejected by the corruption-scan philosophy."
+  },
+  "ran": {
+   "class": "strong-verb past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 61,
+    "examples": [
+     "1KI.2.39",
+     "1KI.18.35",
+     "1KI.18.46"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 71,
+    "examples": [
+     "1CO.9.24",
+     "1CO.9.24",
+     "1CO.9.24"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; standard English strong-verb morphology class, inclusion conditioned on corpus attestation"
+  },
+  "ridden": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 1,
+    "examples": [
+     "NUM.22.30"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 20,
+    "examples": [
+     "1KI.1.33",
+     "1KI.1.38",
+     "1KI.1.44"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "completes the seed's -n/-en strong-participle class; archaic strong participle with attested base; default-path false claim closed."
+  },
+  "rideth": {
+   "class": "silent-e truncation",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 7,
+    "examples": [
+     "AMO.2.15",
+     "DEU.33.26",
+     "EST.6.8"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 20,
+    "examples": [
+     "1KI.1.33",
+     "1KI.1.38",
+     "1KI.1.44"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "rule-correction: the -eth rule derives the attested homograph stem without the final -e; the table (step 4) preempts the rule and supplies the true base 'ride' (attested). Resolves the silent-e owner item; accept-rule was rejected by the corruption-scan philosophy."
+  },
+  "risen": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 51,
+    "examples": [
+     "1CO.15.13",
+     "1CO.15.14",
+     "1CO.15.20"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 142,
+    "examples": [
+     "1CO.15.15",
+     "1CO.15.16",
+     "1CO.15.29"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; standard English strong-verb morphology class, inclusion conditioned on corpus attestation"
+  },
+  "rose": {
+   "class": "homograph (verbal resolution)",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 131,
+    "examples": [
+     "1CO.10.7",
+     "1CO.15.4",
+     "1CO.15.12"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 142,
+    "examples": [
+     "1CO.15.15",
+     "1CO.15.16",
+     "1CO.15.29"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "U5 homograph merge resolved on verbal/structural evidence: rose is verbal-dominant (129 of 131); 2 nominal flower-rose occurrences exist (H02261: Song 2:1 'the rose of Sharon'; Isaiah 35:1 'blossom as the rose') and merge into rise under the documented POS-agnostic precedent. POS-agnostic merge documented; no part-of-speech claim."
+  },
+  "rotten": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 5,
+    "examples": [
+     "JER.38.11",
+     "JER.38.12",
+     "JIL.1.17"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 5,
+    "examples": [
+     "ISA.40.20",
+     "NUM.5.21",
+     "NUM.5.22"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "completes the seed's -n/-en strong-participle class; archaic strong participle with attested base; default-path false claim closed."
+  },
+  "said": {
+   "class": "seed",
+   "status": "evidence-backed (historical seed)",
+   "surface_evidence": {
+    "attested": true,
+    "count": 4062,
+    "examples": [
+     "1CH.10.4",
+     "1CH.11.2",
+     "1CH.11.5"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 1056,
+    "examples": [
+     "1CH.5.3",
+     "1CH.16.31",
+     "1CH.16.35"
+    ]
+   },
+   "provenance": "historical seed: IRREGULAR_ENGLISH in scripts/build_example_chapters.py, project repository; git blob d61bd3533dc60bb560eb9bc056f041b0f704db1c at commit b132a10, unchanged through HEAD e513d38; file sha256 44d3ab496ae72bd560ad174db3109229ac18c8ee716342980a39a07d4a97b102; count confirmed by filed decision-2 G1 (26 entries) and pilot d2_g1_g8.json (irregular_map_entries: 26)",
+   "note": "seed entry; corpus attestation as recorded"
+  },
+  "saidst": {
+   "class": "archaic 2sg -st",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 22,
+    "examples": [
+     "1KI.2.42",
+     "EXO.32.13",
+     "EZK.25.3"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 1056,
+    "examples": [
+     "1CH.5.3",
+     "1CH.16.31",
+     "1CH.16.35"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "default-path closure: archaic 2sg -st form not covered by any of the five contract suffixes; without this entry the token falls to default as surface-as-lemma (decision-2 lines 236-240). Resolves the -st owner item."
+  },
+  "saith": {
+   "class": "seed",
+   "status": "evidence-backed (historical seed)",
+   "surface_evidence": {
+    "attested": true,
+    "count": 1262,
+    "examples": [
+     "1CH.17.4",
+     "1CH.17.7",
+     "1CH.21.10"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 1056,
+    "examples": [
+     "1CH.5.3",
+     "1CH.16.31",
+     "1CH.16.35"
+    ]
+   },
+   "provenance": "historical seed: IRREGULAR_ENGLISH in scripts/build_example_chapters.py, project repository; git blob d61bd3533dc60bb560eb9bc056f041b0f704db1c at commit b132a10, unchanged through HEAD e513d38; file sha256 44d3ab496ae72bd560ad174db3109229ac18c8ee716342980a39a07d4a97b102; count confirmed by filed decision-2 G1 (26 entries) and pilot d2_g1_g8.json (irregular_map_entries: 26)",
+   "note": "seed entry; corpus attestation as recorded"
+  },
+  "sang": {
+   "class": "strong-verb past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 27,
+    "examples": [
+     "1SA.29.5",
+     "2CH.29.28",
+     "2CH.29.30"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 119,
+    "examples": [
+     "1CH.16.9",
+     "1CH.16.9",
+     "1CH.16.23"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; standard English strong-verb morphology class, inclusion conditioned on corpus attestation"
+  },
+  "sank": {
+   "class": "strong-verb past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 2,
+    "examples": [
+     "EXO.15.5",
+     "EXO.15.10"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 6,
+    "examples": [
+     "JER.51.64",
+     "LUK.5.7",
+     "LUK.9.44"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; standard English strong-verb morphology class, inclusion conditioned on corpus attestation"
+  },
+  "sat": {
+   "class": "strong-verb past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 192,
+    "examples": [
+     "1CH.17.1",
+     "1CH.17.16",
+     "1CH.29.23"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 113,
+    "examples": [
+     "1CH.28.5",
+     "1CO.8.10",
+     "1KI.1.13"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; standard English strong-verb morphology class, inclusion conditioned on corpus attestation"
+  },
+  "satest": {
+   "class": "one-step archaic 2sg",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 2,
+    "examples": [
+     "EZK.23.41",
+     "PSA.9.4"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 113,
+    "examples": [
+     "1CH.28.5",
+     "1CO.8.10",
+     "1KI.1.13"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "direct entry to the infinitive: the -est rule yields the irregular past stem, but stems are not lemmas (seed precedent saw -> see); the contract applies no chains. Resolves the one-step owner item."
+  },
+  "saw": {
+   "class": "seed",
+   "status": "evidence-backed (historical seed)",
+   "surface_evidence": {
+    "attested": true,
+    "count": 548,
+    "examples": [
+     "1CH.10.5",
+     "1CH.10.7",
+     "1CH.15.29"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 597,
+    "examples": [
+     "1CO.1.26",
+     "1CO.8.10",
+     "1CO.13.12"
+    ]
+   },
+   "provenance": "historical seed: IRREGULAR_ENGLISH in scripts/build_example_chapters.py, project repository; git blob d61bd3533dc60bb560eb9bc056f041b0f704db1c at commit b132a10, unchanged through HEAD e513d38; file sha256 44d3ab496ae72bd560ad174db3109229ac18c8ee716342980a39a07d4a97b102; count confirmed by filed decision-2 G1 (26 entries) and pilot d2_g1_g8.json (irregular_map_entries: 26)",
+   "note": "seed entry; corpus attestation as recorded"
+  },
+  "sawest": {
+   "class": "one-step archaic 2sg",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 21,
+    "examples": [
+     "1SA.19.5",
+     "1SA.28.13",
+     "2SA.18.11"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 597,
+    "examples": [
+     "1CO.1.26",
+     "1CO.8.10",
+     "1CO.13.12"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "direct entry to the infinitive: the -est rule yields the irregular past stem, but stems are not lemmas (seed precedent saw -> see); the contract applies no chains. Resolves the one-step owner item."
+  },
+  "sayest": {
+   "class": "seed",
+   "status": "evidence-backed (historical seed)",
+   "surface_evidence": {
+    "attested": true,
+    "count": 40,
+    "examples": [
+     "1CO.14.16",
+     "1KI.18.11",
+     "1KI.18.14"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 1056,
+    "examples": [
+     "1CH.5.3",
+     "1CH.16.31",
+     "1CH.16.35"
+    ]
+   },
+   "provenance": "historical seed: IRREGULAR_ENGLISH in scripts/build_example_chapters.py, project repository; git blob d61bd3533dc60bb560eb9bc056f041b0f704db1c at commit b132a10, unchanged through HEAD e513d38; file sha256 44d3ab496ae72bd560ad174db3109229ac18c8ee716342980a39a07d4a97b102; count confirmed by filed decision-2 G1 (26 entries) and pilot d2_g1_g8.json (irregular_map_entries: 26)",
+   "note": "seed entry; corpus attestation as recorded; lemma-redundant: the -est/-eth rule independently derives sayest -> 'say' (identical lemma; only the mechanism label differs); retained for seed fidelity, operationally inert, owner may prune"
+  },
+  "seen": {
+   "class": "seed",
+   "status": "evidence-backed (historical seed)",
+   "surface_evidence": {
+    "attested": true,
+    "count": 277,
+    "examples": [
+     "1CH.29.17",
+     "1CO.2.9",
+     "1CO.9.1"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 597,
+    "examples": [
+     "1CO.1.26",
+     "1CO.8.10",
+     "1CO.13.12"
+    ]
+   },
+   "provenance": "historical seed: IRREGULAR_ENGLISH in scripts/build_example_chapters.py, project repository; git blob d61bd3533dc60bb560eb9bc056f041b0f704db1c at commit b132a10, unchanged through HEAD e513d38; file sha256 44d3ab496ae72bd560ad174db3109229ac18c8ee716342980a39a07d4a97b102; count confirmed by filed decision-2 G1 (26 entries) and pilot d2_g1_g8.json (irregular_map_entries: 26)",
+   "note": "seed entry; corpus attestation as recorded"
+  },
+  "seest": {
+   "class": "seed",
+   "status": "evidence-backed (historical seed)",
+   "surface_evidence": {
+    "attested": true,
+    "count": 36,
+    "examples": [
+     "1KI.21.29",
+     "ACT.21.20",
+     "AMO.7.8"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 597,
+    "examples": [
+     "1CO.1.26",
+     "1CO.8.10",
+     "1CO.13.12"
+    ]
+   },
+   "provenance": "historical seed: IRREGULAR_ENGLISH in scripts/build_example_chapters.py, project repository; git blob d61bd3533dc60bb560eb9bc056f041b0f704db1c at commit b132a10, unchanged through HEAD e513d38; file sha256 44d3ab496ae72bd560ad174db3109229ac18c8ee716342980a39a07d4a97b102; count confirmed by filed decision-2 G1 (26 entries) and pilot d2_g1_g8.json (irregular_map_entries: 26)",
+   "note": "seed entry; corpus attestation as recorded"
+  },
+  "sent": {
+   "class": "weak-irregular past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 702,
+    "examples": [
+     "1CH.8.8",
+     "1CH.10.9",
+     "1CH.12.19"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 234,
+    "examples": [
+     "1CH.13.2",
+     "1CO.16.3",
+     "1KI.8.44"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; weak irregular (vowel/consonant-change past), decision-2 step 4 'KJV strong and weak irregulars' class"
+  },
+  "sentest": {
+   "class": "one-step archaic 2sg",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 4,
+    "examples": [
+     "1KI.5.8",
+     "EXO.15.7",
+     "NUM.13.27"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 234,
+    "examples": [
+     "1CH.13.2",
+     "1CO.16.3",
+     "1KI.8.44"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "direct entry to the infinitive: the -est rule yields the irregular past stem, but stems are not lemmas (seed precedent saw -> see); the contract applies no chains. Resolves the one-step owner item."
+  },
+  "shaken": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 22,
+    "examples": [
+     "1KI.14.15",
+     "2KI.19.21",
+     "2TH.2.2"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 39,
+    "examples": [
+     "AMO.9.1",
+     "DAN.4.14",
+     "EZK.26.10"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "corpus-enumerated irregular past/participle the seed missed; default-path false claim closed; base attested."
+  },
+  "shapen": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 1,
+    "examples": [
+     "PSA.51.5"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 2,
+    "examples": [
+     "JHN.5.37",
+     "LUK.3.22"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "completes the seed's -n/-en strong-participle class; archaic strong participle with attested base; default-path false claim closed."
+  },
+  "shaven": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 7,
+    "examples": [
+     "1CO.11.5",
+     "1CO.11.6",
+     "JDG.16.17"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 14,
+    "examples": [
+     "ACT.21.24",
+     "DEU.21.12",
+     "EZK.44.20"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "completes the seed's -n/-en strong-participle class; archaic strong participle with attested base; default-path false claim closed."
+  },
+  "shod": {
+   "class": "weak-irregular past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 4,
+    "examples": [
+     "2CH.28.15",
+     "EPH.6.15",
+     "EZK.16.10"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 10,
+    "examples": [
+     "DEU.25.9",
+     "DEU.25.10",
+     "DEU.29.5"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "weak-irregular past/participle of shoe; base attested. Resolves the base-form owner item."
+  },
+  "shone": {
+   "class": "irregular past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 7,
+    "examples": [
+     "2KI.3.22",
+     "ACT.22.6",
+     "EXO.34.29"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 32,
+    "examples": [
+     "2CO.4.4",
+     "2CO.4.6",
+     "DAN.9.17"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "corpus-enumerated irregular past/participle the seed missed; default-path false claim closed; base attested."
+  },
+  "shorn": {
+   "class": "irregular gap (attested base)",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 4,
+    "examples": [
+     "1CO.11.6",
+     "1CO.11.6",
+     "ACT.18.18"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 5,
+    "examples": [
+     "1SA.25.4",
+     "DEU.15.19",
+     "GEN.31.19"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "corpus-enumerated irregular past/participle the seed missed; default-path false claim closed; base attested."
+  },
+  "sittest": {
+   "class": "archaic 2sg -est (unknown-path rescue)",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 7,
+    "examples": [
+     "ACT.23.3",
+     "DEU.6.7",
+     "DEU.11.19"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 113,
+    "examples": [
+     "1CH.28.5",
+     "1CO.8.10",
+     "1KI.1.13"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "unknown-path rescue: the -est rule matches but the gate blocks (stem unattested), so without an entry the token is unknown. Follows the seed's own precedent (fled/felt/sped are gate-blocked unknown-path rescues already in the table). Resolves the -st owner item for sittest; the wider -est 2sg paradigm is disclosed for owner v2."
+  },
+  "slept": {
+   "class": "weak-irregular past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 49,
+    "examples": [
+     "1CO.15.20",
+     "1KI.2.10",
+     "1KI.3.20"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 82,
+    "examples": [
+     "1CO.11.30",
+     "1CO.15.51",
+     "1KI.1.21"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; weak irregular (vowel/consonant-change past), decision-2 step 4 'KJV strong and weak irregulars' class"
+  },
+  "slidden": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 1,
+    "examples": [
+     "JER.8.5"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 3,
+    "examples": [
+     "DEU.32.35",
+     "PSA.26.1",
+     "PSA.37.31"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "completes the seed's -n/-en strong-participle class; archaic strong participle with attested base; default-path false claim closed."
+  },
+  "smitten": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 63,
+    "examples": [
+     "1CH.18.9",
+     "1CH.18.10",
+     "1KI.8.33"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 125,
+    "examples": [
+     "1CH.14.15",
+     "1KI.14.15",
+     "1KI.20.35"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; standard English strong-verb morphology class, inclusion conditioned on corpus attestation"
+  },
+  "smote": {
+   "class": "strong-verb past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 240,
+    "examples": [
+     "1CH.1.46",
+     "1CH.4.41",
+     "1CH.4.43"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 125,
+    "examples": [
+     "1CH.14.15",
+     "1KI.14.15",
+     "1KI.20.35"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; standard English strong-verb morphology class, inclusion conditioned on corpus attestation"
+  },
+  "sodden": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 6,
+    "examples": [
+     "1SA.2.15",
+     "EXO.12.9",
+     "LAM.4.10"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 9,
+    "examples": [
+     "2KI.4.38",
+     "DEU.14.21",
+     "EXO.16.23"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "completes the seed's -n/-en strong-participle class; archaic strong participle with attested base; default-path false claim closed."
+  },
+  "sold": {
+   "class": "weak-irregular past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 82,
+    "examples": [
+     "1CO.10.25",
+     "1KI.21.20",
+     "1SA.12.9"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 35,
+    "examples": [
+     "1KI.21.25",
+     "2KI.4.7",
+     "AMO.8.5"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; weak irregular (vowel/consonant-change past), decision-2 step 4 'KJV strong and weak irregulars' class"
+  },
+  "sought": {
+   "class": "-ought/-aught strong past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 126,
+    "examples": [
+     "1CH.15.13",
+     "1CH.26.31",
+     "1KI.1.2"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 244,
+    "examples": [
+     "1CH.4.39",
+     "1CH.14.8",
+     "1CH.16.10"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; decision-2 G5 class (brought was one of the seven G5-observed forms)"
+  },
+  "spake": {
+   "class": "strong-verb past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 636,
+    "examples": [
+     "1CH.15.16",
+     "1CH.17.6",
+     "1CH.21.9"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 513,
+    "examples": [
+     "1CH.17.15",
+     "1CH.17.18",
+     "1CO.1.10"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; standard English strong-verb morphology class, inclusion conditioned on corpus attestation"
+  },
+  "spakest": {
+   "class": "archaic 2sg -est (unknown-path rescue)",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 10,
+    "examples": [
+     "1KI.8.24",
+     "1KI.8.26",
+     "1KI.8.53"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 513,
+    "examples": [
+     "1CH.17.15",
+     "1CH.17.18",
+     "1CO.1.10"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "unknown-path rescue: the -est rule matches but the gate blocks (stem unattested), so without an entry the token is unknown. Follows the seed's own precedent (fled/felt/sped are gate-blocked unknown-path rescues already in the table). Resolves the -st owner item for sittest; the wider -est 2sg paradigm is disclosed for owner v2."
+  },
+  "sped": {
+   "class": "weak-irregular past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 1,
+    "examples": [
+     "JDG.5.30"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 11,
+    "examples": [
+     "1KI.12.18",
+     "1SA.20.38",
+     "2CH.10.18"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; weak irregular (vowel/consonant-change past), decision-2 step 4 'KJV strong and weak irregulars' class"
+  },
+  "spent": {
+   "class": "weak-irregular past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 19,
+    "examples": [
+     "1SA.9.7",
+     "2CO.12.15",
+     "ACT.17.21"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 7,
+    "examples": [
+     "2CO.12.15",
+     "ACT.20.16",
+     "DEU.32.23"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; weak irregular (vowel/consonant-change past), decision-2 step 4 'KJV strong and weak irregulars' class"
+  },
+  "spoken": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 287,
+    "examples": [
+     "1CH.17.17",
+     "1CH.17.23",
+     "1CO.10.30"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 513,
+    "examples": [
+     "1CH.17.15",
+     "1CH.17.18",
+     "1CO.1.10"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; standard English strong-verb morphology class, inclusion conditioned on corpus attestation"
+  },
+  "spun": {
+   "class": "weak-irregular past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 2,
+    "examples": [
+     "EXO.35.25",
+     "EXO.35.26"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 3,
+    "examples": [
+     "EXO.35.25",
+     "LUK.12.27",
+     "MAT.6.28"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "corpus-enumerated irregular past/participle the seed missed; default-path false claim closed; base attested."
+  },
+  "stolen": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 15,
+    "examples": [
+     "2SA.19.41",
+     "2SA.21.12",
+     "EXO.22.7"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 22,
+    "examples": [
+     "2SA.19.3",
+     "DEU.5.19",
+     "EPH.4.28"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; standard English strong-verb morphology class, inclusion conditioned on corpus attestation"
+  },
+  "stood": {
+   "class": "irregular past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 339,
+    "examples": [
+     "1CH.6.39",
+     "1CH.6.44",
+     "1CH.21.1"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 274,
+    "examples": [
+     "1CH.21.16",
+     "1CH.23.30",
+     "1CO.2.5"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "corpus-enumerated irregular past/participle the seed missed; default-path false claim closed; base attested."
+  },
+  "stricken": {
+   "class": "irregular gap (attested base)",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 18,
+    "examples": [
+     "1KI.1.1",
+     "GEN.18.11",
+     "GEN.24.1"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 12,
+    "examples": [
+     "2KI.5.11",
+     "DEU.21.4",
+     "EXO.12.7"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "corpus-enumerated irregular past/participle the seed missed; default-path false claim closed; base attested."
+  },
+  "striven": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 1,
+    "examples": [
+     "JER.50.24"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 22,
+    "examples": [
+     "2TI.2.5",
+     "2TI.2.5",
+     "2TI.2.14"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "completes the seed's -n/-en strong-participle class; archaic strong participle with attested base; default-path false claim closed."
+  },
+  "struck": {
+   "class": "strong-verb past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 7,
+    "examples": [
+     "1SA.2.14",
+     "2CH.13.20",
+     "2SA.12.15"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 12,
+    "examples": [
+     "2KI.5.11",
+     "DEU.21.4",
+     "EXO.12.7"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; standard English strong-verb morphology class, inclusion conditioned on corpus attestation"
+  },
+  "stuck": {
+   "class": "weak-irregular past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 3,
+    "examples": [
+     "1SA.26.7",
+     "ACT.27.41",
+     "PSA.119.31"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 14,
+    "examples": [
+     "2KI.6.6",
+     "EZK.29.4",
+     "EZK.29.4"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "corpus-enumerated irregular past/participle the seed missed; default-path false claim closed; base attested."
+  },
+  "sung": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 5,
+    "examples": [
+     "ISA.26.1",
+     "MAT.26.30",
+     "MRK.14.26"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 119,
+    "examples": [
+     "1CH.16.9",
+     "1CH.16.9",
+     "1CH.16.23"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; standard English strong-verb morphology class, inclusion conditioned on corpus attestation"
+  },
+  "sware": {
+   "class": "archaic strong past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 78,
+    "examples": [
+     "1KI.1.29",
+     "1KI.1.30",
+     "1KI.2.8"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 60,
+    "examples": [
+     "1KI.1.13",
+     "1KI.1.51",
+     "1KI.2.42"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "archaic strong past of swear (same class as spake->speak); base attested; default-path false claim closed"
+  },
+  "swollen": {
+   "class": "irregular gap (attested base)",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 1,
+    "examples": [
+     "ACT.28.6"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 4,
+    "examples": [
+     "DEU.8.4",
+     "NUM.5.21",
+     "NUM.5.22"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "corpus-enumerated irregular past/participle the seed missed; default-path false claim closed; base attested."
+  },
+  "sworn": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 48,
+    "examples": [
+     "1SA.3.14",
+     "1SA.20.42",
+     "2CH.15.15"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 60,
+    "examples": [
+     "1KI.1.13",
+     "1KI.1.51",
+     "1KI.2.42"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; standard English strong-verb morphology class, inclusion conditioned on corpus attestation"
+  },
+  "taken": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 338,
+    "examples": [
+     "1CH.24.6",
+     "1CH.24.6",
+     "1CO.5.2"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 874,
+    "examples": [
+     "1CH.7.21",
+     "1CH.17.13",
+     "1CH.21.23"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; standard English strong-verb morphology class, inclusion conditioned on corpus attestation"
+  },
+  "taught": {
+   "class": "-ought/-aught strong past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 81,
+    "examples": [
+     "1JN.2.27",
+     "1TH.4.9",
+     "2CH.6.27"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 119,
+    "examples": [
+     "1CO.4.17",
+     "1CO.11.14",
+     "1CO.14.19"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; decision-2 G5 class (brought was one of the seven G5-observed forms)"
+  },
+  "teeth": {
+   "class": "irregular plural",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 50,
+    "examples": [
+     "1SA.2.13",
+     "ACT.7.54",
+     "AMO.4.6"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 12,
+    "examples": [
+     "DEU.19.21",
+     "DEU.19.21",
+     "EXO.21.24"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; decision-2 step 4 irregular-plural class"
+  },
+  "thought": {
+   "class": "-ought/-aught strong past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 81,
+    "examples": [
+     "1CO.13.11",
+     "1SA.1.13",
+     "1SA.9.5"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 65,
+    "examples": [
+     "1CO.4.6",
+     "1CO.4.9",
+     "1CO.7.36"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; decision-2 G5 class (brought was one of the seven G5-observed forms)"
+  },
+  "thoughtest": {
+   "class": "one-step archaic 2sg",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 1,
+    "examples": [
+     "PSA.50.21"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 65,
+    "examples": [
+     "1CO.4.6",
+     "1CO.4.9",
+     "1CO.7.36"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "direct entry to the infinitive: the -est rule yields the irregular past stem, but stems are not lemmas (seed precedent saw -> see); the contract applies no chains. Resolves the one-step owner item."
+  },
+  "threw": {
+   "class": "strong-verb past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 6,
+    "examples": [
+     "2CH.31.1",
+     "2KI.9.33",
+     "2SA.16.13"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 9,
+    "examples": [
+     "2KI.9.33",
+     "2SA.20.15",
+     "EZK.16.39"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; standard English strong-verb morphology class, inclusion conditioned on corpus attestation"
+  },
+  "threwest": {
+   "class": "one-step archaic 2sg",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 1,
+    "examples": [
+     "NEH.9.11"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 9,
+    "examples": [
+     "2KI.9.33",
+     "2SA.20.15",
+     "EZK.16.39"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "direct entry to the infinitive: the -est rule yields the irregular past stem, but stems are not lemmas (seed precedent saw -> see); the contract applies no chains. Resolves the one-step owner item."
+  },
+  "told": {
+   "class": "weak-irregular past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 290,
+    "examples": [
+     "1CH.17.25",
+     "1CH.19.5",
+     "1CH.19.17"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 217,
+    "examples": [
+     "1CH.17.4",
+     "1CH.17.10",
+     "1CH.21.10"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; weak irregular (vowel/consonant-change past), decision-2 step 4 'KJV strong and weak irregulars' class"
+  },
+  "took": {
+   "class": "strong-verb past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 763,
+    "examples": [
+     "1CH.2.19",
+     "1CH.2.23",
+     "1CH.4.18"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 874,
+    "examples": [
+     "1CH.7.21",
+     "1CH.17.13",
+     "1CH.21.23"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; standard English strong-verb morphology class, inclusion conditioned on corpus attestation"
+  },
+  "tookest": {
+   "class": "one-step archaic 2sg",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 2,
+    "examples": [
+     "EZK.16.18",
+     "PSA.99.8"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 874,
+    "examples": [
+     "1CH.7.21",
+     "1CH.17.13",
+     "1CH.21.23"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "direct entry to the infinitive: the -est rule yields the irregular past stem, but stems are not lemmas (seed precedent saw -> see); the contract applies no chains. Resolves the one-step owner item."
+  },
+  "torn": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 17,
+    "examples": [
+     "1KI.13.26",
+     "1KI.13.28",
+     "EXO.22.13"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 13,
+    "examples": [
+     "AMO.1.11",
+     "EZK.13.20",
+     "EZK.13.21"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; standard English strong-verb morphology class, inclusion conditioned on corpus attestation"
+  },
+  "trodden": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 27,
+    "examples": [
+     "DAN.8.13",
+     "DEU.1.36",
+     "EZK.34.19"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 33,
+    "examples": [
+     "1SA.5.5",
+     "DAN.7.23",
+     "DEU.11.24"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "completes the seed's -n/-en strong-participle class; archaic strong participle with attested base; default-path false claim closed."
+  },
+  "understood": {
+   "class": "irregular past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 37,
+    "examples": [
+     "1CO.13.11",
+     "1CO.14.9",
+     "1SA.4.6"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 91,
+    "examples": [
+     "1CH.28.19",
+     "1CO.12.3",
+     "1CO.13.2"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "corpus-enumerated irregular past/participle the seed missed; default-path false claim closed; base attested."
+  },
+  "upholden": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 2,
+    "examples": [
+     "JOB.4.4",
+     "PRO.20.28"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 8,
+    "examples": [
+     "EZK.30.6",
+     "ISA.41.10",
+     "ISA.42.1"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "completes the seed's -n/-en strong-participle class; archaic strong participle with attested base; default-path false claim closed."
+  },
+  "used": {
+   "class": "silent-e truncation",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 22,
+    "examples": [
+     "1CO.9.12",
+     "1CO.9.15",
+     "1TH.2.5"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 35,
+    "examples": [
+     "1CH.12.2",
+     "1CH.28.15",
+     "1CO.7.21"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "rule-correction: the -ed rule derives the attested homograph stem without the final -e; the table (step 4) preempts the rule and supplies the true base 'use' (attested). Resolves the silent-e owner item; accept-rule was rejected by the corruption-scan philosophy."
+  },
+  "useth": {
+   "class": "silent-e truncation",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 7,
+    "examples": [
+     "DEU.18.10",
+     "EST.6.8",
+     "EZK.16.44"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 35,
+    "examples": [
+     "1CH.12.2",
+     "1CH.28.15",
+     "1CO.7.21"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "rule-correction: the -eth rule derives the attested homograph stem without the final -e; the table (step 4) preempts the rule and supplies the true base 'use' (attested). Resolves the silent-e owner item; accept-rule was rejected by the corruption-scan philosophy."
+  },
+  "was": {
+   "class": "seed",
+   "status": "evidence-backed (historical seed)",
+   "surface_evidence": {
+    "attested": true,
+    "count": 4546,
+    "examples": [
+     "1CH.1.19",
+     "1CH.1.19",
+     "1CH.1.19"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 7012,
+    "examples": [
+     "1CH.1.10",
+     "1CH.4.10",
+     "1CH.5.1"
+    ]
+   },
+   "provenance": "historical seed: IRREGULAR_ENGLISH in scripts/build_example_chapters.py, project repository; git blob d61bd3533dc60bb560eb9bc056f041b0f704db1c at commit b132a10, unchanged through HEAD e513d38; file sha256 44d3ab496ae72bd560ad174db3109229ac18c8ee716342980a39a07d4a97b102; count confirmed by filed decision-2 G1 (26 entries) and pilot d2_g1_g8.json (irregular_map_entries: 26)",
+   "note": "seed entry; corpus attestation as recorded"
+  },
+  "wast": {
+   "class": "archaic 2sg -st",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 66,
+    "examples": [
+     "1CH.11.2",
+     "1SA.15.17",
+     "1SA.15.17"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 7012,
+    "examples": [
+     "1CH.1.10",
+     "1CH.4.10",
+     "1CH.5.1"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "default-path closure: archaic 2sg -st form not covered by any of the five contract suffixes; without this entry the token falls to default as surface-as-lemma (decision-2 lines 236-240). Resolves the -st owner item."
+  },
+  "wasted": {
+   "class": "silent-e truncation",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 16,
+    "examples": [
+     "1CH.20.1",
+     "1KI.17.16",
+     "DEU.2.14"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 64,
+    "examples": [
+     "1CH.17.9",
+     "1KI.17.14",
+     "2KI.19.25"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "rule-correction: the -ed rule derives the attested homograph stem without the final -e; the table (step 4) preempts the rule and supplies the true base 'waste' (attested). Resolves the silent-e owner item; accept-rule was rejected by the corruption-scan philosophy."
+  },
+  "wasteth": {
+   "class": "silent-e truncation",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 3,
+    "examples": [
+     "JOB.14.10",
+     "PRO.19.26",
+     "PSA.91.6"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 64,
+    "examples": [
+     "1CH.17.9",
+     "1KI.17.14",
+     "2KI.19.25"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "rule-correction: the -eth rule derives the attested homograph stem without the final -e; the table (step 4) preempts the rule and supplies the true base 'waste' (attested). Resolves the silent-e owner item; accept-rule was rejected by the corruption-scan philosophy."
+  },
+  "waxen": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 12,
+    "examples": [
+     "DEU.29.5",
+     "DEU.29.5",
+     "DEU.31.20"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 24,
+    "examples": [
+     "1SA.3.2",
+     "1TI.5.11",
+     "2TI.3.13"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "completes the seed's -n/-en strong-participle class; archaic strong participle with attested base; default-path false claim closed."
+  },
+  "went": {
+   "class": "seed",
+   "status": "evidence-backed (historical seed)",
+   "surface_evidence": {
+    "attested": true,
+    "count": 1400,
+    "examples": [
+     "1CH.2.21",
+     "1CH.4.39",
+     "1CH.4.42"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 1492,
+    "examples": [
+     "1CH.7.11",
+     "1CH.14.10",
+     "1CH.14.10"
+    ]
+   },
+   "provenance": "historical seed: IRREGULAR_ENGLISH in scripts/build_example_chapters.py, project repository; git blob d61bd3533dc60bb560eb9bc056f041b0f704db1c at commit b132a10, unchanged through HEAD e513d38; file sha256 44d3ab496ae72bd560ad174db3109229ac18c8ee716342980a39a07d4a97b102; count confirmed by filed decision-2 G1 (26 entries) and pilot d2_g1_g8.json (irregular_map_entries: 26)",
+   "note": "seed entry; corpus attestation as recorded"
+  },
+  "wentest": {
+   "class": "one-step archaic 2sg",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 14,
+    "examples": [
+     "1SA.10.2",
+     "2SA.7.9",
+     "2SA.16.17"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 1492,
+    "examples": [
+     "1CH.7.11",
+     "1CH.14.10",
+     "1CH.14.10"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "direct entry to the infinitive: the -est rule yields the irregular past stem, but stems are not lemmas (seed precedent saw -> see); the contract applies no chains. Resolves the one-step owner item."
+  },
+  "were": {
+   "class": "seed",
+   "status": "evidence-backed (historical seed)",
+   "surface_evidence": {
+    "attested": true,
+    "count": 2773,
+    "examples": [
+     "1CH.1.19",
+     "1CH.1.23",
+     "1CH.1.51"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 7012,
+    "examples": [
+     "1CH.1.10",
+     "1CH.4.10",
+     "1CH.5.1"
+    ]
+   },
+   "provenance": "historical seed: IRREGULAR_ENGLISH in scripts/build_example_chapters.py, project repository; git blob d61bd3533dc60bb560eb9bc056f041b0f704db1c at commit b132a10, unchanged through HEAD e513d38; file sha256 44d3ab496ae72bd560ad174db3109229ac18c8ee716342980a39a07d4a97b102; count confirmed by filed decision-2 G1 (26 entries) and pilot d2_g1_g8.json (irregular_map_entries: 26)",
+   "note": "seed entry; corpus attestation as recorded"
+  },
+  "wert": {
+   "class": "archaic 2sg -st",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 6,
+    "examples": [
+     "JOB.8.6",
+     "REV.3.15",
+     "ROM.11.17"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 7012,
+    "examples": [
+     "1CH.1.10",
+     "1CH.4.10",
+     "1CH.5.1"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "default-path closure: archaic 2sg -st form not covered by any of the five contract suffixes; without this entry the token falls to default as surface-as-lemma (decision-2 lines 236-240). Resolves the -st owner item."
+  },
+  "whited": {
+   "class": "silent-e truncation",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 2,
+    "examples": [
+     "ACT.23.3",
+     "MAT.23.27"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 75,
+    "examples": [
+     "2CH.5.12",
+     "2KI.5.27",
+     "ACT.1.10"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "rule-correction: the -ed rule derives the attested homograph stem without the final -e; the table (step 4) preempts the rule and supplies the true base 'white' (attested). Resolves the silent-e owner item; accept-rule was rejected by the corruption-scan philosophy."
+  },
+  "wist": {
+   "class": "weak-irregular past (archaic)",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 13,
+    "examples": [
+     "ACT.12.9",
+     "ACT.23.5",
+     "EXO.16.15"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 21,
+    "examples": [
+     "1CH.7.2",
+     "1CH.27.1",
+     "1KI.2.32"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "corpus-enumerated irregular past/participle the seed missed; default-path false claim closed; base attested."
+  },
+  "withholden": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 10,
+    "examples": [
+     "1SA.25.26",
+     "AMO.4.7",
+     "EZK.18.16"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 9,
+    "examples": [
+     "2SA.13.13",
+     "ECC.11.6",
+     "GEN.23.6"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "completes the seed's -n/-en strong-participle class; archaic strong participle with attested base; default-path false claim closed."
+  },
+  "wives": {
+   "class": "irregular plural",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 133,
+    "examples": [
+     "1CH.4.5",
+     "1CH.7.4",
+     "1CH.8.8"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 407,
+    "examples": [
+     "1CH.1.50",
+     "1CH.2.18",
+     "1CH.2.24"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; decision-2 step 4 irregular-plural class",
+   "note": "table entry required: the -s rule remainder 'wive' is unattested, so without a table entry wives falls to default"
+  },
+  "women": {
+   "class": "irregular plural",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 179,
+    "examples": [
+     "1CO.14.34",
+     "1CO.14.35",
+     "1KI.3.16"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 367,
+    "examples": [
+     "1CH.16.3",
+     "1CO.7.1",
+     "1CO.7.2"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; decision-2 step 4 irregular-plural class"
+  },
+  "woven": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 4,
+    "examples": [
+     "EXO.28.32",
+     "EXO.39.22",
+     "EXO.39.27"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 2,
+    "examples": [
+     "ISA.19.9",
+     "ISA.59.5"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "completes the seed's -n/-en strong-participle class; archaic strong participle with attested base; default-path false claim closed."
+  },
+  "writest": {
+   "class": "archaic 2sg -est (unknown-path rescue)",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 2,
+    "examples": [
+     "EZK.37.20",
+     "JOB.13.26"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 91,
+    "examples": [
+     "1CO.4.14",
+     "1CO.14.37",
+     "1JN.1.4"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "unknown-path rescue: the -est rule matches but the gate blocks (stem unattested), so without an entry the token is unknown. Follows the seed's own precedent (fled/felt/sped are gate-blocked unknown-path rescues already in the table). Resolves the -st owner item for sittest; the wider -est 2sg paradigm is disclosed for owner v2."
+  },
+  "written": {
+   "class": "-n/-en strong participle",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 291,
+    "examples": [
+     "1CH.4.41",
+     "1CH.9.1",
+     "1CH.16.40"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 91,
+    "examples": [
+     "1CO.4.14",
+     "1CO.14.37",
+     "1JN.1.4"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; standard English strong-verb morphology class, inclusion conditioned on corpus attestation"
+  },
+  "wrote": {
+   "class": "strong-verb past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 62,
+    "examples": [
+     "1CH.24.6",
+     "1CO.5.9",
+     "1CO.7.1"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 91,
+    "examples": [
+     "1CO.4.14",
+     "1CO.14.37",
+     "1JN.1.4"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; standard English strong-verb morphology class, inclusion conditioned on corpus attestation"
+  },
+  "wrought": {
+   "class": "-ought/-aught strong past",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 100,
+    "examples": [
+     "1CH.4.21",
+     "1CH.22.2",
+     "1KI.5.16"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 420,
+    "examples": [
+     "1CH.4.23",
+     "1CH.6.49",
+     "1CH.9.13"
+    ]
+   },
+   "provenance": "corpus enumeration; base attested; decision-2 G5 class (brought was one of the seven G5-observed forms)"
+  },
+  "wroughtest": {
+   "class": "one-step archaic 2sg",
+   "status": "evidence-backed",
+   "surface_evidence": {
+    "attested": true,
+    "count": 1,
+    "examples": [
+     "RUT.2.19"
+    ]
+   },
+   "base_evidence": {
+    "attested": true,
+    "count": 420,
+    "examples": [
+     "1CH.4.23",
+     "1CH.6.49",
+     "1CH.9.13"
+    ]
+   },
+   "provenance": "reconciliation 2026-12 corpus sweep; surface and base both attested (work/freq_lower.json); mapping verified against production EnglishLemmaContract.derive",
+   "note": "direct entry to the infinitive: the -est rule yields the irregular past stem, but stems are not lemmas (seed precedent saw -> see); the contract applies no chains. Resolves the one-step owner item."
+  }
+ }
+}

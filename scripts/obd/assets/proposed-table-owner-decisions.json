@@ -1,0 +1,200 @@
+{
+ "always": {
+  "class": "rule semantic merge",
+  "options": [
+   {
+    "base": "(accept rule result 'alway')",
+    "rationale": "always = alway + s historically; 'alway' is attested 23 times (rule+attestation)"
+   },
+   {
+    "base": "(guard 'always' -> default)",
+    "rationale": "always is the standard/dominant KJV adverb (62 vs alway 23); guarding prevents merging the dominant headword into the archaic variant"
+   }
+  ],
+  "surface_evidence": {
+   "attested": true,
+   "count": 62,
+   "examples": [
+    "1CH.16.15",
+    "1CO.1.4",
+    "1CO.15.58"
+   ]
+  },
+  "status": "owner-judgment",
+  "recommendation": "Guard 'always' -> default. Evidence: always (62) is the dominant headword vs alway (23); the -s rule derives always -> alway, merging the dominant form into the archaic variant. Guarding realizes the U1 default. Owner decides the lexicalization policy.",
+  "note": "The -s rule derives always -> 'alway' (attested 23). always is the standard KJV adverb (62 vs 23). Guard prevents merging the dominant headword into the archaic variant. Owner judgment."
+ },
+ "bare": {
+  "class": "homograph ambiguity",
+  "options": [
+   {
+    "base": "bear",
+    "rationale": "bare is also the adjective (naked); past-of-bear reading competes"
+   },
+   {
+    "base": "(no entry -> default)",
+    "rationale": "adjective-dominant on the Strong's-attributed subset (H03205 x111 vs H05375 x34; 41 of 186 occurrences unattributed at word level); a form-only contract cannot disambiguate, and the default keeps the dominant reading intact"
+   }
+  ],
+  "surface_evidence": {
+   "attested": true,
+   "count": 186,
+   "examples": [
+    "1CH.1.32",
+    "1CH.2.4",
+    "1CH.2.17"
+   ]
+  },
+  "status": "owner-judgment",
+  "recommendation": "No table entry (default -> bare). Evidence: adjective H03205 x111 vs verb H05375 x34 - adjective-dominant (~3:1); the Strong's subset covers 145 of 186 occurrences (41 sit in chunks attributed elsewhere), and the worst case (all 41 unattributed verbal) is ~1.5:1 - still adjective-dominant, so the recommendation holds on the broader evidence. Mapping to bear would merge ~111 adjectival tokens into the verb. Disclose the ~34 verbal tokens as residual. Owner may reverse on a verbal-dominant reading.",
+  "note": "Genuine homograph: bare is both the adjective (naked, H03205) and the past of bear (H05375). Unlike rose/fell/brake/bit (resolved to verbal readings), bare is adjective-dominant and a form-only contract cannot disambiguate by part of speech. Owner judgment."
+ },
+ "beginning": {
+  "class": "ambiguous base-form candidate",
+  "options": [
+   {
+    "base": "(guard -> default)",
+    "rationale": "contexts nominal-dominant ('in the beginning'); guard realizes the U1 default"
+   },
+   {
+    "base": "(table entry to begin)",
+    "rationale": "read as participle of begin; a table entry to the infinitive is the contract-conformant correction"
+   }
+  ],
+  "surface_evidence": {
+   "attested": true,
+   "count": 106,
+   "examples": [
+    "1CH.17.9",
+    "1JN.1.1",
+    "1JN.2.7"
+   ]
+  },
+  "status": "owner-judgment",
+  "recommendation": "Guard 'beginning' -> default. Evidence: contexts are nominal-dominant; 'beginn' unattested; guarding realizes the U1 default. Owner decides the participle-vs-lexicalized policy.",
+  "note": "Morphologically ambiguous: lexicalized noun vs participle of begin; 'beginn' unattested; 106 occurrences. Owner judgment."
+ },
+ "living": {
+  "class": "ambiguous base-form candidate",
+  "options": [
+   {
+    "base": "(guard -> default)",
+    "rationale": "contexts adjectival/nominal-dominant ('living water', 'living God'); guard realizes the U1 default"
+   },
+   {
+    "base": "(table entry to live)",
+    "rationale": "read as participle of live; a table entry to the infinitive is the contract-conformant correction"
+   }
+  ],
+  "surface_evidence": {
+   "attested": true,
+   "count": 147,
+   "examples": [
+    "1CO.15.45",
+    "1KI.3.22",
+    "1KI.3.22"
+   ]
+  },
+  "status": "owner-judgment",
+  "recommendation": "Guard 'living' -> default. Evidence: contexts are adjectival/nominal-dominant; 'liv' unattested so without a guard the token is unknown; guarding realizes the U1 default. Owner decides the participle-vs-lexicalized policy.",
+  "note": "Morphologically ambiguous: lexicalized adjective/noun vs participle of live; 'liv' unattested; 147 occurrences. Owner judgment."
+ },
+ "more": {
+  "class": "base-form choice",
+  "options": [
+   {
+    "base": "many",
+    "rationale": "comparative of many (556)"
+   },
+   {
+    "base": "much",
+    "rationale": "comparative of much (287)"
+   }
+  ],
+  "surface_evidence": {
+   "attested": true,
+   "count": 686,
+   "examples": [
+    "1CH.4.9",
+    "1CH.11.21",
+    "1CH.14.3"
+   ]
+  },
+  "status": "owner-judgment",
+  "recommendation": "No table entry + disclose (default -> more). Evidence: more is syncretic across many (556) / much (287); choosing one is an unevidenced lexical choice; decision-2 does not specify the base.",
+  "note": "Comparative of many/much; both bases attested (many 556, much 287); decision-2 does not specify the base. Owner judgment."
+ },
+ "most": {
+  "class": "base-form choice",
+  "options": [
+   {
+    "base": "many",
+    "rationale": "superlative of many"
+   },
+   {
+    "base": "much",
+    "rationale": "superlative of much"
+   }
+  ],
+  "surface_evidence": {
+   "attested": true,
+   "count": 135,
+   "examples": [
+    "1CH.6.49",
+    "1CH.23.13",
+    "1CO.14.27"
+   ]
+  },
+  "status": "owner-judgment",
+  "recommendation": "No table entry + disclose (default -> most); same reasoning as more (superlative of many/much).",
+  "note": "Superlative of many/much; same unresolved base choice as more. Owner judgment."
+ },
+ "worse": {
+  "class": "base-form choice",
+  "options": [
+   {
+    "base": "evil",
+    "rationale": "KJV 'evil' (615) is the largest positive-base concept"
+   },
+   {
+    "base": "bad",
+    "rationale": "'bad' (18) is a competing base"
+   }
+  ],
+  "surface_evidence": {
+   "attested": true,
+   "count": 26,
+   "examples": [
+    "1CH.19.16",
+    "1CH.19.19",
+    "1CO.8.8"
+   ]
+  },
+  "status": "owner-judgment",
+  "recommendation": "No table entry + disclose (default -> worse). Evidence: worse is syncretic across evil (615) / bad (18) / ill (15); no single positive base dominates, so choosing one is an unevidenced lexical choice (contract: manufactured certainty is not acceptable).",
+  "note": "KJV 'worse' derives from multiple positive bases (evil 615, bad 18, ill 15); the comparative is syncretic. Unlike better/best->good (unambiguous), no evidence determines a single base. Owner judgment."
+ },
+ "worst": {
+  "class": "base-form choice",
+  "options": [
+   {
+    "base": "evil",
+    "rationale": "same base choice as worse"
+   },
+   {
+    "base": "bad",
+    "rationale": "same base choice as worse"
+   }
+  ],
+  "surface_evidence": {
+   "attested": true,
+   "count": 1,
+   "examples": [
+    "EZK.7.24"
+   ]
+  },
+  "status": "owner-judgment",
+  "recommendation": "No table entry + disclose (default -> worst); same reasoning as worse (1 occurrence, EZK 7:24).",
+  "note": "Same base choice as worse (1 occurrence, EZK 7:24). Owner judgment."
+ }
+}

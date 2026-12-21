@@ -18,6 +18,16 @@ The format loosely follows Keep a Changelog principles.
   build-comparison harness. Fixture-based test suite in
   `scripts/tests/` (synthetic fixtures only; no corpus content).
   Derivation documentation draft: `docs/DERIVATION-draft-v1.0.md`.
+- Decision-2 English lemma contract finalized (2026-12-20): frozen
+  assets placed at `scripts/obd/assets/` (table 235 entries, five
+  guarded suffix rules with 63 guards, annotations, and the eight
+  unresolved owner decisions — byte-identical to the verified
+  proposal baseline, SHA-256 recorded in the derivation record);
+  `docs/DERIVATION-draft-v1.0.md` finalized and renamed to
+  `docs/DERIVATION-v1.0.md` as the canonical derivation record
+  (owner-approved interpretation of the decision-2
+  "frozen in DERIVATION.md" commitment). No code change; no dataset
+  output change; the eight owner decisions remain unresolved.
 
 ### Changed
 

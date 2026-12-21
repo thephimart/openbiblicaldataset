@@ -1,0 +1,280 @@
+{
+ "order": "contract enumeration order: plural/3rd-person -s, weak past -ed, participle -ing, archaic -eth, archaic -est. Verified: zero corpus tokens end in more than one contract suffix, so ordering has no semantic effect; the order is conventional.",
+ "guard_semantics": "Decision-2 steps 5-7 as implemented by the production EnglishLemmaContract.derive: a guard hit or min_remainder block makes the rule not apply and the token proceeds to default; a rule that applies with an unattested candidate yields UNKNOWN (gate failure, never forced). Guards therefore protect every non-inflected token whose remainder is attested (corruption risk) or unattested (unknown-instead-of-default risk). Inflected tokens with unattested remainders are not guarded; their unknown outcome is the contract's explicit behavior and is disclosed. Reconciliation 2026-12: the guard set was re-derived from the documented contract, not preserved at its prior count. Five guards were removed after leave-one-out verification against the production derive semantics: is (table is->be preempts at step 4), less (table less->little preempts), ring and wing (1-char remainders r/w blocked by min_remainder=2), west (min_remainder blocks). Each removal changes no corpus derivation. Five guards were added from resolved owner decisions: evening and according (corruption - attested remainders that are distinct lexical items), beloved, everlasting, harvest (unknown-prevention - unattested remainders). A completeness sweep across all suffix groups was enumerated (work/guard-completeness-scan.json) but NOT added: guard lists are owner/pilot artifacts (contract step 5), and speculative guards would exceed the evidence base.",
+ "guard_categories": {
+  "according": {
+   "category": "corruption",
+   "evidence": "->accord (16); according (793) is a lexicalized preposition/adverb; the rule would merge it into the verb; guard realizes the U1 default; resolved from owner decision"
+  },
+  "ammonitess": {
+   "category": "corruption",
+   "evidence": "->ammonites (4)"
+  },
+  "amos": {
+   "category": "unknown-prevention",
+   "evidence": "proper noun (8); ->amo unattested"
+  },
+  "ashamed": {
+   "category": "unknown-prevention",
+   "evidence": "base adjective (122); ->asham unattested"
+  },
+  "ass": {
+   "category": "corruption",
+   "evidence": "->as (3520)"
+  },
+  "barabbas": {
+   "category": "unknown-prevention",
+   "evidence": "proper noun (11); ->barabb unattested"
+  },
+  "beloved": {
+   "category": "unknown-prevention",
+   "evidence": "lexicalized adjective (113); -ed in form but not inflected; ->belov unattested; guard realizes U1 default; resolved from owner decision"
+  },
+  "bless": {
+   "category": "unknown-prevention",
+   "evidence": "base verb (127); ->bles unattested"
+  },
+  "brass": {
+   "category": "unknown-prevention",
+   "evidence": "base noun (126); ->bra unattested"
+  },
+  "bring": {
+   "category": "unknown-prevention",
+   "evidence": "base verb (750); ->bri unattested"
+  },
+  "canaanitess": {
+   "category": "corruption",
+   "evidence": "->canaanites (1)"
+  },
+  "cross": {
+   "category": "unknown-prevention",
+   "evidence": "base noun (28); ->cros unattested"
+  },
+  "darkness": {
+   "category": "unknown-prevention",
+   "evidence": "base noun (162); ->darknes unattested"
+  },
+  "darling": {
+   "category": "unknown-prevention",
+   "evidence": "base noun (2); ->darl unattested"
+  },
+  "deed": {
+   "category": "unknown-prevention",
+   "evidence": "base noun (19); ->dee unattested"
+  },
+  "evening": {
+   "category": "corruption",
+   "evidence": "->even (1405); evening (60) is a lexicalized time-of-day noun; the rule would merge it into the adjective; guard realizes the U1 default; resolved from owner decision"
+  },
+  "everlasting": {
+   "category": "unknown-prevention",
+   "evidence": "lexicalized adjective/noun (97); -ing in form but not inflected; ->everlast unattested; guard realizes U1 default; resolved from owner decision"
+  },
+  "feed": {
+   "category": "unknown-prevention",
+   "evidence": "base verb (81); ->fee unattested"
+  },
+  "forest": {
+   "category": "corruption",
+   "evidence": "->for (9155)"
+  },
+  "glass": {
+   "category": "unknown-prevention",
+   "evidence": "base noun (9); ->glas unattested"
+  },
+  "grass": {
+   "category": "unknown-prevention",
+   "evidence": "base noun (62); ->gra unattested"
+  },
+  "harvest": {
+   "category": "unknown-prevention",
+   "evidence": "lexicalized noun (61); -est in form but not inflected; ->harv unattested; guard realizes U1 default; resolved from owner decision"
+  },
+  "heed": {
+   "category": "corruption",
+   "evidence": "->he (10623)"
+  },
+  "his": {
+   "category": "decision-2-example",
+   "evidence": "named in decision-2 step 5; ->hi unattested; guard realizes U1 default"
+  },
+  "hiss": {
+   "category": "corruption",
+   "evidence": "->his (8578)"
+  },
+  "hundred": {
+   "category": "unknown-prevention",
+   "evidence": "base numeral (590); ->hundr unattested"
+  },
+  "indeed": {
+   "category": "unknown-prevention",
+   "evidence": "base adverb (70); ->indee unattested"
+  },
+  "jesus": {
+   "category": "unknown-prevention",
+   "evidence": "proper noun (984); ->jes unattested"
+  },
+  "loss": {
+   "category": "unknown-prevention",
+   "evidence": "base noun (10); ->los unattested"
+  },
+  "moabitess": {
+   "category": "corruption",
+   "evidence": "->moabites (6)"
+  },
+  "morning": {
+   "category": "unknown-prevention",
+   "evidence": "base noun (227); ->morn unattested"
+  },
+  "moses": {
+   "category": "unknown-prevention",
+   "evidence": "proper noun (863); ->mos unattested"
+  },
+  "naked": {
+   "category": "unknown-prevention",
+   "evidence": "base adjective (47); ->nak unattested"
+  },
+  "need": {
+   "category": "unknown-prevention",
+   "evidence": "base noun/verb (49); ->ne unattested"
+  },
+  "nevertheless": {
+   "category": "unknown-prevention",
+   "evidence": "base conjunction (97); ->nevertheles unattested"
+  },
+  "news": {
+   "category": "corruption",
+   "evidence": "->new"
+  },
+  "nothing": {
+   "category": "unknown-prevention",
+   "evidence": "base pronoun (225); ->noth unattested"
+  },
+  "pass": {
+   "category": "corruption",
+   "evidence": "->pas (attested once, 1CH 11:13)"
+  },
+  "possess": {
+   "category": "unknown-prevention",
+   "evidence": "base verb (106); ->posses unattested"
+  },
+  "precious": {
+   "category": "unknown-prevention",
+   "evidence": "base adjective (76); ->preciou unattested"
+  },
+  "priest": {
+   "category": "unknown-prevention",
+   "evidence": "base noun (543); ->pri unattested"
+  },
+  "princess": {
+   "category": "corruption",
+   "evidence": "->princes"
+  },
+  "righteous": {
+   "category": "unknown-prevention",
+   "evidence": "base adjective (238); ->righteou unattested"
+  },
+  "righteousness": {
+   "category": "unknown-prevention",
+   "evidence": "base noun (306); ->righteousnes unattested"
+  },
+  "seed": {
+   "category": "decision-2-example",
+   "evidence": "named in decision-2 step 5; ->se unattested; guard realizes U1 default"
+  },
+  "sling": {
+   "category": "unknown-prevention",
+   "evidence": "base noun (8); ->sli unattested"
+  },
+  "something": {
+   "category": "unknown-prevention",
+   "evidence": "base pronoun (8); ->someth unattested"
+  },
+  "speed": {
+   "category": "unknown-prevention",
+   "evidence": "base noun (11); ->spee unattested"
+  },
+  "sting": {
+   "category": "unknown-prevention",
+   "evidence": "base verb (2); ->sti unattested"
+  },
+  "string": {
+   "category": "unknown-prevention",
+   "evidence": "base noun (2); ->stri unattested"
+  },
+  "themselves": {
+   "category": "unknown-prevention",
+   "evidence": "base pronoun (409); ->themselve unattested"
+  },
+  "thing": {
+   "category": "unknown-prevention",
+   "evidence": "base noun (549); ->thi unattested"
+  },
+  "this": {
+   "category": "decision-2-example",
+   "evidence": "named in decision-2 step 5; ->thi unattested; guard realizes U1 default"
+  },
+  "thomas": {
+   "category": "unknown-prevention",
+   "evidence": "proper noun (12); ->thoma unattested"
+  },
+  "thus": {
+   "category": "unknown-prevention",
+   "evidence": "base adverb (737); ->thu unattested"
+  },
+  "trespass": {
+   "category": "unknown-prevention",
+   "evidence": "base noun/verb (82); ->trespas unattested"
+  },
+  "wicked": {
+   "category": "unknown-prevention",
+   "evidence": "base adjective (344); ->wick unattested; -ed in form but lexicalized"
+  },
+  "wickedness": {
+   "category": "unknown-prevention",
+   "evidence": "base noun (127); ->wickednes unattested"
+  },
+  "wilderness": {
+   "category": "unknown-prevention",
+   "evidence": "base noun (314); ->wildernes unattested"
+  },
+  "witness": {
+   "category": "unknown-prevention",
+   "evidence": "base noun (135); ->witnes unattested"
+  },
+  "wring": {
+   "category": "unknown-prevention",
+   "evidence": "base verb (3); ->wri unattested"
+  },
+  "yes": {
+   "category": "corruption",
+   "evidence": "->ye (3985)"
+  },
+  "yourselves": {
+   "category": "unknown-prevention",
+   "evidence": "base pronoun (191); ->yourselve unattested"
+  }
+ },
+ "rules": {
+  "s": {
+   "guards_rationale": "35 guards in three categories (per-surface evidence in guard_categories). Corruption (remainder attested; rule would corrupt): ass->as (3520), pass->pas (1CH 11:13), hiss->his (8578), yes->ye (3985), news->new, princess->princes, ammonitess->ammonites (4), moabitess->moabites (6), canaanitess->canaanites (1). Decision-2 examples: his, this. Reconciliation 2026-12 removed two guards: is (table entry is->be preempts at step 4; guard unreachable) and less (table entry less->little preempts; the earlier unknown-prevention annotation was wrong - the guard could never fire). Leave-one-out verification confirmed each removal changes no corpus derivation. Unknown-prevention (unambiguous base forms / proper nouns, remainder unattested; guard realizes the U1 default): bless (127), darkness (162), nevertheless (97), possess (106), precious (76), righteous (238), righteousness (306), themselves (409), trespass (82), wilderness (314), witness (135), wickedness (127), yourselves (191), thus (737), glass (9), grass (62), brass (126), cross (28), loss (10), proper nouns moses (863), jesus (984), amos (8), thomas (12), barabbas (11). Not needed: as->a, us->u blocked by min_remainder=2; gas, shears unattested words. Inflected -s tokens with unattested remainders (chaldees, corinthians, thessalonians, galatians, colossians, suburbs, branches, riches, asses, loins) become unknown per the contract and are disclosed, not guardable.",
+   "min_remainder_rationale": "2: blocks degenerate 1-char remainders (is->i, as->a, us->u); no attested true derivation has a 1-char remainder (checked over all 2259 -s tokens)."
+  },
+  "ed": {
+   "guards_rationale": "12 guards. Corruption: heed is the only -ed base form whose remainder 'he' is attested (heed 80, he 10623). Unknown-prevention (base forms and lexicalized words, remainder unattested; guard realizes U1 default): hundred (590), wicked (344; -ed in form but lexicalized adjective), ashamed (122), beloved (113; lexicalized adjective; resolved from owner decision 2026-12), seed (280; decision-2 example), feed (81), indeed (70), naked (47), need (49), deed (19), speed (11). red/bed/fed are min_remainder-blocked (1-char remainders); wed, sled, sacred are unattested words. The 13 silent-e truncation cases (assured...whited) are inflected forms whose rule-derived remainders are attested homographs; reconciliation 2026-12 resolved them as table entries, not guards. Inflected -ed tokens with unattested remainders (received, sinned, believed, saved, prepared, consumed, caused, committed, removed, raised, fulfilled, moved, served, cursed, defiled, worshipped, divided, troubled, kindled, changed, judged, pleased, baptized) become unknown per the contract and are disclosed.",
+   "min_remainder_rationale": "2: blocks 1-char remainders (red->r, bed->b, fed->f); no attested true derivation has a 1-char remainder."
+  },
+  "ing": {
+   "guards_rationale": "13 guards. Unknown-prevention: thing (549), bring (750), morning (227), nothing (225), sling (8), something (8), sting (2), string (2), darling (2), wring (3): non-inflected tokens whose remainders are unattested (noth, someth, thi, bri, sti, sli, wri, stri, morn, darl all verified absent). Reconciliation 2026-12 removed ring and wing: their remainders are 'r' and 'w' (1-char), already blocked by min_remainder=2 - the earlier annotations ('->ri', '->wi') were wrong and the guards could never fire. Added: everlasting (97; lexicalized; ->everlast unattested; unknown-prevention, resolved from owner decision); evening (60) and according (793) as corruption guards - their remainders 'even' (1405) and 'accord' (16) ARE attested, but evening and according are lexicalized items distinct from those stems, so the rule would merge distinct lexical entries; guarding realizes the U1 default (resolved from owner decisions). sing->s is min_remainder-blocked ('s' is an attested module artifact from U+2019 possessives; 1-char remainder); king->k likewise. Inflected tokens with unattested remainders (living 147, beginning 106, dying, ceasing...) become unknown per the contract; living and beginning are retained under owner decisions with a recommended guard-to-default; the rest are disclosed.",
+   "min_remainder_rationale": "2: blocks sing->s, king->k; permits going->go, doing->do, being->be (all 2-char remainders, all correct derivations, all attested)."
+  },
+  "eth": {
+   "guards_rationale": "Empty: no base form ending in -eth was found in the corpus (heath/sheath/death end in -ath, not -eth). All 363 attested-remainder -eth candidates are inflections; the 10 silent-e cases (biteth...wasteth) were resolved in reconciliation 2026-12 as table entries, not guards.",
+   "min_remainder_rationale": "2: consistent with the other rules; blocks hypothetical 1-char remainders; permits goeth->go, doeth->do (2-char)."
+  },
+  "est": {
+   "guards_rationale": "3 guards. Corruption: forest is the only -est base form whose remainder 'for' is attested (forest 38, for 9155). Unknown-prevention: priest (543; base noun, remainder 'pri' unattested); harvest (61; lexicalized noun, -est in form but not inflected, remainder 'harv' unattested; resolved from owner decision 2026-12). Reconciliation 2026-12 removed west: west->w is 1-char, min_remainder=2 already blocks it - the guard could never fire (leave-one-out verified). best/least are table entries (step 4 preempts); jest, quest, vest, digest, verse are unattested words. Archaic 2sg -est forms whose stem is attested (mayest->may, knowest->know) derive correctly; the one-step irregular-past stems (sawest, knewest, wentest, broughtest, heardest) were resolved in reconciliation 2026-12 as direct table entries to the infinitive. The residual -est 2sg paradigm with unattested stems (2sg-only subset ~80 distinct forms: comest 29, camest 28, givest 12, ...; the full unknown -est set is 106 distinct / 367 tokens, incl. 11 base-form candidates and superlative shapes) is disclosed (individually adjudicated vs bulk paradigm; owner may revisit in v2).",
+   "min_remainder_rationale": "2: blocks west->w; permits goest->go, doest->do, mayest->may and the archaic 2sg derivations."
+  }
+ }
+}
