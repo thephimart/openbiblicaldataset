@@ -1,0 +1,577 @@
+"""Act C stage-orchestration tests (``scripts/obd/stages.py``).
+
+Hermetic: a synthetic mini asset store and fake repo root built from
+the Act B fixtures in a temp directory; the KJV acquisition is
+injected (no diatheke, no network, no corpus content). These tests
+verify the ORCHESTRATION contracts — verification-before-parsing,
+hard stops naming the unit, IR persistence, manifest population,
+the frozen-transliterator wiring at S3, the structural-tier gate,
+determinism, and cache reuse — not the stage libraries themselves
+(each has its own suite).
+
+Expected corpus figures for the fixture store are computed in
+setUp from the fixtures via the ingesters (the reconciliation
+mechanism is what is under test here; ingester correctness is
+pinned by the ingestion suite).
+"""
+
+import hashlib
+import json
+import shutil
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+from unittest import mock
+
+from scripts.obd import harness, ingest_kjv, ingest_lexicon, \
+    ingest_morphgnt, ingest_oshb, stages, validate
+from scripts.tests import fixtures
+
+REPO = Path(__file__).resolve().parents[2]
+
+
+def _sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+# Fixture KJV raw texts: the same element shapes as the Act B KJV
+# fixture, under the fixture registry's book names (the ingester
+# terminates at the first foreign-book header; headers must carry
+# the registry ``name``).
+KJV_TSA = """\
+(Test Alpha)
+Test Alpha 1:1: <w savlm="strong:G1 lemma.TR:1" src="1">In</w> <w savlm="strong:G2 lemma.TR:2 3n" src="2 3n">the beginning</w> <w savlm="strong:G3"/> <w type="x-split-0001" savlm="strong:G4">God</w> <w>said</w>
+Test Alpha 1:2: <w savlm="strong:G5 lemma.TR:5">don\u2019t</w>
+This Is Not Test Alpha 2:1: <w savlm="strong:G9">foreign</w>
+"""
+
+KJV_TSB = """\
+(Test Beta)
+Test Beta 1:1: <w savlm="strong:G1">In</w> <w savlm="strong:G2">the beginning</w>
+"""
+
+# Clean variant: every surface derives a base form under the
+# decision-2 contract (no internal apostrophe; no guarded-suffix
+# remainder outside the attestation set). Used only by the
+# tier-passage tests — production v1 output DOES carry unknown-class
+# morphemes (lemma_id null), which the reference validator rejects;
+# that conflict is pinned by
+# TestRunBuild.test_spec_validation_conflict_is_pinned.
+KJV_TSA_CLEAN = (KJV_TSA.replace("don\u2019t", "holy")
+                 .replace("the beginning", "the word"))
+KJV_TSB_CLEAN = KJV_TSB.replace("the beginning", "the word")
+
+
+class StagesFixture(unittest.TestCase):
+    """Builds the fake repo + mini asset store; exposes helpers."""
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        tmp = Path(self._tmp.name)
+        self.repo = tmp / "repo"
+        self.store = tmp / "store"
+        self.build = tmp / "build"
+        (self.repo / "data" / "core").mkdir(parents=True)
+        (self.repo / "scripts" / "obd" / "assets").mkdir(parents=True)
+        (self.repo / "tools").mkdir(parents=True)
+        (self.repo / "VERSION").write_text("9.9.9-test\n",
+                                           encoding="utf-8")
+        (self.repo / "scripts" / "obd_build.py").write_text("# stub\n",
+                                                            encoding="utf-8")
+        (self.repo / "scripts" / "obd" / "align.py").write_text(
+            "# stub\n", encoding="utf-8")
+        # The decision-2 contract assets and the reference validator
+        # are real production artifacts the stages consume.
+        shutil.copy(REPO / "scripts/obd/assets/proposed-table.json",
+                    self.repo / "scripts/obd/assets/proposed-table.json")
+        shutil.copy(REPO / "scripts/obd/assets/proposed-rules.json",
+                    self.repo / "scripts/obd/assets/proposed-rules.json")
+        shutil.copy(REPO / "tools" / "validate.py",
+                    self.repo / "tools" / "validate.py")
+        (self.repo / "data" / "core" / "books.json").write_text(
+            json.dumps(fixtures.BOOKS, ensure_ascii=False),
+            encoding="utf-8")
+        # Maintained sources.json (production dataset roots carry the
+        # maintained core files; the build reads, never writes, them).
+        (self.repo / "data" / "core" / "sources.json").write_text(
+            json.dumps([
+                {"text_id": "wlc", "name": "Fixture Alpha",
+                 "abbreviation": "TSA", "language_id": "heb",
+                 "tradition_id": "masoretic"},
+                {"text_id": "sblgnt", "name": "Fixture Beta",
+                 "abbreviation": "TSB", "language_id": "grc",
+                 "tradition_id": "sblgnt"},
+                {"text_id": "kjv1769", "name": "Fixture KJV",
+                 "abbreviation": "KJV", "language_id": "eng",
+                 "tradition_id": "king_james"},
+            ], ensure_ascii=False), encoding="utf-8")
+
+        # -- mini asset store ------------------------------------------
+        mg = self.store / "morphgnt"
+        mg.mkdir(parents=True)
+        (mg / "Tsb-morphgnt.txt").write_text(fixtures.MORPHGNT_TSB,
+                                             encoding="utf-8")
+        (mg / "SHA256SUMS").write_text(
+            f"{_sha(mg / 'Tsb-morphgnt.txt')}  Tsb-morphgnt.txt\n",
+            encoding="utf-8")
+        oshb = self.store / "oshb"
+        oshb.mkdir(parents=True)
+        with zipfile.ZipFile(oshb / "OSHB-v.2.2.zip", "w") as zf:
+            zf.writestr("OSHB-v.2.2/Tsa.xml", fixtures.OSHB_TSA_VALID)
+            zf.writestr("OSHB-v.2.2/VerseMap.xml", "<verseMap/>")
+            zf.writestr("__MACOSX/._junk", "junk")
+        (self.store / "kjv1769").mkdir(parents=True)
+        (self.store / "kjv1769" / "KJV.zip").write_bytes(b"module-stub")
+        lex = self.store / "strongs-dictionary-xml"
+        lex.mkdir(parents=True)
+        (lex / "strongsgreek.xml").write_text(fixtures.LEXICON_XML,
+                                              encoding="utf-8")
+
+        self.pins = {
+            "morphgnt/SHA256SUMS": _sha(mg / "SHA256SUMS"),
+            "oshb/OSHB-v.2.2.zip": _sha(oshb / "OSHB-v.2.2.zip"),
+            "kjv1769/KJV.zip": _sha(self.store / "kjv1769" / "KJV.zip"),
+            "strongs-dictionary-xml/strongsgreek.xml":
+                _sha(lex / "strongsgreek.xml"),
+        }
+        self.registry_sha = _sha(self.repo / "data" / "core" / "books.json")
+
+        # -- fixture baselines (computed from the fixtures, see above) --
+        self.registry = fixtures.registry()
+        _w, _m, wstats = ingest_oshb.parse_book(fixtures.OSHB_TSA_VALID,
+                                                self.registry, "TSA")
+        _r, mstats = ingest_morphgnt.parse_file(fixtures.MORPHGNT_TSB,
+                                                self.registry)
+        _lx, lstats = ingest_lexicon.parse(fixtures.LEXICON_XML)
+        kstats = [ingest_kjv.book_statistics(
+            ingest_kjv.parse_raw_book(KJV_TSA, "Test Alpha", "TSA")),
+            ingest_kjv.book_statistics(
+            ingest_kjv.parse_raw_book(KJV_TSB, "Test Beta", "TSB"))]
+        kjv = {key: sum(s[key] for s in kstats) for key in
+               ("verses", "words", "empty_words", "split_words",
+                "u2019_surfaces")}
+        self.baselines = {
+            "morphgnt": {"books": 1, "verses": mstats["verses"],
+                         "words": mstats["words"]},
+            "wlc": {"books": 1, "verses": wstats["verses"],
+                    "words": wstats["words"],
+                    "morphemes": wstats["morphemes"],
+                    "note_elements_excluded":
+                        wstats["note_elements_excluded"],
+                    "note_words_excluded": wstats["note_words_excluded"],
+                    "w_with_children": wstats["w_with_children"]},
+            "kjv1769": {"books": 2, **kjv},
+            "lexical": {"entries": lstats["entries"]},
+        }
+        self.q9 = tmp / "q9-tier-confidence-fixing-record.md"
+        self.q9.write_text("# fixture fixing record\n", encoding="utf-8")
+
+        self.kjv_tsa = KJV_TSA
+        self.kjv_tsb = KJV_TSB
+        self.fetch_calls = []
+
+        def fake_fetch(module_identity, book_id, sword_path):
+            self.fetch_calls.append(book_id)
+            if book_id == "TSA":
+                return self.kjv_tsa
+            if book_id == "TSB":
+                return self.kjv_tsb
+            raise stages.StageError(f"no fixture for {book_id}")
+
+        self.fetch = fake_fetch
+        self.tool_probe = lambda sword_path: ("4.8-test", "1.9.0-test")
+
+    def recompute_kjv_baseline(self):
+        """Refresh the kjv1769 reconciliation baseline after swapping
+        the KJV fixture text (the baseline mechanism, not the figures,
+        is under test)."""
+        stats = ingest_kjv.book_statistics(
+            ingest_kjv.parse_raw_book(self.kjv_tsa, "Test Alpha",
+                                      "TSA"))
+        kjv = {key: stats[key] for key in
+               ("verses", "words", "empty_words", "split_words",
+                "u2019_surfaces")}
+        tsb = ingest_kjv.book_statistics(
+            ingest_kjv.parse_raw_book(self.kjv_tsb, "Test Beta",
+                                      "TSB"))
+        self.baselines["kjv1769"] = {
+            "books": 2,
+            **{k: kjv[k] + tsb[k] for k in kjv}}
+
+    def use_clean_fixtures(self):
+        """Tier-passage setup: every KJV surface derives a base form
+        under the decision-2 contract, and a chapters.json sits in the
+        dataset root (a v1-forbidden file — the fixture stands in for
+        the reference validator's input expectations; production keeps
+        the conflict pinned, see
+        TestRunBuild.test_spec_validation_conflict_is_pinned)."""
+        self.kjv_tsa = KJV_TSA_CLEAN
+        self.kjv_tsb = KJV_TSB_CLEAN
+        self.recompute_kjv_baseline()
+
+    def run_build(self, out_name="data", with_chapters=False, **kwargs):
+        out = self.build / out_name
+        # Production layout: the dataset root carries the maintained
+        # core files (books.json, sources.json); the build regenerates
+        # the build-generated core tables around them.
+        (out / "core").mkdir(parents=True, exist_ok=True)
+        for name in ("books.json", "sources.json"):
+            (out / "core" / name).write_text(
+                (self.repo / "data" / "core" / name)
+                .read_text(encoding="utf-8").rstrip("\n") + "\n",
+                encoding="utf-8", newline="\n")
+        if with_chapters:
+            (out / "core" / "chapters.json").write_text(
+                json.dumps([
+                    {"chapter_id": "TSA.1", "book_id": "TSA",
+                     "chapter": 1},
+                    {"chapter_id": "TSB.1", "book_id": "TSB",
+                     "chapter": 1},
+                ], ensure_ascii=False) + "\n", encoding="utf-8",
+                newline="\n")
+        kwargs.setdefault("ir_root", self.build / "ir")
+        kwargs.setdefault("manifest_path",
+                          self.build / "build-manifest.json")
+        kwargs.setdefault("fetch", self.fetch)
+        kwargs.setdefault("tool_probe", self.tool_probe)
+        kwargs.setdefault("pins", dict(self.pins))
+        kwargs.setdefault("baselines", dict(self.baselines))
+        kwargs.setdefault("registry_sha256", self.registry_sha)
+        kwargs.setdefault("require_clean", False)
+        kwargs.setdefault("q9_record_path", str(self.q9))
+        with mock.patch.object(stages, "_git",
+                               side_effect=self._fake_git):
+            return stages.run_build(self.repo, self.store, out, **kwargs)
+
+    @staticmethod
+    def _fake_git(repo, *args):
+        if args[0] == "rev-parse":
+            return "a" * 40
+        if args[0] == "branch":
+            return "test-branch"
+        if args[0] == "log":
+            return "b" * 40
+        return ""
+
+
+class TestOshbBridge(unittest.TestCase):
+    def test_table_shape_and_registry_conformance(self):
+        table = stages.OSHB_OSIS_TOKEN_TO_BOOK_ID
+        self.assertEqual(len(table), 39)
+        self.assertEqual(len(set(table.values())), 39)  # injective
+        books = json.loads((REPO / "data" / "core" / "books.json")
+                           .read_text(encoding="utf-8"))
+        ot_ids = {b["book_id"] for b in books
+                  if b["testament"] == "OT"}
+        self.assertTrue(set(table.values()) <= ot_ids,
+                        "table maps to non-OT or unknown codes")
+        # Spot checks of the measured token spellings in the asset.
+        self.assertEqual(table["Exod"], "EXO")
+        self.assertEqual(table["Ezek"], "EZK")
+        self.assertEqual(table["Ps"], "PSA")
+        self.assertEqual(table["1Sam"], "1SA")
+        self.assertEqual(table["Song"], "SNG")
+
+
+class TestStageS0(StagesFixture):
+    def test_skeleton_valid_and_context(self):
+        manifest, context = stages.stage_s0(
+            self.repo, self.store, pins=dict(self.pins),
+            registry_sha256=self.registry_sha,
+            tool_probe=self.tool_probe, require_clean=False)
+        self.assertEqual(manifest_mod_missing(manifest), [])
+        self.assertEqual(context["diatheke_version"], "4.8-test")
+        self.assertEqual(context["morphgnt_files"], ["Tsb-morphgnt.txt"])
+        self.assertIn("scripts/obd_build.py", context["script_paths"])
+
+    def test_checksum_mismatch_aborts_before_parsing(self):
+        bad = dict(self.pins)
+        bad["oshb/OSHB-v.2.2.zip"] = "0" * 64
+        with self.assertRaises(harness.VerificationError):
+            stages.stage_s0(self.repo, self.store, pins=bad,
+                            registry_sha256=self.registry_sha,
+                            tool_probe=self.tool_probe,
+                            require_clean=False)
+
+    def test_tool_probe_failure_aborts(self):
+        def failing_probe(sword_path):
+            raise stages.StageError("diatheke not available")
+        with self.assertRaises(stages.StageError):
+            stages.stage_s0(self.repo, self.store, pins=dict(self.pins),
+                            registry_sha256=self.registry_sha,
+                            tool_probe=failing_probe,
+                            require_clean=False)
+
+
+def manifest_mod_missing(manifest):
+    from scripts.obd import manifest as manifest_mod
+    return manifest_mod.validate_skeleton(manifest)
+
+
+class TestStageS1(StagesFixture):
+    def _s0(self):
+        manifest, context = stages.stage_s0(
+            self.repo, self.store, pins=dict(self.pins),
+            registry_sha256=self.registry_sha,
+            tool_probe=self.tool_probe, require_clean=False)
+        return manifest, context
+
+    def test_full_ingestion_persists_ir_and_populates_manifest(self):
+        manifest, _ctx = self._s0()
+        ir_root = self.build / "ir"
+        ir = stages.stage_s1(self.repo, self.store, self.registry,
+                             ir_root, self.build, manifest,
+                             baselines=dict(self.baselines),
+                             fetch=self.fetch)
+        # IR files follow the family path patterns.
+        self.assertTrue((ir_root / "kjv1769" / "TSA.json").is_file())
+        self.assertTrue((ir_root / "kjv1769" / "TSB.json").is_file())
+        self.assertTrue((ir_root / "wlc" / "TSA.words.json").is_file())
+        self.assertTrue(
+            (ir_root / "wlc" / "TSA.morphemes.json").is_file())
+        self.assertTrue((ir_root / "sblgnt" / "TSB.json").is_file())
+        self.assertTrue(
+            (ir_root / "lexical" / "strongs-greek.json").is_file())
+        # Manifest counts populated (no RUNTIME left in the counts).
+        rc = manifest["record_counts"]
+        self.assertEqual(rc["kjv1769"]["books"], 2)
+        self.assertEqual(rc["wlc"]["books"], 1)
+        self.assertEqual(rc["morphgnt"]["books"], 1)
+        self.assertEqual(rc["lexical"]["entries"],
+                         self.baselines["lexical"]["entries"])
+        self.assertEqual(manifest["absence_statistics"]["kind3"], 0)
+        # Corpus attestation surfaces include the fixture vocabulary.
+        self.assertIn("beginning", ir["kjv1769"]["corpus_surfaces"])
+        # Cache: verified entries, D-17 container.
+        cache = ir["kjv1769"]["cache"]
+        self.assertEqual(cache.entry_count(), 2)
+        self.assertTrue(all(e["status"] == "verified"
+                            for e in cache.entries))
+
+    def test_reconciliation_mismatch_names_source(self):
+        manifest, _ctx = self._s0()
+        bad = dict(self.baselines)
+        bad["wlc"] = dict(bad["wlc"], words=bad["wlc"]["words"] + 1)
+        with self.assertRaises(stages.StageError) as cm:
+            stages.stage_s1(self.repo, self.store, self.registry,
+                            self.build / "ir", self.build, manifest,
+                            baselines=bad, fetch=self.fetch)
+        self.assertIn("wlc", str(cm.exception))
+
+    def test_cache_reuse_skips_acquisition(self):
+        manifest, _ctx = self._s0()
+        stages.stage_s1(self.repo, self.store, self.registry,
+                        self.build / "ir", self.build, manifest,
+                        baselines=dict(self.baselines), fetch=self.fetch)
+        first = len(self.fetch_calls)
+        manifest2, _ctx2 = self._s0()
+        ir2 = stages.stage_s1(self.repo, self.store, self.registry,
+                              self.build / "ir2", self.build, manifest2,
+                              baselines=dict(self.baselines),
+                              fetch=self.fetch)
+        self.assertEqual(len(self.fetch_calls), first,
+                         "second run must reuse the cache")
+        self.assertEqual(len(ir2["kjv1769"]["books"]), 2)
+
+    def test_unmapped_osis_token_is_hard_stop(self):
+        # A book file whose osisID token is neither in the bridge
+        # table nor in the registry: hard stop, never a silent skip.
+        # (The manifest comes from a clean S0; S1 does not re-verify
+        # asset pins — verification-before-parsing is S0's gate.)
+        manifest, _ctx = self._s0()
+        with zipfile.ZipFile(self.store / "oshb" / "OSHB-v.2.2.zip",
+                             "a") as zf:
+            zf.writestr("OSHB-v.2.2/Unknown.xml",
+                        '<?xml version="1.0"?>\n<osis '
+                        'xmlns:osis="http://www.bibletechnologies.net/'
+                        '2003/OSIS/namespace"><osis:chapter '
+                        'osisID="Zzz.1"><osis:verse osisID="Zzz.1.1">'
+                        "</osis:verse></osis:chapter></osis>")
+        with self.assertRaises(stages.StageError) as cm:
+            stages.stage_s1(self.repo, self.store, self.registry,
+                            self.build / "ir", self.build, manifest,
+                            baselines=dict(self.baselines),
+                            fetch=self.fetch)
+        self.assertIn("Zzz", str(cm.exception))
+
+
+class TestStageS2(StagesFixture):
+    def _ir(self):
+        manifest, _ctx = stages.stage_s0(
+            self.repo, self.store, pins=dict(self.pins),
+            registry_sha256=self.registry_sha,
+            tool_probe=self.tool_probe, require_clean=False)
+        ir = stages.stage_s1(self.repo, self.store, self.registry,
+                             self.build / "ir", self.build, manifest,
+                             baselines=dict(self.baselines),
+                             fetch=self.fetch)
+        return manifest, ir
+
+    def test_missing_q9_record_aborts(self):
+        manifest, ir = self._ir()
+        with self.assertRaises(stages.StageError) as cm:
+            stages.stage_s2(ir, self.registry, self.build / "ir",
+                            manifest,
+                            q9_record_path=str(self.build / "nope.md"))
+        self.assertIn("Q9", str(cm.exception))
+
+    def test_both_families_build_and_persist(self):
+        manifest, ir = self._ir()
+        bundles = stages.stage_s2(ir, self.registry, self.build / "ir",
+                                  manifest,
+                                  q9_record_path=str(self.q9))
+        self.assertEqual(set(bundles),
+                         {"wlc-kjv1769", "sblgnt-kjv1769"})
+        for family, bundle in bundles.items():
+            self.assertGreater(bundle["stats"]["records"], 0)
+            self.assertTrue(
+                (self.build / "ir" / "alignments" / family /
+                 "TSA.json" if family == "wlc-kjv1769" else
+                 self.build / "ir" / "alignments" / family /
+                 "TSB.json").is_file())
+            counts = manifest["record_counts"]["alignments"][family]
+            self.assertEqual(counts["records"], bundle["stats"]["records"])
+            self.assertEqual(counts["t1"] + counts["t2"] + counts["t3"],
+                             counts["records"])
+
+
+class TestRunBuild(StagesFixture):
+    def test_full_run_produces_dataset_and_manifest(self):
+        self.use_clean_fixtures()
+        summary = self.run_build(with_chapters=True)
+        out = Path(summary["output_root"])
+        # Dataset tree.
+        self.assertTrue((out / "core" / "dataset.json").is_file())
+        self.assertTrue((out / "lemmas" / "lemmas_grc.json").is_file())
+        self.assertTrue((out / "alignments"
+                         / "wlc-kjv1769.json").is_file())
+        # The frozen transliterator is wired: fixture Greek lemmas
+        # carry the frozen components.
+        lemmas = json.loads((out / "lemmas" / "lemmas_grc.json")
+                            .read_text(encoding="utf-8"))
+        by_id = {l["lemma_id"]: l for l in lemmas}
+        self.assertIn("lemma.grc.eimi", by_id)
+        self.assertEqual(by_id["lemma.grc.eimi"]["transliteration"],
+                         "eimi")
+        self.assertEqual(by_id["lemma.grc.lyo"]["transliteration"],
+                         "lyo")
+        # Manifest: written, structurally complete, runtime fields
+        # filled.
+        manifest = json.loads(Path(summary["manifest"]).read_text(
+            encoding="utf-8"))
+        self.assertEqual(manifest_mod_missing(manifest), [])
+        self.assertEqual(manifest["generated_by"]["project_repo_commit"],
+                         "a" * 40)
+        self.assertEqual(manifest["generated_by"]["version_file"],
+                         "9.9.9-test")
+        self.assertNotIn("<RUNTIME",
+                         json.dumps(manifest["record_counts"]))
+        # Structural tier ran and passed (docs include the tier).
+        tiers = [d for d in summary["validation_docs"]
+                 if d["check_id"] == "structural-tier"]
+        self.assertEqual(len(tiers), 1)
+        self.assertEqual(tiers[0]["status"], validate.PASS,
+                         tiers[0]["evidence"])
+
+    def test_spec_validation_conflict_is_pinned(self):
+        """The reference validator (tools/validate.py — never
+        modified per the Act B compatibility test) rejects the frozen
+        v1 output shape on two classes:
+
+        1. ``verse chapter_id missing`` — emit writes ``chapter_id``
+           for every verse, but v1 omits chapters.json (plan S3 item
+           6), so the reference check has no chapter registry to
+           resolve against;
+        2. ``morpheme lemma_id missing None`` — the decision-2
+           unknown class (permitted; never manufactured) carries
+           ``lemma_id: null``, which the reference check rejects.
+
+        This is a genuine prerequisite conflict for corpus S3
+        execution, escalated to the owner; it is NOT silently
+        worked around here. The test pins: every other structural
+        member passes, spec-validation is the sole FAIL, the dataset
+        tree is fully emitted (the gate runs after generation), and
+        the build aborts fail-closed (no manifest written).
+        """
+        with self.assertRaises(validate.ValidationFailure) as cm:
+            self.run_build()
+        self.assertIn("spec-validation", str(cm.exception))
+        # The archived results (validate.run writes on FAIL too).
+        results = json.loads((self.build / "validation"
+                              / "validation-results.json")
+                             .read_text(encoding="utf-8"))
+        by_check = {d["check_id"]: d for d in results}
+        self.assertEqual(by_check["spec-validation"]["status"],
+                         validate.FAIL)
+        evidence = json.dumps(by_check["spec-validation"]["evidence"])
+        self.assertIn("chapter_id missing", evidence)
+        self.assertIn("lemma_id missing None", evidence)
+        # Every check that ran before spec-validation passed — the
+        # tier wiring itself is sound; the conflict is isolated.
+        for doc in results[:-1]:
+            self.assertEqual(doc["status"], validate.PASS,
+                             f"{doc['check_id']}: {doc['evidence']}")
+        # Generation completed before the gate; the abort is
+        # fail-closed at the manifest.
+        out = self.build / "data"
+        self.assertTrue((out / "core" / "dataset.json").is_file())
+        self.assertFalse((self.build / "build-manifest.json").exists())
+
+    def test_double_run_content_identical(self):
+        self.use_clean_fixtures()
+        s1 = self.run_build("data1", with_chapters=True)
+        s2 = self.run_build("data2", with_chapters=True)
+        a = _tree(Path(s1["output_root"]))
+        b = _tree(Path(s2["output_root"]))
+        self.assertEqual(a, b, "content trees must be byte-identical")
+        # dataset.json volatile fields differ between runs.
+        d1 = json.loads((Path(s1["output_root"]) / "core"
+                         / "dataset.json").read_text(encoding="utf-8"))
+        d2 = json.loads((Path(s2["output_root"]) / "core"
+                         / "dataset.json").read_text(encoding="utf-8"))
+        self.assertNotEqual(d1["dataset_id"], d2["dataset_id"])
+
+    def test_s5_comparison_passes_on_identical_builds(self):
+        self.use_clean_fixtures()
+        s1 = self.run_build("data1", with_chapters=True)
+        s2 = self.run_build("data2", with_chapters=True)
+        passed, findings = stages.compare_two_builds(
+            s1["output_root"], s2["output_root"],
+            ("2026-12-24T00:00:00Z", "2026-12-24T00:00:01Z"))
+        self.assertTrue(passed, findings)
+
+
+def _tree(root, exclude=("core/dataset.json",)):
+    root = Path(root)
+    out = {}
+    for p in sorted(q for q in root.rglob("*") if q.is_file()):
+        rel = p.relative_to(root).as_posix()
+        if rel in exclude:
+            continue
+        out[rel] = p.read_bytes()
+    return out
+
+
+class TestCliWiring(unittest.TestCase):
+    def test_build_command_registered(self):
+        from scripts import obd_build
+        parser_args = ["build", "--asset-root", "x", "--out", "y",
+                       "--q9-record", "z"]
+        # Parsing must succeed (validation of paths happens at run).
+        with mock.patch.object(obd_build, "cmd_build") as m:
+            obd_build.main(parser_args)
+        m.assert_called_once()
+
+    def test_repro_command_registered(self):
+        from scripts import obd_build
+        args = ["repro", "--a", "a", "--b", "b",
+                "--instant-a", "t1", "--instant-b", "t2"]
+        with mock.patch.object(obd_build, "cmd_repro") as m:
+            obd_build.main(args)
+        m.assert_called_once()
+
+
+if __name__ == "__main__":
+    unittest.main()

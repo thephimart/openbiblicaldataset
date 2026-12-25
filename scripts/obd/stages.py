@@ -1,0 +1,1013 @@
+"""Act C stage orchestration — the S0–S5 execution layer (design §2.1).
+
+This module is the documented entry point the stage plan requires:
+"a fresh checkout plus the asset store builds the full dataset"
+(plan S0; design exit criterion). It composes the Act B stage
+libraries (``ingest_*``, ``align``, ``morphemes``, ``emit``,
+``validate``, ``repro``, ``cache``, ``harness``, ``manifest``) into
+the recorded entry sequence:
+
+    S0 harness + manifest skeleton (input verification before parsing)
+    S1 ingestion (kjv1769, wlc, sblgnt, lexical) + IR persistence
+    S2 alignment generation (both families) + IR alignment persistence
+    S3 output generation (dataset.json last) + structural-tier gate
+    S5 comparison entry (``compare_two_builds``; S4 coverage reporting
+       is a separate unit — see module tail)
+
+Failure handling follows the plan verbatim: any checksum or version
+mismatch aborts before parsing; a persistent acquisition failure
+aborts naming the book; a failed book never contributes partial data;
+a validation FAIL aborts at the failing stage (hard stop 3). Nothing
+here retries a deterministic parse failure, never silently skips, and
+never hand-edits outputs.
+
+Authority notes:
+
+- The frozen Greek transliterator (``translit.greek_transliterate``,
+  U2 freeze record ``docs/TRANSLITERATION-freeze.md``) is wired at
+  the S3 ``build_family("sblgnt", ...)`` call — the only production
+  consumption point. The Hebrew transliterator is never imported or
+  consumed here (OD-3: unapproved candidate; Hebrew lemma identity
+  stays on the §8.2 OSHB-attribute path inside ``morphemes``).
+- The OSHB book-file bridge below is the one new production constant
+  in this module. Provenance: the osisID book tokens are the OSIS-
+  format codes carried by the admitted OSHB v2.2 asset itself
+  (measured 2026-12-24: 39 distinct tokens, one per OT book file);
+  the canonical codes are the approved DR-1 66-book mapping as
+  materialized in ``data/core/books.json``. The join is by book
+  identity and is runtime-constrained: the mapping must be injective,
+  every OT book must be covered by exactly one file, and
+  ``ingest_oshb.parse_book``'s foreign-book check guarantees each
+  file carries exactly one book. A token outside the table falls
+  back to registry identity (synthetic registries only); an unmapped
+  token is a hard stop.
+- Execution is an operator act. Importing this module performs
+  nothing; ``run_build``/``compare_two_builds`` run only when invoked.
+
+S4 (corpus validation and coverage reporting) is deliberately not
+here: the coverage report consumes the designed-absence registry and
+declares denominator semantics (plan S4; design §3.4) — a separate
+implementation unit. ``stage_s3`` runs the S3 structural-tier gate
+(the plan's S3 validation criterion); the remaining §10.2 checks run
+at S4.
+"""
+
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import zipfile
+from datetime import date, datetime, timezone
+from pathlib import Path
+
+from . import align, cache, emit, harness, join, \
+    manifest as manifest_mod, morphemes, q10, serialize, translit, \
+    validate
+from . import ingest_kjv, ingest_lexicon, ingest_morphgnt, ingest_oshb
+
+# ---------------------------------------------------------------------------
+# OSHB book-file bridge (see module docstring for provenance).
+# ---------------------------------------------------------------------------
+
+OSHB_OSIS_TOKEN_TO_BOOK_ID = {
+    "Gen": "GEN", "Exod": "EXO", "Lev": "LEV", "Num": "NUM",
+    "Deut": "DEU", "Josh": "JOS", "Judg": "JDG", "Ruth": "RUT",
+    "1Sam": "1SA", "2Sam": "2SA", "1Kgs": "1KI", "2Kgs": "2KI",
+    "1Chr": "1CH", "2Chr": "2CH", "Ezra": "EZR", "Neh": "NEH",
+    "Esth": "EST", "Job": "JOB", "Ps": "PSA", "Prov": "PRO",
+    "Eccl": "ECC", "Song": "SNG", "Isa": "ISA", "Jer": "JER",
+    "Lam": "LAM", "Ezek": "EZK", "Dan": "DAN", "Hos": "HOS",
+    "Joel": "JIL", "Amos": "AMO", "Obad": "OBA", "Jonah": "JON",
+    "Mic": "MIC", "Nah": "NAM", "Hab": "HAB", "Zeph": "ZEP",
+    "Hag": "HAG", "Zech": "ZEC", "Mal": "MAL",
+}
+
+_VERSE_OSIS_RE = re.compile(r'osisID="([A-Za-z0-9]+)\.\d+\.\d+"')
+
+# Sources record shape for emit_core_tables (language/tradition ids
+# per the declared tables in emit.py).
+SOURCES_RECORDS = [
+    {"text_id": "wlc", "language_id": "heb",
+     "tradition_id": "masoretic"},
+    {"text_id": "sblgnt", "language_id": "grc",
+     "tradition_id": "sblgnt"},
+    {"text_id": "kjv1769", "language_id": "eng",
+     "tradition_id": "king_james"},
+]
+
+DECISION_2_TABLE = Path("scripts/obd/assets/proposed-table.json")
+DECISION_2_RULES = Path("scripts/obd/assets/proposed-rules.json")
+
+
+class StageError(Exception):
+    """A stage-level hard stop: aborts the build naming the unit."""
+
+
+# ---------------------------------------------------------------------------
+# S0 — harness and provenance foundation
+# ---------------------------------------------------------------------------
+
+def _git(repo_root, *args):
+    proc = subprocess.run(["git", "-C", str(repo_root), *args],
+                          capture_output=True, text=True)
+    if proc.returncode != 0:
+        raise StageError(f"git {' '.join(args)} failed: "
+                         f"{proc.stderr.strip()}")
+    return proc.stdout.strip()
+
+
+def _default_tool_probe(sword_path):
+    """Confirm the pinned tool versions (diatheke/SWORD). Returns
+    ``(diatheke_version, sword_version)``. A missing or unparseable
+    tool is a hard stop: the build never proceeds on unverified
+    tooling (plan S0 failure handling)."""
+    env = dict(os.environ)
+    if sword_path:
+        env["SWORD_PATH"] = str(sword_path)
+    try:
+        proc = subprocess.run(["diatheke", "--version"],
+                              capture_output=True, text=True, env=env)
+    except FileNotFoundError as exc:
+        raise StageError(f"diatheke not available: {exc}") from exc
+    if proc.returncode != 0:
+        raise StageError(f"diatheke --version failed: "
+                         f"{proc.stderr.strip()}")
+    m = re.search(r"Version (\S+) \(SWORD: (\S+)\)", proc.stdout)
+    if not m:
+        raise StageError(f"cannot parse diatheke version from: "
+                         f"{proc.stdout.strip()!r}")
+    return m.group(1), m.group(2)
+
+
+def _default_fetch(module_identity, book_id, sword_path):
+    """One plain bare-book diatheke call per book (Gate 3-validated
+    shape; measured 2026-12-24: ``-k <BOOK_ID>`` returns the book in
+    Raw format, exit 0). Never per chapter (decision-3 measurement)."""
+    env = dict(os.environ)
+    if sword_path:
+        env["SWORD_PATH"] = str(sword_path)
+    try:
+        proc = subprocess.run(
+            ["diatheke", "-b", module_identity, "-k", book_id],
+            capture_output=True, text=True, env=env, timeout=600)
+    except subprocess.TimeoutExpired as exc:
+        raise StageError(f"acquisition timeout for {book_id}") from exc
+    if proc.returncode != 0 or not proc.stdout.strip():
+        raise StageError(f"acquisition failed for {book_id}: "
+                         f"{proc.stderr.strip() or 'empty output'}")
+    return proc.stdout
+
+
+def _asset_pins():
+    """The filed asset-store pins (manifest BASELINES), as
+    asset-root-relative paths."""
+    return {
+        "morphgnt/SHA256SUMS":
+            manifest_mod.BASELINES["source_pins"]["morphgnt_sha256sums_file"],
+        "oshb/OSHB-v.2.2.zip":
+            manifest_mod.BASELINES["source_pins"]["oshb_zip"],
+        "kjv1769/KJV.zip":
+            manifest_mod.BASELINES["source_pins"]["kjv_module_zip"],
+        "strongs-dictionary-xml/strongsgreek.xml":
+            manifest_mod.BASELINES["source_pins"]["strongs_greek_xml"],
+    }
+
+
+def stage_s0(repo_root, asset_root, *, pins=None, registry_sha256=None,
+             tool_probe=None, sword_path=None, require_clean=True):
+    """S0: verify every filed input checksum against the asset store
+    before any parsing; assemble the manifest skeleton.
+
+    Returns ``(manifest, context)`` where ``context`` carries the
+    script paths, MorphGNT file list, tool versions, and repo
+    identity for later manifest population. Any mismatch raises
+    ``VerificationError``/``StageError`` — the build never proceeds
+    on unverified inputs.
+    """
+    repo_root = Path(repo_root)
+    asset_root = Path(asset_root)
+    pins = dict(_asset_pins() if pins is None else pins)
+
+    if require_clean and _git(repo_root, "status", "--porcelain"):
+        raise StageError(
+            "S0 requires a clean checkout (plan S0: project_repo_commit "
+            "is the 40-hex identity of a clean checkout)")
+
+    # Book registry: checksum-gated, read-only (books.py).
+    registry_path = repo_root / "data" / "core" / "books.json"
+    expected_registry = registry_sha256 or \
+        manifest_mod.BASELINES["book_registry"]["sha256"]
+    harness.verify_against(registry_path, expected_registry,
+                           "data/core/books.json")
+
+    # Asset-store pins.
+    for relpath, expected in sorted(pins.items()):
+        harness.verify_against(asset_root / relpath, expected, relpath)
+
+    # MorphGNT per-file checksums, verified against the pinned
+    # SHA256SUMS file (S0: asset-store manifest checksums re-checked).
+    sums_path = asset_root / "morphgnt" / "SHA256SUMS"
+    morphgnt_files = []
+    for line in sums_path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        sha, name = line.split(None, 1)
+        harness.verify_against(asset_root / "morphgnt" / name.strip(),
+                               sha, f"morphgnt/{name.strip()}")
+        morphgnt_files.append(name.strip())
+    if not morphgnt_files:
+        raise StageError("morphgnt/SHA256SUMS lists no files")
+
+    # Tool versions (fail-closed).
+    probe = tool_probe or _default_tool_probe
+    diatheke_version, sword_version = probe(sword_path)
+
+    # Script inventory (the manifest's generated_by.scripts set; the
+    # same glob the checksums command pins).
+    script_paths = ["scripts/obd_build.py"]
+    script_paths += [f"scripts/obd/{p.name}" for p in
+                     sorted((repo_root / "scripts" / "obd").glob("*.py"))]
+
+    manifest = harness.build_skeleton(repo_root, script_paths,
+                                      morphgnt_files)
+    manifest["_verification_pins"] = dict(pins)
+    context = {
+        "diatheke_version": diatheke_version,
+        "sword_version": sword_version,
+        "morphgnt_files": morphgnt_files,
+        "script_paths": script_paths,
+    }
+    return manifest, context
+
+
+# ---------------------------------------------------------------------------
+# S1 — source ingestion (full-corpus IR)
+# ---------------------------------------------------------------------------
+
+def _reconcile(source, observed, baseline):
+    """Corpus figures reconciled against the accepted measurements
+    (plan S1). A mismatch is a recorded build failure naming the
+    source and both figures — never a retuning signal."""
+    problems = []
+    for key, want in sorted(baseline.items()):
+        got = observed.get(key)
+        if got != want:
+            problems.append(f"{source}.{key}: expected {want}, "
+                            f"observed {got}")
+    if problems:
+        raise StageError("S1 corpus reconciliation failed — "
+                         + "; ".join(problems))
+
+
+def _persist_ir(ir_root, relpath, records, kind):
+    path = Path(ir_root) / relpath
+    serialize.write_file(path, serialize.dumps_list(records, kind))
+    return path
+
+
+def stage_s1(repo_root, asset_root, registry, ir_root, build_root,
+             manifest, *, baselines=None, fetch=None, sword_path=None):
+    """S1: ingest all four sources; persist the production IR under
+    ``ir_root`` following the family path patterns; reconcile corpus
+    figures; populate the manifest count/absence blocks.
+
+    ``fetch``: acquisition callable ``(module_identity, book_id,
+    sword_path) -> raw text`` (default: the bare-book diatheke call).
+    ``baselines``: corpus reconciliation targets (default: the filed
+    accepted measurements). Returns the IR bundle consumed by S2/S3.
+    """
+    asset_root = Path(asset_root)
+    ir_root = Path(ir_root)
+    baselines = dict(manifest_mod.BASELINES["corpus_baselines"]
+                     if baselines is None else baselines)
+    fetch = fetch or _default_fetch
+    module_identity = "KJV"
+    cache_path = Path(build_root) / "build-cache" / "acquisition" \
+        / "kjv1769.json"
+    bodies_root = cache_path.parent / "kjv1769-bodies"
+
+    ir = {}
+
+    # -- kjv1769 (book-addressed acquisition + D-17 cache) ------------
+    kjv_cache = cache.AcquisitionCache(module_identity,
+                                       cache_path).load()
+    kjv_books = {}
+    kjv_stats = {"verses": 0, "words": 0, "empty_words": 0,
+                 "split_words": 0, "u2019_surfaces": 0,
+                 "untagged_elements": 0}
+    attempts_max = harness.RETRY_CONFIG["count"]
+    for book in registry.books:
+        book_id = book["book_id"]
+        try:
+            ref = cache.AcquisitionCache.make_reference(
+                module_identity, book_id)
+            entry = kjv_cache._index.get(ref)
+            if entry is not None and Path(entry["body_path"]).is_file():
+                body = Path(entry["body_path"]).read_text(
+                    encoding="utf-8")
+                got = harness.sha256_bytes(body.encode("utf-8"))
+                if got != entry["response_sha256"]:
+                    raise cache.CacheError(
+                        f"cached body for {ref} does not match the "
+                        f"recorded response checksum")
+            else:
+                body = None
+                last_exc = None
+                for attempt in range(1, attempts_max + 1):
+                    try:
+                        body = fetch(module_identity, book_id,
+                                     sword_path)
+                        break
+                    except Exception as exc:  # transient class only
+                        last_exc = exc
+                        if attempt < attempts_max:
+                            time.sleep(
+                                harness.retry_backoff_sleep_seconds(
+                                    attempt))
+                if body is None:
+                    raise StageError(
+                        f"persistent acquisition failure for {book_id} "
+                        f"after {attempts_max} attempts: {last_exc}")
+                bodies_root.mkdir(parents=True, exist_ok=True)
+                body_path = bodies_root / f"{book_id}.raw"
+                body_path.write_text(body, encoding="utf-8",
+                                     newline="\n")
+                sha = harness.sha256_bytes(body.encode("utf-8"))
+                entry = kjv_cache.add_or_disclose(
+                    ref, sha,
+                    datetime.now(timezone.utc).isoformat(
+                        timespec="seconds"),
+                    str(body_path), status="acquired")
+                # verified only after response checksum verification.
+                reread = harness.sha256_bytes(
+                    body_path.read_bytes())
+                if reread != sha:
+                    raise cache.CacheError(
+                        f"response checksum verification failed for "
+                        f"{ref}")
+                kjv_cache.mark_verified(ref, sha)
+            records = ingest_kjv.parse_raw_book(body, book["name"],
+                                                book_id)
+        except StageError:
+            raise
+        except Exception as exc:
+            raise StageError(f"S1 kjv1769 book {book_id}: {exc}") from exc
+        kjv_books[book_id] = records
+        stats = ingest_kjv.book_statistics(records)
+        for key in ("verses", "words", "empty_words", "split_words",
+                    "u2019_surfaces", "untagged_elements"):
+            kjv_stats[key] += stats[key]
+        _persist_ir(ir_root, f"kjv1769/{book_id}.json", records,
+                    "ir.kjv1769")
+    kjv_cache.save()
+    mismatches = ingest_kjv.crosscheck(
+        {bid: recs for bid, recs in kjv_books.items()})
+    ir["kjv1769"] = {"books": kjv_books, "stats": kjv_stats,
+                     "crosscheck_mismatches": mismatches,
+                     "cache": kjv_cache}
+    _reconcile("kjv1769",
+               {"books": len(kjv_books),
+                "verses": kjv_stats["verses"],
+                "words": kjv_stats["words"],
+                "empty_words": kjv_stats["empty_words"],
+                "split_words": kjv_stats["split_words"],
+                "u2019_surfaces": kjv_stats["u2019_surfaces"]},
+               baselines.get("kjv1769", {}))
+
+    # -- wlc (OSHB; book-file bridge) ----------------------------------
+    zip_path = asset_root / "oshb" / "OSHB-v.2.2.zip"
+    book_ids = {b["book_id"] for b in registry.books}
+    ot_ids = {b["book_id"] for b in registry.ot_books()}
+    file_by_book = {}
+    with zipfile.ZipFile(zip_path) as zf:
+        for name in sorted(zf.namelist()):
+            base = name.split("/")[-1]
+            if (not base.endswith(".xml") or name.startswith("__MACOSX")
+                    or base == "VerseMap.xml"):
+                continue
+            text = zf.read(name).decode("utf-8")
+            m = _VERSE_OSIS_RE.search(text)
+            if not m:
+                raise StageError(f"S1 wlc {base}: no verse osisID found")
+            token = m.group(1)
+            canonical = OSHB_OSIS_TOKEN_TO_BOOK_ID.get(token)
+            if canonical is None:
+                if token.upper() in book_ids:
+                    canonical = token.upper()  # synthetic registries
+                else:
+                    raise StageError(
+                        f"S1 wlc {base}: osisID book token {token!r} "
+                        f"has no canonical mapping")
+            if canonical in file_by_book:
+                raise StageError(
+                    f"S1 wlc: books {file_by_book[canonical][0]} and "
+                    f"{base} both map to {canonical}")
+            file_by_book[canonical] = (base, text, token)
+    missing = sorted(ot_ids - set(file_by_book))
+    if missing:
+        raise StageError(f"S1 wlc: no book file for {missing}")
+
+    wlc_words, wlc_morphemes = {}, {}
+    wlc_stats = {"verses": 0, "words": 0, "morphemes": 0,
+                 "note_elements_excluded": 0, "note_words_excluded": 0,
+                 "missing_lemma": 0, "w_with_children": 0,
+                 "seg_types": {}}
+    for book in registry.ot_books():
+        book_id = book["book_id"]
+        base, text, token = file_by_book[book_id]
+        try:
+            words, morphs, stats = ingest_oshb.parse_book(
+                text, registry, token.upper())
+        except Exception as exc:
+            raise StageError(f"S1 wlc book {book_id} ({base}): {exc}"
+                             ) from exc
+        # Canonical verse IDs (the bridge join; the ingester's own
+        # foreign-book check has already guaranteed single-book files).
+        prefix = token.upper() + "."
+        for rec in words + morphs:
+            rec["verse_id"] = book_id + "." + \
+                rec["verse_id"][len(prefix):]
+        wlc_words[book_id] = words
+        wlc_morphemes[book_id] = morphs
+        for key in ("verses", "words", "morphemes",
+                    "note_elements_excluded", "note_words_excluded",
+                    "missing_lemma", "w_with_children"):
+            wlc_stats[key] += stats[key]
+        for seg, n in stats["seg_types"].items():
+            wlc_stats["seg_types"][seg] = \
+                wlc_stats["seg_types"].get(seg, 0) + n
+        _persist_ir(ir_root, f"wlc/{book_id}.words.json", words,
+                    "ir.wlc.word")
+        _persist_ir(ir_root, f"wlc/{book_id}.morphemes.json", morphs,
+                    "ir.wlc.morpheme")
+    ir["wlc"] = {"words": wlc_words, "morphemes": wlc_morphemes,
+                 "stats": wlc_stats}
+    _reconcile("wlc",
+               {"books": len(wlc_words), "verses": wlc_stats["verses"],
+                "words": wlc_stats["words"],
+                "morphemes": wlc_stats["morphemes"],
+                "note_elements_excluded":
+                    wlc_stats["note_elements_excluded"],
+                "note_words_excluded": wlc_stats["note_words_excluded"],
+                "w_with_children": wlc_stats["w_with_children"]},
+               baselines.get("wlc", {}))
+
+    # -- sblgnt (MorphGNT) ----------------------------------------------
+    mg_dir = asset_root / "morphgnt"
+    sblgnt_books = {}
+    mg_stats = {"verses": 0, "words": 0, "malformed_lines": 0}
+    for fname in sorted(p.name for p in mg_dir.glob("*.txt")):
+        text = (mg_dir / fname).read_text(encoding="utf-8")
+        try:
+            records, stats = ingest_morphgnt.parse_file(text, registry)
+        except Exception as exc:
+            raise StageError(f"S1 sblgnt file {fname}: {exc}") from exc
+        if stats["malformed_lines"]:
+            raise StageError(
+                f"S1 sblgnt file {fname}: {stats['malformed_lines']} "
+                f"malformed lines (hard error, never a silent skip)")
+        for rec in records:
+            sblgnt_books.setdefault(rec["verse_id"].split(".")[0], []) \
+                .append(rec)
+        mg_stats["verses"] += stats["verses"]
+        mg_stats["words"] += stats["words"]
+        mg_stats["malformed_lines"] += stats["malformed_lines"]
+    nt_ids = {b["book_id"] for b in registry.nt_books()}
+    unexpected = sorted(set(sblgnt_books) - nt_ids)
+    if unexpected:
+        raise StageError(f"S1 sblgnt: unexpected books {unexpected}")
+    for book_id, records in sblgnt_books.items():
+        _persist_ir(ir_root, f"sblgnt/{book_id}.json", records,
+                    "ir.sblgnt")
+    ir["sblgnt"] = {"books": sblgnt_books, "stats": mg_stats}
+    _reconcile("morphgnt",
+               {"books": len(sblgnt_books), "verses": mg_stats["verses"],
+                "words": mg_stats["words"]},
+               baselines.get("morphgnt", {}))
+
+    # -- lexical (Greek Strong's; DR-4) ----------------------------------
+    lex_path = asset_root / "strongs-dictionary-xml" \
+        / "strongsgreek.xml"
+    try:
+        lexical, lex_stats = ingest_lexicon.parse(
+            lex_path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        raise StageError(f"S1 lexical: {exc}") from exc
+    _persist_ir(ir_root, "lexical/strongs-greek.json", lexical,
+                "ir.lexical")
+    ir["lexical"] = {"records": lexical, "stats": lex_stats}
+    _reconcile("lexical",
+               {"entries": lex_stats.get("entries")},
+               baselines.get("lexical", {}))
+
+    # -- manifest population (counts + absence statistics) --------------
+    rc = manifest["record_counts"]
+    rc["kjv1769"] = {"books": len(kjv_books),
+                     "verses": kjv_stats["verses"],
+                     "words": kjv_stats["words"],
+                     "empty_words": kjv_stats["empty_words"],
+                     "split_words": kjv_stats["split_words"],
+                     "u2019_surfaces": kjv_stats["u2019_surfaces"],
+                     "crosscheck_verse_mismatches": len(mismatches)}
+    rc["wlc"] = {"books": len(wlc_words), "verses": wlc_stats["verses"],
+                 "words": wlc_stats["words"],
+                 "morphemes": wlc_stats["morphemes"],
+                 "note_elements_excluded":
+                     wlc_stats["note_elements_excluded"],
+                 "note_words_excluded": wlc_stats["note_words_excluded"],
+                 "missing_lemma": wlc_stats["missing_lemma"],
+                 "w_with_children": wlc_stats["w_with_children"],
+                 "seg_types": dict(wlc_stats["seg_types"])}
+    rc["morphgnt"] = {"books": len(sblgnt_books),
+                      "verses": mg_stats["verses"],
+                      "words": mg_stats["words"],
+                      "malformed_lines": 0}
+    rc["lexical"] = {"entries": lex_stats.get("entries"),
+                     "headword_bearing":
+                         lex_stats.get("headword_bearing"),
+                     "no_headword": lex_stats.get("no_headword")}
+    abs_ = manifest["absence_statistics"]
+    for src, observed_books, observed_verses, baseline_key in (
+            ("sblgnt", len(sblgnt_books), mg_stats["verses"],
+             "morphgnt"),
+            ("kjv1769", len(kjv_books), kjv_stats["verses"], "kjv1769"),
+            ("wlc", len(wlc_words), wlc_stats["verses"], "wlc")):
+        blk = abs_["kind1"][src]
+        blk["expected_books"] = baselines.get(baseline_key, {}).get(
+            "books")
+        blk["observed_books"] = observed_books
+        blk["expected_verses"] = baselines.get(baseline_key, {}).get(
+            "verses")
+        blk["observed_verses"] = observed_verses
+        blk["missing"] = []
+        blk["unexpected"] = []
+    abs_["kind1"]["lexical"] = {
+        "expected_books": 0, "observed_books": 0,
+        "expected_verses": 0, "observed_verses": 0,
+        "missing": [], "unexpected": [], "versemap_bounded": False}
+    abs_["kind2"]["kjv1769"] = {
+        "empty_elements": kjv_stats["empty_words"],
+        "untagged_elements": kjv_stats["untagged_elements"]}
+    abs_["kind2"]["wlc"] = {
+        "null_lemma_elements": wlc_stats["missing_lemma"]}
+    abs_["kind2"]["lexical"] = {
+        "no_headword_entries": lex_stats.get("no_headword")}
+    abs_["kind3"] = 0  # a failed book aborts before this manifest is
+    # ever written; kind 3 (pipeline loss of provided material) is
+    # therefore structurally zero for any completed build.
+
+    # Corpus attestation surface set (decision-2 step 6).
+    surfaces = set()
+    for records in kjv_books.values():
+        for rec in records:
+            surfaces.update(tok for _ordinal, tok in
+                            q10.split_orthographic_words(rec["surface"]))
+    ir["kjv1769"]["corpus_surfaces"] = surfaces
+
+    manifest["sources"]["kjv1769"]["acquisition_cache"] = \
+        kjv_cache.manifest_block(
+            "build-cache/acquisition/kjv1769.json")
+    manifest["sources"]["kjv1769"]["module_body"]["retrieved"] = \
+        date.today().isoformat()
+    for src in ("sblgnt", "wlc", "strongs-dictionary-xml"):
+        retrieved = manifest["sources"][src]["retrieved"]
+        if isinstance(retrieved, dict):
+            # sblgnt: the skeleton declares a per-file retrieval map.
+            for fname in retrieved:
+                retrieved[fname] = date.today().isoformat()
+        else:
+            manifest["sources"][src]["retrieved"] = \
+                date.today().isoformat()
+    manifest["sources"]["sblgnt"]["checksum_verification"] = "PASS"
+    return ir
+
+
+# ---------------------------------------------------------------------------
+# S2 — alignment generation
+# ---------------------------------------------------------------------------
+
+def stage_s2(ir, registry, ir_root, manifest, q9_record_path):
+    """S2: build both alignment families book by book under the
+    decision-3 rule; persist the alignment IR; populate the manifest
+    alignment counts. The Q9 fixing record must exist before the
+    first book (plan S2 prerequisite; design §8.1).
+
+    IR freeze (design §3.1): on return, the IR under ``ir_root`` is
+    complete and is never edited in place by later stages; a corrected
+    build regenerates under a new run.
+    """
+    if not q9_record_path or not Path(q9_record_path).is_file():
+        raise StageError(
+            f"S2 prerequisite: Q9 tier-confidence fixing record not "
+            f"found at {q9_record_path!r} — S2 cannot run before the "
+            f"record is filed")
+    index = join.DictionaryIndex(ir["lexical"]["records"])
+    families = {
+        "wlc-kjv1769": ("wlc", registry.ot_books()),
+        "sblgnt-kjv1769": ("sblgnt", registry.nt_books()),
+    }
+    bundles = {}
+    for family, (source_key, books) in families.items():
+        per_book = {}
+        stats = {"records": 0, "t1": 0, "t2": 0, "t2_groups": 0,
+                 "t3": 0}
+        all_records = []
+        for book in books:
+            book_id = book["book_id"]
+            try:
+                if source_key == "wlc":
+                    source_words = ir["wlc"]["words"][book_id]
+                else:
+                    source_words = ir["sblgnt"]["books"][book_id]
+                kjv_records = ir["kjv1769"]["books"][book_id]
+                records, bstats, _report = align.build_book(
+                    family, book_id, kjv_records, source_words, index,
+                    registry, q9_record_path=str(q9_record_path))
+            except Exception as exc:
+                raise StageError(
+                    f"S2 {family} book {book_id}: {exc}") from exc
+            per_book[book_id] = records
+            all_records.extend(records)
+            for key in ("t1", "t2", "t2_groups", "t3"):
+                stats[key] += bstats[key]
+            stats["records"] += len(records)
+            _persist_ir(ir_root, f"alignments/{family}/{book_id}.json",
+                        records, "ir.alignment")
+        bundles[family] = {"books": per_book, "stats": stats,
+                           "records": all_records,
+                           "source_key": source_key}
+        manifest["record_counts"]["alignments"][family] = dict(stats)
+    return bundles
+
+
+# ---------------------------------------------------------------------------
+# S3 — dataset output generation
+# ---------------------------------------------------------------------------
+
+def _merge_lemmas(lang, per_book_lists):
+    """Merge per-book lemma lists for one language. The same lemma_id
+    across books is the same entity by contract; a divergent surface
+    or transliteration under one id is a hard stop, never a silent
+    first-wins."""
+    merged = {}
+    for lemmas in per_book_lists:
+        for lem in lemmas:
+            lid = lem["lemma_id"]
+            if lid in merged:
+                prev = merged[lid]
+                if (prev["surface"] != lem["surface"]
+                        or prev.get("transliteration")
+                        != lem.get("transliteration")):
+                    raise StageError(
+                        f"S3 lemma {lid} diverges across books "
+                        f"({prev['surface']!r} vs {lem['surface']!r})")
+                continue
+            merged[lid] = lem
+    return [merged[lid] for lid in sorted(merged)]
+
+
+def _source_entity_map(morphemes_out):
+    """(verse_id, position) -> source-side morpheme entity id, for
+    the 1:1 source families (WLC, SBLGNT)."""
+    table = {}
+    for m in morphemes_out:
+        key = (m["verse_id"], m["position"])
+        if key in table:
+            raise StageError(f"S3 duplicate source morpheme at {key}")
+        table[key] = m["morpheme_id"]
+    return table
+
+
+def _target_entity_map(morphemes_out):
+    """(verse_id, element position) -> ordered derived morpheme ids
+    (element position ascending, then word ordinal ascending)."""
+    table = {}
+    for m in morphemes_out:
+        table.setdefault((m["verse_id"], m["position"]), []).append(m)
+    return {key: [m["morpheme_id"] for m in
+                  sorted(val, key=lambda m: m["position_in_word"])]
+            for key, val in table.items()}
+
+
+def stage_s3(repo_root, asset_root, ir, alignment_bundles, registry,
+             out_root, manifest, validation_dir=None):
+    """S3: generate the dataset output tree (dataset.json last) and
+    run the structural-tier gate over the full dataset root.
+
+    The frozen Greek transliterator is wired here — the only
+    production consumption point (U2 freeze record). The Hebrew
+    transliterator is never consumed (OD-3); Hebrew lemma identity
+    stays on the §8.2 OSHB-attribute path inside ``morphemes``.
+    """
+    repo_root = Path(repo_root)
+    out_root = Path(out_root)
+    contract = morphemes.EnglishLemmaContract.load(
+        repo_root / DECISION_2_TABLE, repo_root / DECISION_2_RULES)
+    surfaces = ir["kjv1769"]["corpus_surfaces"]
+
+    families_out = {}   # text_id -> list of (book_id, words, morphemes)
+    lemma_lists = {"heb": [], "grc": [], "eng": []}
+
+    # -- wlc family ------------------------------------------------------
+    partitions = []
+    for book in registry.ot_books():
+        book_id = book["book_id"]
+        aligns_by_verse = {}
+        for rec in alignment_bundles["wlc-kjv1769"]["books"][book_id]:
+            aligns_by_verse.setdefault(rec["verse_id"], []).append(rec)
+        words, morphs, lemmas, _obs = morphemes.build_family(
+            "wlc", ir["wlc"]["words"][book_id],
+            ir["wlc"]["morphemes"][book_id], aligns_by_verse)
+        partitions.append((book_id, words, morphs))
+        lemma_lists["heb"].append(lemmas)
+    families_out["wlc"] = partitions
+    emit.emit_family(out_root, "wlc", partitions)
+
+    # -- sblgnt family (frozen transliterator wired) ----------------------
+    partitions = []
+    for book in registry.nt_books():
+        book_id = book["book_id"]
+        words, morphs, lemmas, _obs = morphemes.build_family(
+            "sblgnt", ir["sblgnt"]["books"][book_id],
+            transliterator=translit.greek_transliterate)
+        partitions.append((book_id, words, morphs))
+        lemma_lists["grc"].append(lemmas)
+    families_out["sblgnt"] = partitions
+    emit.emit_family(out_root, "sblgnt", partitions)
+
+    # -- kjv1769 family (decision-2 contract) -----------------------------
+    partitions = []
+    for book in registry.books:
+        book_id = book["book_id"]
+        words, morphs, lemmas, _obs = morphemes.build_family(
+            "kjv1769", ir["kjv1769"]["books"][book_id],
+            english_contract=contract, corpus_surfaces=surfaces)
+        partitions.append((book_id, words, morphs))
+        lemma_lists["eng"].append(lemmas)
+    families_out["kjv1769"] = partitions
+    emit.emit_family(out_root, "kjv1769", partitions)
+
+    # -- lemmas ------------------------------------------------------------
+    emit.emit_lemmas(out_root, "heb",
+                     _merge_lemmas("heb", lemma_lists["heb"]))
+    emit.emit_lemmas(out_root, "grc",
+                     _merge_lemmas("grc", lemma_lists["grc"]))
+    emit.emit_lemmas(out_root, "eng",
+                     _merge_lemmas("eng", lemma_lists["eng"]))
+
+    # -- alignments (entity maps from the emitted morpheme population) -----
+    out_morphemes = {}
+    for text_id, partitions_ in families_out.items():
+        out_morphemes[text_id] = [m for _b, _w, ms in partitions_
+                                  for m in ms]
+    source_maps = {
+        "wlc-kjv1769": _source_entity_map(out_morphemes["wlc"]),
+        "sblgnt-kjv1769": _source_entity_map(out_morphemes["sblgnt"]),
+    }
+    target_map = _target_entity_map(out_morphemes["kjv1769"])
+    alignment_counts = {}
+    for family, bundle in alignment_bundles.items():
+        maps = {"source_entity":
+                    lambda verse, pos, _m=source_maps[family]:
+                    _m[(verse, pos)],
+                "target_entities":
+                    lambda verse, pos, _t=target_map:
+                    _t.get((verse, pos), [])}
+        _path, count = emit.emit_alignments(
+            out_root, family, bundle["records"], maps, registry)
+        alignment_counts[family] = count
+
+    # -- core tables + dataset last -----------------------------------------
+    verse_ids = set()
+    for records in ir["sblgnt"]["books"].values():
+        verse_ids.update(r["verse_id"] for r in records)
+    for words in ir["wlc"]["words"].values():
+        verse_ids.update(r["verse_id"] for r in words)
+    for records in ir["kjv1769"]["books"].values():
+        verse_ids.update(r["verse_id"] for r in records)
+    emit.emit_core_tables(out_root, registry, SOURCES_RECORDS,
+                          verse_ids, ir["lexical"]["records"])
+    emit.emit_dataset_metadata(out_root)
+    ds_path, digest = emit.finalize_dataset(out_root)
+
+    # -- structural-tier gate (plan S3 validation) ---------------------------
+    docs = stage_s3_structural_tier(repo_root, asset_root, ir,
+                                    alignment_bundles, out_root,
+                                    manifest,
+                                    run_directory=validation_dir)
+    return {"output_root": str(out_root), "dataset": str(ds_path),
+            "content_digest": digest, "alignment_counts":
+            alignment_counts, "validation_docs": docs}
+
+
+def stage_s3_structural_tier(repo_root, asset_root, ir,
+                             alignment_bundles, out_root, manifest,
+                             run_directory=None):
+    """The §10.2 checks that form the S3 structural tier, plus the
+    serialization and WLC-invariant gates. Returns the results docs
+    (raises ``ValidationFailure`` on any FAIL — hard stop 3). Results
+    are archived to ``run_directory`` when given (never into the IR).
+    """
+    out_root = Path(out_root)
+
+    def load(rel):
+        return json.loads((out_root / rel).read_text(encoding="utf-8"))
+
+    out_words = {t: load(f"texts/{lang}/{t}/words.json")
+                 for t, lang in (("wlc", "heb"), ("sblgnt", "grc"),
+                                 ("kjv1769", "eng"))}
+    out_morphemes = {t: load(f"texts/{lang}/{t}/morphemes.json")
+                     for t, lang in (("wlc", "heb"), ("sblgnt", "grc"),
+                                     ("kjv1769", "eng"))}
+    out_alignments = {fam: load(f"alignments/{fam}.json")
+                      for fam in alignment_bundles}
+
+    ir_books = {}
+    for text_id, books in (("wlc", ir["wlc"]["words"]),
+                           ("sblgnt", ir["sblgnt"]["books"]),
+                           ("kjv1769", ir["kjv1769"]["books"])):
+        for book_id, records in books.items():
+            for rec in records:
+                ir_books.setdefault((text_id, rec["verse_id"]), set()) \
+                    .add(rec["position"])
+    ir_index = {(text_id, rec["verse_id"], rec["position"])
+                for text_id, books in (("wlc", ir["wlc"]["words"]),
+                                       ("sblgnt", ir["sblgnt"]["books"]),
+                                       ("kjv1769",
+                                        ir["kjv1769"]["books"]))
+                for records in books.values() for rec in records}
+    all_ir_alignments = [r for b in alignment_bundles.values()
+                         for r in b["records"]]
+    all_out_morphemes = [m for ms in out_morphemes.values()
+                         for m in ms]
+    all_out_words = [w for ws in out_words.values() for w in ws]
+
+    # Independent recount from the IR bundle (not from the manifest
+    # the same run populated).
+    actual_counts = {
+        "morphgnt": {"books": len(ir["sblgnt"]["books"]),
+                     "verses": ir["sblgnt"]["stats"]["verses"],
+                     "words": ir["sblgnt"]["stats"]["words"],
+                     "malformed_lines":
+                         ir["sblgnt"]["stats"]["malformed_lines"]},
+        "kjv1769": {
+            "books": len(ir["kjv1769"]["books"]),
+            "verses": ir["kjv1769"]["stats"]["verses"],
+            "words": ir["kjv1769"]["stats"]["words"],
+            "empty_words": ir["kjv1769"]["stats"]["empty_words"],
+            "split_words": ir["kjv1769"]["stats"]["split_words"],
+            "u2019_surfaces": ir["kjv1769"]["stats"]["u2019_surfaces"],
+            "crosscheck_verse_mismatches":
+                len(ir["kjv1769"]["crosscheck_mismatches"])},
+        "wlc": {"books": len(ir["wlc"]["words"]),
+                "verses": ir["wlc"]["stats"]["verses"],
+                "words": ir["wlc"]["stats"]["words"],
+                "morphemes": ir["wlc"]["stats"]["morphemes"],
+                "note_elements_excluded":
+                    ir["wlc"]["stats"]["note_elements_excluded"],
+                "note_words_excluded":
+                    ir["wlc"]["stats"]["note_words_excluded"],
+                "missing_lemma": ir["wlc"]["stats"]["missing_lemma"],
+                "w_with_children": ir["wlc"]["stats"]["w_with_children"],
+                "seg_types": ir["wlc"]["stats"]["seg_types"]},
+        "lexical": {"entries": ir["lexical"]["stats"]["entries"],
+                    "headword_bearing":
+                        ir["lexical"]["stats"]["headword_bearing"],
+                    "no_headword": ir["lexical"]["stats"]["no_headword"]},
+        "alignments": {fam: dict(b["stats"])
+                       for fam, b in alignment_bundles.items()},
+    }
+    checks = [
+        lambda: validate.check_manifest_verification(
+            manifest, asset_root, harness.verify_against),
+        lambda: validate.check_record_counts(actual_counts, manifest),
+        lambda: validate.check_referential_integrity(
+            ir_books, {"alignments": {
+                fam: b["records"] for fam, b
+                in alignment_bundles.items()}}),
+        lambda: validate.check_wlc_invariants(
+            [w for ws in ir["wlc"]["words"].values() for w in ws],
+            [m for ms in ir["wlc"]["morphemes"].values()
+             for m in ms]),
+        lambda: validate.check_alignment_contract(all_ir_alignments),
+        lambda: validate.check_strongs_and_kind2(
+            [r for rs in ir["kjv1769"]["books"].values()
+             for r in rs]),
+        lambda: validate.check_provenance(
+            all_out_words, all_out_morphemes, ir_index,
+            {"wlc", "sblgnt", "kjv1769"}),
+        lambda: validate.check_kjv_derivation(
+            [r for rs in ir["kjv1769"]["books"].values()
+             for r in rs],
+            out_morphemes["kjv1769"], all_ir_alignments),
+        lambda: validate.check_serialization(out_root),
+        lambda: validate.check_p1_provenance(all_out_morphemes),
+        lambda: validate.check_spec_validation(
+            repo_root, out_root,
+            "the recorded pre-existing sources.json baseline is "
+            "history (Q8); existing errors are never carried into a "
+            "passing tier"),
+    ]
+    member_docs = validate.run(checks, run_directory=run_directory)
+    tier = validate.check_structural_tier(out_root, member_docs)
+    return member_docs + [tier]
+
+
+# ---------------------------------------------------------------------------
+# Entry points
+# ---------------------------------------------------------------------------
+
+def run_build(repo_root, asset_root, out_root, *, ir_root=None,
+              manifest_path=None, q9_record_path=None, sword_path=None,
+              fetch=None, tool_probe=None, pins=None, baselines=None,
+              registry_sha256=None, require_clean=True):
+    """Run the S0→S3 entry sequence (design §2.1) end to end.
+
+    ``out_root`` is the dataset root; the IR tree, build manifest, and
+    acquisition cache live under the build root (``out_root``'s
+    parent) per the manifest's declared locations. ``out_root`` must
+    carry the maintained core files (``core/books.json``,
+    ``core/sources.json``) — in production the dataset root is
+    ``data/``, where they are maintained; the build reads, never
+    writes, maintained files. Returns the S3 summary with the
+    manifest attached.
+    """
+    repo_root = Path(repo_root)
+    out_root = Path(out_root)
+    build_root = out_root.parent
+    ir_root = Path(ir_root) if ir_root else build_root / "ir"
+    manifest_path = Path(manifest_path) if manifest_path else \
+        build_root / "build-manifest.json"
+
+    manifest, context = stage_s0(
+        repo_root, asset_root, pins=pins, registry_sha256=registry_sha256,
+        tool_probe=tool_probe, sword_path=sword_path,
+        require_clean=require_clean)
+
+    registry_path = repo_root / "data" / "core" / "books.json"
+    from . import books as books_mod
+    registry = books_mod.BookRegistry.load(registry_path)
+
+    ir = stage_s1(repo_root, asset_root, registry, ir_root, build_root,
+                  manifest, baselines=baselines, fetch=fetch,
+                  sword_path=sword_path)
+    bundles = stage_s2(ir, registry, ir_root, manifest,
+                       q9_record_path)
+    summary = stage_s3(repo_root, asset_root, ir, bundles, registry,
+                       out_root, manifest,
+                       validation_dir=build_root / "validation")
+
+    # Final manifest population (repo identity, tools, pins).
+    manifest["generated_by"]["project_repo_commit"] = \
+        _git(repo_root, "rev-parse", "HEAD")
+    manifest["generated_by"]["branch"] = \
+        _git(repo_root, "branch", "--show-current")
+    version_file = repo_root / "VERSION"
+    manifest["generated_by"]["version_file"] = \
+        version_file.read_text(encoding="utf-8").strip()
+    manifest["generated_by"]["python"] = sys.version.split()[0]
+    manifest["generated_by"]["diatheke"] = context["diatheke_version"]
+    manifest["generated_by"]["sword"] = context["sword_version"]
+    manifest["book_registry"]["commit"] = _git(
+        repo_root, "log", "-1", "--format=%H", "--",
+        "data/core/books.json")
+    for entry in manifest["generated_by"]["scripts"]:
+        entry["sha256"] = harness.sha256_file(
+            repo_root / entry["path"])
+    align_sha = harness.sha256_file(repo_root / "scripts/obd/align.py")
+    manifest["configuration"]["alignment"]["candidate_rules"] = \
+        f"scripts/obd/align.py@{align_sha}"
+    for fname, sha in ((f, harness.sha256_file(
+            Path(asset_root) / "morphgnt" / f))
+            for f in context["morphgnt_files"]):
+        manifest["sources"]["sblgnt"]["file_sha256"][fname] = sha
+        manifest["sources"]["sblgnt"]["retrieved"][fname] = \
+            date.today().isoformat()
+
+    missing = manifest_mod.validate_skeleton(manifest)
+    if missing:
+        raise StageError("final manifest structurally incomplete: "
+                         + ", ".join(missing))
+    manifest_path.parent.mkdir(parents=True, exist_ok=True)
+    with open(manifest_path, "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(manifest, fh, ensure_ascii=False, indent=2)
+        fh.write("\n")
+    summary["manifest"] = str(manifest_path)
+    summary["ir_root"] = str(ir_root)
+    return summary
+
+
+def compare_two_builds(build_a_root, build_b_root, clock_instants,
+                       manifest_a=None, manifest_b=None):
+    """S5 entry: the double-build comparison (plan S5). Two full
+    builds at distinct representable clock instants; the comparison
+    table is ``repro.compare_builds`` — a mismatch fails, never
+    tunes."""
+    from . import repro
+    return repro.compare_builds(build_a_root, build_b_root,
+                                clock_instants,
+                                manifest_a=manifest_a,
+                                manifest_b=manifest_b)

@@ -8,6 +8,38 @@ The format loosely follows Keep a Changelog principles.
 
 ### Added
 
+- Act C stage orchestration (2026-12-25, branch `full-build-v1.0`;
+  code and hermetic tests only — no corpus build executed):
+  `scripts/obd/stages.py` implements the S0→S3 entry sequence and the
+  S5 comparison entry from the approved stage plan. S0 verifies every
+  filed asset checksum and tool identity before any parsing and
+  assembles the manifest skeleton; S1 ingests all four sources,
+  persists the IR per family, reconciles corpus counts against the
+  pinned baselines (a mismatch is a hard stop naming the source), and
+  acquires KJV via book-addressed bare-book diatheke calls under the
+  D-17 cache; S2 builds both alignment families under the filed Q9
+  fixing record; S3 emits the dataset tree with the frozen Greek
+  transliterator wired at the single `build_family("sblgnt", …)` call
+  (the only production consumption point — the Hebrew transliterator
+  is never wired, OD-3; Hebrew lemma identity stays on the §8.2
+  OSHB-attribute path), then runs the §10.2 structural-tier gate with
+  results archived to the build directory. The OSHB osisID↔book_id
+  bridge (39 tokens, injective, runtime-constrained) lives at the
+  orchestrator layer; Act B ingester code is byte-identical. New
+  `obd_build.py` subcommands `build`/`repro` expose the entries;
+  providing them is implementation, not authorization — corpus
+  execution requires the standing Act C execution authorization.
+  16 new hermetic tests (264 total) cover verification-before-parsing,
+  hard stops, IR persistence, cache reuse, frozen-transliterator
+  wiring, determinism, and the S5 comparison. One integration finding
+  is pinned by test, not worked around: the reference validator
+  (`tools/validate.py`, never modified) rejects the frozen v1 output
+  shape on two classes — `verse chapter_id` with no chapters.json
+  (v1 omits it by design) and decision-2 unknown-class morphemes
+  (`lemma_id: null`, permitted by the contract, rejected by the
+  reference check). Every other structural member passes; the
+  conflict fails the tier fail-closed and is escalated to the owner
+  as a corpus-S3 prerequisite decision.
 - SBL transliteration Greek freeze record (owner decision 2026-12-24,
   U2): `docs/TRANSLITERATION-freeze.md` records the three resolved
   owner decisions — OD-1 accept lemma merges with disclosure (89

@@ -19,8 +19,15 @@ an Act C operation under separate authorization):
               requires Act C authorization and the declared
               prerequisites (Q9 fixing record filed; decision-2
               frozen assets; SBL transliteration asset)
+  build       execute the S0→S3 entry sequence (Act C; requires
+              explicit authorization — ``scripts/obd/stages.py``)
+  repro       S5 double-build comparison of two build roots
 
-Nothing here ingests, acquires, or generates corpus content.
+The ``build``/``repro`` commands are the Act C execution entry points
+(``scripts/obd/stages.py``). Providing them is implementation, not
+authorization: execution requires the standing Act C execution
+authorization and the declared prerequisites (``stages`` prints both).
+Nothing else here ingests, acquires, or generates corpus content.
 """
 
 import argparse
@@ -160,6 +167,44 @@ def cmd_stages(args):
     return 2
 
 
+def cmd_build(args):
+    """Act C execution entry: S0→S3 (stages.run_build). Hard stops
+    abort with a non-zero exit naming the failing unit."""
+    from scripts.obd import harness as _h, stages, validate as _v
+    try:
+        summary = stages.run_build(
+            _repo_root(), args.asset_root, args.out,
+            ir_root=args.ir, manifest_path=args.manifest,
+            q9_record_path=args.q9_record, sword_path=args.sword_path)
+    except (_h.VerificationError, stages.StageError,
+            _v.ValidationFailure) as exc:
+        print(f"BUILD ABORTED: {exc}", file=sys.stderr)
+        return 1
+    print(f"build complete: {summary['output_root']}")
+    print(f"  dataset:  {summary['dataset']}")
+    print(f"  digest:   {summary['content_digest']}")
+    print(f"  IR:       {summary['ir_root']}")
+    print(f"  manifest: {summary['manifest']}")
+    return 0
+
+
+def cmd_repro(args):
+    """S5 entry: double-build comparison (stages.compare_two_builds).
+    A mismatch fails the test; it is never tuned to pass."""
+    from scripts.obd import repro as _repro, stages
+    try:
+        passed, findings = stages.compare_two_builds(
+            args.a, args.b, (args.instant_a, args.instant_b),
+            manifest_a=args.manifest_a, manifest_b=args.manifest_b)
+    except (_repro.ReproError, stages.StageError) as exc:
+        print(f"S5 ERROR: {exc}", file=sys.stderr)
+        return 1
+    for f in findings:
+        print(f"  [{f.get('layer')}] {f.get('detail', f)}")
+    print("S5 comparison:", "PASS" if passed else "FAIL")
+    return 0 if passed else 1
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest="command", required=True)
@@ -180,6 +225,37 @@ def main(argv=None):
 
     p = sub.add_parser("stages", help="show the entry-point sequence")
     p.set_defaults(fn=cmd_stages)
+
+    p = sub.add_parser(
+        "build", help="execute the S0->S3 entry sequence (Act C; "
+                      "requires explicit authorization)")
+    p.add_argument("--asset-root", required=True,
+                   help="asset store root directory")
+    p.add_argument("--out", required=True,
+                   help="dataset output root")
+    p.add_argument("--ir", help="IR tree root "
+                                "(default: <build root>/ir)")
+    p.add_argument("--manifest", help="build manifest path "
+                                      "(default: <build root>/"
+                                      "build-manifest.json)")
+    p.add_argument("--q9-record", required=True,
+                   help="filed Q9 tier-confidence fixing record path")
+    p.add_argument("--sword-path",
+                   help="SWORD workspace (default: environment)")
+    p.set_defaults(fn=cmd_build)
+
+    p = sub.add_parser(
+        "repro", help="S5 double-build comparison of two build roots")
+    p.add_argument("--a", required=True, help="first build dataset root")
+    p.add_argument("--b", required=True,
+                   help="second build dataset root")
+    p.add_argument("--instant-a", required=True,
+                   help="first build's actual clock instant")
+    p.add_argument("--instant-b", required=True,
+                   help="second build's actual clock instant")
+    p.add_argument("--manifest-a")
+    p.add_argument("--manifest-b")
+    p.set_defaults(fn=cmd_repro)
 
     args = parser.parse_args(argv)
     rc = args.fn(args)
