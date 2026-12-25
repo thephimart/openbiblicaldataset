@@ -11,8 +11,8 @@ the recorded entry sequence:
     S1 ingestion (kjv1769, wlc, sblgnt, lexical) + IR persistence
     S2 alignment generation (both families) + IR alignment persistence
     S3 output generation (dataset.json last) + structural-tier gate
-    S5 comparison entry (``compare_two_builds``; S4 coverage reporting
-       is a separate unit — see module tail)
+    S4 designed-absence registry + coverage reporting (coverage.py)
+    S5 comparison entry (``compare_two_builds``)
 
 Failure handling follows the plan verbatim: any checksum or version
 mismatch aborts before parsing; a persistent acquisition failure
@@ -44,12 +44,10 @@ Authority notes:
 - Execution is an operator act. Importing this module performs
   nothing; ``run_build``/``compare_two_builds`` run only when invoked.
 
-S4 (corpus validation and coverage reporting) is deliberately not
-here: the coverage report consumes the designed-absence registry and
-declares denominator semantics (plan S4; design §3.4) — a separate
-implementation unit. ``stage_s3`` runs the S3 structural-tier gate
-(the plan's S3 validation criterion); the remaining §10.2 checks run
-at S4.
+S4 (corpus validation and coverage reporting) consumes the persisted
+S0–S3 artifacts via ``stage_s4``/``coverage.py``: the designed-absence
+registry (design §3.4) and the coverage report (design §10.3), written
+to the build's reports directory — run artifacts, never IR content.
 """
 
 import json
@@ -62,7 +60,7 @@ import zipfile
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-from . import align, cache, emit, harness, join, \
+from . import align, cache, coverage, emit, harness, join, \
     manifest as manifest_mod, morphemes, q10, serialize, translit, \
     validate
 from . import ingest_kjv, ingest_lexicon, ingest_morphgnt, ingest_oshb
@@ -589,11 +587,17 @@ def stage_s1(repo_root, asset_root, registry, ir_root, build_root,
 # S2 — alignment generation
 # ---------------------------------------------------------------------------
 
-def stage_s2(ir, registry, ir_root, manifest, q9_record_path):
+def stage_s2(ir, registry, ir_root, manifest, q9_record_path,
+             classification_dir=None):
     """S2: build both alignment families book by book under the
     decision-3 rule; persist the alignment IR; populate the manifest
     alignment counts. The Q9 fixing record must exist before the
     first book (plan S2 prerequisite; design §8.1).
+
+    ``classification_dir``: when given, the S2 classification reports
+    (the no-candidate run artifacts, design §3.4) are persisted there
+    as ``<family>.json`` — run artifacts, never IR content — for S4
+    consumption.
 
     IR freeze (design §3.1): on return, the IR under ``ir_root`` is
     complete and is never edited in place by later stages; a corrected
@@ -615,6 +619,7 @@ def stage_s2(ir, registry, ir_root, manifest, q9_record_path):
         stats = {"records": 0, "t1": 0, "t2": 0, "t2_groups": 0,
                  "t3": 0}
         all_records = []
+        family_reports = []
         for book in books:
             book_id = book["book_id"]
             try:
@@ -623,7 +628,7 @@ def stage_s2(ir, registry, ir_root, manifest, q9_record_path):
                 else:
                     source_words = ir["sblgnt"]["books"][book_id]
                 kjv_records = ir["kjv1769"]["books"][book_id]
-                records, bstats, _report = align.build_book(
+                records, bstats, report = align.build_book(
                     family, book_id, kjv_records, source_words, index,
                     registry, q9_record_path=str(q9_record_path))
             except Exception as exc:
@@ -631,11 +636,16 @@ def stage_s2(ir, registry, ir_root, manifest, q9_record_path):
                     f"S2 {family} book {book_id}: {exc}") from exc
             per_book[book_id] = records
             all_records.extend(records)
+            family_reports.extend(report)
             for key in ("t1", "t2", "t2_groups", "t3"):
                 stats[key] += bstats[key]
             stats["records"] += len(records)
             _persist_ir(ir_root, f"alignments/{family}/{book_id}.json",
                         records, "ir.alignment")
+        if classification_dir is not None:
+            coverage.write_report(
+                Path(classification_dir) / f"{family}.json",
+                family_reports)
         bundles[family] = {"books": per_book, "stats": stats,
                            "records": all_records,
                            "source_key": source_key}
@@ -917,6 +927,48 @@ def stage_s3_structural_tier(repo_root, asset_root, ir,
 
 
 # ---------------------------------------------------------------------------
+# S4 — corpus validation and coverage reporting
+# ---------------------------------------------------------------------------
+
+def stage_s4(repo_root, ir_root, manifest, *, classification_dir,
+             reports_dir, baselines=None):
+    """S4: the designed-absence registry and the coverage report
+    (design §3.4, §10.3; plan S4).
+
+    Consumes the persisted S0–S3 artifacts only — the manifest, the
+    IR tree, and the S2 classification reports — and recomputes
+    nothing from source assets. Writes both run artifacts to
+    ``reports_dir`` (never into the IR, design §10.1) and runs the
+    §10.2 item-10 gate (kind-3 = 0; every registry entry names its
+    class and governing record — a FAIL is hard stop 3). Gaps
+    (unaccounted KJV elements) are reported, never silently dropped.
+
+    Returns the summary with the artifact paths, the gate doc, and
+    the coverage document.
+    """
+    classification_by_family = coverage.load_classification_reports(
+        classification_dir)
+    registry_doc = coverage.build_registry(classification_by_family)
+    gate_doc = coverage.check_absence_rules(manifest, registry_doc)
+    coverage_doc = coverage.build_coverage_report(
+        repo_root, ir_root, manifest, classification_by_family,
+        registry_doc, baselines=baselines)
+
+    reports_dir = Path(reports_dir)
+    registry_path = reports_dir / "designed-absence-registry.json"
+    coverage_path = reports_dir / "coverage-report.json"
+    coverage.write_report(registry_path, registry_doc)
+    coverage.write_report(coverage_path, coverage_doc)
+    return {
+        "registry": str(registry_path),
+        "coverage": str(coverage_path),
+        "gate_doc": gate_doc,
+        "coverage_doc": coverage_doc,
+        "registry_doc": registry_doc,
+    }
+
+
+# ---------------------------------------------------------------------------
 # Entry points
 # ---------------------------------------------------------------------------
 
@@ -924,7 +976,7 @@ def run_build(repo_root, asset_root, out_root, *, ir_root=None,
               manifest_path=None, q9_record_path=None, sword_path=None,
               fetch=None, tool_probe=None, pins=None, baselines=None,
               registry_sha256=None, require_clean=True):
-    """Run the S0→S3 entry sequence (design §2.1) end to end.
+    """Run the S0→S4 entry sequence (design §2.1) end to end.
 
     ``out_root`` is the dataset root; the IR tree, build manifest, and
     acquisition cache live under the build root (``out_root``'s
@@ -954,11 +1006,20 @@ def run_build(repo_root, asset_root, out_root, *, ir_root=None,
     ir = stage_s1(repo_root, asset_root, registry, ir_root, build_root,
                   manifest, baselines=baselines, fetch=fetch,
                   sword_path=sword_path)
+    classification_dir = build_root / "reports" / "classification"
     bundles = stage_s2(ir, registry, ir_root, manifest,
-                       q9_record_path)
+                       q9_record_path,
+                       classification_dir=classification_dir)
     summary = stage_s3(repo_root, asset_root, ir, bundles, registry,
                        out_root, manifest,
                        validation_dir=build_root / "validation")
+    s4 = stage_s4(repo_root, ir_root, manifest,
+                  classification_dir=classification_dir,
+                  reports_dir=build_root / "reports",
+                  baselines=baselines)
+    summary["s4"] = {"registry": s4["registry"],
+                     "coverage": s4["coverage"],
+                     "gate_doc": s4["gate_doc"]}
 
     # Final manifest population (repo identity, tools, pins).
     manifest["generated_by"]["project_repo_commit"] = \

@@ -22,17 +22,21 @@ python3 scripts/obd_build.py manifest      # write the build manifest skeleton
 python3 scripts/obd_build.py verify        # verify manifest checksum pins
 python3 scripts/obd_build.py checksums     # per-script SHA-256 record
 python3 scripts/obd_build.py stages        # list stages + prerequisites
-python3 scripts/obd_build.py build ...     # S0→S3 execution (Act C;
+python3 scripts/obd_build.py build ...     # S0→S4 execution (Act C;
                                            # requires explicit
                                            # authorization — see below)
 python3 scripts/obd_build.py repro ...     # S5 double-build comparison
+python3 scripts/obd_build.py coverage ...  # S4 designed-absence
+                                           # registry + coverage report
 ```
 
-The `build`/`repro` commands are the Act C execution entry points
+The `build`/`repro`/`coverage` commands are the Act C execution entry
+points
 (`scripts/obd/stages.py`: checksum-gated S0, S1 ingestion with corpus
 reconciliation against the pinned baselines, S2 alignment under the
-filed Q9 fixing record, S3 emission with the structural-tier gate, and
-the S5 comparison entry). Providing the commands is implementation,
+filed Q9 fixing record, S3 emission with the structural-tier gate, S4
+designed-absence registry + coverage reporting, and the S5 comparison
+entry). Providing the commands is implementation,
 not authorization: executing a corpus build requires the standing Act C
 execution authorization and the prerequisites `stages` prints.
 
@@ -52,7 +56,8 @@ Package layout (`scripts/obd/`):
 | `serialize.py`, `emit.py` | Deterministic serialization, output-tree emission, core tables, dataset.json |
 | `validate.py` | §10.2 validator inventory |
 | `repro.py` | S5 build comparison |
-| `stages.py` | Act C stage orchestration: S0→S3 entry sequence, OSHB osisID↔book_id bridge, corpus reconciliation, S5 comparison entry |
+| `stages.py` | Act C stage orchestration: S0→S4 entry sequence, OSHB osisID↔book_id bridge, corpus reconciliation, S5 comparison entry |
+| `coverage.py` | S4 designed-absence registry (design §3.4) + coverage reporting (design §10.3) |
 
 Tests are fixture-based (synthetic fixtures only — no corpus content):
 
@@ -60,8 +65,8 @@ Tests are fixture-based (synthetic fixtures only — no corpus content):
 python3 -m unittest discover -s scripts/tests -t .
 ```
 
-264 tests (154 ingestion/alignment + 66 serialization/emit + 22
-validator/repro + 6 CLI + 16 stage orchestration).
+275 tests (154 ingestion/alignment + 66 serialization/emit + 22
+validator/repro + 6 CLI + 16 stage orchestration + 11 S4 coverage).
 
 Derivation documentation draft: `docs/DERIVATION-draft-v1.0.md`.
 

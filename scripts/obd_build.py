@@ -19,15 +19,18 @@ an Act C operation under separate authorization):
               requires Act C authorization and the declared
               prerequisites (Q9 fixing record filed; decision-2
               frozen assets; SBL transliteration asset)
-  build       execute the S0→S3 entry sequence (Act C; requires
+  build       execute the S0→S4 entry sequence (Act C; requires
               explicit authorization — ``scripts/obd/stages.py``)
   repro       S5 double-build comparison of two build roots
+  coverage    S4 designed-absence registry + coverage report from
+              a build's persisted artifacts
 
-The ``build``/``repro`` commands are the Act C execution entry points
-(``scripts/obd/stages.py``). Providing them is implementation, not
-authorization: execution requires the standing Act C execution
-authorization and the declared prerequisites (``stages`` prints both).
-Nothing else here ingests, acquires, or generates corpus content.
+The ``build``/``repro``/``coverage`` commands are the Act C execution
+entry points (``scripts/obd/stages.py``). Providing them is
+implementation, not authorization: execution requires the standing
+Act C execution authorization and the declared prerequisites
+(``stages`` prints both). Nothing else here ingests, acquires, or
+generates corpus content.
 """
 
 import argparse
@@ -168,7 +171,7 @@ def cmd_stages(args):
 
 
 def cmd_build(args):
-    """Act C execution entry: S0→S3 (stages.run_build). Hard stops
+    """Act C execution entry: S0→S4 (stages.run_build). Hard stops
     abort with a non-zero exit naming the failing unit."""
     from scripts.obd import harness as _h, stages, validate as _v
     try:
@@ -185,6 +188,8 @@ def cmd_build(args):
     print(f"  digest:   {summary['content_digest']}")
     print(f"  IR:       {summary['ir_root']}")
     print(f"  manifest: {summary['manifest']}")
+    print(f"  registry: {summary['s4']['registry']}")
+    print(f"  coverage: {summary['s4']['coverage']}")
     return 0
 
 
@@ -203,6 +208,38 @@ def cmd_repro(args):
         print(f"  [{f.get('layer')}] {f.get('detail', f)}")
     print("S5 comparison:", "PASS" if passed else "FAIL")
     return 0 if passed else 1
+
+
+def cmd_coverage(args):
+    """S4 entry: designed-absence registry + coverage report from a
+    completed build's persisted artifacts (manifest, IR tree, S2
+    classification reports). Reads only; recomputes nothing from
+    source assets."""
+    import json as _json
+    from scripts.obd import stages, validate as _v
+    manifest_path = args.manifest
+    if manifest_path is None:
+        manifest_path = Path(args.build_root) / "build-manifest.json"
+    try:
+        with open(manifest_path, encoding="utf-8") as fh:
+            manifest = _json.load(fh)
+        summary = stages.stage_s4(
+            _repo_root(), args.ir or (Path(args.build_root) / "ir"),
+            manifest,
+            classification_dir=args.classification_dir
+            or (Path(args.build_root) / "reports" / "classification"),
+            reports_dir=args.reports_dir
+            or (Path(args.build_root) / "reports"))
+    except (stages.StageError, _v.ValidationFailure,
+            ValueError) as exc:
+        print(f"S4 ERROR: {exc}", file=sys.stderr)
+        return 1
+    print("S4 complete:")
+    print(f"  registry: {summary['registry']}")
+    print(f"  coverage: {summary['coverage']}")
+    print(f"  gate:     {summary['gate_doc']['check_id']} "
+          f"{summary['gate_doc']['status']}")
+    return 0
 
 
 def main(argv=None):
@@ -227,7 +264,7 @@ def main(argv=None):
     p.set_defaults(fn=cmd_stages)
 
     p = sub.add_parser(
-        "build", help="execute the S0->S3 entry sequence (Act C; "
+        "build", help="execute the S0->S4 entry sequence (Act C; "
                       "requires explicit authorization)")
     p.add_argument("--asset-root", required=True,
                    help="asset store root directory")
@@ -256,6 +293,26 @@ def main(argv=None):
     p.add_argument("--manifest-a")
     p.add_argument("--manifest-b")
     p.set_defaults(fn=cmd_repro)
+
+    p = sub.add_parser(
+        "coverage", help="S4: designed-absence registry + coverage "
+                         "report from a build's persisted artifacts")
+    p.add_argument("--build-root", required=True,
+                   help="build root (holds ir/, reports/, "
+                        "build-manifest.json by default)")
+    p.add_argument("--ir", help="IR tree root (default: "
+                                "<build root>/ir)")
+    p.add_argument("--manifest", help="build manifest path "
+                                      "(default: <build root>/"
+                                      "build-manifest.json)")
+    p.add_argument("--classification-dir",
+                   help="S2 classification reports directory "
+                        "(default: <build root>/reports/"
+                        "classification)")
+    p.add_argument("--reports-dir",
+                   help="S4 run-artifact directory (default: "
+                        "<build root>/reports)")
+    p.set_defaults(fn=cmd_coverage)
 
     args = parser.parse_args(argv)
     rc = args.fn(args)

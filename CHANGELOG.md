@@ -8,6 +8,35 @@ The format loosely follows Keep a Changelog principles.
 
 ### Added
 
+- Act C S4 coverage reporting (2026-12-25, branch `full-build-v1.0`;
+  code and hermetic tests only — no corpus build executed):
+  `scripts/obd/coverage.py` implements the designed-absence registry
+  (design §3.4, the D-2 mechanism as owner-retained: a build-side run
+  artifact listing each designed absence with
+  `{slot, plan_absence_class, reason, governing_record}` — no
+  `"none"`-type alignment records, no schema change, never IR
+  content) and the coverage report (design §10.3: corpus completeness
+  against the pinned inventories; alignment coverage ratios per verse
+  and per book; designed absences separated from gaps; every ratio
+  declares its denominator and its morpheme layer per §8.2 cost iii;
+  excluded categories listed; Q8 baseline disclosure; Q1-B preserved
+  as a named future decision). Class semantics follow §3.4 exactly:
+  empty counterpart slots and untagged elements are class (a) source
+  facts; zero-join chunks are the class (c) pipeline resolution per
+  decision 1; class (b) is never inferred. `stage_s2` now persists the
+  S2 classification reports as run artifacts (the no-candidate
+  entries the registry consumes); `stage_s4` consumes only the
+  persisted S0–S3 artifacts (manifest, IR tree, classification
+  reports), runs the §10.2 item-10 gate (kind-3 = 0; entries name
+  class and governing record — FAIL is hard stop 3), and writes both
+  run artifacts to the build's reports directory. `run_build` now
+  completes S0→S4; new `obd_build.py coverage` subcommand re-runs S4
+  standalone over a completed build's persisted artifacts. 11 new
+  hermetic tests (275 total). The two recorded `tools/validate.py`
+  incompatibilities (chapter_id without chapters.json; decision-2
+  unknown-class `lemma_id: null`) remain explicitly recorded and
+  unresolved pending owner adjudication; this unit does not weaken,
+  bypass, or reinterpret the S3 validation gate.
 - Act C stage orchestration (2026-12-25, branch `full-build-v1.0`;
   code and hermetic tests only — no corpus build executed):
   `scripts/obd/stages.py` implements the S0→S3 entry sequence and the
