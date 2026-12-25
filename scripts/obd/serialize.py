@@ -70,6 +70,9 @@ FIELD_ORDER = {
     "out.verse": [
         "verse_id", "book_id", "chapter_id", "chapter", "verse",
     ],
+    "out.chapter": [
+        "chapter_id", "book_id", "chapter",
+    ],
     "out.language": [
         "language_id", "name", "iso639_3", "text_direction",
     ],

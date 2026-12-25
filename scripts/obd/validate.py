@@ -474,6 +474,8 @@ def _kind_for_path(rel):
         return "out.alignment"
     if rel == "core/verses.json":
         return "out.verse"
+    if rel == "core/chapters.json":
+        return "out.chapter"
     if rel == "core/languages.json":
         return "out.language"
     if rel == "core/traditions.json":

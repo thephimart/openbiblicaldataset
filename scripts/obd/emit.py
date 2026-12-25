@@ -224,6 +224,41 @@ def emit_core_tables(output_root, registry, sources_records,
     serialize.write_file(core / "traditions.json",
                          serialize.dumps_list(traditions, "out.tradition"))
 
+    # chapters.json: the Chapter population projected from the verse
+    # inventory (owner direction 2026-12-25, Act C structural-gate
+    # resolution — the validator requires every non-null
+    # verse.chapter_id to resolve against the Chapter registry). A
+    # chapter exists exactly when at least one source-supplied verse
+    # record supports it: unsupported empty chapters are never
+    # manufactured. Deterministic order: registry canon order, then
+    # chapter number.
+    canon = {b["book_id"]: b["canon_order"] for b in registry.books}
+    chapters_by_id = {}
+    for vid in verse_ids:
+        book_id, chapter, _verse = vid.split(".")
+        if book_id not in canon:
+            raise EmitError(
+                f"verse {vid} references book {book_id} outside the "
+                f"registry — chapter derivation is a hard stop, never "
+                f"a silent skip")
+        chapter_id = f"{book_id}.{chapter}"
+        entry = (book_id, int(chapter))
+        previous = chapters_by_id.get(chapter_id)
+        if previous is not None and previous != entry:
+            raise EmitError(
+                f"chapter {chapter_id} derived inconsistently "
+                f"({previous} vs {entry})")
+        chapters_by_id[chapter_id] = entry
+    chapters = [
+        {"chapter_id": chapter_id, "book_id": book_id,
+         "chapter": number}
+        for chapter_id, (book_id, number) in sorted(
+            chapters_by_id.items(),
+            key=lambda item: (canon[item[1][0]], item[1][1]))
+    ]
+    serialize.write_file(core / "chapters.json",
+                         serialize.dumps_list(chapters, "out.chapter"))
+
     verses = []
     for vid in sorted(verse_ids, key=registry.verse_sort_key):
         book_id, chapter, verse = vid.split(".")

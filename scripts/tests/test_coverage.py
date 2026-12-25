@@ -106,7 +106,7 @@ class TestRegistry(unittest.TestCase):
 class TestS4Run(StagesFixture):
     def test_run_build_produces_s4_artifacts(self):
         self.use_clean_fixtures()
-        summary = self.run_build(with_chapters=True)
+        summary = self.run_build()
         s4 = summary["s4"]
         registry_doc = _read(s4["registry"])
         cov_doc = _read(s4["coverage"])
@@ -146,7 +146,7 @@ class TestS4Run(StagesFixture):
 
     def test_denominators_and_layer_semantics_declared(self):
         self.use_clean_fixtures()
-        summary = self.run_build(with_chapters=True)
+        summary = self.run_build()
         cov_doc = _read(summary["s4"]["coverage"])
         for family, cov in cov_doc["families"].items():
             decls = " ".join(cov["denominator_declarations"])
@@ -170,7 +170,7 @@ class TestS4Run(StagesFixture):
         # S4 as a standalone entry over the persisted artifacts
         # produces byte-identical reports to the in-run invocation.
         self.use_clean_fixtures()
-        summary = self.run_build(with_chapters=True)
+        summary = self.run_build()
         again = stages.stage_s4(
             self.repo, self.build / "ir",
             _read(self.build / "build-manifest.json"),
@@ -186,8 +186,8 @@ class TestS4Run(StagesFixture):
 
     def test_reports_deterministic_across_builds(self):
         self.use_clean_fixtures()
-        s1 = self.run_build("data1", with_chapters=True)
-        s2 = self.run_build("data2", with_chapters=True)
+        s1 = self.run_build("data1")
+        s2 = self.run_build("data2")
         for key in ("registry", "coverage"):
             self.assertEqual(
                 Path(s1["s4"][key]).read_bytes(),
@@ -200,7 +200,7 @@ class TestS4Run(StagesFixture):
 
     def test_disclosures_and_future_decisions_present(self):
         self.use_clean_fixtures()
-        summary = self.run_build(with_chapters=True)
+        summary = self.run_build()
         cov_doc = _read(summary["s4"]["coverage"])
         joined = json.dumps(cov_doc)
         # Q8 baseline disclosure; Q1-B preserved as a named future

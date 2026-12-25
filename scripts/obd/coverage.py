@@ -347,6 +347,64 @@ def _coverage_for_family(family, registry, ir_root, registry_doc):
     return {"totals": totals, "books": per_book, "verses": per_verse}
 
 
+def build_chapter_inventory(ir_root, registry):
+    """Chapter completeness and structural consistency (owner
+    direction 2026-12-25, chapter correction): the Chapter
+    population derived from the admitted verse inventory — the same
+    derivation S3's emission uses — reported per book with
+    contiguity and support checks.
+
+    The authoritative source is the union of the three sources'
+    verse records (the admitted corpus inventory reconciled against
+    the pinned baselines at S1): a chapter is reported supported
+    exactly when at least one source-supplied verse record carries
+    it. Unsupported empty chapters are never manufactured, so none
+    can be reported. Contiguity (1..N per book) is a structural
+    consistency check; the OT scope remains structural and
+    book-presence only (Gate 3 limitation #12), VerseMap-bounded.
+    """
+    canon = {b["book_id"]: b["canon_order"] for b in registry.books}
+    chapters_by_book = {}
+    for text_id, pattern in (("wlc", "wlc/{book}.words.json"),
+                             ("sblgnt", "sblgnt/{book}.json"),
+                             ("kjv1769", "kjv1769/{book}.json")):
+        for book in (registry.ot_books() if text_id == "wlc"
+                     else registry.nt_books() if text_id == "sblgnt"
+                     else registry.books):
+            book_id = book["book_id"]
+            for rec in _load_ir_list(ir_root, pattern.format(
+                    book=book_id)):
+                parts = rec["verse_id"].split(".")
+                chapters_by_book.setdefault(book_id, set()) \
+                    .add(int(parts[1]))
+    per_book = {}
+    totals = {"books": 0, "chapters": 0, "non_contiguous_books": 0}
+    for book_id in sorted(chapters_by_book, key=lambda b: canon[b]):
+        numbers = sorted(chapters_by_book[book_id])
+        contiguous = numbers == list(range(1, len(numbers) + 1))
+        per_book[book_id] = {
+            "chapters": len(numbers),
+            "first": numbers[0],
+            "last": numbers[-1],
+            "contiguous_from_1": contiguous,
+            "supported_by_verses": True,
+        }
+        totals["books"] += 1
+        totals["chapters"] += len(numbers)
+        totals["non_contiguous_books"] += 0 if contiguous else 1
+    return {
+        "derivation": ("union of the three sources' verse records "
+                       "(the admitted corpus inventory reconciled "
+                       "at S1); a chapter is supported exactly when "
+                       "at least one source-supplied verse record "
+                       "carries it; unsupported empty chapters are "
+                       "never manufactured"),
+        "ot_verification_scope": OT_VERIFICATION_SCOPE,
+        "totals": totals,
+        "books": per_book,
+    }
+
+
 def build_coverage_report(repo_root, ir_root, manifest,
                           classification_by_family, registry_doc,
                           baselines=None):
@@ -445,6 +503,7 @@ def build_coverage_report(repo_root, ir_root, manifest,
             "baseline_source": "manifest BASELINES corpus_baselines "
                                "(the accepted measurements)",
         },
+        "chapters": build_chapter_inventory(ir_root, registry),
         "families": families,
         "absence_accounting": {
             "designed_absence_entries": len(registry_doc["entries"]),

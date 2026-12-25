@@ -57,7 +57,7 @@ Test Beta 1:1: <w savlm="strong:G1">In</w> <w savlm="strong:G2">the beginning</w
 # tier-passage tests — production v1 output DOES carry unknown-class
 # morphemes (lemma_id null), which the reference validator rejects;
 # that conflict is pinned by
-# TestRunBuild.test_spec_validation_conflict_is_pinned.
+# TestRunBuild.test_conflict_2_pinned_lemma_null.
 KJV_TSA_CLEAN = (KJV_TSA.replace("don\u2019t", "holy")
                  .replace("the beginning", "the word"))
 KJV_TSB_CLEAN = KJV_TSB.replace("the beginning", "the word")
@@ -202,35 +202,28 @@ class StagesFixture(unittest.TestCase):
 
     def use_clean_fixtures(self):
         """Tier-passage setup: every KJV surface derives a base form
-        under the decision-2 contract, and a chapters.json sits in the
-        dataset root (a v1-forbidden file — the fixture stands in for
-        the reference validator's input expectations; production keeps
-        the conflict pinned, see
-        TestRunBuild.test_spec_validation_conflict_is_pinned)."""
+        under the decision-2 contract (no internal apostrophe; no
+        guarded-suffix remainder outside the attestation set), so the
+        decision-2 unknown class — the sole remaining reference-
+        validator conflict — is absent and the full structural tier
+        passes. Production keeps the conflict pinned, see
+        TestRunBuild.test_conflict_2_pinned_lemma_null."""
         self.kjv_tsa = KJV_TSA_CLEAN
         self.kjv_tsb = KJV_TSB_CLEAN
         self.recompute_kjv_baseline()
 
-    def run_build(self, out_name="data", with_chapters=False, **kwargs):
+    def run_build(self, out_name="data", **kwargs):
         out = self.build / out_name
         # Production layout: the dataset root carries the maintained
         # core files (books.json, sources.json); the build regenerates
-        # the build-generated core tables around them.
+        # the build-generated core tables around them (chapters.json
+        # is build-generated since the 2026-12-25 chapter correction).
         (out / "core").mkdir(parents=True, exist_ok=True)
         for name in ("books.json", "sources.json"):
             (out / "core" / name).write_text(
                 (self.repo / "data" / "core" / name)
                 .read_text(encoding="utf-8").rstrip("\n") + "\n",
                 encoding="utf-8", newline="\n")
-        if with_chapters:
-            (out / "core" / "chapters.json").write_text(
-                json.dumps([
-                    {"chapter_id": "TSA.1", "book_id": "TSA",
-                     "chapter": 1},
-                    {"chapter_id": "TSB.1", "book_id": "TSB",
-                     "chapter": 1},
-                ], ensure_ascii=False) + "\n", encoding="utf-8",
-                newline="\n")
         kwargs.setdefault("ir_root", self.build / "ir")
         kwargs.setdefault("manifest_path",
                           self.build / "build-manifest.json")
@@ -440,7 +433,7 @@ class TestStageS2(StagesFixture):
 class TestRunBuild(StagesFixture):
     def test_full_run_produces_dataset_and_manifest(self):
         self.use_clean_fixtures()
-        summary = self.run_build(with_chapters=True)
+        summary = self.run_build()
         out = Path(summary["output_root"])
         # Dataset tree.
         self.assertTrue((out / "core" / "dataset.json").is_file())
@@ -475,25 +468,42 @@ class TestRunBuild(StagesFixture):
         self.assertEqual(tiers[0]["status"], validate.PASS,
                          tiers[0]["evidence"])
 
-    def test_spec_validation_conflict_is_pinned(self):
-        """The reference validator (tools/validate.py — never
-        modified per the Act B compatibility test) rejects the frozen
-        v1 output shape on two classes:
+    def test_conflict_1_resolved_chapters_emitted(self):
+        """Conflict 1 (owner direction 2026-12-25: ACCEPTED) — the
+        chapter-reference conflict is RESOLVED by generating
+        chapters.json as a canonical core output. Every non-null
+        verse.chapter_id resolves against the emitted Chapter
+        registry; the reference validator no longer reports any
+        ``verse chapter_id missing`` class."""
+        self.use_clean_fixtures()
+        summary = self.run_build()
+        out = Path(summary["output_root"])
+        chapters = json.loads((out / "core" / "chapters.json")
+                              .read_text(encoding="utf-8"))
+        self.assertEqual(
+            [(c["chapter_id"], c["book_id"], c["chapter"])
+             for c in chapters],
+            [("TSA.1", "TSA", 1), ("TSB.1", "TSB", 1)])
+        tiers = [d for d in summary["validation_docs"]
+                 if d["check_id"] == "structural-tier"]
+        self.assertEqual(tiers[0]["status"], validate.PASS,
+                         tiers[0]["evidence"])
 
-        1. ``verse chapter_id missing`` — emit writes ``chapter_id``
-           for every verse, but v1 omits chapters.json (plan S3 item
-           6), so the reference check has no chapter registry to
-           resolve against;
-        2. ``morpheme lemma_id missing None`` — the decision-2
-           unknown class (permitted; never manufactured) carries
-           ``lemma_id: null``, which the reference check rejects.
+    def test_conflict_2_pinned_lemma_null(self):
+        """Conflict 2 remains OPEN and pinned (owner direction
+        2026-12-25: schema v0.2.0 preserved if at all reasonably
+        possible; no unapproved schema change).
 
-        This is a genuine prerequisite conflict for corpus S3
-        execution, escalated to the owner; it is NOT silently
-        worked around here. The test pins: every other structural
-        member passes, spec-validation is the sole FAIL, the dataset
-        tree is fully emitted (the gate runs after generation), and
-        the build aborts fail-closed (no manifest written).
+        The reference validator (tools/validate.py — never modified
+        per the Act B compatibility test) rejects the decision-2
+        unknown class: ``morpheme lemma_id missing None`` — the
+        unknown class (permitted by the frozen contract; never
+        manufactured) carries ``lemma_id: null``, which the reference
+        check rejects. The chapter class no longer appears (conflict
+        1 resolved). This test pins: every other structural member
+        passes, spec-validation is the sole FAIL, the dataset tree is
+        fully emitted (the gate runs after generation), and the build
+        aborts fail-closed (no manifest written).
         """
         with self.assertRaises(validate.ValidationFailure) as cm:
             self.run_build()
@@ -506,8 +516,14 @@ class TestRunBuild(StagesFixture):
         self.assertEqual(by_check["spec-validation"]["status"],
                          validate.FAIL)
         evidence = json.dumps(by_check["spec-validation"]["evidence"])
-        self.assertIn("chapter_id missing", evidence)
         self.assertIn("lemma_id missing None", evidence)
+        # Conflict 1 resolved: the chapter class is gone.
+        self.assertNotIn("chapter_id missing", evidence)
+        # Chapters are emitted and structurally sound.
+        chapters = json.loads((self.build / "data" / "core"
+                               / "chapters.json")
+                              .read_text(encoding="utf-8"))
+        self.assertTrue(chapters)
         # Every check that ran before spec-validation passed — the
         # tier wiring itself is sound; the conflict is isolated.
         for doc in results[:-1]:
@@ -521,8 +537,8 @@ class TestRunBuild(StagesFixture):
 
     def test_double_run_content_identical(self):
         self.use_clean_fixtures()
-        s1 = self.run_build("data1", with_chapters=True)
-        s2 = self.run_build("data2", with_chapters=True)
+        s1 = self.run_build("data1")
+        s2 = self.run_build("data2")
         a = _tree(Path(s1["output_root"]))
         b = _tree(Path(s2["output_root"]))
         self.assertEqual(a, b, "content trees must be byte-identical")
@@ -535,8 +551,8 @@ class TestRunBuild(StagesFixture):
 
     def test_s5_comparison_passes_on_identical_builds(self):
         self.use_clean_fixtures()
-        s1 = self.run_build("data1", with_chapters=True)
-        s2 = self.run_build("data2", with_chapters=True)
+        s1 = self.run_build("data1")
+        s2 = self.run_build("data2")
         passed, findings = stages.compare_two_builds(
             s1["output_root"], s2["output_root"],
             ("2026-12-24T00:00:00Z", "2026-12-24T00:00:01Z"))

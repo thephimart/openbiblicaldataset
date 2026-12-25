@@ -121,6 +121,34 @@ The format loosely follows Keep a Changelog principles.
 
 ### Changed
 
+- Act C Conflict 1 resolved — `chapters.json` is now a canonical
+  build-generated core output (owner direction 2026-12-25, ACCEPTED;
+  build-pipeline decision, **not** a schema revision — schema v0.2.0
+  already supports Chapter entities). The reference validator
+  requires every non-null `verse.chapter_id` to resolve against the
+  Chapter registry; the previous v1 omission (plan S3 item 6) was
+  incompatible with it. Generation is deterministic and projected
+  from the admitted verse inventory (union of the three sources'
+  verse records reconciled at S1): a chapter exists exactly when at
+  least one source-supplied verse supports it — unsupported empty
+  chapters are never manufactured; an out-of-registry book in the
+  verse inventory is a hard stop. New serializer kind `out.chapter`
+  and serialization-check mapping; S3 emission order places chapters
+  before verses; S4 coverage reports Chapter completeness and
+  structural consistency (per-book counts, contiguity from 1,
+  support-by-verses, OT scope unchanged — VerseMap-bounded). Act C
+  design amended by marked amendment blocks (design §9.1/§9.4,
+  stage-plan notes); the verbatim Appendix A plan text is preserved
+  unedited. The original pinned conflict test was replaced by two
+  tests reflecting the corrected contract: chapter emission + full
+  tier passage, and the still-open Conflict 2 pin (reference
+  validator vs decision-2 unknown-class `lemma_id: null`). 11 new
+  chapter tests plus the conflict-test split (287 total):
+  complete coverage, missing-chapter /
+  invalid-book / incorrect-number detection via the real reference
+  validator over tampered trees, duplicate-ID impossibility pinned
+  at emission, verse→chapter resolution, determinism, S4 reporting.
+  Legacy tokens.json remains omitted.
 - Greek New Testament source replaced: the Faithlife SBLGNT XML and the
   CrossWire StrongsGreek SWORD module are removed. The single Greek NT
   source is now MorphGNT (SBLGNT Edition, commit `aaed91e`): text,

@@ -65,8 +65,9 @@ Tests are fixture-based (synthetic fixtures only — no corpus content):
 python3 -m unittest discover -s scripts/tests -t .
 ```
 
-275 tests (154 ingestion/alignment + 66 serialization/emit + 22
-validator/repro + 6 CLI + 16 stage orchestration + 11 S4 coverage).
+287 tests (154 ingestion/alignment + 66 serialization/emit + 22
+validator/repro + 6 CLI + 17 stage orchestration + 11 S4 coverage +
+11 chapter correction).
 
 Derivation documentation draft: `docs/DERIVATION-draft-v1.0.md`.
 
