@@ -14,6 +14,8 @@ is before the first ``strongs_derivation`` or ``strongs_def`` child.
 
 import xml.etree.ElementTree as ET
 
+from . import normalize
+
 SOURCE_ID = "strongs-dictionary-xml"
 _HEADWORD_REGION_STOP = {"strongs_derivation", "strongs_def"}
 
@@ -49,7 +51,17 @@ def parse(xml_text):
             if tag == "greek":
                 unicode_form = child.attrib.get("unicode")
                 if unicode_form:
-                    forms.append(unicode_form)
+                    # D-L1 correction (2026-12-26; discovered during
+                    # integrated verification): NFC at record
+                    # construction — the serializer asserts NFC and
+                    # never re-normalizes at dump time, and the
+                    # admitted asset carries decomposed headword
+                    # forms (e.g. Strong's 616 region). NFC is a
+                    # canonical-equivalence transformation: the
+                    # admitted asset is never rewritten, and the
+                    # decision-3 join keys (deaccent -> greek_
+                    # normalized, NFC-first) are unaffected.
+                    forms.append(normalize.nfc(unicode_form))
 
         if forms:
             headword = forms[0]

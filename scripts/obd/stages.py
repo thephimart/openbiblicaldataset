@@ -103,6 +103,65 @@ class StageError(Exception):
     """A stage-level hard stop: aborts the build naming the unit."""
 
 
+# D-K2 correction (2026-12-25; lessons/real-corpus-integration-defects):
+# the admitted kjv1769 module serves Joel only under the SWORD key
+# "JOL"; the canonical registry identifier remains "JIL" (DR-1 row
+# 29; the design's cache reference "KJV#JIL"). Measured: ``diatheke
+# -b KJV -k JIL`` exits 0 carrying only the module label — a
+# non-empty stdout passes a naive acquisition guard, so the failure
+# would surface at parse time. The alias exists ONLY inside the
+# diatheke call: the cache reference, body file, IR records, and
+# verse ids all stay keyed by the canonical book_id. Identity of
+# alias-fetched content is verified by display name
+# (_verify_kjv_display_name): a successful process exit code alone
+# is not evidence of successful book retrieval.
+KJV_MODULE_KEY_ALIASES = {"JIL": "JOL"}
+
+
+def kjv_module_key(book_id):
+    """The module-facing SWORD key for a canonical book_id (D-K2).
+
+    Identity for every book except the documented alias; the
+    canonical registry identifier is never rewritten."""
+    return KJV_MODULE_KEY_ALIASES.get(book_id, book_id)
+
+
+def _verify_kjv_display_name(display_name, book, all_books, *, aliased):
+    """KJV book-identity verification (D-K1/D-K2, 2026-12-25).
+
+    The file-derived display name separates the source-specific
+    representation from the canonical identity (books.json). Two
+    fail-closed checks:
+
+    1. Collision (all books): the display name must not equal any
+       other registry book's ``name`` or ``canonical_name`` — a
+       body whose headers carry another canonical book's name is a
+       wrong-book retrieval or an ambiguous identity, never a
+       display-name variant.
+    2. Alias identity (D-K2 books): a book fetched under a
+       module-key alias has no module key vouching for identity,
+       so the display name must equal the registry name exactly
+       (Joel: measured display name "Joel" == registry name).
+    """
+    for other in all_books:
+        if other["book_id"] == book["book_id"]:
+            continue
+        for field in ("name", "canonical_name"):
+            value = other.get(field)
+            if value and value == display_name:
+                raise StageError(
+                    f"S1 kjv1769 book {book['book_id']}: retrieved "
+                    f"content carries display name {display_name!r}, "
+                    f"another registry book's {field} — wrong-book "
+                    f"retrieval or ambiguous identity")
+    if aliased and display_name != book["name"]:
+        raise StageError(
+            f"S1 kjv1769 book {book['book_id']}: fetched under "
+            f"module-key alias {KJV_MODULE_KEY_ALIASES[book['book_id']]!r}"
+            f" — identity must be verified by display name, got "
+            f"{display_name!r}, expected {book['name']!r}")
+
+
 # ---------------------------------------------------------------------------
 # S0 — harness and provenance foundation
 # ---------------------------------------------------------------------------
@@ -120,7 +179,14 @@ def _default_tool_probe(sword_path):
     """Confirm the pinned tool versions (diatheke/SWORD). Returns
     ``(diatheke_version, sword_version)``. A missing or unparseable
     tool is a hard stop: the build never proceeds on unverified
-    tooling (plan S0 failure handling)."""
+    tooling (plan S0 failure handling).
+
+    Measured tool behavior (D-T1, 2026-12-26): the pinned diatheke
+    4.8 frontend exits 1 on ``--version``, printing the version
+    banner on stderr and usage text on stdout — the exit code alone
+    is not the verification signal for this tool. The probe verifies
+    the presence of a parseable version banner on either stream; a
+    missing tool or an unparseable banner is still a hard stop."""
     env = dict(os.environ)
     if sword_path:
         env["SWORD_PATH"] = str(sword_path)
@@ -129,20 +195,27 @@ def _default_tool_probe(sword_path):
                               capture_output=True, text=True, env=env)
     except FileNotFoundError as exc:
         raise StageError(f"diatheke not available: {exc}") from exc
-    if proc.returncode != 0:
-        raise StageError(f"diatheke --version failed: "
-                         f"{proc.stderr.strip()}")
-    m = re.search(r"Version (\S+) \(SWORD: (\S+)\)", proc.stdout)
+    m = (re.search(r"Version (\S+) \(SWORD: (\S+)\)", proc.stdout)
+         or re.search(r"Version (\S+) \(SWORD: (\S+)\)", proc.stderr))
     if not m:
-        raise StageError(f"cannot parse diatheke version from: "
-                         f"{proc.stdout.strip()!r}")
+        raise StageError(
+            f"cannot parse diatheke version from output (exit "
+            f"{proc.returncode}): "
+            f"{(proc.stdout + proc.stderr).strip()[:200]!r}")
     return m.group(1), m.group(2)
 
 
 def _default_fetch(module_identity, book_id, sword_path):
     """One plain bare-book diatheke call per book (Gate 3-validated
     shape; measured 2026-12-24: ``-k <BOOK_ID>`` returns the book in
-    Raw format, exit 0). Never per chapter (decision-3 measurement)."""
+    Raw format, exit 0). Never per chapter (decision-3 measurement).
+
+    ``book_id`` arrives as the module-facing key (the caller applies
+    :func:`kjv_module_key`). Exit code and non-empty stdout are not
+    retrieval evidence (D-K2): an unknown module key can exit 0
+    carrying only the module label, so the output must carry at
+    least one verse header — fail-closed at the acquisition
+    boundary."""
     env = dict(os.environ)
     if sword_path:
         env["SWORD_PATH"] = str(sword_path)
@@ -155,6 +228,11 @@ def _default_fetch(module_identity, book_id, sword_path):
     if proc.returncode != 0 or not proc.stdout.strip():
         raise StageError(f"acquisition failed for {book_id}: "
                          f"{proc.stderr.strip() or 'empty output'}")
+    try:
+        ingest_kjv.derive_display_name(proc.stdout)
+    except ingest_kjv.KjvParseError as exc:
+        raise StageError(f"acquisition failed for {book_id}: output "
+                         f"carries no verse headers ({exc})") from exc
     return proc.stdout
 
 
@@ -316,7 +394,11 @@ def stage_s1(repo_root, asset_root, registry, ir_root, build_root,
                 last_exc = None
                 for attempt in range(1, attempts_max + 1):
                     try:
-                        body = fetch(module_identity, book_id,
+                        # D-K2: the module-facing key may differ from
+                        # the canonical book_id (documented alias);
+                        # cache identity stays canonical.
+                        body = fetch(module_identity,
+                                     kjv_module_key(book_id),
                                      sword_path)
                         break
                     except Exception as exc:  # transient class only
@@ -347,7 +429,15 @@ def stage_s1(repo_root, asset_root, registry, ir_root, build_root,
                         f"response checksum verification failed for "
                         f"{ref}")
                 kjv_cache.mark_verified(ref, sha)
-            records = ingest_kjv.parse_raw_book(body, book["name"],
+            # D-K1: the display name is the module's own
+            # representation, derived from the file (cached or
+            # fresh); canonical identity stays the registry
+            # book_id. Verified fail-closed before parsing.
+            display_name = ingest_kjv.derive_display_name(body)
+            _verify_kjv_display_name(
+                display_name, book, registry.books,
+                aliased=book_id in KJV_MODULE_KEY_ALIASES)
+            records = ingest_kjv.parse_raw_book(body, display_name,
                                                 book_id)
         except StageError:
             raise
@@ -498,7 +588,16 @@ def stage_s1(repo_root, asset_root, registry, ir_root, build_root,
                 "ir.lexical")
     ir["lexical"] = {"records": lexical, "stats": lex_stats}
     _reconcile("lexical",
-               {"entries": lex_stats.get("entries")},
+               # D-L2 correction (2026-12-26; discovered during
+               # integrated verification): the filed lexical baseline
+               # tracks entries AND no_headword; reporting only
+               # entries reconciled the first against a None for the
+               # second (the fixture baseline carried entries only,
+               # masking the gap). Report the full stats block; the
+               # reconciliation iterates the baseline's keys.
+               {"entries": lex_stats.get("entries"),
+                "headword_bearing": lex_stats.get("headword_bearing"),
+                "no_headword": lex_stats.get("no_headword")},
                baselines.get("lexical", {}))
 
     # -- manifest population (counts + absence statistics) --------------

@@ -42,7 +42,11 @@ def parse_book(xml_text, registry, book_id):
     3. every morpheme's ``word_position`` resolves to exactly one word
        record (by construction);
     4. rejoining morpheme surfaces with ``/`` reproduces the parent
-       surface byte-for-byte (checked explicitly below);
+       surface byte-for-byte within the record-construction NFC
+       domain (checked explicitly below — the D-W1 correction: the
+       comparison domain is canonical Unicode equivalence, so source
+       combining-mark ordering differences are handled consistently
+       while genuine rejoin defects still abort);
     5. corpus reconciliation totals are reported, never criteria.
     """
     root = ET.fromstring(xml_text)
@@ -75,6 +79,24 @@ def parse_book(xml_text, registry, book_id):
             if tag == "w":
                 word_pos += 1
                 surface = _word_surface(child, verse_id, word_pos, stats)
+                # D-W1 correction (2026-12-25; lessons/real-corpus-
+                # integration-defects): NFC is applied once, at
+                # record construction — the normalize.nfc contract
+                # point ("applied at record construction; the
+                # serializer asserts NFC"). The parent surface was
+                # already NFC; the morpheme segments below must be
+                # constructed in the SAME normalization domain, so
+                # invariant 4 compares canonically equivalent
+                # sequences instead of aborting on the source's
+                # combining-mark ordering (OSHB v2.2 ships 46.8% of
+                # surfaces in non-NFC canonical order; the fixtures
+                # were NFC-pre-normalized, so the defect was never
+                # caught). NFC is a canonical-equivalence
+                # transformation: the admitted source asset is never
+                # rewritten, source evidence and provenance are
+                # untouched, and genuinely different content still
+                # fails every check below.
+                surface = normalize.nfc(surface)
                 lemma = child.attrib.get("lemma")
                 if lemma is None:
                     stats["missing_lemma"] += 1  # nullability by contract;
@@ -125,7 +147,8 @@ def parse_book(xml_text, registry, book_id):
         if word_pos == 0:
             raise OshbParseError(f"verse {verse_id} has no <w> children")
 
-    # Invariant 4 — round-trip fidelity (byte-for-byte).
+    # Invariant 4 — round-trip fidelity (byte-for-byte, within the
+    # NFC construction domain; D-W1 correction above).
     by_word = {}
     for mor in morphemes:
         by_word.setdefault((mor["verse_id"], mor["word_position"]), []) \

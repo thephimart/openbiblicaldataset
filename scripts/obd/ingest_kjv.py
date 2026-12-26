@@ -21,6 +21,19 @@ observed" — the authoritative local evidence base):
   (``src_suffixed`` counts suffixed tokens).
 - Self-closing ``<w .../>`` elements are empty English slots.
 - ``type="x-split-####"`` marks split-marker elements (``split``).
+- Module ``<title>`` elements are apparatus, never scripture text
+  (D-K5 correction, 2026-12-25): from Psalms 3 onward every verse
+  line begins with a repeated ``<title>`` element concatenated
+  directly before the verse header (measured: 2,443 lines in the
+  admitted module). Title elements — including their nested
+  superscription ``<w>`` elements — are stripped before header
+  matching, so a title prefix can never cause valid content to be
+  silently truncated. The pinned kjv1769 baselines were measured
+  with title elements excluded: the 2026-12-25 decomposition proof
+  reproduces all five baseline counters with zero delta when the
+  strip is applied (lessons/real-corpus-integration-defects).
+  Genuine foreign-book header detection and the boundary-integrity
+  check are unchanged.
 
 Failure handling: deterministic parse failure is an error, never
 retried; persistent failure aborts naming the book; no partial book
@@ -50,6 +63,19 @@ _STRONG_RE = re.compile(r"strong:([HG]\d+)")
 _SRC_ATTR_RE = re.compile(r'\bsrc="([^"]*)"')
 _TYPE_ATTR_RE = re.compile(r'\btype="([^"]*)"')
 _SRC_TOKEN_RE = re.compile(r"^(\d+)([A-Za-z]*)$")
+# A derived display name is a book name: letters, digits, and spaces
+# (the measured module shape covers all 66 names). A header whose
+# book group carries markup or other characters is a malformed
+# header, not a display name — fail closed. This is what an unclosed
+# <title> produces: the prefix reads into the book group, and a
+# caller matching the registry name would otherwise be defeated by
+# pairing the malformed group with itself (silent acceptance).
+_DISPLAY_NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9\s]*$")
+# Module title elements (D-K5; see module docstring). Non-greedy to
+# the first closing tag: title elements never nest in the module
+# output. An unclosed <title> is NOT stripped — the line then fails
+# header matching and the book fails closed (never a silent skip).
+_TITLE_ELEMENT_RE = re.compile(r"<title\b[^>]*>.*?</title>", re.DOTALL)
 
 
 class KjvParseError(Exception):
@@ -109,6 +135,39 @@ def _parse_element(attrs_str, text):
     }
 
 
+def derive_display_name(raw_text):
+    """The module's own display name for the book, derived from the
+    cached output (D-K1 correction, 2026-12-25; gate-3 reproduction
+    findings).
+
+    Canonical book identity lives in ``books.json``; the display
+    name is a source-specific representation. For 19 books the
+    module emits a display name that differs from the registry name
+    ("I Samuel" vs "1 Samuel", "Revelation of John", "Song of
+    Solomon" — measured 2026-12-25 against the admitted module), so
+    the parser must accept the representation the file actually
+    carries instead of assuming the registry name.
+
+    The first verse header in a book-addressed body carries the
+    display name. A body with no verse header is a deterministic
+    parse failure (fail-closed — this includes module-label-only
+    output such as ``(KJV)``, which an unknown module key can
+    return with exit 0).
+    """
+    text = _TITLE_ELEMENT_RE.sub("", raw_text)
+    for line in text.splitlines():
+        m = _HEADER_RE.match(line.strip())
+        if m:
+            name = m.group("book").strip()
+            if not _DISPLAY_NAME_RE.match(name):
+                raise KjvParseError(
+                    f"malformed verse header: book group {name!r} is "
+                    f"not a valid display name (fail closed, never "
+                    f"accepted by self-match)")
+            return name
+    raise KjvParseError("no verse headers found in cached output")
+
+
 def parse_raw_book(raw_text, book_name, book_id):
     """Parse one book's Raw diatheke output into verse-ordered
     element records.
@@ -117,7 +176,16 @@ def parse_raw_book(raw_text, book_name, book_id):
     integrity is checked against the source-provided references
     (chapters and verses non-decreasing within the book — structural
     check only; OT verse-count assertions remain VerseMap-bounded).
+
+    ``book_name`` is the module display name (derive it with
+    :func:`derive_display_name` from the file itself — D-K1);
+    module title elements are stripped before header matching
+    (D-K5).
     """
+    # D-K5: strip module title apparatus before header matching —
+    # a repeated title prefix must never truncate valid content,
+    # and a foreign-book header must still terminate the book.
+    raw_text = _TITLE_ELEMENT_RE.sub("", raw_text)
     verses = {}  # (chapter, verse) -> list of parsed elements
     order = []
     current = None
