@@ -8,6 +8,39 @@ The format loosely follows Keep a Changelog principles.
 
 ### Added
 
+- Unresolved-lemma mechanism stage (2026-12-27, branch
+  `full-build-v1.0`; additive downstream stage — no frozen asset,
+  schema, contract, or canonical emission touched):
+  `scripts/obd/unresolved.py` dispositions the verified
+  unresolved-lemma census population (15,847 occurrences / 1,998
+  tokens of KJV 1769) through class-gated mechanisms: M5 source-aware
+  markup normalization (strict wrapper shapes only; malformed
+  structures rejected explicitly; never joins forms across markup
+  boundaries); M6 possessive delegation (internal `X’s`, edge `Xs’`,
+  edge `X’` parse into form/base, and the base resolves through the
+  FULL existing stack — frozen contract, extension, and the mechanism
+  pipeline itself when the base is a census-adjudicated token; the
+  possessive inherits the base's fate; no new attestation tier); M1
+  class-gated archaic/irregular inflections (ordinal/-eth/-iest/-ves/
+  -ying maps with documented exclusions; single-candidate attestation
+  policy — multiple attested candidates abstain as ambiguous); M2
+  derivational identity (mechanical -ness/-ous/-ss families under a
+  uniqueness guard — an attested s-stripped stem means a competing
+  inflectional reading exists, so the token goes to scholarly
+  judgment, never identity — plus census-adjudicated base-form
+  families with documented rationales). Proxy-attested candidates
+  (hunspell-only bases) are held `pending-external-lexicon` (M3)
+  pending the owner lexicon-source decision; proper names hold
+  `pending-proper-noun-policy` (M4); punctuation/ligature artifacts
+  hold `pending-normalization-policy` (M5b). Non-frozen companion
+  asset `scripts/obd/assets/unresolved-adjudications.json` (census
+  evidence; see assets/README.md). Hermetic tests:
+  `scripts/tests/test_unresolved.py` (60 tests; suite 367 → 427).
+  Full-population validation against the production S1 IR reproduced
+  the published extension summary exactly, reconciled at 15,847 with
+  zero unclassified, and resolved 11,683 occurrences / 723 tokens;
+  canonical emission wiring remains owner-gated.
+
 - Act C S4 coverage reporting (2026-12-25, branch `full-build-v1.0`;
   code and hermetic tests only — no corpus build executed):
   `scripts/obd/coverage.py` implements the designed-absence registry

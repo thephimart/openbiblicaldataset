@@ -20,3 +20,16 @@ derivation record for this build.
 These assets are frozen. Do not edit them in place; corrections
 proceed only through a documented, owner-approved revision recorded in
 the derivation record.
+
+## Non-frozen companion asset
+
+- `unresolved-adjudications.json` — the unresolved-lemma census
+  adjudication asset (1,998 tokens / 15,847 KJV 1769 occurrences,
+  token → `{class, occurrences, note}`, with a provenance block pinning
+  the input census). This asset is **not frozen** and is **not** part
+  of the Decision-2 contract: it is downstream census evidence that
+  class-gates the additive unresolved-mechanism stage
+  (`scripts/obd/unresolved.py`). It never feeds the frozen contract,
+  the extension, or canonical emission; it is regenerated from the
+  census (generator preserved with the census evidence package) and
+  any revision is additive and history-preserving.

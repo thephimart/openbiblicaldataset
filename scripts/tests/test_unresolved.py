@@ -1,0 +1,808 @@
+"""Act C unresolved-lemma mechanism regressions (2026-12-27).
+
+Pins the additive post-extension mechanism stage
+(``unresolved.py``):
+
+- M5 markup normalization is strict and source-aware: only a single
+  well-formed ``<divineName>`` wrapper around one lexical word is
+  normalized; every malformed shape is explicitly rejected; no text
+  is ever concatenated across a markup boundary; provenance (the
+  original surface) is preserved;
+- M6 possessive handling delegates to the existing frozen contract +
+  extension (no new attestation tier): the base's own resolution is
+  the evidence; an unresolved base keeps the occurrence unresolved;
+  a false-friend base stays protected; malformed possessive shapes
+  are rejected; the original surface (U+2019 and U+0027) is
+  preserved;
+- M1 mechanisms are class-gated to the census-adjudicated verb sets
+  (a proper name can never reach them): the -eth ladder (i-drop+y,
+  bare, silent-e recovery, doubled-consonant strip), the -iest→-y
+  rule with the superlative exclusion, the -ves and -ying adjudicated
+  maps, and the ordinal→cardinal map with the M1a ordinal exclusion;
+  every candidate passes the Decision-2 attestation gate; unattested
+  bases stay pending (external lexicon), adjudicated judgment tokens
+  route to M7;
+- M2 identity: the mechanical derivational families (-ness/-ous/-ss)
+  resolve only with the uniqueness guard (an attested s-stripped stem
+  means a competing inflectional reading exists → judgment, never
+  identity); the adjudicated base-form families carry their census
+  rationale; the lemma is the Decision-2 lowercased base form and the
+  record preserves the original spelling and case;
+- documented dispositions: M3 pending, M4 pending, normalization
+  pending, M7 judgment, protected false-friend exclusions;
+- determinism and idempotence (pure: same inputs → identical
+  outputs); the contract is never mutated; frozen resolutions are
+  never reclassified; frozen-asset invariance (schema, validator,
+  transliterator, Decision-2 table/rules byte-identical after a run).
+
+The adjudication asset is pinned for integrity (1,998 tokens /
+15,847 occurrences, every class governed). Corpus-level quantification
+lives in the validation record and the unresolved-lemma census
+artifact, not here (hermetic tests; no dependency on temporary build
+roots).
+"""
+
+import hashlib
+import json
+import unittest
+from pathlib import Path
+
+from scripts.obd import morphemes, q10, resolution, unresolved
+from scripts.obd.morphemes import EnglishLemmaContract
+
+REPO = Path(__file__).resolve().parents[2]
+TABLE = REPO / "scripts/obd/assets/proposed-table.json"
+RULES = REPO / "scripts/obd/assets/proposed-rules.json"
+ADJUDICATIONS = (REPO / "scripts/obd/assets"
+                 / "unresolved-adjudications.json")
+
+# Pinned frozen hashes — restated exactly as in
+# test_resolution_extension.py (single source of truth): the mechanism
+# stage must leave every frozen path byte-identical.
+FROZEN_HASHES = {
+    "spec/schema.md":
+        "138d1b973864864622a3112b1e12fea7a9c64f8055e977d60f3f2c5f6b391d43",
+    "tools/validate.py":
+        "85a3cc06c2c316310da780dba819b0ee15a7f229033bc7e2be7d3315212abb9e",
+    "scripts/obd/translit.py":
+        "4b60148f12f081fb9b96b15022ceb4f65dc9a98cff6a2b19f86c94879821fbbf",
+    "scripts/obd/assets/proposed-table.json":
+        "50e86e2476e2f4a06bb9853aa585a6d6280874b202a6c0a943a08640ae168974",
+    "scripts/obd/assets/proposed-rules.json":
+        "39fed9e939af288cc102902411c591663953ce932479b1049bf98b5ad2957959",
+}
+
+# Synthetic attestation surfaces for the mechanism tests.
+SURFACES = {
+    # M1a ladder bases
+    "cry", "carry", "challenge", "plot", "glory", "study",
+    # M1b
+    "tarry", "satisfy",
+    # M1c / M1d
+    "loaf", "thief", "sheaf", "wolf", "self", "midwife",
+    "lie", "die",
+    # M1x ordinals
+    "twenty", "thirty", "forty", "fifty", "eighty",
+    # M6 delegation bases and rule remainders
+    "son", "king",
+    # M6 full-stack delegation: bases that are themselves
+    # census-adjudicated population tokens
+    "goodness",
+    # M2 self-attestations (population tokens are corpus surfaces)
+    "nakedness", "glorious", "loss", "unleavened", "tidings",
+    "manifest",
+    # stems that must NOT be attested for the uniqueness guard are
+    # simply absent (nakednes, gloriou, ...). "Bus" (capitalized only)
+    # backs the case-fold uniqueness-guard test below.
+    "Bus",
+}
+
+
+def load_contract():
+    return EnglishLemmaContract.load(TABLE, RULES)
+
+
+def resolver_for(contract=None, surfaces=SURFACES, adjudications=None):
+    contract = contract or load_contract()
+    adj = adjudications if adjudications is not None else \
+        unresolved.load_adjudications(ADJUDICATIONS)
+    return unresolved.UnresolvedResolver(contract, surfaces, adj)
+
+
+class MechanismTestBase(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.contract = load_contract()
+
+    def resolver(self, **kw):
+        return resolver_for(self.contract, **kw)
+
+
+# ------------------------------------------------------------------ M5
+
+class TestM5MarkupNormalization(MechanismTestBase):
+
+    ADJ = {"<divineName>Lord</divineName>":
+           {"class": "MARKUP_ARTIFACT", "occurrences": 1, "note": ""},
+           "<divineName>LORD</divineName>":
+               {"class": "MARKUP_ARTIFACT", "occurrences": 1,
+                "note": ""},
+           "<divineName>Lord’s</divineName>":
+               {"class": "MARKUP_ARTIFACT", "occurrences": 1,
+                "note": ""},
+           "<divineName>Jehovah</divineName>":
+               {"class": "MARKUP_ARTIFACT", "occurrences": 1,
+                "note": ""},
+           "<divineName>Jah</divineName>":
+               {"class": "MARKUP_ARTIFACT", "occurrences": 1,
+                "note": ""},
+           }
+
+    def test_well_formed_wrapper_normalizes_and_resolves(self):
+        r = self.resolver(adjudications=self.ADJ)
+        d = r.resolve_token("<divineName>Lord</divineName>")
+        self.assertEqual(d["status"], "resolved")
+        self.assertEqual(d["lemma_surface"], "lord")
+        self.assertEqual(d["lemma_id"], "lemma.eng.lord")
+        self.assertEqual(d["chain"], ["M5"])
+        self.assertEqual(d["normalized"], "Lord")
+        self.assertEqual(d["token"], "<divineName>Lord</divineName>")
+
+    def test_all_caps_inner_lowercased_lemma(self):
+        r = self.resolver(adjudications=self.ADJ)
+        d = r.resolve_token("<divineName>LORD</divineName>")
+        self.assertEqual(d["status"], "resolved")
+        self.assertEqual(d["lemma_surface"], "lord")
+
+    def test_jehovah_and_jah(self):
+        r = self.resolver(adjudications=self.ADJ)
+        for tok, lemma in (("<divineName>Jehovah</divineName>",
+                            "jehovah"),
+                           ("<divineName>Jah</divineName>", "jah")):
+            d = r.resolve_token(tok)
+            self.assertEqual(d["status"], "resolved", tok)
+            self.assertEqual(d["lemma_surface"], lemma)
+
+    def test_markup_plus_possessive_chains_M5_then_M6(self):
+        r = self.resolver(adjudications=self.ADJ)
+        d = r.resolve_token("<divineName>Lord’s</divineName>")
+        self.assertEqual(d["status"], "resolved")
+        self.assertEqual(d["chain"], ["M5", "M6"])
+        self.assertEqual(d["lemma_surface"], "lord")
+        self.assertEqual(d["evidence"]["possessive_kind"], "internal")
+        self.assertEqual(d["evidence"]["base"], "Lord")
+
+    def test_malformed_shapes_rejected_explicitly(self):
+        cases = {
+            "<divineName></divineName>": "empty-inner",
+            "<divineName>a<divineName>b</divineName></divineName>":
+                "nested-markup",
+            "<divineName>Lord</divineName": "unsupported-markup",
+            "<divineName>two words</divineName>":
+                "inner-not-single-word",
+            "x<divineName>Lord</divineName>": "unsupported-markup",
+            "<unk>Lord</unk>": "unsupported-markup",
+            "<divineName>Lord</divineName>tail": "unsupported-markup",
+            "<divineName>Lo<rd</divineName>": "inner-not-unit-valid",
+        }
+        for tok, reason in cases.items():
+            inner, why = unresolved.normalize_markup_token(tok)
+            self.assertIsNone(inner, tok)
+            self.assertEqual(why, reason, tok)
+
+    def test_rejected_markup_keeps_occurrence_unresolved(self):
+        adj = {"<divineName>bad</divineName":
+               {"class": "MARKUP_ARTIFACT", "occurrences": 1,
+                "note": ""}}
+        r = self.resolver(adjudications=adj)
+        d = r.resolve_token("<divineName>bad</divineName")
+        self.assertEqual(d["status"], "rejected-markup")
+        self.assertEqual(d["evidence"]["reason"], "unsupported-markup")
+
+    def test_normalization_never_concatenates_across_boundaries(self):
+        # A wrapper embedded in surrounding text is rejected, never
+        # unwrapped-and-joined.
+        inner, why = unresolved.normalize_markup_token(
+            "the<divineName>Lord</divineName>wood")
+        self.assertIsNone(inner)
+        self.assertEqual(why, "unsupported-markup")
+
+    def test_non_markup_tokens_untouched(self):
+        inner, why = unresolved.normalize_markup_token("Lord")
+        self.assertIsNone(inner)
+        self.assertEqual(why, "not-markup")
+
+
+# ------------------------------------------------------------------ M6
+
+class TestM6PossessiveDelegation(MechanismTestBase):
+
+    ADJ = {
+        "king’s": {"class": "POSSESSIVE_INTERNAL", "occurrences": 1,
+                   "note": ""},
+        "king's": {"class": "POSSESSIVE_INTERNAL", "occurrences": 1,
+                   "note": ""},
+        "sons’": {"class": "POSSESSIVE_EDGE", "occurrences": 1,
+                  "note": ""},
+        "blors’": {"class": "POSSESSIVE_EDGE", "occurrences": 1,
+                   "note": ""},
+        "Felix’": {"class": "POSSESSIVE_EDGE", "occurrences": 1,
+                   "note": ""},
+        "shed’s": {"class": "POSSESSIVE_INTERNAL", "occurrences": 1,
+                   "note": ""},
+        "king’s'": {"class": "POSSESSIVE_INTERNAL", "occurrences": 1,
+                    "note": ""},
+    }
+
+    def test_internal_possessive_delegates_to_frozen_default(self):
+        r = self.resolver(adjudications=self.ADJ)
+        for tok in ("king’s", "king's"):
+            d = r.resolve_token(tok)
+            self.assertEqual(d["status"], "resolved", tok)
+            self.assertEqual(d["lemma_surface"], "king")
+            self.assertEqual(d["chain"], ["M6"])
+            self.assertEqual(d["evidence"]["base"], "king")
+            self.assertEqual(d["token"], tok)  # original preserved
+
+    def test_edge_plural_possessive_sons_resolves_via_s_rule(self):
+        r = self.resolver(adjudications=self.ADJ)
+        d = r.resolve_token("sons’")
+        self.assertEqual(d["status"], "resolved")
+        self.assertEqual(d["lemma_surface"], "son")
+        self.assertEqual(d["evidence"]["possessive_kind"],
+                         "edge-plural")
+        self.assertEqual(d["evidence"]["base"], "sons")
+
+    def test_edge_with_unresolved_base_stays_unresolved(self):
+        # A base that neither the frozen contract nor the extension
+        # can resolve keeps the possessive unresolved (the census
+        # Moses’ does resolve — "moses" is an s-rule guard and
+        # frozen-defaults — so the abstention path is pinned with a
+        # synthetic base).
+        r = self.resolver(adjudications=self.ADJ)
+        d = r.resolve_token("blors’")
+        self.assertEqual(d["status"], "abstained-base-unresolved")
+        self.assertEqual(d["evidence"]["base"], "blors")
+        self.assertEqual(d["evidence"]["base_status"], "no-evidence")
+
+    def test_guards_base_possessive_delegates_to_frozen_default(self):
+        # Moses’ -> base Moses -> s-rule guard -> frozen default.
+        r = self.resolver(adjudications={"Moses’": {
+            "class": "POSSESSIVE_EDGE", "occurrences": 1,
+            "note": ""}})
+        d = r.resolve_token("Moses’")
+        self.assertEqual(d["status"], "resolved")
+        self.assertEqual(d["lemma_surface"], "moses")
+        self.assertIn("frozen:default", d["mechanism"])
+
+    def test_edge_singular_possessive(self):
+        r = self.resolver(adjudications=self.ADJ)
+        d = r.resolve_token("Felix’")
+        self.assertEqual(d["status"], "resolved")
+        self.assertEqual(d["lemma_surface"], "felix")
+        self.assertEqual(d["evidence"]["possessive_kind"],
+                         "edge-singular")
+
+    def test_false_friend_base_stays_protected(self):
+        r = self.resolver(adjudications=self.ADJ)
+        d = r.resolve_token("shed’s")
+        self.assertEqual(d["status"], "abstained-base-excluded")
+        self.assertIn("protected", d["evidence"]["reason"])
+
+    def test_malformed_possessive_rejected(self):
+        r = self.resolver(adjudications=self.ADJ)
+        d = r.resolve_token("king’s'")
+        self.assertEqual(d["status"], "rejected-possessive")
+        kind, base, reason = unresolved.analyze_possessive("king’s'")
+        self.assertEqual(kind, "none")
+        self.assertEqual(
+            reason, "apostrophe-not-possessive-morphology")
+
+    def test_endash_possessive_falls_through_to_class(self):
+        # I–chabod’s: the en-dash (not the apostrophe) makes the unit
+        # invalid — the apostrophe is incidental; the token takes its
+        # class disposition (M4), never a possessive rejection.
+        r = self.resolver(adjudications={"I–chabod’s": {
+            "class": "PROPER_NAME_ENDASH", "occurrences": 1,
+            "note": "en-dash compound name"}})
+        d = r.resolve_token("I–chabod’s")
+        self.assertEqual(d["status"], "pending-proper-noun-policy")
+        self.assertEqual(d["mechanism"], "M4")
+        self.assertEqual(d["chain"], [])
+
+    def test_base_in_population_resolves_through_pipeline(self):
+        # Full-stack delegation: goodness’ -> base goodness, itself a
+        # census-adjudicated token resolved by M2 identity in the same
+        # run — the possessive inherits the resolution.
+        adj = {
+            "goodness’": {"class": "POSSESSIVE_EDGE",
+                          "occurrences": 1, "note": ""},
+            "goodness": {"class": "BASE_FORM_NESS", "occurrences": 50,
+                         "note": "derivational -ness; identity"},
+        }
+        r = self.resolver(adjudications=adj)
+        d = r.resolve_token("goodness’")
+        self.assertEqual(d["status"], "resolved")
+        self.assertEqual(d["lemma_surface"], "goodness")
+        self.assertEqual(d["chain"], ["M6"])
+        self.assertEqual(d["mechanism"], "M6+M2")
+        self.assertEqual(d["evidence"]["base"], "goodness")
+        self.assertEqual(d["evidence"]["base_status"], "resolved")
+        self.assertEqual(d["evidence"]["base_mechanism"], "M2")
+
+    def test_base_in_population_pending_inherited(self):
+        # changers’ -> base changers (INFLECT_PLURAL) is
+        # pending-external-lexicon; the possessive inherits the same
+        # fate — one owner decision unblocks both.
+        adj = {
+            "changers’": {"class": "POSSESSIVE_EDGE",
+                          "occurrences": 1, "note": ""},
+            "changers": {"class": "INFLECT_PLURAL", "occurrences": 1,
+                         "note": ""},
+        }
+        r = self.resolver(adjudications=adj)
+        d = r.resolve_token("changers’")
+        self.assertEqual(d["status"], "pending-external-lexicon")
+        self.assertEqual(d["evidence"]["base"], "changers")
+        self.assertEqual(d["evidence"]["base_status"],
+                         "pending-external-lexicon")
+
+    def test_base_judgment_inherited(self):
+        adj = {
+            "matters’": {"class": "POSSESSIVE_EDGE",
+                         "occurrences": 1, "note": ""},
+            "matters": {"class": "AMBIGUOUS_JUDGMENT",
+                        "occurrences": 1, "note": "ambiguous"},
+        }
+        r = self.resolver(adjudications=adj)
+        d = r.resolve_token("matters’")
+        self.assertEqual(d["status"], "requires-scholarly-judgment")
+        self.assertEqual(d["evidence"]["base_status"],
+                         "requires-scholarly-judgment")
+
+    def test_analyze_possessive_shapes(self):
+        self.assertEqual(
+            unresolved.analyze_possessive("angel’s"),
+            ("internal", "angel", "ok"))
+        self.assertEqual(
+            unresolved.analyze_possessive("kings’"),
+            ("edge-plural", "kings", "ok"))
+        self.assertEqual(
+            unresolved.analyze_possessive("cockatrice’"),
+            ("edge-singular", "cockatrice", "ok"))
+        self.assertEqual(unresolved.analyze_possessive("kings")[0],
+                         "none")
+
+
+# ------------------------------------------------------------------ M1
+
+class TestM1ArchaicInflections(MechanismTestBase):
+
+    def adj(self, token, cls):
+        return {token: {"class": cls, "occurrences": 1, "note": ""}}
+
+    def test_m1a_i_drop_y(self):
+        r = self.resolver(adjudications=self.adj("crieth",
+                                                 "ARCH_3SG_IETH"))
+        d = r.resolve_token("crieth")
+        self.assertEqual(d["status"], "resolved")
+        self.assertEqual(d["lemma_surface"], "cry")
+        self.assertEqual(d["mechanism"], "M1a")
+
+    def test_m1a_silent_e_recovery(self):
+        r = self.resolver(adjudications=self.adj("challengeth",
+                                                 "INFLECT_ETH"))
+        d = r.resolve_token("challengeth")
+        self.assertEqual(d["status"], "resolved")
+        self.assertEqual(d["lemma_surface"], "challenge")
+
+    def test_m1a_doubled_consonant_strip(self):
+        r = self.resolver(adjudications=self.adj("plotteth",
+                                                 "INFLECT_ETH"))
+        d = r.resolve_token("plotteth")
+        self.assertEqual(d["status"], "resolved")
+        self.assertEqual(d["lemma_surface"], "plot")
+
+    def test_m1a_unattested_base_pending_lexicon(self):
+        r = self.resolver(adjudications=self.adj("fluttereth",
+                                                 "INFLECT_ETH"))
+        d = r.resolve_token("fluttereth")
+        self.assertEqual(d["status"], "pending-external-lexicon")
+        cands = [c["candidate"] for c in
+                 d["evidence"]["candidates_considered"]]
+        self.assertIn("flutter", cands)
+
+    def test_m1a_ambiguous_ladder_abstains(self):
+        # Two distinct attested candidates: never forced. The bare
+        # stem must stay unattested (else the frozen contract would
+        # resolve the token before the mechanism stage); the synthetic
+        # surfaces attest the i-drop+y rung ("cry") and the silent-e
+        # rung ("crie") while "cri" itself is absent.
+        r = self.resolver(surfaces={"cry", "crie"},
+                          adjudications=self.adj("crieth",
+                                                 "INFLECT_ETH"))
+        d = r.resolve_token("crieth")
+        self.assertEqual(d["status"], "abstained-ambiguous")
+        self.assertEqual(sorted(d["evidence"]
+                                ["competing_candidates"]),
+                         ["crie", "cry"])
+
+    def test_m1a_ordinal_exclusion_is_defence_in_depth(self):
+        # An ordinal-shaped token routed into the verb classes must
+        # never reach the i-drop+y rung.
+        r = self.resolver(adjudications=self.adj("twentieth",
+                                                 "INFLECT_ETH"))
+        d = r.resolve_token("twentieth")
+        self.assertEqual(d["status"], "requires-scholarly-judgment")
+
+    def test_m1b_iest(self):
+        r = self.resolver(adjudications=self.adj("criest",
+                                                 "ARCH_2SG_IEST"))
+        d = r.resolve_token("criest")
+        self.assertEqual(d["status"], "resolved")
+        self.assertEqual(d["lemma_surface"], "cry")
+
+    def test_m1b_superlative_exclusion(self):
+        # holiest is adjudicated BASE_FORM_EST (identity), and the
+        # rule-level guard refuses the -iest reading even if routed.
+        r = self.resolver(adjudications=self.adj("holiest",
+                                                 "ARCH_2SG_IEST"))
+        d = r.resolve_token("holiest")
+        self.assertEqual(d["status"], "requires-scholarly-judgment")
+        self.assertIsNone(unresolved.iest_base("holiest"))
+
+    def test_m1b_unattested_base_pending(self):
+        r = self.resolver(adjudications=self.adj("repliest",
+                                                 "ARCH_2SG_IEST"))
+        d = r.resolve_token("repliest")
+        self.assertEqual(d["status"], "pending-external-lexicon")
+        self.assertEqual(d["evidence"]["candidate"], "reply")
+
+    def test_m1c_ves_map(self):
+        for tok, base in (("loaves", "loaf"), ("thieves", "thief"),
+                          ("sheaves", "sheaf"), ("wolves", "wolf"),
+                          ("selves", "self"), ("midwives", "midwife")):
+            r = self.resolver(adjudications=self.adj(tok,
+                                                     "IRREGULAR_VES"))
+            d = r.resolve_token(tok)
+            self.assertEqual(d["status"], "resolved", tok)
+            self.assertEqual(d["lemma_surface"], base, tok)
+
+    def test_m1c_unattested_base_pending(self):
+        r = self.resolver(adjudications=self.adj("slaves",
+                                                 "IRREGULAR_VES"))
+        d = r.resolve_token("slaves")
+        self.assertEqual(d["status"], "pending-external-lexicon")
+        self.assertEqual(d["evidence"]["candidate"], "slave")
+
+    def test_m1d_ying_map(self):
+        for tok, base in (("lying", "lie"), ("dying", "die"),
+                          ("Lying", "lie")):
+            r = self.resolver(adjudications=self.adj(tok,
+                                                     "INFLECT_YING"))
+            d = r.resolve_token(tok)
+            self.assertEqual(d["status"], "resolved", tok)
+            self.assertEqual(d["lemma_surface"], base, tok)
+            self.assertEqual(d["token"], tok)  # case preserved
+
+    def test_m1d_unattested_base_pending(self):
+        r = self.resolver(adjudications=self.adj("miscarrying",
+                                                 "INFLECT_YING"))
+        d = r.resolve_token("miscarrying")
+        self.assertEqual(d["status"], "pending-external-lexicon")
+
+    def test_m1x_ordinal_map(self):
+        for tok, base in (("twentieth", "twenty"),
+                          ("thirtieth", "thirty"),
+                          ("fortieth", "forty"),
+                          ("fiftieth", "fifty"),
+                          ("eightieth", "eighty")):
+            r = self.resolver(adjudications=self.adj(tok, "ORDINAL"))
+            d = r.resolve_token(tok)
+            self.assertEqual(d["status"], "resolved", tok)
+            self.assertEqual(d["lemma_surface"], base, tok)
+            self.assertEqual(d["mechanism"], "M1x")
+
+    def test_dureth_routes_to_judgment(self):
+        r = self.resolver(adjudications=self.adj("dureth",
+                                                 "INFLECT_ETH"))
+        d = r.resolve_token("dureth")
+        self.assertEqual(d["status"], "requires-scholarly-judgment")
+        self.assertEqual(d["mechanism"], "M7")
+        self.assertIn("dure", d["evidence"]["reason"])
+
+    def test_proper_name_never_reaches_m1(self):
+        # Class gating: a proper name adjudicated PROPER_NAME cannot
+        # be resolved by a lexical mechanism even if ladder-shaped.
+        r = self.resolver(adjudications=self.adj("Japheth",
+                                                 "PROPER_NAME"))
+        d = r.resolve_token("Japheth")
+        self.assertEqual(d["status"], "pending-proper-noun-policy")
+
+
+# ------------------------------------------------------------------ M2
+
+class TestM2Identity(MechanismTestBase):
+
+    def test_mechanical_ness_identity(self):
+        r = self.resolver(adjudications={"nakedness": {
+            "class": "BASE_FORM_NESS", "occurrences": 1, "note": ""}})
+        d = r.resolve_token("nakedness")
+        self.assertEqual(d["status"], "resolved")
+        self.assertEqual(d["lemma_surface"], "nakedness")
+        self.assertEqual(d["lemma_id"], "lemma.eng.nakedness")
+        self.assertEqual(d["mechanism"], "M2")
+        self.assertFalse(d["evidence"]["stem_attested"])
+
+    def test_mechanical_ous_identity(self):
+        r = self.resolver(adjudications={"glorious": {
+            "class": "BASE_FORM_OUS", "occurrences": 1, "note": ""}})
+        d = r.resolve_token("glorious")
+        self.assertEqual(d["status"], "resolved")
+        self.assertEqual(d["lemma_surface"], "glorious")
+
+    def test_mechanical_ss_identity(self):
+        r = self.resolver(adjudications={"loss": {
+            "class": "BASE_FORM_SS", "occurrences": 1, "note": ""}})
+        d = r.resolve_token("loss")
+        self.assertEqual(d["status"], "resolved")
+        self.assertEqual(d["lemma_surface"], "loss")
+
+    def test_uniqueness_guard_judgment_not_identity(self):
+        # "buss": the s-stripped stem "bus" IS attested (case-fold —
+        # the exact form would have been frozen-resolved earlier, so
+        # the guard's live scenario is the case-fold tier) — a
+        # competing inflectional reading exists; identity must not
+        # fire.
+        r = self.resolver(adjudications={"buss": {
+            "class": "BASE_FORM_SS", "occurrences": 1, "note": ""}})
+        d = r.resolve_token("buss")
+        self.assertEqual(d["status"], "requires-scholarly-judgment")
+        self.assertTrue(d["evidence"]["stem_attested"])
+
+    def test_case_and_spelling_preserved_in_record(self):
+        r = self.resolver(
+            surfaces=set(SURFACES) | {"HOLINESS"},
+            adjudications={"HOLINESS": {
+                "class": "BASE_FORM_NESS", "occurrences": 1,
+                "note": "reverential capitalization"}})
+        d = r.resolve_token("HOLINESS")
+        self.assertEqual(d["status"], "resolved")
+        self.assertEqual(d["token"], "HOLINESS")
+        self.assertEqual(d["lemma_surface"], "holiness")
+
+    def test_adjudicated_identity_ed(self):
+        r = self.resolver(adjudications={"unleavened": {
+            "class": "BASE_FORM_ED", "occurrences": 1,
+            "note": "participial adjective base"}})
+        d = r.resolve_token("unleavened")
+        self.assertEqual(d["status"], "resolved")
+        self.assertEqual(d["lemma_surface"], "unleavened")
+        self.assertEqual(d["rule"], "identity-adjudicated")
+        self.assertEqual(d["evidence"]["adjudication_note"],
+                         "participial adjective base")
+
+    def test_adjudicated_identity_plurale_tantum(self):
+        r = self.resolver(adjudications={"tidings": {
+            "class": "PLURALE_TANTUM", "occurrences": 1,
+            "note": "pluralia tantum"}})
+        d = r.resolve_token("tidings")
+        self.assertEqual(d["status"], "resolved")
+        self.assertEqual(d["lemma_surface"], "tidings")
+
+    def test_identity_requires_self_attestation(self):
+        r = self.resolver(surfaces=set(),
+                          adjudications={"nakedness": {
+                              "class": "BASE_FORM_NESS",
+                              "occurrences": 1, "note": ""}})
+        d = r.resolve_token("nakedness")
+        self.assertEqual(d["status"], "abstained-no-evidence")
+
+
+# ------------------------------------------------- dispositions / protection
+
+class TestDocumentedDispositions(MechanismTestBase):
+
+    def test_m3_pending_classes(self):
+        for tok, cls in (("suburbs", "INFLECT_PLURAL"),
+                         ("astonished", "INFLECT_ED"),
+                         ("prating", "INFLECT_ING_UNATTESTED")):
+            r = self.resolver(adjudications={tok: {
+                "class": cls, "occurrences": 1, "note": ""}})
+            d = r.resolve_token(tok)
+            self.assertEqual(d["status"],
+                             "pending-external-lexicon", tok)
+            self.assertEqual(d["mechanism"], "M3")
+
+    def test_m4_pending_classes(self):
+        r = self.resolver(adjudications={"Damascus": {
+            "class": "PROPER_NAME", "occurrences": 1, "note": ""}})
+        d = r.resolve_token("Damascus")
+        self.assertEqual(d["status"], "pending-proper-noun-policy")
+        r = self.resolver(adjudications={"Beth–el": {
+            "class": "PROPER_NAME_ENDASH", "occurrences": 1,
+            "note": ""}})
+        d = r.resolve_token("Beth–el")
+        self.assertEqual(d["status"], "pending-proper-noun-policy")
+        self.assertTrue(d["evidence"]["invalid_unit"])
+
+    def test_normalization_pending_punct_artifacts(self):
+        r = self.resolver(adjudications={"you-ward": {
+            "class": "PUNCT_ARTIFACT", "occurrences": 1,
+            "note": ""}})
+        d = r.resolve_token("you-ward")
+        self.assertEqual(d["status"], "pending-normalization-policy")
+
+    def test_m7_judgment_classes(self):
+        for tok, cls in (("ourselves", "AMBIGUOUS_JUDGMENT"),
+                         ("astonied", "ARCHAIC_FORMS")):
+            r = self.resolver(adjudications={tok: {
+                "class": cls, "occurrences": 1, "note": "rationale"}})
+            d = r.resolve_token(tok)
+            self.assertEqual(d["status"],
+                             "requires-scholarly-judgment", tok)
+            self.assertEqual(d["mechanism"], "M7")
+
+    def test_false_friend_exclusions_protected(self):
+        for tok in ("shed", "Sheth", "Hareth", "Judas", "dishonest"):
+            r = self.resolver(adjudications={tok: {
+                "class": "EXCLUDED_FALSE_FRIEND", "occurrences": 1,
+                "note": ""}})
+            d = r.resolve_token(tok)
+            self.assertEqual(d["status"],
+                             "excluded-false-friend", tok)
+
+    def test_unclassified_is_loud(self):
+        r = self.resolver(adjudications={})
+        d = r.resolve_token("nakedness")
+        self.assertEqual(d["status"], "unclassified")
+
+
+# ------------------------------------------------------------------ run / integrity
+
+class TestRunIntegrity(MechanismTestBase):
+
+    DECISIONS = [
+        {"token": "<divineName>Lord</divineName>",
+         "status": "abstained-invalid-unit", "book_id": "GEN",
+         "verse_id": "GEN.1.1", "word_position": 1,
+         "token_ordinal": 2},
+        {"token": "king’s", "status": "abstained-apostrophe",
+         "book_id": "GEN", "verse_id": "GEN.1.2", "word_position": 3,
+         "token_ordinal": 1},
+        {"token": "crieth", "status": "no-evidence",
+         "book_id": "PSA", "verse_id": "PSA.1.1", "word_position": 1,
+         "token_ordinal": 1},
+        {"token": "shed", "status": "excluded-false-friend",
+         "book_id": "GEN", "verse_id": "GEN.1.3", "word_position": 1,
+         "token_ordinal": 1},
+    ]
+    ADJ = {
+        "<divineName>Lord</divineName>":
+            {"class": "MARKUP_ARTIFACT", "occurrences": 1,
+             "note": ""},
+        "king’s": {"class": "POSSESSIVE_INTERNAL", "occurrences": 1,
+                   "note": ""},
+        "crieth": {"class": "ARCH_3SG_IETH", "occurrences": 1,
+                   "note": ""},
+        "shed": {"class": "EXCLUDED_FALSE_FRIEND", "occurrences": 1,
+                 "note": ""},
+    }
+
+    def test_run_reconciles_and_preserves_provenance(self):
+        r = self.resolver(adjudications=self.ADJ)
+        run = r.resolve_decisions(self.DECISIONS)
+        self.assertTrue(run["summary"]["reconciles"])
+        self.assertEqual(run["summary"]["population_occurrences"], 4)
+        self.assertEqual(run["summary"]["resolved_occurrences"], 3)
+        self.assertEqual(run["summary"]["multi_stage_occurrences"], 0)
+        by_token = {d["token"]: d for d in run["dispositions"]}
+        lord = by_token["<divineName>Lord</divineName>"]
+        self.assertEqual(lord["book_id"], "GEN")
+        self.assertEqual(lord["verse_id"], "GEN.1.1")
+        self.assertEqual(lord["word_position"], 1)
+        self.assertEqual(lord["token_ordinal"], 2)
+        self.assertEqual(lord["lemma_id"], "lemma.eng.lord")
+        self.assertEqual(by_token["shed"]["status"],
+                         "excluded-false-friend")
+
+    def test_determinism_byte_identical(self):
+        r = self.resolver(adjudications=self.ADJ)
+        a = json.dumps(r.resolve_decisions(self.DECISIONS),
+                       sort_keys=True, ensure_ascii=False)
+        b = json.dumps(r.resolve_decisions(self.DECISIONS),
+                       sort_keys=True, ensure_ascii=False)
+        self.assertEqual(a, b)
+
+    def test_contract_never_mutated(self):
+        before_table = dict(self.contract.table)
+        before_rules = json.loads(json.dumps(self.contract.rules))
+        r = self.resolver(adjudications=self.ADJ)
+        r.resolve_decisions(self.DECISIONS)
+        self.assertEqual(dict(self.contract.table), before_table)
+        self.assertEqual(json.loads(json.dumps(self.contract.rules)),
+                         before_rules)
+
+    def test_frozen_assets_byte_identical_after_run(self):
+        def digest(p):
+            return hashlib.sha256(p.read_bytes()).hexdigest()
+        before = {rel: digest(REPO / rel) for rel in FROZEN_HASHES}
+        r = self.resolver(adjudications=self.ADJ)
+        r.resolve_decisions(self.DECISIONS)
+        after = {rel: digest(REPO / rel) for rel in FROZEN_HASHES}
+        self.assertEqual(before, after)
+        for rel, want in FROZEN_HASHES.items():
+            self.assertEqual(before[rel], want, rel)
+
+    def test_lemma_ids_match_contract_representation(self):
+        r = self.resolver(adjudications=self.ADJ)
+        run = r.resolve_decisions(self.DECISIONS)
+        for d in run["dispositions"]:
+            if d["status"] == "resolved":
+                self.assertEqual(
+                    d["lemma_id"],
+                    morphemes.lemma_id("eng", d["lemma_surface"]))
+                self.assertEqual(d["lemma_surface"],
+                                 d["lemma_surface"].lower())
+
+
+class TestAdjudicationAssetIntegrity(unittest.TestCase):
+
+    @classmethod
+    def setUpClass(cls):
+        cls.asset = json.loads(ADJUDICATIONS.read_text(encoding="utf-8"))
+        cls.tokens = cls.asset["tokens"]
+
+    def test_reconciliation(self):
+        self.assertEqual(self.asset["reconciliation"],
+                         {"tokens": 1998, "occurrences": 15847})
+        self.assertEqual(len(self.tokens), 1998)
+        self.assertEqual(sum(e["occurrences"]
+                             for e in self.tokens.values()), 15847)
+
+    def test_every_class_is_governed(self):
+        known = (set(unresolved.IDENTITY_FAMILIES.values())
+                 | unresolved.ADJUDICATED_IDENTITY_CLASSES
+                 | unresolved.M1_CLASSES
+                 | unresolved.PENDING_LEXICON_CLASSES
+                 | unresolved.PENDING_PROPER_NOUN_CLASSES
+                 | unresolved.JUDGMENT_CLASSES
+                 | unresolved.PROTECTED_CLASSES
+                 | unresolved.NORMALIZATION_PENDING_CLASSES
+                 | {"MARKUP_ARTIFACT", "POSSESSIVE_INTERNAL",
+                    "POSSESSIVE_EDGE"})
+        seen = {e["class"] for e in self.tokens.values()}
+        self.assertEqual(seen, known,
+                         f"ungoverned classes: {seen - known}")
+
+    def test_asset_marks_itself_non_frozen(self):
+        self.assertFalse(self.asset["frozen"])
+        self.assertIn("input_sha256", self.asset["provenance"])
+
+    def test_map_tokens_are_adjudicated(self):
+        # Every explicit map key must be a census-adjudicated token
+        # of the matching class (typo protection).
+        expect = {
+            **{t: "ORDINAL" for t in unresolved.ORDINAL_MAP},
+            **{t: "IRREGULAR_VES" for t in unresolved.VES_MAP},
+            **{t: "INFLECT_YING" for t in unresolved.YING_MAP},
+        }
+        for tok, cls in expect.items():
+            entry = self.tokens.get(tok)
+            self.assertIsNotNone(entry, tok)
+            self.assertEqual(entry["class"], cls, tok)
+        for tok in unresolved.ORDINAL_EXCLUSIONS:
+            self.assertIn(tok, self.tokens)
+            self.assertEqual(self.tokens[tok]["class"], "ORDINAL")
+        for tok in unresolved.IEST_SUPERLATIVE_EXCLUSIONS:
+            self.assertIn(tok, self.tokens)
+            self.assertEqual(self.tokens[tok]["class"],
+                             "BASE_FORM_EST")
+
+    def test_loader_rejects_foreign_asset(self):
+        with self.assertRaises(ValueError):
+            unresolved.load_adjudications(TABLE)
+
+
+if __name__ == "__main__":
+    unittest.main()
