@@ -1065,7 +1065,8 @@ def stage_s3_structural_tier(repo_root, asset_root, ir,
             repo_root, out_root,
             "the recorded pre-existing sources.json baseline is "
             "history (Q8); existing errors are never carried into a "
-            "passing tier"),
+            "passing tier",
+            run_directory=run_directory),
     ]
     member_docs = validate.run(checks, run_directory=run_directory)
     tier = validate.check_structural_tier(out_root, member_docs)

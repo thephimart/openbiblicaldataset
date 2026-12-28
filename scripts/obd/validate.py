@@ -507,21 +507,224 @@ def check_absence_rules(absence_statistics, registry_doc):
 
 # -- 11. spec validation via tools/validate.py ------------------------------------------
 
-def check_spec_validation(repo_root, dataset_root, baseline_disclosure):
+# Conflict-2 disclosure policy (Gate A Option 1, owner-approved
+# 2026-12-28; recorded in docs/DERIVATION-v1.0.md and the
+# conflict-2-null-lemma-census lesson).
+#
+# The frozen Decision-2 contract mandates ``lemma_id: null`` for
+# kjv1769 morphemes the contract cannot resolve; schema v0.2.0 has
+# no nullable Morpheme.lemma_id; the reference validator (never
+# modified) reports every contract-mandated null as an error. The
+# conflict is irreducible at pipeline level without a schema change
+# or a fabricated lemma. The approved resolution executes the
+# reference validator normally and classifies exactly this known,
+# reproducible incompatibility as DISCLOSED — never as a pass.
+#
+# Status semantics (design §3.7 / §10.1):
+# - PASS: the unmodified reference validator passed (returncode 0).
+# - DISCLOSED: the validator failed with ONLY the pinned Conflict-2
+#   signature, the failed-record count equals the emitted
+#   null-lemma population exactly, and the validator itself is
+#   byte-identical to its frozen pin. A disclosed result is recorded
+#   for owner review; it is never represented as a validator pass.
+# - FAIL: anything else — an unexpected error, a changed signature,
+#   a count mismatch, or a validator that is not at its frozen pin.
+#
+# Conflict 1 (verse.chapter_id vs the Chapter registry) was resolved
+# 2026-12-25 by a build-pipeline decision (chapters.json as canonical
+# core output, commit 6e982b3): no disclosure signature exists for
+# it, and any chapter-registry error remains an ordinary hard FAIL.
+
+REFERENCE_VALIDATOR_SHA256 = (
+    "85a3cc06c2c316310da780dba819b0ee15a7f229033bc7e2be7d3315212abb9e")
+
+# The single pinned incompatibility signature: an ERROR line whose
+# only content is the kjv1769 morpheme file reporting a null
+# lemma_id. A missing NON-null reference prints the dangling id and
+# therefore never matches; the file scope pins it to kjv1769 (the
+# only family whose contract abstentions produce nulls — WLC and
+# SBLGNT sources carry lemmas by contract).
+CONFLICT_2_ERROR_RE = re.compile(
+    r"^ERROR: (.*/texts/eng/kjv1769/morphemes\.json): "
+    r"morpheme lemma_id missing None$")
+
+CONFLICT_2_CONTRACT_BASIS = (
+    "docs/DERIVATION-v1.0.md (Decision-2 frozen contract): the "
+    "unknown class is a contract-mandated abstention — a null "
+    "lemma_id is emitted and never manufactured or repointed; "
+    "schema v0.2.0 (spec/schema.md, frozen) carries no nullable "
+    "Morpheme.lemma_id")
+CONFLICT_2_VALIDATOR_BASIS = (
+    "tools/validate.py (unmodified, sha256 pin verified in this "
+    "check): the referential check 'morpheme lemma_id missing "
+    "{lemma_id}' fires for every null lemma_id")
+CONFLICT_2_RATIONALE = (
+    "Gate A Option 1 (disclosed baseline), owner-approved "
+    "2026-12-28: the reference validator is executed normally and "
+    "its complete output preserved; the known, reproducible "
+    "contract/validator incompatibility over legitimate null lemma "
+    "references is classified DISCLOSED, not PASS; every other "
+    "validator error — including any changed signature, any count "
+    "mismatch against the emitted null population, and any "
+    "validator not at its frozen pin — remains a hard FAIL. "
+    "Conflict 1 is resolved (2026-12-25, chapters.json canonical "
+    "core output); chapter errors are never disclosed.")
+
+
+def _kjv_null_lemma_population(dataset_root):
+    """Count the kjv1769 morphemes carrying the contract-mandated
+    null lemma_id (the exact population the disclosure must cover).
+    A missing file is an error, never a zero."""
+    path = Path(dataset_root) / "texts" / "eng" / "kjv1769" \
+        / "morphemes.json"
+    records = json.loads(path.read_text(encoding="utf-8"))
+    return sum(1 for m in records if m.get("lemma_id") is None)
+
+
+def _validator_sha256(repo_root):
+    import hashlib
+    path = Path(repo_root) / "tools" / "validate.py"
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def check_spec_validation(repo_root, dataset_root, baseline_disclosure,
+                          run_directory=None):
     """Run the reference validator over the complete dataset root.
+
+    Three-status policy (Conflict-2 disclosure, owner-approved
+    2026-12-28; see the policy comment above): PASS on a clean run;
+    DISCLOSED when the ONLY failures are the pinned Conflict-2
+    signature and its count matches the emitted null-lemma
+    population exactly (validator pin verified); FAIL otherwise.
     Baseline disclosure: the recorded pre-existing error baseline is
-    history; existing errors are never carried into a passing tier and
-    never silently fixed inside stage execution (Q8)."""
+    history; existing errors are never carried into a passing tier
+    and never silently fixed inside stage execution (Q8).
+    """
     cmd = [sys.executable, str(Path(repo_root) / "tools" / "validate.py"),
            str(dataset_root)]
     proc = subprocess.run(cmd, capture_output=True, text=True)
-    passed = proc.returncode == 0
-    return result("spec-validation",
-                  "tools/validate.py over the complete dataset root",
-                  PASS if passed else FAIL, str(dataset_root),
-                  {"returncode": proc.returncode,
-                   "stdout_tail": proc.stdout[-2000:],
-                   "baseline_disclosure": baseline_disclosure})
+    if proc.returncode == 0:
+        return result("spec-validation",
+                      "tools/validate.py over the complete dataset root",
+                      PASS, str(dataset_root),
+                      {"returncode": proc.returncode,
+                       "stdout_tail": proc.stdout[-2000:],
+                       "baseline_disclosure": baseline_disclosure})
+
+    # The validator failed: apply the disclosure policy (fail-closed).
+    errors = [line for line in proc.stdout.splitlines()
+              if line.startswith("ERROR: ")]
+    warnings = [line for line in proc.stdout.splitlines()
+                if line.startswith("WARN:")]
+    validator_sha = _validator_sha256(repo_root)
+    base = {
+        "returncode": proc.returncode,
+        "stdout_tail": proc.stdout[-2000:],
+        "warning_count": len(warnings),
+        "baseline_disclosure": baseline_disclosure,
+    }
+
+    def fail(reason, **extra):
+        evidence = dict(base, **extra)
+        evidence["fail_reason"] = reason
+        return result("spec-validation",
+                      "tools/validate.py over the complete dataset root",
+                      FAIL, str(dataset_root), evidence)
+
+    if validator_sha != REFERENCE_VALIDATOR_SHA256:
+        return fail(
+            "reference validator is not at its frozen pin; the "
+            "disclosure policy is disabled",
+            validator_sha256=validator_sha,
+            pinned_sha256=REFERENCE_VALIDATOR_SHA256,
+            error_count=len(errors))
+
+    try:
+        nulls = _kjv_null_lemma_population(dataset_root)
+    except (OSError, ValueError, KeyError) as exc:
+        return fail(f"null-lemma population unreadable: {exc}",
+                    error_count=len(errors))
+
+    matched, unexpected = [], []
+    for line in errors:
+        m = CONFLICT_2_ERROR_RE.match(line)
+        (matched if m else unexpected).append(
+            (m, line) if m else line)
+    matched_lines = [line for _m, line in matched]
+    if unexpected or len(matched_lines) != nulls or nulls == 0:
+        return fail(
+            "reference-validator failures are not exactly the pinned "
+            "Conflict-2 signature over the emitted null population",
+            validator_sha256=validator_sha,
+            error_count=len(errors),
+            unexpected_errors=unexpected[:50],
+            unexpected_error_count=len(unexpected),
+            signature_matches=len(matched_lines),
+            null_lemma_population=nulls)
+
+    # DISCLOSED: every failure is the pinned signature and the count
+    # reconciles with the emitted null-lemma population exactly.
+    files = {}
+    for line in matched_lines:
+        m = CONFLICT_2_ERROR_RE.match(line)
+        rel = str(Path(m.group(1)).relative_to(
+            str(Path(dataset_root).resolve())))
+        files[rel] = files.get(rel, 0) + 1
+    disclosure = {
+        "conflict": "conflict-2-null-lemma-reference",
+        "error_count": len(matched_lines),
+        "files": dict(sorted(files.items())),
+        "null_lemma_population": nulls,
+        "contract_basis": CONFLICT_2_CONTRACT_BASIS,
+        "validator_basis": CONFLICT_2_VALIDATOR_BASIS,
+        "rationale": CONFLICT_2_RATIONALE,
+    }
+    evidence = dict(base, validator_sha256=validator_sha,
+                    disclosed=disclosure)
+    doc = result("spec-validation",
+                 "tools/validate.py over the complete dataset root",
+                 DISCLOSED, str(dataset_root), evidence)
+    if run_directory is not None:
+        _write_disclosure_doc(run_directory, disclosure)
+    return doc
+
+
+def _write_disclosure_doc(run_directory, disclosure):
+    """The human-readable companion to the machine-readable
+    validation report (deterministic content; no clock)."""
+    lines = [
+        "# Spec-validation disclosure — Conflict 2 (null lemma references)",
+        "",
+        f"Status: **DISCLOSED** — not a reference-validator pass.",
+        "",
+        f"- Pinned incompatibility: `{disclosure['conflict']}`",
+        f"- Disclosed errors: {disclosure['error_count']}",
+        f"- Emitted null-lemma population: "
+        f"{disclosure['null_lemma_population']}",
+        "",
+        "## Affected files",
+        "",
+    ]
+    lines += [f"- `{path}` — {count}" for path, count
+              in disclosure["files"].items()]
+    lines += [
+        "",
+        "## Contract basis",
+        "",
+        disclosure["contract_basis"],
+        "",
+        "## Validator basis",
+        "",
+        disclosure["validator_basis"],
+        "",
+        "## Rationale",
+        "",
+        disclosure["rationale"],
+        "",
+    ]
+    path = Path(run_directory) / "spec-validation-disclosure.md"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(lines), encoding="utf-8")
 
 
 # -- P1 extension validation (delegated specification §1.5) ------------------

@@ -56,8 +56,8 @@ Test Beta 1:1: <w savlm="strong:G1">In</w> <w savlm="strong:G2">the beginning</w
 # remainder outside the attestation set). Used only by the
 # tier-passage tests — production v1 output DOES carry unknown-class
 # morphemes (lemma_id null), which the reference validator rejects;
-# that conflict is pinned by
-# TestRunBuild.test_conflict_2_pinned_lemma_null.
+# that conflict is pinned under the disclosure policy by
+# TestRunBuild.test_conflict_2_disclosed_not_passed.
 KJV_TSA_CLEAN = (KJV_TSA.replace("don\u2019t", "holy")
                  .replace("the beginning", "the word"))
 KJV_TSB_CLEAN = KJV_TSB.replace("the beginning", "the word")
@@ -211,8 +211,9 @@ class StagesFixture(unittest.TestCase):
         guarded-suffix remainder outside the attestation set), so the
         decision-2 unknown class — the sole remaining reference-
         validator conflict — is absent and the full structural tier
-        passes. Production keeps the conflict pinned, see
-        TestRunBuild.test_conflict_2_pinned_lemma_null."""
+        passes. Production carries the conflict under the disclosure
+        policy; see
+        TestRunBuild.test_conflict_2_disclosed_not_passed."""
         self.kjv_tsa = KJV_TSA_CLEAN
         self.kjv_tsb = KJV_TSB_CLEAN
         self.recompute_kjv_baseline()
@@ -494,10 +495,10 @@ class TestRunBuild(StagesFixture):
         self.assertEqual(tiers[0]["status"], validate.PASS,
                          tiers[0]["evidence"])
 
-    def test_conflict_2_pinned_lemma_null(self):
-        """Conflict 2 remains OPEN and pinned (owner direction
-        2026-12-25: schema v0.2.0 preserved if at all reasonably
-        possible; no unapproved schema change).
+    def test_conflict_2_disclosed_not_passed(self):
+        """Conflict 2 under the disclosure policy (Gate A Option 1,
+        owner-approved 2026-12-28; supersedes the 2026-12-25 pin that
+        aborted the build).
 
         The reference validator (tools/validate.py — never modified
         per the Act B compatibility test) rejects the decision-2
@@ -505,40 +506,61 @@ class TestRunBuild(StagesFixture):
         unknown class (permitted by the frozen contract; never
         manufactured) carries ``lemma_id: null``, which the reference
         check rejects. The chapter class no longer appears (conflict
-        1 resolved). This test pins: every other structural member
-        passes, spec-validation is the sole FAIL, the dataset tree is
-        fully emitted (the gate runs after generation), and the build
-        aborts fail-closed (no manifest written).
+        1 resolved 2026-12-25). This test pins: every other
+        structural member passes, spec-validation is DISCLOSED (never
+        represented as a PASS), the disclosure reconciles exactly
+        with the emitted null-lemma population, the human-readable
+        disclosure document is written, the structural tier is
+        DISCLOSED, and the build completes.
         """
-        with self.assertRaises(validate.ValidationFailure) as cm:
-            self.run_build()
-        self.assertIn("spec-validation", str(cm.exception))
-        # The archived results (validate.run writes on FAIL too).
+        summary = self.run_build()
         results = json.loads((self.build / "validation"
                               / "validation-results.json")
                              .read_text(encoding="utf-8"))
         by_check = {d["check_id"]: d for d in results}
-        self.assertEqual(by_check["spec-validation"]["status"],
-                         validate.FAIL)
-        evidence = json.dumps(by_check["spec-validation"]["evidence"])
-        self.assertIn("lemma_id missing None", evidence)
-        # Conflict 1 resolved: the chapter class is gone.
-        self.assertNotIn("chapter_id missing", evidence)
+        spec = by_check["spec-validation"]
+        self.assertEqual(spec["status"], validate.DISCLOSED)
+        disclosed = spec["evidence"]["disclosed"]
+        self.assertEqual(disclosed["conflict"],
+                         "conflict-2-null-lemma-reference")
+        # The disclosure reconciles with the emitted null population
+        # exactly — no under- or over-reporting.
+        emitted = json.loads((self.build / "data" / "texts" / "eng"
+                               / "kjv1769" / "morphemes.json")
+                              .read_text(encoding="utf-8"))
+        nulls = sum(1 for m in emitted if m["lemma_id"] is None)
+        self.assertGreater(nulls, 0)
+        self.assertEqual(disclosed["error_count"], nulls)
+        self.assertEqual(disclosed["null_lemma_population"], nulls)
+        self.assertEqual(disclosed["files"],
+                         {"texts/eng/kjv1769/morphemes.json": nulls})
+        self.assertNotIn("chapter_id missing",
+                         json.dumps(disclosed))
+        # Every other member passed; the tier is DISCLOSED.
+        for doc in results:
+            if doc["check_id"] == "spec-validation":
+                continue
+            self.assertEqual(doc["status"], validate.PASS,
+                             f"{doc['check_id']}: {doc['evidence']}")
+        tiers = [d for d in summary["validation_docs"]
+                 if d["check_id"] == "structural-tier"]
+        self.assertEqual(tiers[0]["status"], validate.DISCLOSED,
+                         tiers[0]["evidence"])
+        # The human-readable companion document exists and never
+        # claims a pass.
+        md = (self.build / "validation"
+              / "spec-validation-disclosure.md").read_text(
+                  encoding="utf-8")
+        self.assertIn("DISCLOSED", md)
+        self.assertIn("not a reference-validator pass", md)
         # Chapters are emitted and structurally sound.
         chapters = json.loads((self.build / "data" / "core"
                                / "chapters.json")
                               .read_text(encoding="utf-8"))
         self.assertTrue(chapters)
-        # Every check that ran before spec-validation passed — the
-        # tier wiring itself is sound; the conflict is isolated.
-        for doc in results[:-1]:
-            self.assertEqual(doc["status"], validate.PASS,
-                             f"{doc['check_id']}: {doc['evidence']}")
-        # Generation completed before the gate; the abort is
-        # fail-closed at the manifest.
-        out = self.build / "data"
-        self.assertTrue((out / "core" / "dataset.json").is_file())
-        self.assertFalse((self.build / "build-manifest.json").exists())
+        # Generation completed; the manifest was written (the build
+        # is no longer aborted by the disclosed conflict).
+        self.assertTrue(Path(summary["manifest"]).is_file())
 
     def test_double_run_content_identical(self):
         self.use_clean_fixtures()
