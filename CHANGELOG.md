@@ -8,6 +8,31 @@ The format loosely follows Keep a Changelog principles.
 
 ### Added
 
+- Approved M3/M4 owner-decision implementation (2026-12-28, branch
+  `full-build-v1.0`; additive — no frozen asset, schema v0.2.0, Act
+  A/B, Greek/Hebrew processing, or canonical emission touched):
+  **M4** identity lemmas for the exact adjudicated plain `PROPER_NAME`
+  inventory (401 tokens / 1,309 occurrences; corpus-surface gate;
+  en-dash names explicitly deferred, never normalized); **M3**
+  external-lexicon attestation from the owner-approved
+  Wiktionary/Kaikki source — new deterministic derivation
+  (`scripts/derive_external_lexicon.py`) from the SHA-256-pinned raw
+  Wiktextract extract (enwiktionary dump 2026-10-01, extracted
+  2026-10-30; CC BY-SA 4.0 election recorded in the asset) producing
+  the scoped non-frozen asset
+  `scripts/obd/assets/external-lexicon-en-v1.json` (1,536 records),
+  loaded fail-closed by `scripts/obd/external_lexicon.py` (pin
+  verified; local-first — no network, no unpinned lookup). Strict
+  evidence semantics: unique-headword form evidence resolves
+  (`external-lexicon:<asset>` tier); competing analyses abstain
+  (`abstained-ambiguous`); missing evidence stays pending. M6
+  possessives inherit through the established delegation. Real-corpus
+  validation (production S1 IR): reconciled at 15,847, zero
+  unclassified, resolved 14,548 occ / 1,634 tokens (was 11,683/723);
+  residual: 203 ambiguous, 80 pending-lexicon, 761 en-dash deferral,
+  112 judgment, 13 normalization-pending, 16 base-abstentions, 114
+  protected. Tests: 19 new hermetic (suite 427 → 446). Derivation
+  record: `docs/DERIVATION-v1.0.md` addendum.
 - Unresolved-lemma mechanism stage (2026-12-27, branch
   `full-build-v1.0`; additive downstream stage — no frozen asset,
   schema, contract, or canonical emission touched):

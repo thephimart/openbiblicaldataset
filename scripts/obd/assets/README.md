@@ -33,3 +33,13 @@ the derivation record.
   the extension, or canonical emission; it is regenerated from the
   census (generator preserved with the census evidence package) and
   any revision is additive and history-preserving.
+- `external-lexicon-en-v1.json` — the pinned M3 external lexicon
+  asset (owner-approved 2026-12-28): a deterministic, scoped
+  derivation from the SHA-256-pinned Kaikki/Wiktextract extract of
+  the English Wiktionary (dump 2026-10-01), CC BY-SA 4.0 election
+  recorded in the asset's license block. Headword + inflected-form
+  evidence only (no glosses or dictionary content). The loader
+  (`scripts/obd/external_lexicon.py`) verifies the asset SHA-256
+  fail-closed; the resolver consumes only this pinned asset — never
+  the network, never an unpinned source. Not frozen; re-derivations
+  are new versions, never in-place edits.

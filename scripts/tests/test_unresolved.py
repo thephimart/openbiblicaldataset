@@ -28,8 +28,18 @@ Pins the additive post-extension mechanism stage
   identity); the adjudicated base-form families carry their census
   rationale; the lemma is the Decision-2 lowercased base form and the
   record preserves the original spelling and case;
-- documented dispositions: M3 pending, M4 pending, normalization
-  pending, M7 judgment, protected false-friend exclusions;
+- M3 external lexicon (owner-approved 2026-12-27): the pinned,
+  hash-verified derived Wiktionary/Kaikki asset is the only lexical
+  authority for unsurfaced bases — unique headword evidence resolves,
+  competing headwords abstain (ambiguous), missing evidence stays
+  pending; no network, no unpinned lookup, no hunspell/plausibility;
+- M4 proper-name identity (owner-approved 2026-12-27, Option A):
+  the exact adjudicated plain PROPER_NAME inventory resolves to
+  identity lemmas under the corpus-surface gate; en-dash names stay
+  deferred to the normalization policy, never resolved or normalized;
+- documented dispositions: M3 pending, en-dash deferral,
+  normalization pending, M7 judgment, protected false-friend
+  exclusions;
 - determinism and idempotence (pure: same inputs → identical
   outputs); the contract is never mutated; frozen resolutions are
   never reclassified; frozen-asset invariance (schema, validator,
@@ -47,7 +57,10 @@ import json
 import unittest
 from pathlib import Path
 
-from scripts.obd import morphemes, q10, resolution, unresolved
+from scripts import derive_external_lexicon
+from scripts.obd import (external_lexicon, morphemes, q10, resolution,
+                         unresolved)
+from scripts.obd.external_lexicon import ExternalLexicon, LexiconAssetError
 from scripts.obd.morphemes import EnglishLemmaContract
 
 REPO = Path(__file__).resolve().parents[2]
@@ -102,11 +115,20 @@ def load_contract():
     return EnglishLemmaContract.load(TABLE, RULES)
 
 
-def resolver_for(contract=None, surfaces=SURFACES, adjudications=None):
+def resolver_for(contract=None, surfaces=SURFACES, adjudications=None,
+                 lexicon=None):
     contract = contract or load_contract()
     adj = adjudications if adjudications is not None else \
         unresolved.load_adjudications(ADJUDICATIONS)
-    return unresolved.UnresolvedResolver(contract, surfaces, adj)
+    return unresolved.UnresolvedResolver(contract, surfaces, adj,
+                                         lexicon=lexicon)
+
+
+def synthetic_lexicon(entries, sha="a" * 64):
+    """An in-memory ExternalLexicon for hermetic tests (no files)."""
+    asset = {"asset": "test-lexicon", "frozen": False,
+             "entries": entries}
+    return ExternalLexicon(asset, sha)
 
 
 class MechanismTestBase(unittest.TestCase):
@@ -513,11 +535,13 @@ class TestM1ArchaicInflections(MechanismTestBase):
 
     def test_proper_name_never_reaches_m1(self):
         # Class gating: a proper name adjudicated PROPER_NAME cannot
-        # be resolved by a lexical mechanism even if ladder-shaped.
+        # be resolved by a lexical mechanism even if ladder-shaped —
+        # it takes the M4 identity path (or abstains at its gate).
         r = self.resolver(adjudications=self.adj("Japheth",
                                                  "PROPER_NAME"))
         d = r.resolve_token("Japheth")
-        self.assertEqual(d["status"], "pending-proper-noun-policy")
+        self.assertNotIn("M1a", d["mechanism"] or "")
+        self.assertEqual(d["mechanism"], "M4")
 
 
 # ------------------------------------------------------------------ M2
@@ -614,17 +638,43 @@ class TestDocumentedDispositions(MechanismTestBase):
                              "pending-external-lexicon", tok)
             self.assertEqual(d["mechanism"], "M3")
 
-    def test_m4_pending_classes(self):
-        r = self.resolver(adjudications={"Damascus": {
-            "class": "PROPER_NAME", "occurrences": 1, "note": ""}})
-        d = r.resolve_token("Damascus")
-        self.assertEqual(d["status"], "pending-proper-noun-policy")
+    def test_m4_endash_deferral(self):
+        # En-dash proper names stay deferred to the normalization
+        # policy — never resolved, split, or normalized (owner
+        # decision 2026-12-27).
         r = self.resolver(adjudications={"Beth–el": {
             "class": "PROPER_NAME_ENDASH", "occurrences": 1,
             "note": ""}})
         d = r.resolve_token("Beth–el")
         self.assertEqual(d["status"], "pending-proper-noun-policy")
         self.assertTrue(d["evidence"]["invalid_unit"])
+
+    def test_m4_plain_name_identity(self):
+        # Owner-approved Option A: adjudicated plain proper names
+        # resolve to identity lemmas under the corpus-surface gate.
+        r = self.resolver(
+            surfaces=set(SURFACES) | {"Damascus"},
+            adjudications={"Damascus": {
+                "class": "PROPER_NAME", "occurrences": 60,
+                "note": ""}})
+        d = r.resolve_token("Damascus")
+        self.assertEqual(d["status"], "resolved")
+        self.assertEqual(d["lemma_surface"], "damascus")
+        self.assertEqual(d["lemma_id"], "lemma.eng.damascus")
+        self.assertEqual(d["mechanism"], "M4")
+        self.assertEqual(d["rule"], "identity-proper-name")
+        self.assertEqual(d["token"], "Damascus")  # original kept
+
+    def test_m4_plain_name_fails_gate_abstains(self):
+        # The corpus-surface gate is required: an adjudicated name
+        # that is not attested abstains; it is never force-resolved.
+        r = self.resolver(surfaces=set(),
+                          adjudications={"Damascus": {
+                              "class": "PROPER_NAME",
+                              "occurrences": 1, "note": ""}})
+        d = r.resolve_token("Damascus")
+        self.assertEqual(d["status"], "abstained-no-evidence")
+        self.assertEqual(d["mechanism"], "M4")
 
     def test_normalization_pending_punct_artifacts(self):
         r = self.resolver(adjudications={"you-ward": {
@@ -656,6 +706,264 @@ class TestDocumentedDispositions(MechanismTestBase):
         r = self.resolver(adjudications={})
         d = r.resolve_token("nakedness")
         self.assertEqual(d["status"], "unclassified")
+
+
+# ------------------------------------------------- M3 external lexicon
+
+class TestExternalLexiconTier(MechanismTestBase):
+    """M3 (owner-approved 2026-12-27): the pinned external lexicon
+    is the only lexical authority for unsurfaced bases."""
+
+    ENTRIES = [
+        {"word": "stone", "pos": "noun",
+         "forms": [{"form": "stoned", "tags": ["past", "tense"]},
+                   {"form": "stones", "tags": ["plural"]}]},
+        {"word": "band", "pos": "noun",
+         "forms": [{"form": "bands", "tags": ["plural"]}]},
+        {"word": "bande", "pos": "noun",
+         "forms": [{"form": "bands", "tags": ["plural"]}]},
+    ]
+
+    def lex(self):
+        return synthetic_lexicon(self.ENTRIES)
+
+    def test_unique_headword_resolves(self):
+        r = self.resolver(lexicon=self.lex(),
+                          adjudications={"stoned": {
+                              "class": "INFLECT_ED",
+                              "occurrences": 1, "note": ""}})
+        d = r.resolve_token("stoned")
+        self.assertEqual(d["status"], "resolved")
+        self.assertEqual(d["lemma_surface"], "stone")
+        self.assertEqual(d["lemma_id"], "lemma.eng.stone")
+        self.assertEqual(d["rule"], "external-lexicon(stone)")
+        self.assertEqual(d["attestation_tier"],
+                         "external-lexicon:" + "a" * 12)
+        self.assertIn("M3", d["mechanism"])
+        ev = d["evidence"]["lexicon_evidence"]
+        self.assertEqual(ev["inflection_tags"], ["past", "tense"])
+        self.assertIn("en.wiktionary.org", ev["locator"])
+        self.assertEqual(ev["asset"], "a" * 64)
+
+    def test_competing_headwords_abstain(self):
+        # "bands" is attested under two distinct headwords (band /
+        # bande) and the frozen contract cannot resolve it (its stem
+        # is unattested): competing analyses must abstain, never
+        # pick a winner. ("lies" would be frozen-resolved first —
+        # "lie" is a corpus surface — and correctly never reaches
+        # the lexicon.)
+        r = self.resolver(lexicon=self.lex(),
+                          adjudications={"bands": {
+                              "class": "INFLECT_PLURAL",
+                              "occurrences": 1, "note": ""}})
+        d = r.resolve_token("bands")
+        self.assertEqual(d["status"], "abstained-ambiguous")
+        self.assertEqual(d["evidence"]["competing_candidates"],
+                         ["band", "bande"])
+
+    def test_missing_evidence_stays_pending(self):
+        r = self.resolver(lexicon=self.lex(),
+                          adjudications={"blorping": {
+                              "class": "INFLECT_ING_UNATTESTED",
+                              "occurrences": 1, "note": ""}})
+        d = r.resolve_token("blorping")
+        self.assertEqual(d["status"], "pending-external-lexicon")
+
+    def test_no_lexicon_keeps_pre_approval_behavior(self):
+        r = self.resolver(adjudications={"stoned": {
+            "class": "INFLECT_ED", "occurrences": 1, "note": ""}})
+        d = r.resolve_token("stoned")
+        self.assertEqual(d["status"], "pending-external-lexicon")
+
+    def test_corpus_attestation_takes_precedence(self):
+        # The lexicon is only consulted where the corpus gate and
+        # the Decision-2 tables are silent: a corpus-attested ladder
+        # base resolves without the lexicon, even if the lexicon
+        # carries a competing entry for the same token.
+        lex = synthetic_lexicon([
+            {"word": "zzz", "pos": "verb",
+             "forms": [{"form": "crieth", "tags": ["third-person"]}]}])
+        r = self.resolver(lexicon=lex,
+                          adjudications={"crieth": {
+                              "class": "ARCH_3SG_IETH",
+                              "occurrences": 1, "note": ""}})
+        d = r.resolve_token("crieth")
+        self.assertEqual(d["status"], "resolved")
+        self.assertEqual(d["lemma_surface"], "cry")  # corpus ladder
+        self.assertNotIn("external-lexicon",
+                         d.get("attestation_tier", ""))
+
+    def test_lexicon_never_fires_on_protected_or_judgment(self):
+        # Class gating: protected exclusions and judgment tokens
+        # never consult the lexicon, whatever it attests.
+        lex = self.lex()
+        r = self.resolver(lexicon=lex, adjudications={
+            "shed": {"class": "EXCLUDED_FALSE_FRIEND",
+                     "occurrences": 1, "note": ""},
+            "astonied": {"class": "ARCHAIC_FORMS", "occurrences": 1,
+                         "note": "archaic past"}})
+        d = r.resolve_token("shed")
+        self.assertEqual(d["status"], "excluded-false-friend")
+        d = r.resolve_token("astonied")
+        self.assertEqual(d["status"], "requires-scholarly-judgment")
+
+    def test_lexicon_never_fires_on_proper_name(self):
+        # PROPER_NAME is M4's inventory; the lexicon must not touch
+        # it even when it attests the token as a form.
+        lex = synthetic_lexicon([
+            {"word": "damascus", "pos": "noun",
+             "forms": [{"form": "Damascus", "tags": []}]}])
+        r = self.resolver(surfaces=set(SURFACES) | {"Damascus"},
+                          lexicon=lex,
+                          adjudications={"Damascus": {
+                              "class": "PROPER_NAME",
+                              "occurrences": 1, "note": ""}})
+        d = r.resolve_token("Damascus")
+        self.assertEqual(d["status"], "resolved")
+        self.assertEqual(d["mechanism"], "M4")
+        self.assertEqual(d["lemma_surface"], "damascus")
+
+    def test_possessive_inherits_lexicon_resolved_base(self):
+        # The nine proper-name / pending-base possessives inherit
+        # through the established delegation — no independent rule.
+        adj = {
+            "stones’": {"class": "POSSESSIVE_EDGE",
+                        "occurrences": 1, "note": ""},
+            "stones": {"class": "INFLECT_PLURAL", "occurrences": 1,
+                       "note": ""},
+        }
+        r = self.resolver(lexicon=self.lex(), adjudications=adj)
+        d = r.resolve_token("stones’")
+        self.assertEqual(d["status"], "resolved")
+        self.assertEqual(d["lemma_surface"], "stone")
+        self.assertEqual(d["evidence"]["base_status"], "resolved")
+
+    def test_possessive_inherits_ambiguous_base(self):
+        # A base whose lexicon analysis is ambiguous keeps the
+        # possessive abstained through the same delegation.
+        adj = {
+            "bands’": {"class": "POSSESSIVE_EDGE",
+                       "occurrences": 1, "note": ""},
+            "bands": {"class": "INFLECT_PLURAL", "occurrences": 1,
+                      "note": ""},
+        }
+        r = self.resolver(lexicon=self.lex(), adjudications=adj)
+        d = r.resolve_token("bands’")
+        self.assertEqual(d["status"], "abstained-base-ambiguous")
+        self.assertEqual(d["evidence"]["base_status"],
+                         "abstained-ambiguous")
+
+
+class TestExternalLexiconAssetIntegrity(unittest.TestCase):
+    """Pinned-source loading, checksum failure, and provenance."""
+
+    def _write_asset(self, tmpdir, entries=None, frozen=False):
+        asset = {"asset": "test", "frozen": frozen,
+                 "entries": entries if entries is not None else []}
+        blob = json.dumps(asset, sort_keys=True)
+        path = Path(tmpdir) / "lex.json"
+        path.write_text(blob, encoding="utf-8")
+        return path, hashlib.sha256(blob.encode()).hexdigest()
+
+    def test_load_with_correct_pin(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            path, digest = self._write_asset(tmp)
+            lex = ExternalLexicon.load(path, expected_sha256=digest)
+            self.assertEqual(lex.asset_sha256, digest)
+
+    def test_checksum_mismatch_fails_closed(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            path, _ = self._write_asset(tmp)
+            with self.assertRaises(LexiconAssetError):
+                ExternalLexicon.load(path,
+                                     expected_sha256="b" * 64)
+
+    def test_missing_file_fails_closed(self):
+        with self.assertRaises(LexiconAssetError):
+            ExternalLexicon.load("/nonexistent/lexicon.json",
+                                 expected_sha256="a" * 64)
+
+    def test_frozen_flag_must_be_false(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            path, digest = self._write_asset(tmp, frozen=True)
+            with self.assertRaises(LexiconAssetError):
+                ExternalLexicon.load(path, expected_sha256=digest)
+
+    def test_multiword_forms_are_never_indexed(self):
+        lex = synthetic_lexicon([
+            {"word": "free", "pos": "adj",
+             "forms": [{"form": "more free",
+                        "tags": ["comparative"]}]}])
+        status, _, _ = lex.attest("more free")
+        self.assertEqual(status, "none")
+
+
+class TestExternalLexiconDerivation(unittest.TestCase):
+    """Deterministic scoped derivation (hermetic; the full-source
+    run is recorded in the derivation log and the asset provenance)."""
+
+    def test_candidate_tokens_are_class_gated_sorted(self):
+        adj = {"Stones": {"class": "INFLECT_PLURAL",
+                          "occurrences": 1, "note": ""},
+               "stoned": {"class": "INFLECT_ED", "occurrences": 1,
+                          "note": ""},
+               "Damascus": {"class": "PROPER_NAME", "occurrences": 1,
+                            "note": ""},
+               "shed": {"class": "EXCLUDED_FALSE_FRIEND",
+                        "occurrences": 1, "note": ""}}
+        cands = derive_external_lexicon.candidate_tokens(adj)
+        self.assertEqual(cands, ["stoned", "stones"])
+
+    def test_parse_and_scope_is_deterministic_and_scoped(self):
+        lines = [
+            # kept: en entry, headword is a candidate
+            json.dumps({"lang_code": "en", "word": "stone",
+                        "pos": "noun",
+                        "forms": [{"form": "stones",
+                                   "tags": ["plural"]},
+                                  {"form": "more stones",
+                                   "tags": ["plural"]}]}),
+            # kept: en entry, a form is a candidate
+            json.dumps({"lang_code": "en", "word": "lye",
+                        "pos": "noun",
+                        "forms": [{"form": "lies",
+                                   "tags": ["plural"]}]}),
+            # dropped: non-English
+            json.dumps({"lang_code": "fr", "word": "stone",
+                        "pos": "noun", "forms": []}),
+            # dropped: no candidate hit
+            json.dumps({"lang_code": "en", "word": "quaggle",
+                        "pos": "verb",
+                        "forms": [{"form": "quaggled", "tags": []}]}),
+        ] * 2  # duplicates must merge deterministically
+        cands = {"stone", "stones", "lies"}
+        a = derive_external_lexicon.parse_and_scope(lines, cands)
+        b = derive_external_lexicon.parse_and_scope(lines, cands)
+        self.assertEqual(a, b)
+        words = [(e["word"], e["pos"]) for e in a]
+        self.assertEqual(words, sorted(words))
+        self.assertEqual(words, [("lye", "noun"), ("stone", "noun")])
+        stone = next(e for e in a if e["word"] == "stone")
+        # multi-word forms excluded; single-word forms kept, sorted
+        self.assertEqual([f["form"] for f in stone["forms"]],
+                         ["stones"])
+
+    def test_source_pin_record_is_complete(self):
+        src = derive_external_lexicon.SOURCE
+        for key in ("url", "wiktionary_dump_date",
+                    "kaikki_extraction_date", "extractor",
+                    "wikitext_processor_commit", "retrieved_utc",
+                    "compressed_bytes", "sha256", "upstream_dump",
+                    "pinning_note"):
+            self.assertIn(key, src)
+        self.assertEqual(len(src["sha256"]), 64)
+        lic = derive_external_lexicon.LICENSE
+        self.assertEqual(lic["election"], "CC BY-SA 4.0")
+        self.assertTrue(lic["attribution"])
+        self.assertTrue(lic["exclusions"])
 
 
 # ------------------------------------------------------------------ run / integrity
@@ -765,6 +1073,7 @@ class TestAdjudicationAssetIntegrity(unittest.TestCase):
                  | unresolved.ADJUDICATED_IDENTITY_CLASSES
                  | unresolved.M1_CLASSES
                  | unresolved.PENDING_LEXICON_CLASSES
+                 | unresolved.PROPER_NAME_IDENTITY_CLASSES
                  | unresolved.PENDING_PROPER_NOUN_CLASSES
                  | unresolved.JUDGMENT_CLASSES
                  | unresolved.PROTECTED_CLASSES

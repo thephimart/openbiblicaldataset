@@ -91,13 +91,22 @@ For each unresolved occurrence, in order:
      documented per-token census rationale as evidence.
    Lemma representation is the Decision-2 lowercased base form; the
    record preserves the original spelling and case verbatim.
-6. **Documented dispositions for the remainder** — M3
+6. **M4 proper-name identity** (owner-approved 2026-12-27, Option
+   A) — for the exact adjudicated plain proper-name inventory
+   (class ``PROPER_NAME``; never inferred from capitalization or
+   heuristics), the lemma is the token's own lowercased surface
+   under the existing lemma-ID convention, gated on the approved
+   corpus-surface evidence gate. En-dash compound names are
+   explicitly deferred to the pending normalization policy and are
+   never resolved, split, or normalized here.
+7. **Documented dispositions for the remainder** — M3
    (``pending-external-lexicon``: regular inflections whose bases are
    valid English but unsurfaced in the KJV, plus unattested M1
-   candidates), M4 (``pending-proper-noun-policy``), the
-   normalization-pending punctuation artifacts, M7
-   (``requires-scholarly-judgment``, carrying the census rationale),
-   and the protected false-friend exclusions.
+   candidates), the en-dash deferral
+   (``pending-proper-noun-policy``), the normalization-pending
+   punctuation artifacts, M7 (``requires-scholarly-judgment``,
+   carrying the census rationale), and the protected false-friend
+   exclusions.
 
 Boundary
 --------
@@ -333,8 +342,13 @@ M1_CLASSES = frozenset({
 PENDING_LEXICON_CLASSES = frozenset({
     "INFLECT_ED", "INFLECT_PLURAL", "INFLECT_ING_UNATTESTED",
 })
+# Owner-approved M4 policy (2026-12-27): identity lemmas for the
+# exact adjudicated plain proper-name inventory. En-dash compound
+# names are explicitly DEFERRED pending the separate normalization
+# policy — they stay pending and are never normalized here.
+PROPER_NAME_IDENTITY_CLASSES = frozenset({"PROPER_NAME"})
 PENDING_PROPER_NOUN_CLASSES = frozenset({
-    "PROPER_NAME", "PROPER_NAME_ENDASH",
+    "PROPER_NAME_ENDASH",
 })
 JUDGMENT_CLASSES = frozenset({"AMBIGUOUS_JUDGMENT", "ARCHAIC_FORMS"})
 PROTECTED_CLASSES = frozenset({"EXCLUDED_FALSE_FRIEND"})
@@ -382,13 +396,18 @@ class UnresolvedResolver:
     """
 
     def __init__(self, contract, corpus_surfaces, adjudications,
-                 extension=None):
+                 extension=None, lexicon=None):
         self.contract = contract
         self.surfaces = frozenset(corpus_surfaces)
         self.adjudications = dict(adjudications)
         self._extension = (extension if extension is not None
                            else resolution.ResolutionExtension(
                                contract, self.surfaces))
+        # M3 (owner-approved 2026-12-27): the pinned external
+        # lexicon asset (scripts.obd.external_lexicon.ExternalLexicon).
+        # None disables the tier entirely — the resolver then behaves
+        # exactly as the pre-approval mechanism stage.
+        self._lexicon = lexicon
 
     # -- attestation (Decision-2 step-6 gate semantics, as in
     #    resolution.py: exact then case-fold, corpus surfaces plus
@@ -532,15 +551,23 @@ class UnresolvedResolver:
             return self._resolve_identity_adjudicated(
                 working, disposition, note)
 
+        # ---- 5b. M4 proper-name identity (owner-approved) --------------
+        if cls in PROPER_NAME_IDENTITY_CLASSES:
+            return self._resolve_proper_name_identity(
+                working, disposition, note)
+
         # ---- 6. documented dispositions --------------------------------
         if cls in PENDING_LEXICON_CLASSES:
+            lex = self._try_lexicon(disposition, working, note)
+            if lex is not None:
+                return lex
             disposition.update({
                 "status": "pending-external-lexicon",
                 "mechanism": "M3",
                 "evidence": {"reason": "regular inflection; the base "
                              "is valid English but unsurfaced in the "
-                             "KJV corpus — resolution awaits the "
-                             "owner lexicon-source decision",
+                             "KJV corpus and the pinned external "
+                             "lexicon carries no unambiguous evidence",
                              "note": note},
             })
             return disposition
@@ -581,6 +608,46 @@ class UnresolvedResolver:
             "mechanism": None,
             "evidence": {"reason": f"no mechanism governs class "
                            f"{cls!r}", "note": note},
+        })
+        return disposition
+
+    # -- M4 proper-name identity --------------------------------------------
+
+    def _resolve_proper_name_identity(self, working, disposition,
+                                      note):
+        """M4 identity policy (owner-approved 2026-12-27, Option A):
+        for the exact adjudicated plain proper-name inventory
+        (class PROPER_NAME — never inferred from capitalization or
+        any heuristic), the citation form of a proper name IS the
+        name: the lemma is the token's own lowercased surface under
+        the existing English lemma-ID convention, gated on the
+        approved corpus-surface evidence gate (exact then case-fold,
+        as everywhere else). A name that fails the gate abstains; it
+        is never force-resolved. En-dash compound names are NOT in
+        this inventory — they remain deferred to the normalization
+        policy and never reach this mechanism."""
+        lower = working.lower()
+        tier, evidence = self._attest(lower)
+        disposition["chain"].append("M4")
+        if tier is None:
+            disposition.update({
+                "status": "abstained-no-evidence",
+                "mechanism": "M4",
+                "evidence": {"reason": "adjudicated proper name "
+                             "fails the corpus-surface evidence "
+                             "gate; never force-resolved",
+                             "note": note},
+            })
+            return disposition
+        disposition.update({
+            "status": "resolved",
+            "mechanism": "+".join(disposition["chain"]),
+            "rule": "identity-proper-name",
+            "lemma_surface": lower,
+            "lemma_id": morphemes.lemma_id("eng", lower),
+            "attestation_tier": tier,
+            "evidence": {"adjudication_note": note,
+                         "self_attestation": evidence},
         })
         return disposition
 
@@ -742,6 +809,19 @@ class UnresolvedResolver:
                                  ).get("note", "")),
             })
             return disposition
+        if bstatus == "abstained-ambiguous":
+            disposition.update({
+                "status": "abstained-base-ambiguous",
+                "mechanism": "M6",
+                "evidence": dict(evidence,
+                                 base_competing_candidates=(
+                                     base_disp.get("evidence") or {}
+                                 ).get("competing_candidates"),
+                                 reason="the base's lexicon analysis "
+                                 "is ambiguous; the possessive "
+                                 "follows the base's fate"),
+            })
+            return disposition
         disposition.update({
             "status": "abstained-base-unresolved",
             "mechanism": "M6",
@@ -768,7 +848,7 @@ class UnresolvedResolver:
             disposition["chain"].append("M1x")
             return self._attest_and_resolve(
                 disposition, base, "M1x", f"ordinal-map({lower})",
-                note, cls)
+                note, cls, form=working)
         if cls in ("ARCH_3SG_IETH", "INFLECT_ETH"):
             if lower in ORDINAL_EXCLUSIONS:
                 # Rule-level ordinal guard (class gating already
@@ -792,7 +872,7 @@ class UnresolvedResolver:
                 })
                 return disposition
             return self._attest_ladder(disposition, cands, "M1a",
-                                       note, cls)
+                                       note, cls, form=working)
         if cls == "ARCH_2SG_IEST":
             if lower in IEST_SUPERLATIVE_EXCLUSIONS:
                 disposition.update({
@@ -815,7 +895,7 @@ class UnresolvedResolver:
             disposition["chain"].append("M1b")
             return self._attest_and_resolve(
                 disposition, base, "M1b", f"iest-y({lower})", note,
-                cls)
+                cls, form=working)
         if cls == "IRREGULAR_VES":
             base = VES_MAP.get(lower)
             if base is None:
@@ -829,7 +909,7 @@ class UnresolvedResolver:
             disposition["chain"].append("M1c")
             return self._attest_and_resolve(
                 disposition, base, "M1c", f"ves-map({lower})", note,
-                cls)
+                cls, form=working)
         if cls == "INFLECT_YING":
             base = YING_MAP.get(lower)
             if base is None:
@@ -843,7 +923,7 @@ class UnresolvedResolver:
             disposition["chain"].append("M1d")
             return self._attest_and_resolve(
                 disposition, base, "M1d", f"ying-map({lower})", note,
-                cls)
+                cls, form=working)
         disposition.update({
             "status": "unclassified",
             "mechanism": None,
@@ -853,10 +933,12 @@ class UnresolvedResolver:
 
     # -- M1 resolution helpers --------------------------------------------
 
-    def _attest_ladder(self, disposition, candidates, mech, note, cls):
+    def _attest_ladder(self, disposition, candidates, mech, note, cls,
+                       form=None):
         """Single-candidate policy over the ladder: exactly one
         distinct attested candidate resolves; more abstain (recorded);
-        none stays pending (external lexicon) or judgment."""
+        none falls to the pinned external lexicon (M3, owner-approved)
+        or stays pending."""
         attested = []
         considered = []
         for cand in candidates:
@@ -889,28 +971,35 @@ class UnresolvedResolver:
                                  competing_candidates=sorted(attested)),
             })
             return disposition
+        lex = self._try_lexicon(disposition, form or "",
+                                common.get("note", ""))
+        if lex is not None:
+            return lex
         disposition.update({
             "status": "pending-external-lexicon",
             "mechanism": "M3",
             "evidence": dict(common,
                              reason="no corpus/table-attested base; "
-                             "resolution awaits the owner lexicon-"
-                             "source decision"),
+                             "the pinned external lexicon carries no "
+                             "unambiguous evidence"),
         })
         return disposition
 
     def _attest_and_resolve(self, disposition, base, mech, rule, note,
-                            cls):
+                            cls, form=None):
         tier, evidence = self._attest(base)
         if tier is None:
+            lex = self._try_lexicon(disposition, form or "", note)
+            if lex is not None:
+                return lex
             disposition.update({
                 "status": "pending-external-lexicon",
                 "mechanism": "M3",
                 "evidence": {"candidate": base,
                              "reason": "base not attested in the "
                              "corpus surface set or the table bases; "
-                             "resolution awaits the owner lexicon-"
-                             "source decision",
+                             "the pinned external lexicon carries no "
+                             "unambiguous evidence",
                              "note": note},
             })
             return disposition
@@ -923,6 +1012,49 @@ class UnresolvedResolver:
             "attestation_tier": tier,
             "evidence": {"candidate": base,
                          "attestation_evidence": evidence,
+                         "note": note},
+        })
+        return disposition
+
+    # -- M3 external lexicon (owner-approved 2026-12-27) --------------------
+
+    def _try_lexicon(self, disposition, working, note):
+        """Consult the pinned external lexicon for ``working``.
+
+        Returns a disposition when the lexicon carries evidence
+        (unique headword → resolved; competing headwords → abstain),
+        or None when it has no evidence — the caller then keeps its
+        pending disposition. The lexicon never overrides corpus
+        attestation (it is only consulted where the corpus gate and
+        the Decision-2 tables are silent) and never fires on
+        judgment-routed or protected tokens (call sites are
+        class-gated)."""
+        if self._lexicon is None:
+            return None
+        status, headword, evidence = self._lexicon.attest(working)
+        if status == "none":
+            return None
+        disposition["chain"].append("M3")
+        if status == "ambiguous":
+            disposition.update({
+                "status": "abstained-ambiguous",
+                "mechanism": "M3",
+                "evidence": {"reason": "external lexicon attests "
+                             "competing headword analyses; abstain",
+                             "competing_candidates":
+                                 evidence["competing_headwords"],
+                             "lexicon_evidence": evidence,
+                             "note": note},
+            })
+            return disposition
+        disposition.update({
+            "status": "resolved",
+            "mechanism": "+".join(disposition["chain"]),
+            "rule": f"external-lexicon({headword})",
+            "lemma_surface": headword,
+            "lemma_id": morphemes.lemma_id("eng", headword),
+            "attestation_tier": self._lexicon.attestation_tier,
+            "evidence": {"lexicon_evidence": evidence,
                          "note": note},
         })
         return disposition

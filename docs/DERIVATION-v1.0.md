@@ -201,3 +201,113 @@ unimplemented ambiguity-resolution system.
 
 All transformations described here are deterministic given the same
 input sources, manifest pins, frozen assets, and tool versions.
+## Addendum — unresolved-lemma mechanism stage and the approved M3/M4 extensions
+
+Recorded 2026-12-28 under the owner work authorization "Execute
+approved M3 and M4 owner decisions." Additive post-Decision-2 record;
+no frozen asset, no Decision-2 output, schema v0.2.0, Act A, Act B,
+or canonical emission is modified by anything recorded here.
+
+### Owner decisions (2026-12-28) and their scope
+
+- **M3 — external lexicon source:** Wiktionary/Kaikki is approved as
+  the primary external English lexicon source for the M3 population
+  (regular inflections whose bases are valid English but unsurfaced
+  in the KJV corpus). Scope: attestation of unsurfaced bases only;
+  the lexicon is never consulted where corpus attestation or the
+  Decision-2 tables already decide, and never fires on judgment-routed
+  (M7), protected (false-friend), or M4 proper-name tokens.
+- **M4 — proper-noun policy:** Option A (identity lemmas) approved
+  for the exact adjudicated plain `PROPER_NAME` inventory (401 tokens
+  / 1,309 occurrences): the lemma is the token's own lowercased
+  surface under the existing English lemma-ID convention, gated on
+  the approved corpus-surface evidence gate. Proper-name status is
+  never inferred from capitalization or heuristics — only the census
+  adjudication gates it.
+- **En-dash proper names (254 tokens / 761 occurrences):** deferred
+  pending a separate normalization policy. They remain
+  `pending-proper-noun-policy`; their en dashes are never stripped,
+  replaced, split, or normalized.
+
+### M3 source pin, license election, and derived asset
+
+- Source: Kaikki.org raw Wiktextract data (English Wiktionary
+  edition), `https://kaikki.org/dictionary/raw-wiktextract-data.jsonl.gz`,
+  extracted 2026-10-30 from the enwiktionary dump dated 2026-10-01
+  with wiktextract `19f9a3006a405fb7bfb40193dca41c7117a009a5` and
+  wikitextprocessor `6f96ddf5f3466707f1869fe6618390fd77dfd109`.
+  Retrieved 2026-12-28T00:50:21Z; 3,082,476,978 compressed bytes;
+  SHA-256 `5ff2c072f8099f2d2ce484bd6957bf179f046d2ad37bc36555edf8bb84cb5291`.
+  Upstream dump anchor: `enwiktionary-20261001-pages-articles.xml.bz2`
+  SHA-1 `f9ed426c69c6b21d026613bd0f200c2aaa1145e9` (Wikimedia
+  publishes md5/sha1 only). The Kaikki URL is mutable; the derivation
+  is pinned by retrieval timestamp, byte size, and SHA-256 of the
+  exact bytes retrieved, verified fail-closed at derivation time.
+- License: Wiktionary content is CC BY-SA 4.0 (legacy GFDL history);
+  the OBD reuse election is **CC BY-SA 4.0**, recorded in the asset.
+  Attribution: Wiktionary contributors; wiktextract by Tatu Ylonen
+  (LREC 2022); Kaikki.org. Glosses, definitions, examples, and all
+  non-headword/non-inflection content are excluded from the
+  derivation.
+- Derivation: `scripts/derive_external_lexicon.py` (deterministic;
+  SHA-256 recorded inside the asset), scoped to the 609
+  census-adjudicated M3-class tokens; English entries whose headword
+  or single-word inflected form is a candidate are kept with headword,
+  part of speech, and (form, tags) only.
+- Derived asset: `scripts/obd/assets/external-lexicon-en-v1.json`,
+  SHA-256 `5619154fc00d982a870356d9285b0afa0d6d99fb66733bd20a8cc2464aef4ae1`
+  (1,536 records, 1,130 headwords, 2,817 form links; 586/609
+  candidates with a lexicon footprint). Non-frozen companion asset
+  (see `scripts/obd/assets/README.md`); the loader
+  (`scripts/obd/external_lexicon.py`) verifies the pin and fails
+  closed. The resolver is local-first: it consumes only this pinned
+  asset and never queries the network or an unpinned source.
+
+### Mechanism identifiers and evidence semantics
+
+- **M4** (resolved): mechanism `M4`, rule `identity-proper-name`,
+  attestation tier = the approved corpus-surface gate (exact then
+  case-fold); lemma = lowercased adjudicated surface.
+- **M3** (resolved): mechanism `M3` (chained after the M1 stage when
+  applicable, e.g. `M1a+M3`), rule `external-lexicon(<headword>)`,
+  attestation tier `external-lexicon:<asset-sha-256 prefix>` — a new
+  evidence tier distinct from frozen Decision-2 and the extension.
+  The token must be attested by the lexicon as an inflected form of
+  **exactly one** headword; competing headword analyses abstain
+  (`abstained-ambiguous`), missing evidence stays
+  `pending-external-lexicon`. No hunspell, no spelling plausibility,
+  no lexical authority outside the pinned asset.
+- M6 possessives inherit these dispositions through the established
+  delegation (no independent possessive rule): the nine proper-name
+  possessives and any lexicon-resolved base resolve/abstain with the
+  base.
+
+### Real-corpus results (production S1 kjv1769 IR, 66 books)
+
+Reconciled at exactly 15,847 occurrences / 1,998 tokens, every
+occurrence in exactly one disposition, zero `unclassified`,
+deterministic byte-identical reruns, frozen assets byte-identical
+after the run:
+
+- resolved 14,548 occ / 1,634 tokens;
+- `abstained-ambiguous` 203 (20 tokens — competing Wiktionary
+  headword analyses, e.g. cherubims → cherub/cherubim,
+  determined → determin/determine);
+- `abstained-base-ambiguous` 1, `abstained-base-unresolved` 15;
+- `pending-external-lexicon` 80 (46 tokens — closed compounds and
+  archaic -eth forms without unambiguous lexicon evidence);
+- `pending-proper-noun-policy` 761 (en-dash deferral, unchanged);
+- `pending-normalization-policy` 13; `requires-scholarly-judgment`
+  112 (unchanged, audit preserved); `excluded-false-friend` 114
+  (protected).
+
+### Limitations and boundary confirmation
+
+- The lexicon asset is scoped to the current M3 candidate set; a
+  future population requires an additive re-derivation (new asset
+  version), never an in-place edit.
+- Wiktionary's archaic-variant headwords (belie/bely, fix/fixe)
+  produce honest ambiguity abstentions rather than silent picks.
+- Canonical emission remains unchanged and owner-gated; the
+  mechanism stage is disposition-only. No schema change; the M2 /
+  frozen-s-rule governance question remains open and untouched.
