@@ -364,11 +364,82 @@ PENDING_INHERITED_STATUSES = frozenset({
 })
 
 
+# M2-C note-required safeguard (owner decision 2026-12-28):
+# defense-in-depth over the adjudicated identity families. An
+# adjudicated identity resolution rests entirely on the per-token
+# documented rationale (the self-attestation gate is weak — every
+# population token attests itself), so the note IS the evidence; an
+# empty note let three misadjudications through in census v1.0.0.
+# Calibration against the asset: the shortest valid adjudicated
+# identity note is 16 characters; mechanical-family notes (8 chars,
+# e.g. "-ss base word") are outside this gate's scope — mechanical
+# identity is gated by the mechanism's own uniqueness and
+# self-attestation checks, not by per-token notes. The gate is
+# deliberately narrow: only ADJUDICATED_IDENTITY_CLASSES, never the
+# other resolver tiers.
+ADJUDICATED_NOTE_MIN_LENGTH = 10
+ADJUDICATED_NOTE_PLACEHOLDERS = frozenset({
+    "n/a", "na", "none", "null", "todo", "tbd", "unknown", "-",
+    "--", "?", "??", "...", "xxx", "placeholder", "see note",
+    "same", "ok", "yes", "no", "test",
+})
+
+
+def validate_adjudication_notes(adjudications):
+    """Enforce the M2-C note-required safeguard (fail-closed).
+
+    Every adjudicated identity record (classes in
+    ``ADJUDICATED_IDENTITY_CLASSES``) must carry a meaningful,
+    auditable rationale note: present, a string, non-placeholder,
+    at least ``ADJUDICATED_NOTE_MIN_LENGTH`` characters after
+    stripping, containing at least one alphabetic character, and not
+    merely repeating the token or class name. All violations are
+    collected and raised together, naming each token.
+    """
+    violations = []
+    for token, entry in sorted(adjudications.items()):
+        cls = entry.get("class")
+        if cls not in ADJUDICATED_IDENTITY_CLASSES:
+            continue
+        note = entry.get("note")
+        if not isinstance(note, str):
+            violations.append(f"{token!r} ({cls}): note missing or "
+                              "not a string")
+            continue
+        stripped = note.strip()
+        if not stripped:
+            violations.append(f"{token!r} ({cls}): note empty")
+            continue
+        if stripped.lower() in ADJUDICATED_NOTE_PLACEHOLDERS:
+            violations.append(f"{token!r} ({cls}): note is a "
+                              f"placeholder ({stripped!r})")
+            continue
+        if len(stripped) < ADJUDICATED_NOTE_MIN_LENGTH:
+            violations.append(f"{token!r} ({cls}): note shorter than "
+                              f"{ADJUDICATED_NOTE_MIN_LENGTH} "
+                              f"characters ({stripped!r})")
+            continue
+        if not any(ch.isalpha() for ch in stripped):
+            violations.append(f"{token!r} ({cls}): note carries no "
+                              "alphabetic content")
+            continue
+        if (stripped.lower() == token.lower()
+                or stripped.lower() == cls.lower()):
+            violations.append(f"{token!r} ({cls}): note merely "
+                              "repeats the token or class name")
+    if violations:
+        raise ValueError(
+            "adjudicated identity records lack meaningful notes "
+            "(M2-C safeguard):\n" + "\n".join(violations))
+
+
 def load_adjudications(path=None):
     """Load the census adjudication asset (token → class/note).
 
     Fail-closed: a missing or structurally invalid asset is an error
     naming the dependency (never a silently empty classification).
+    The M2-C note-required safeguard runs over every adjudicated
+    identity record (defense-in-depth; owner decision 2026-12-28).
     """
     if path is None:
         path = (Path(__file__).resolve().parent
@@ -383,7 +454,9 @@ def load_adjudications(path=None):
             or rec.get("occurrences")
             != sum(e["occurrences"] for e in tokens.values())):
         raise ValueError("adjudication asset reconciliation mismatch")
-    return {t: e for t, e in tokens.items()}
+    tokens = {t: e for t, e in tokens.items()}
+    validate_adjudication_notes(tokens)
+    return tokens
 
 
 class UnresolvedResolver:

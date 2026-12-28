@@ -1,6 +1,6 @@
 {
  "asset": "unresolved-adjudications",
- "version": "1.0.0",
+ "version": "1.1.0",
  "frozen": false,
  "provenance": {
   "generated": "2026-12-27",
@@ -8,7 +8,22 @@
   "source_lesson": "Archivum-data projects/data/openbiblicaldataset/knowledge/lessons/unresolved-lemma-census.md (d6e39e6)",
   "input": "classified_inventory.json (census pass-2 output)",
   "input_sha256": "09f336a3d3e4a97516c1cbd17996fdc17dd4dd49ab72df1427ca75553c9fa0a8",
-  "generator": "generate_adjudications.py (preserved with the census materials, Archivum-assets openbiblicaldataset/census-unresolved/)"
+  "generator": "generate_adjudications.py (preserved with the census materials, Archivum-assets openbiblicaldataset/census-unresolved/)",
+  "corrected": "2026-12-28",
+  "corrections": [
+   {
+    "version": "1.1.0",
+    "date": "2026-12-28",
+    "authority": "owner decisions M2-A/M2-B/M2-C (canonical-emission milestone authorization, 2026-12-28); decision record: Archivum-data projects/data/openbiblicaldataset/knowledge/decisions/m2-identity-tier-decision.md",
+    "tokens": [
+     "partakest",
+     "scarest",
+     "trimmest"
+    ],
+    "change": "reclassified BASE_FORM_EST -> ARCHAIC_FORMS with full historical-morphological, corpus-evidence, and provenance notes (owner decision M2-B, dureth precedent); the census classified_inventory.json was updated consistently (class + note only; evidence fields untouched)",
+    "basis": "investigation brief knowledge/decisions/m2-identity-disposition-brief.md (2026-12-28): the three tokens are archaic 2sg verbs (thou-subject -est present), not base forms; the coordinate 'terrifiest' (ARCH_2SG_IEST) in Job 7:14 is decisive internal evidence"
+   }
+  ]
  },
  "reconciliation": {
   "tokens": 1998,
@@ -7741,9 +7756,9 @@
    "note": ""
   },
   "partakest": {
-   "class": "BASE_FORM_EST",
+   "class": "ARCHAIC_FORMS",
    "occurrences": 1,
-   "note": ""
+   "note": "archaic 2sg present of 'partake' — EME thou-subject -est present indicative on stem partak- (Rom 11:17, recorded Strong's G4791 in the production S1 IR: 'with them partakest of the root and fatness'); the extension's own e-restoration candidate 'partake' is corpus-unattested. Base 'partake' surfaces nowhere standalone in the KJV and is absent from the pinned lexicon (scoped M3 derivation). Re-adjudicated 2026-12-28 per owner decision M2-B, correcting a census BASE_FORM_EST misfile (REVIEW_ETH/EST bucket conflated archaic inflections with base words); routed to M7 scholarly judgment per the dureth precedent."
   },
   "parties": {
    "class": "INFLECT_PLURAL",
@@ -8481,9 +8496,9 @@
    "note": "-ness noun"
   },
   "scarest": {
-   "class": "BASE_FORM_EST",
+   "class": "ARCHAIC_FORMS",
    "occurrences": 1,
-   "note": ""
+   "note": "archaic 2sg present of 'scare' (to frighten) — EME thou-subject -est present (Job 7:14, recorded Strong's H02865 in the production S1 IR: 'Then thou scarest me with dreams, and terrifiest me with visions'). The coordinate 2sg 'terrifiest' in the same verse is adjudicated ARCH_2SG_IEST — decisive internal syntactic evidence that scarest is the same inflection class, not a base form. Base 'scare' surfaces nowhere in the KJV corpus and is absent from the pinned lexicon (scoped M3 derivation). Re-adjudicated 2026-12-28 per owner decision M2-B, correcting a census BASE_FORM_EST misfile; routed to M7 scholarly judgment per the dureth precedent."
   },
   "scoffers": {
    "class": "INFLECT_PLURAL",
@@ -9406,9 +9421,9 @@
    "note": ""
   },
   "trimmest": {
-   "class": "BASE_FORM_EST",
+   "class": "ARCHAIC_FORMS",
    "occurrences": 1,
-   "note": ""
+   "note": "archaic 2sg present of 'trim' with geminate reduction — trimm- < trim + -est (Jer 2:33, recorded Strong's H03190 in the production S1 IR: 'Why trimmest thou thy way to seek love?'; EME thou-subject interrogative syntax). Base 'trim' surfaces nowhere standalone in the KJV corpus; the headword 'trim' appears in the pinned lexicon only incidentally (via other -ed forms inside the M3 scope) — M7 consults no lexicon and no attestation is manufactured. Re-adjudicated 2026-12-28 per owner decision M2-B, correcting a census BASE_FORM_EST misfile; routed to M7 scholarly judgment per the dureth precedent."
   },
   "troublous": {
    "class": "BASE_FORM_OUS",

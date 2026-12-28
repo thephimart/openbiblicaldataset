@@ -54,6 +54,7 @@ roots).
 
 import hashlib
 import json
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -1111,6 +1112,143 @@ class TestAdjudicationAssetIntegrity(unittest.TestCase):
     def test_loader_rejects_foreign_asset(self):
         with self.assertRaises(ValueError):
             unresolved.load_adjudications(TABLE)
+
+
+class TestM2CorrectionAndNoteGate(unittest.TestCase):
+    """Owner decisions M2-A/B/C (2026-12-28).
+
+    M2-B: the three defective census adjudications (partakest,
+    scarest, trimmest — archaic 2sg verbs misfiled as BASE_FORM_EST
+    with empty notes) are corrected to ARCHAIC_FORMS with full
+    historical-morphological, corpus-evidence, and provenance notes,
+    routing them to M7 scholarly judgment (the dureth precedent).
+    M2-C: the note-required safeguard makes an empty or meaningless
+    adjudicated-identity note a fail-closed load error (defense in
+    depth; deliberately narrow — only ADJUDICATED_IDENTITY_CLASSES).
+    """
+
+    CORRECTED = {"partakest": "partake", "scarest": "scare",
+                 "trimmest": "trim"}
+
+    @classmethod
+    def setUpClass(cls):
+        cls.contract = load_contract()
+        cls.asset = json.loads(ADJUDICATIONS.read_text(encoding="utf-8"))
+        cls.adj = unresolved.load_adjudications(ADJUDICATIONS)
+
+    # -- M2-B: the corrected records ----------------------------------
+
+    def test_corrected_records_are_archaic_forms_with_notes(self):
+        for tok, base in self.CORRECTED.items():
+            entry = self.adj[tok]
+            self.assertEqual(entry["class"], "ARCHAIC_FORMS", tok)
+            self.assertTrue(entry["note"].strip(), tok)
+            self.assertIn(base, entry["note"], tok)
+            self.assertIn("M2-B", entry["note"], tok)
+
+    def test_asset_version_and_correction_provenance(self):
+        self.assertEqual(self.asset["version"], "1.1.0")
+        corrections = self.asset["provenance"]["corrections"]
+        self.assertEqual(len(corrections), 1)
+        self.assertEqual(sorted(corrections[0]["tokens"]),
+                         sorted(self.CORRECTED))
+        self.assertEqual(self.asset["provenance"]["corrected"],
+                         "2026-12-28")
+        # The original census provenance is preserved (history).
+        self.assertEqual(self.asset["provenance"]["generated"],
+                         "2026-12-27")
+        self.assertIn("input_sha256", self.asset["provenance"])
+
+    def test_corrected_tokens_route_to_m7_judgment(self):
+        r = resolver_for(self.contract, adjudications=self.adj)
+        for tok in self.CORRECTED:
+            d = r.resolve_token(tok)
+            self.assertEqual(d["status"],
+                             "requires-scholarly-judgment", tok)
+            self.assertEqual(d["mechanism"], "M7", tok)
+            self.assertNotIn("lemma_surface", d, tok)
+            self.assertNotEqual(d.get("rule", ""),
+                                "identity-adjudicated", tok)
+            self.assertEqual(d["evidence"]["note"],
+                             self.adj[tok]["note"], tok)
+
+    def test_correction_does_not_touch_other_est_tokens(self):
+        # The superlative false friends remain adjudicated identity
+        # and still resolve; only the three verbs moved.
+        r = resolver_for(self.contract,
+                         surfaces=SURFACES | set(
+                             unresolved.IEST_SUPERLATIVE_EXCLUSIONS),
+                         adjudications=self.adj)
+        for tok in unresolved.IEST_SUPERLATIVE_EXCLUSIONS:
+            self.assertEqual(self.adj[tok]["class"], "BASE_FORM_EST",
+                             tok)
+            d = r.resolve_token(tok)
+            self.assertEqual(d["status"], "resolved", tok)
+            self.assertEqual(d["lemma_surface"], tok.lower(), tok)
+
+    def test_dureth_precedent_unchanged(self):
+        d = resolver_for(self.contract,
+                         adjudications=self.adj).resolve_token("dureth")
+        self.assertEqual(d["status"], "requires-scholarly-judgment")
+
+    # -- M2-C: the note-required safeguard ------------------------------
+
+    def test_gate_passes_the_real_asset(self):
+        unresolved.validate_adjudication_notes(self.adj)  # no raise
+        gated = {t for t, e in self.adj.items()
+                 if e["class"] in unresolved.ADJUDICATED_IDENTITY_CLASSES}
+        self.assertEqual(len(gated), 126)
+
+    def test_gate_rejects_empty_missing_placeholder_and_junk(self):
+        cases = {
+            "empty": "",
+            "whitespace": "   ",
+            "missing": None,
+            "placeholder": "todo",
+            "short": "base",
+            "no-alpha": "1234567890",
+        }
+        for label, note in cases.items():
+            with self.subTest(label):
+                with self.assertRaises(ValueError):
+                    unresolved.validate_adjudication_notes(
+                        {"tok": {"class": "BASE_FORM_EST",
+                                 "occurrences": 1, "note": note}})
+
+    def test_gate_rejects_token_repetition(self):
+        with self.assertRaises(ValueError):
+            unresolved.validate_adjudication_notes(
+                {"abcdefghij": {"class": "BASE_FORM_EST",
+                                "occurrences": 1,
+                                "note": "abcdefghij"}})
+
+    def test_gate_accepts_meaningful_note(self):
+        unresolved.validate_adjudication_notes(
+            {"tok": {"class": "PLURALE_TANTUM", "occurrences": 1,
+                     "note": "pluralia tantum in KJV use"}})
+
+    def test_gate_scope_is_narrow(self):
+        # Non-adjudicated classes are not gated: empty notes remain
+        # valid there (mechanical families, pending and judgment
+        # classes are gated by their own mechanisms).
+        for cls in ("BASE_FORM_NESS", "BASE_FORM_OUS", "BASE_FORM_SS",
+                    "INFLECT_PLURAL", "INFLECT_ED", "PROPER_NAME",
+                    "ARCHAIC_FORMS", "AMBIGUOUS_JUDGMENT"):
+            with self.subTest(cls):
+                unresolved.validate_adjudication_notes(
+                    {"tok": {"class": cls, "occurrences": 1,
+                             "note": ""}})
+
+    def test_loader_enforces_the_gate(self):
+        asset = json.loads(ADJUDICATIONS.read_text(encoding="utf-8"))
+        victim = next(t for t, e in asset["tokens"].items()
+                      if e["class"] in unresolved.ADJUDICATED_IDENTITY_CLASSES)
+        asset["tokens"][victim]["note"] = ""
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "adj.json"
+            path.write_text(json.dumps(asset), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                unresolved.load_adjudications(path)
 
 
 if __name__ == "__main__":
