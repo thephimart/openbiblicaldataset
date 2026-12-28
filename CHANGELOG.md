@@ -8,6 +8,22 @@ The format loosely follows Keep a Changelog principles.
 
 ### Added
 
+- SBL transliteration candidate implementation (overnight sprint
+  2026-12-24, branch `work/sbl-transliteration-overnight`; candidate
+  only — not frozen, not wired into the build): `scripts/obd/
+  translit.py` provides deterministic, ASCII-lowercase Greek and
+  Hebrew SBL transliteration per `spec/transliteration.md`, with
+  explicit reviewable mapping tables, hard-stop `TransliterationError`
+  on any unsupported or malformed input (no silent approximate
+  fallback), and the callable shape consumed by the existing
+  `morphemes.greek_lemma_id` contract. The production fail-closed
+  guard is unchanged until an owner freeze decision (preservation
+  package U2). 66 tests with independently derived expected values in
+  `scripts/tests/test_translit.py` (suite total 220). Technical
+  record: `docs/TRANSLITERATION-candidate.md` (provenance per rule,
+  coverage evidence from admitted-asset probes, four provisional
+  candidates flagged for freeze review, disclosed υ-convention
+  deviation from the Strong's XML).
 - Full-build pipeline (v1.0, Act B): production package `scripts/obd/`
   and entry point `scripts/obd_build.py` implementing ingestion (S1),
   evidence joins and tiered alignment with the Q9 fixing-record
