@@ -322,6 +322,22 @@ def emit_dataset_metadata(output_root, contract_version="decision-2 "
                 "pointer": "DERIVATION.md (the full contract, table, "
                            "guard lists, and rule versions are frozen "
                            "there)",
+                "additive_stack": (
+                    "Post-Decision-2 additive resolution stack "
+                    "(owner-authorized 2026-12-28; documented in "
+                    "docs/DERIVATION-v1.0.md, addendum 'Canonical "
+                    "English lemma emission integration'): frozen "
+                    "Decision-2 first (never overridden), then the "
+                    "deterministic extension, then class-gated "
+                    "mechanism dispositions (adjudication asset "
+                    "unresolved-adjudications.json v1.1.0; pinned "
+                    "external lexicon external-lexicon-en-v1.json, "
+                    "fail-closed). Protected, pending, judgment, and "
+                    "abstained tokens keep null lemmas — never "
+                    "manufactured. Per-occurrence audit: the build's "
+                    "resolution-stack-report.json validation "
+                    "artifact; full re-derivation is deterministic "
+                    "from the pinned inputs."),
             },
         },
     }

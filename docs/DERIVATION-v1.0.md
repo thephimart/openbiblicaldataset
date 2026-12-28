@@ -284,6 +284,12 @@ or canonical emission is modified by anything recorded here.
 
 ### Real-corpus results (production S1 kjv1769 IR, 66 books)
 
+> [2026-12-28 correction: these figures predate the M2-B adjudication
+> correction (three tokens moved from M2 identity to M7 judgment).
+> Current authoritative figures: resolved 14,545 occ / 1,631 tokens;
+> `requires-scholarly-judgment` 115 / 24 tokens; M2 2,658 occ. See
+> the M2 governance-closure and emission-integration addendum below.]
+
 Reconciled at exactly 15,847 occurrences / 1,998 tokens, every
 occurrence in exactly one disposition, zero `unclassified`,
 deterministic byte-identical reruns, frozen assets byte-identical
@@ -311,3 +317,115 @@ after the run:
 - Canonical emission remains unchanged and owner-gated; the
   mechanism stage is disposition-only. No schema change; the M2 /
   frozen-s-rule governance question remains open and untouched.
+
+## Addendum — M2 governance closure and canonical English lemma emission integration
+
+Recorded 2026-12-28 under the owner work authorization covering M2
+governance closure (decisions M2-A/B/C) and the bounded integration of
+the approved resolution stack into canonical English lemma emission.
+Additive: no frozen asset, no Decision-2 output, schema v0.2.0, Act A,
+Act B, or en-dash deferral is modified by anything recorded here.
+
+### M2 owner decisions (2026-12-28)
+
+- **M2-A — acceptance:** M2 is formally accepted as an additive,
+  disposition-only tier — contract-default restoration under a
+  verified uniqueness guard, not a new lemma tier. Frozen Decision-2
+  is not reopened. The six distinct resolution/evidence classes in
+  canonical emission are recorded in the taxonomy section below.
+- **M2-B — corrections:** the three defective census adjudications
+  (`partakest`, `scarest`, `trimmest` — archaic 2sg verbs misfiled
+  as `BASE_FORM_EST` with empty notes) are reclassified to
+  `ARCHAIC_FORMS` with full historical-morphological analysis,
+  proposed bases (`partake`, `scare`, `trim`), locus/Strong's
+  evidence, and provenance notes, routing them to M7 scholarly
+  judgment per the dureth precedent. Asset
+  `unresolved-adjudications.json` version 1.0.0 → 1.1.0 with a
+  `corrected` + `corrections` provenance block; the census inventory
+  was updated consistently. No lexicon attestations were
+  manufactured (the pinned M3 lexicon is scoped to its candidate
+  classes; a full correction path would require an additive lexicon
+  re-derivation v2 from the preserved M3 source). Source-token
+  spelling is untouched.
+- **M2-C — note-required safeguard:** `load_adjudications` now
+  fail-closed validates that every adjudicated identity record
+  (classes in `ADJUDICATED_IDENTITY_CLASSES`) carries a meaningful
+  note: present, a string, ≥ 10 characters after stripping,
+  alphabetic, non-placeholder, and not a mere repetition of the token
+  or class name. All violations are collected and raised together.
+  The gate is deliberately narrow (mechanical families and pending /
+  judgment classes are gated by their own mechanisms); the corrected
+  three records carry complete notes.
+
+### Six-class resolution and evidence taxonomy (M2-A)
+
+1. **Frozen Decision-2 contract** — irregular table, guarded regular
+   rules, and default under the attestation gate. Canonical, strongest,
+   never overridden by anything below.
+2. **Deterministic extension** (`resolution.py`, M6 extension tier) —
+   a unique attested candidate under the frozen rule mirror (e.g.
+   -ed e-restoration). Corpus-attested; additive.
+3. **Mechanical identity mechanisms** (M1/M2/M5/M6 class-gated) —
+   contract-default restoration under a verified uniqueness guard and
+   self-attestation; disposition-only per M2-A; additive.
+4. **External lexicon attestation** (M3) — the pinned
+   `external-lexicon-en-v1.json` (SHA-256 `5619154f…`, fail-closed)
+   attests unsurfaced bases; never consulted where corpus attestation
+   or Decision-2 already decides.
+5. **Owner-adjudicated policy classes** — M4 proper-noun identity
+   (Option A, exact adjudicated inventory); deferred en-dash and
+   normalization policies remain pending by owner decision.
+6. **Scholarly judgment and protected abstentions** (M7,
+   false-friend exclusions, ambiguous abstentions) — honest nulls; a
+   lemma is never manufactured.
+
+### Emission integration (bounded, owner-authorized)
+
+`unresolved.build_resolution_stack(kjv_books, contract,
+corpus_surfaces, adjudications, lexicon=None)` runs once,
+corpus-wide, in `stage_s3` before family construction. Precedence
+per token is explicit and deterministic: frozen Decision-2 (applied
+per token in `_build_kjv`; never overridden) > extension >
+class-gated mechanism dispositions over the adjudicated population
+(`no-evidence`, `abstained-apostrophe`, `abstained-invalid-unit`,
+`excluded-false-friend`; extension-level `ambiguous` /
+`abstained-no-rule` never reach the mechanism tier). Protected,
+pending, judgment, and abstained tokens receive no stack entry —
+emission preserves the honest null. `morphemes.build_family` gains
+an optional `additive_stack` parameter (absent = byte-identical
+frozen-only behavior); additive counts land in a separate
+`observations["additive_mechanisms"]` key, leaving the existing
+`lemma_mechanisms` untouched. Additive bases get Lemma entities, so
+morpheme → lemma references stay valid. No schema change:
+`x_obd_provenance` remains forbidden on kjv1769 morphemes (P1 rule);
+tier provenance lives in (1) the informational
+`dataset-metadata.json` eng `lemma_origins.additive_stack` entry,
+(2) the deterministic `resolution-stack-report.json` validation
+artifact written by `stage_s3`, and (3) this addendum. The lexicon
+pin is now a production constant (`stages.EXTERNAL_LEXICON` /
+`EXTERNAL_LEXICON_SHA256`), loaded fail-closed.
+
+### Real-corpus verification (production S1 kjv1769 IR, 66 books)
+
+Per-book `build_family`, frozen-only vs integrated:
+
+- 744,689 kjv1769 morphemes; frozen-only resolved 715,630;
+  integrated resolved 743,387 = 715,630 frozen + 13,212 extension +
+  14,545 mechanism; honest nulls 1,302.
+- Frozen-resolved morphemes are byte-identical between the two runs
+  (per-morpheme assertion); additive entries only fill previously
+  null slots.
+- Deterministic: repeated runs are byte-identical (morphemes and
+  stack summary).
+- Full-population validation (15,847 occ / 1,998 tokens) after the
+  M2-B correction: all checks pass; resolved 14,545 / 1,631;
+  `requires-scholarly-judgment` 115 / 24; exactly three dispositions
+  moved versus the pre-correction run; all others unchanged.
+
+### Boundary confirmation
+
+Canonical emission integration does not authorize publication or
+release, full S0–S5 execution, schema change, frozen-asset change,
+SBL integration, en-dash resolution, or automatic M7 resolution.
+Conflict 2 (reference validator vs contract-mandated null
+`lemma_id`) remains pinned and open.

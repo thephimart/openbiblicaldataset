@@ -60,9 +60,9 @@ import zipfile
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-from . import align, cache, coverage, emit, harness, join, \
-    manifest as manifest_mod, morphemes, q10, serialize, translit, \
-    validate
+from . import align, cache, coverage, emit, external_lexicon, harness, \
+    join, manifest as manifest_mod, morphemes, q10, serialize, \
+    translit, unresolved, validate
 from . import ingest_kjv, ingest_lexicon, ingest_morphgnt, ingest_oshb
 
 # ---------------------------------------------------------------------------
@@ -97,6 +97,16 @@ SOURCES_RECORDS = [
 
 DECISION_2_TABLE = Path("scripts/obd/assets/proposed-table.json")
 DECISION_2_RULES = Path("scripts/obd/assets/proposed-rules.json")
+
+# M3 external lexicon (owner-approved 2026-12-27; pinned in
+# docs/DERIVATION-v1.0.md and recorded in the asset's derivation
+# block). Fail-closed, local-first: the emission stack loads the
+# asset only against this exact SHA-256; a mismatch is a hard stop,
+# never a silent fallback (the derivation source itself is preserved
+# at Archivum-assets openbiblicaldataset/external-lexicon-m3/).
+EXTERNAL_LEXICON = Path("scripts/obd/assets/external-lexicon-en-v1.json")
+EXTERNAL_LEXICON_SHA256 = ("5619154fc00d982a870356d9285b0afa0d6d99"
+                           "fb66733bd20a8cc2464aef4ae1")
 
 
 class StageError(Exception):
@@ -847,13 +857,30 @@ def stage_s3(repo_root, asset_root, ir, alignment_bundles, registry,
     families_out["sblgnt"] = partitions
     emit.emit_family(out_root, "sblgnt", partitions)
 
-    # -- kjv1769 family (decision-2 contract) -----------------------------
+    # -- kjv1769 family (decision-2 contract + approved additive stack) --
+    # Owner-authorized 2026-12-28 (bounded canonical English lemma
+    # emission integration): the additive resolution stack runs once,
+    # corpus-wide, before family construction. Precedence is explicit
+    # and deterministic (unresolved.build_resolution_stack): frozen
+    # Decision-2 (applied per token inside _build_kjv, never
+    # overridden) > deterministic extension > class-gated mechanism
+    # dispositions. Protected, pending, judgment, and abstained
+    # tokens get no stack entry — emission preserves the honest null.
+    lexicon = external_lexicon.ExternalLexicon.load(
+        repo_root / EXTERNAL_LEXICON,
+        expected_sha256=EXTERNAL_LEXICON_SHA256)
+    stack = unresolved.build_resolution_stack(
+        ir["kjv1769"]["books"], contract, surfaces,
+        unresolved.load_adjudications(
+            repo_root / "scripts/obd/assets/unresolved-adjudications.json"),
+        lexicon=lexicon)
     partitions = []
     for book in registry.books:
         book_id = book["book_id"]
         words, morphs, lemmas, _obs = morphemes.build_family(
             "kjv1769", ir["kjv1769"]["books"][book_id],
-            english_contract=contract, corpus_surfaces=surfaces)
+            english_contract=contract, corpus_surfaces=surfaces,
+            additive_stack=stack)
         partitions.append((book_id, words, morphs))
         lemma_lists["eng"].append(lemmas)
     families_out["kjv1769"] = partitions
@@ -902,6 +929,25 @@ def stage_s3(repo_root, asset_root, ir, alignment_bundles, registry,
     emit.emit_dataset_metadata(out_root)
     ds_path, digest = emit.finalize_dataset(out_root)
 
+    # -- resolution-stack audit report (validation artifact, never
+    # into the IR; deterministic, no clock) --------------------------------
+    if validation_dir is not None:
+        report = {
+            "stage": "s3-resolution-stack",
+            "precedence": ["frozen-decision-2", "extension",
+                           "mechanism-dispositions"],
+            "summary": stack["summary"],
+            "by_token": stack["by_token"],
+            "population_decisions": stack["decisions"],
+            "mechanism_dispositions": stack["dispositions"],
+        }
+        Path(validation_dir).mkdir(parents=True, exist_ok=True)
+        (Path(validation_dir) / "resolution-stack-report.json") \
+            .write_text(json.dumps(report, indent=1,
+                                   ensure_ascii=False,
+                                   sort_keys=True) + "\n",
+                        encoding="utf-8")
+
     # -- structural-tier gate (plan S3 validation) ---------------------------
     docs = stage_s3_structural_tier(repo_root, asset_root, ir,
                                     alignment_bundles, out_root,
@@ -909,7 +955,8 @@ def stage_s3(repo_root, asset_root, ir, alignment_bundles, registry,
                                     run_directory=validation_dir)
     return {"output_root": str(out_root), "dataset": str(ds_path),
             "content_digest": digest, "alignment_counts":
-            alignment_counts, "validation_docs": docs}
+            alignment_counts, "validation_docs": docs,
+            "resolution_stack": stack["summary"]}
 
 
 def stage_s3_structural_tier(repo_root, asset_root, ir,

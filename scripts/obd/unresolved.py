@@ -1286,3 +1286,138 @@ class UnresolvedResolver:
                            == sum(sum(v.values())
                                   for v in by_class.values())),
         }
+
+# ---------------------------------------------------------------------------
+# Emission-side resolution stack (owner-authorized 2026-12-28: bounded
+# canonical English lemma emission integration)
+# ---------------------------------------------------------------------------
+
+# The extension statuses that form the adjudicated unresolved
+# population (census identity: 15,847 occ / 1,998 tokens at
+# production scale). The extension's own ``resolved`` decisions are
+# the stack's second tier. ``ambiguous`` and ``abstained-no-rule``
+# are extension-level abstentions that never receive a mechanism
+# disposition: one mechanism must not override a stronger or
+# protected abstention from another tier.
+RESOLUTION_POPULATION_STATUSES = frozenset({
+    "no-evidence", "abstained-apostrophe", "abstained-invalid-unit",
+    "excluded-false-friend",
+})
+
+
+def build_resolution_stack(kjv_books, contract, corpus_surfaces,
+                           adjudications, lexicon=None):
+    """The approved additive resolution stack for canonical emission.
+
+    Explicit, deterministic precedence for one token:
+
+    1. **Frozen Decision-2 contract** (strongest). The caller applies
+       ``contract.derive`` per token; the stack never resolves or
+       reclassifies a frozen token (frozen decisions arrive as
+       ``not-eligible`` and are ignored here).
+    2. **Additive deterministic extension** (``resolution.py``): a
+       unique attested candidate under the frozen rule mirror.
+    3. **Adjudicated mechanism dispositions** (``UnresolvedResolver``,
+       class-gated M1–M7) over the extension's abstained/excluded
+       population (``RESOLUTION_POPULATION_STATUSES``).
+
+    Protected false-friend exclusions, pending policies, scholarly
+    judgment cases, and every abstention produce no entry: emission
+    preserves the honest null. A lemma is never manufactured.
+
+    Pure and deterministic: same inputs → identical outputs; no
+    clock, no randomness, no I/O. The M2-C note-required safeguard
+    runs over the adjudications before any mechanism consumes them.
+
+    Returns a dict:
+
+    - ``by_token``: raw token → {lemma_surface, lemma_id, tier,
+      mechanism, chain, adjudication_class} for every token the
+      additive stack resolves (tier ``"extension"`` or
+      ``"mechanism"``); sorted for stable serialization;
+    - ``summary``: corpus/population identity, extension summary,
+      mechanism summary, and per-tier/per-mechanism counts;
+    - ``decisions``: the extension decisions of the unresolved
+      population (per-occurrence context + frozen evidence);
+    - ``dispositions``: the mechanism dispositions of the same
+      population (per-occurrence audit trail). The
+      extension-resolved occurrences are auditable by deterministic
+      re-run (their per-occurrence candidates are reproducible from
+      the pinned inputs, not restated here).
+
+    Fail-closed: a token the stack resolves to two different lemma
+    surfaces (impossible for a pure function) is an error, never a
+    last-write-wins.
+    """
+    validate_adjudication_notes(adjudications)
+    extension = resolution.ResolutionExtension(contract, corpus_surfaces)
+    report = extension.resolve_corpus(kjv_books)
+    resolver = UnresolvedResolver(contract, corpus_surfaces,
+                                  adjudications, extension=extension,
+                                  lexicon=lexicon)
+    population = [d for d in report["decisions"]
+                  if d["status"] in RESOLUTION_POPULATION_STATUSES]
+    run = resolver.resolve_decisions(population)
+
+    by_token = {}
+
+    def _put(token, entry):
+        prev = by_token.get(token)
+        if prev is not None and prev != entry:
+            raise ValueError(
+                f"resolution stack conflict for {token!r}: "
+                f"{prev!r} vs {entry!r} — a pure stack must not "
+                "produce competing resolutions")
+        by_token[token] = entry
+
+    for d in report["decisions"]:
+        if d["status"] != "resolved":
+            continue
+        _put(d["token"], {
+            "lemma_surface": d["lemma_surface"],
+            "lemma_id": d["lemma_id"],
+            "tier": "extension",
+            "mechanism": d.get("rule"),
+            "chain": ["extension"],
+            "adjudication_class": None,
+        })
+    for disp in run["dispositions"]:
+        if disp["status"] != "resolved":
+            continue
+        _put(disp["token"], {
+            "lemma_surface": disp["lemma_surface"],
+            "lemma_id": disp["lemma_id"],
+            "tier": "mechanism",
+            "mechanism": disp.get("mechanism"),
+            "chain": list(disp.get("chain") or []),
+            "adjudication_class": disp.get("adjudication_class"),
+        })
+
+    tier_counts = {"extension": 0, "mechanism": 0}
+    mech_counts = {}
+    for entry in by_token.values():
+        tier_counts[entry["tier"]] += 1
+        key = f"{entry['tier']}:{entry['mechanism']}"
+        mech_counts[key] = mech_counts.get(key, 0) + 1
+    pop_statuses = {}
+    for d in population:
+        pop_statuses[d["status"]] = pop_statuses.get(d["status"], 0) + 1
+
+    summary = {
+        "corpus_occurrences": len(report["decisions"]),
+        "extension_summary": report["summary"],
+        "population_statuses": dict(sorted(pop_statuses.items())),
+        "population_occurrences": len(population),
+        "population_distinct_tokens": len(
+            {d["token"] for d in population}),
+        "mechanism_summary": run["summary"],
+        "stack_resolved_tokens": len(by_token),
+        "stack_resolved_by_tier": dict(sorted(tier_counts.items())),
+        "by_token_mechanism": dict(sorted(mech_counts.items())),
+    }
+    return {
+        "by_token": dict(sorted(by_token.items())),
+        "summary": summary,
+        "decisions": population,
+        "dispositions": run["dispositions"],
+    }

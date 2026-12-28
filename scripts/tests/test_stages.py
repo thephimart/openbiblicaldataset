@@ -82,12 +82,17 @@ class StagesFixture(unittest.TestCase):
                                                             encoding="utf-8")
         (self.repo / "scripts" / "obd" / "align.py").write_text(
             "# stub\n", encoding="utf-8")
-        # The decision-2 contract assets and the reference validator
-        # are real production artifacts the stages consume.
+        # The decision-2 contract assets, the reference validator,
+        # and the approved additive-stack assets are real production
+        # artifacts the stages consume.
         shutil.copy(REPO / "scripts/obd/assets/proposed-table.json",
                     self.repo / "scripts/obd/assets/proposed-table.json")
         shutil.copy(REPO / "scripts/obd/assets/proposed-rules.json",
                     self.repo / "scripts/obd/assets/proposed-rules.json")
+        shutil.copy(REPO / "scripts/obd/assets/external-lexicon-en-v1.json",
+                    self.repo / "scripts/obd/assets/external-lexicon-en-v1.json")
+        shutil.copy(REPO / "scripts/obd/assets/unresolved-adjudications.json",
+                    self.repo / "scripts/obd/assets/unresolved-adjudications.json")
         shutil.copy(REPO / "tools" / "validate.py",
                     self.repo / "tools" / "validate.py")
         (self.repo / "data" / "core" / "books.json").write_text(
@@ -557,6 +562,46 @@ class TestRunBuild(StagesFixture):
             s1["output_root"], s2["output_root"],
             ("2026-12-24T00:00:00Z", "2026-12-24T00:00:01Z"))
         self.assertTrue(passed, findings)
+
+    def test_resolution_stack_report_written(self):
+        # The approved additive stack runs corpus-wide in S3 and
+        # leaves a deterministic audit artifact in the validation
+        # dir (never into the IR).
+        self.use_clean_fixtures()
+        summary = self.run_build()
+        report = json.loads((self.build / "validation"
+                             / "resolution-stack-report.json")
+                            .read_text(encoding="utf-8"))
+        self.assertEqual(report["stage"], "s3-resolution-stack")
+        self.assertEqual(report["precedence"],
+                         ["frozen-decision-2", "extension",
+                          "mechanism-dispositions"])
+        self.assertEqual(report["summary"], summary["resolution_stack"])
+        # Every audit occurrence reconciles exactly once.
+        self.assertTrue(
+            report["summary"]["mechanism_summary"]["reconciles"])
+        # The audit covers the population: decisions + dispositions
+        # reconcile with the population occurrence count.
+        self.assertEqual(
+            len(report["population_decisions"]),
+            report["summary"]["population_occurrences"])
+        self.assertEqual(
+            len(report["mechanism_dispositions"]),
+            report["summary"]["population_occurrences"])
+
+    def test_dataset_metadata_records_additive_stack(self):
+        # Provenance without schema change: the informational
+        # dataset-metadata.json carries the additive-stack origin
+        # entry for the eng lemma tier.
+        self.use_clean_fixtures()
+        summary = self.run_build()
+        meta = json.loads((Path(summary["output_root"])
+                           / "dataset-metadata.json")
+                          .read_text(encoding="utf-8"))
+        eng = meta["lemma_origins"]["eng"]
+        self.assertIn("additive_stack", eng)
+        self.assertIn("unresolved-adjudications.json v1.1.0",
+                      eng["additive_stack"])
 
 
 def _tree(root, exclude=("core/dataset.json",)):

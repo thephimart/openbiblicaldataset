@@ -260,5 +260,91 @@ class TestKjvDerivedMorphemes(unittest.TestCase):
         self.assertFalse(any("x_obd_provenance" in x for x in m))
 
 
+class TestKjvAdditiveStack(unittest.TestCase):
+    """The approved additive emission stack (owner-authorized
+    2026-12-28) consulted when the frozen contract leaves a token
+    unknown. The stack's by_token shape is exactly what
+    ``unresolved.build_resolution_stack`` returns; here a synthetic
+    stack pins the emission-side contract: additive resolutions get
+    Lemma entities (so morpheme lemma_id references stay valid),
+    frozen results are never overridden, and an absent/empty stack is
+    byte-identical to the frozen-only behavior."""
+
+    def setUp(self):
+        self.kjv = ingest_kjv.parse_raw_book(fixtures.KJV_RAW_TSA,
+                                             "Tsa", "TSA")
+        self.contract = morphemes.EnglishLemmaContract(
+            table={"don": "do"}, rules=[])
+        self.surfaces = {"In", "the", "beginning", "God", "said",
+                         "don\u2019t"}
+
+    def _stack(self, entries):
+        return {"by_token": entries, "summary": {}, "decisions": [],
+                "dispositions": []}
+
+    def _entry(self, surface, tier="mechanism", mechanism="M2",
+               chain=None):
+        return {"lemma_surface": surface,
+                "lemma_id": morphemes.lemma_id("eng", surface),
+                "tier": tier, "mechanism": mechanism,
+                "chain": chain or [tier], "adjudication_class": None}
+
+    def test_additive_entry_resolves_frozen_unknown(self):
+        # "don’t" is the fixture's frozen-unknown token (internal
+        # apostrophe). With the stack it derives additively; the
+        # additive counts land in their own observation key and the
+        # frozen-only mechanism counts stay untouched.
+        stack = self._stack({"don’t": self._entry("do")})
+        w, m, l, obs = morphemes.build_family(
+            "kjv1769", self.kjv, english_contract=self.contract,
+            corpus_surfaces=self.surfaces, additive_stack=stack)
+        dont = [x for x in m if x["verse_id"] == "TSA.1.2"][0]
+        self.assertEqual(dont["lemma_id"],
+                         morphemes.lemma_id("eng", "do"))
+        self.assertIn("mechanism:M2", obs["additive_mechanisms"])
+        self.assertEqual(obs["lemma_mechanisms"].get("unknown", 0), 1)
+        # The additive base gets a Lemma entity: every emitted
+        # morpheme lemma_id reference must resolve (validator rule).
+        self.assertTrue(any(x["lemma_id"] == dont["lemma_id"]
+                            for x in l))
+
+    def test_additive_entry_never_overrides_frozen(self):
+        # "God" is frozen-resolved (default -> "god"). A stack entry
+        # for the same token must be ignored.
+        stack = self._stack({"God": self._entry("deity")})
+        w, m, l, obs = morphemes.build_family(
+            "kjv1769", self.kjv, english_contract=self.contract,
+            corpus_surfaces=self.surfaces, additive_stack=stack)
+        god = [x for x in m if x["surface"] == "God"][0]
+        self.assertEqual(god["lemma_id"],
+                         morphemes.lemma_id("eng", "god"))
+        self.assertEqual(obs["additive_mechanisms"], {})
+
+    def test_absent_or_empty_stack_is_frozen_only(self):
+        base = morphemes.build_family(
+            "kjv1769", self.kjv, english_contract=self.contract,
+            corpus_surfaces=self.surfaces)
+        empty = morphemes.build_family(
+            "kjv1769", self.kjv, english_contract=self.contract,
+            corpus_surfaces=self.surfaces,
+            additive_stack={"by_token": {}})
+        self.assertEqual(base[0], empty[0])
+        self.assertEqual(base[1], empty[1])
+        self.assertEqual(base[2], empty[2])
+        self.assertEqual(empty[3]["lemma_mechanisms"],
+                         base[3]["lemma_mechanisms"])
+
+    def test_unknown_token_outside_stack_keeps_null(self):
+        # A stack that does not cover a frozen-unknown token leaves
+        # the honest null (protected/pending/judgment/abstained
+        # tokens get no entry by design).
+        stack = self._stack({})
+        w, m, l, obs = morphemes.build_family(
+            "kjv1769", self.kjv, english_contract=self.contract,
+            corpus_surfaces=self.surfaces, additive_stack=stack)
+        dont = [x for x in m if x["verse_id"] == "TSA.1.2"][0]
+        self.assertIsNone(dont["lemma_id"])
+
+
 if __name__ == "__main__":
     unittest.main()

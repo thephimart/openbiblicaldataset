@@ -228,7 +228,8 @@ class EnglishLemmaContract:
 
 def build_family(text_id, word_records, morpheme_records=None,
                  alignments_by_verse=None, english_contract=None,
-                 corpus_surfaces=None, transliterator=None):
+                 corpus_surfaces=None, transliterator=None,
+                 additive_stack=None):
     """Build the Word + Morpheme entity lists and Lemma entities for
     one book in one family.
 
@@ -237,11 +238,19 @@ def build_family(text_id, word_records, morpheme_records=None,
     ``english_contract`` / ``corpus_surfaces``: required for kjv1769
     (decision-2 mechanism). ``transliterator``: the frozen SBL Greek
     transliterator (callable value→component); required for sblgnt.
+    ``additive_stack``: the approved post-Decision-2 emission stack
+    from ``unresolved.build_resolution_stack`` (owner-authorized
+    2026-12-28); kjv1769 only. When present, a token the frozen
+    contract leaves unknown consults the stack (extension, then
+    class-gated mechanism dispositions — explicit precedence, never
+    overriding a frozen result). When absent, emission is exactly the
+    frozen-contract-only behavior.
     """
     words_out, morphemes_out, lemmas_out = [], [], {}
     observations = {"c3_anchors": 0, "empty_elements": 0,
                     "dropped_edge_strip_tokens": 0,
-                    "lemma_mechanisms": {}}
+                    "lemma_mechanisms": {},
+                    "additive_mechanisms": {}}
 
     if text_id == "wlc":
         _build_wlc(word_records, morpheme_records or [],
@@ -256,7 +265,8 @@ def build_family(text_id, word_records, morpheme_records=None,
                 "kjv1769 morpheme layer requires the decision-2 "
                 "contract and the corpus attestation surface set")
         _build_kjv(word_records, english_contract, corpus_surfaces,
-                   words_out, morphemes_out, lemmas_out, observations)
+                   words_out, morphemes_out, lemmas_out, observations,
+                   additive_stack=additive_stack)
     else:
         raise MorphemeError(f"unknown family text_id {text_id!r}")
 
@@ -405,11 +415,21 @@ def _build_sblgnt(word_records, words_out, morphemes_out, lemmas_out,
 
 
 def _build_kjv(word_records, contract, corpus_surfaces, words_out,
-               morphemes_out, lemmas_out, observations):
+               morphemes_out, lemmas_out, observations,
+               additive_stack=None):
     """Derived English morphemes: the Q10 contracted split; per-verse
     contiguous morpheme positions in reading order (element position
-    ascending, then word ordinal ascending — design §9.2 item 5)."""
+    ascending, then word ordinal ascending — design §9.2 item 5).
+
+    With ``additive_stack`` (the approved emission stack from
+    ``unresolved.build_resolution_stack``), a token the frozen
+    contract leaves unknown consults the stack — extension tier first,
+    then class-gated mechanism dispositions, in the stack's explicit
+    precedence. The frozen result is never overridden, and tokens the
+    stack deliberately does not resolve (protected, pending,
+    judgment, abstained) keep the honest null lemma_id."""
     per_verse_pos = {}
+    stack_by_token = ((additive_stack or {}).get("by_token") or {})
     for w in sorted(word_records,
                     key=lambda r: (r["verse_id"], r["position"])):
         vid, pos = w["verse_id"], w["position"]
@@ -435,6 +455,14 @@ def _build_kjv(word_records, contract, corpus_surfaces, words_out,
             base, mechanism = contract.derive(token, corpus_surfaces)
             observations["lemma_mechanisms"][mechanism] = \
                 observations["lemma_mechanisms"].get(mechanism, 0) + 1
+            if base is None and additive_stack is not None:
+                entry = stack_by_token.get(token)
+                if entry is not None:
+                    base = entry["lemma_surface"]
+                    label = f"{entry['tier']}:{entry['mechanism']}"
+                    observations["additive_mechanisms"][label] = \
+                        observations["additive_mechanisms"].get(
+                            label, 0) + 1
             lid = lemma_id("eng", base) if base is not None else None
             if base is not None:
                 # Decision 2 representation: surface and
