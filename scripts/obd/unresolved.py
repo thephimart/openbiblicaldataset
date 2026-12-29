@@ -98,14 +98,24 @@ For each unresolved occurrence, in order:
    (class ``PROPER_NAME``; never inferred from capitalization or
    heuristics), the lemma is the token's own lowercased surface
    under the existing lemma-ID convention, gated on the approved
-   corpus-surface evidence gate. En-dash compound names are
-   explicitly deferred to the pending normalization policy and are
-   never resolved, split, or normalized here.
+   corpus-surface evidence gate.
+6b. **M4e en-dash name identity** (E3 policy, owner assignment
+   2026-12-28) — the M4 en-dash deferral is closed by the only
+   treatment consistent with the standing authorities: Q10 retains
+   the en dash inside tokens (no internal splitting), and the M4
+   deferral itself forbade stripping, replacing, splitting, or
+   normalizing. For the exact adjudicated ``PROPER_NAME_ENDASH``
+   inventory the lemma is the token's own lowercased surface with
+   the en dash preserved verbatim, under the same corpus-surface
+   evidence gate and the existing deterministic ID sanitizer
+   (non-alphanumeric characters encode to ``.``). Components are
+   never split into separate lemmas; the source form is preserved
+   in every record. En-dash possessives delegate through M6 like
+   any other name's possessives.
 7. **Documented dispositions for the remainder** — M3
    (``pending-external-lexicon``: regular inflections whose bases are
    valid English but unsurfaced in the KJV, plus unattested M1
-   candidates), the en-dash deferral
-   (``pending-proper-noun-policy``), the normalization-pending
+   candidates), the normalization-pending
    punctuation artifacts, M7 (``requires-scholarly-judgment``,
    carrying the census rationale), and the protected false-friend
    exclusions.
@@ -180,13 +190,19 @@ def normalize_markup_token(token):
 # ---------------------------------------------------------------- M6 possessive
 
 # Internal singular possessive: X’s / X's  (base X).
-_POSSESSIVE_INTERNAL = re.compile(r"^([A-Za-z]+)['\u2019]s$")
+# E3 (2026-12-28): the base character class includes U+2013 so an
+# en-dash compound name's possessive (e.g. I–chabod’s) parses as
+# possessive morphology over the name base, exactly like any other
+# name's possessive (M4 decision: possessives inherit through M6
+# delegation). Additive: only en-dash-containing tokens change
+# behavior (they previously fell through to the class disposition).
+_POSSESSIVE_INTERNAL = re.compile(r"^([A-Za-z\u2013]+)['\u2019]s$")
 # Trailing plural possessive: Xs’ / Xs'  (base Xs — the base's own
 # resolution decides singularization; e.g. sons’ -> sons -> son).
-_POSSESSIVE_EDGE_PLURAL = re.compile(r"^([A-Za-z]+s)['\u2019]$")
+_POSSESSIVE_EDGE_PLURAL = re.compile(r"^([A-Za-z\u2013]+s)['\u2019]$")
 # Trailing singular possessive: X’ / X'  (base X; e.g. Felix’,
 # cockatrice’ — census-verified trailing possessives).
-_POSSESSIVE_EDGE_SINGULAR = re.compile(r"^([A-Za-z]+)['\u2019]$")
+_POSSESSIVE_EDGE_SINGULAR = re.compile(r"^([A-Za-z\u2013]+)['\u2019]$")
 
 
 def analyze_possessive(token):
@@ -194,8 +210,10 @@ def analyze_possessive(token):
 
     Returns ``(kind, base_or_None, reason)`` where kind is one of
     ``internal`` / ``edge-plural`` / ``edge-singular`` / ``none``.
-    The base never contains an apostrophe and is always a well-formed
-    unit; anything else is an explicit rejection.
+    The base never contains an apostrophe; it is letters plus (E3,
+    2026-12-28) optionally the en dash U+2013, so an en-dash
+    compound name's possessive delegates through M6 like any other
+    name's. Anything else is an explicit rejection.
     """
     m = _POSSESSIVE_INTERNAL.match(token)
     if m:
@@ -937,6 +955,12 @@ PENDING_LEXICON_CLASSES = frozenset({
 # names are explicitly DEFERRED pending the separate normalization
 # policy — they stay pending and are never normalized here.
 PROPER_NAME_IDENTITY_CLASSES = frozenset({"PROPER_NAME"})
+# E3 en-dash name policy (owner assignment 2026-12-28): the M4
+# deferral is closed by the M4e preserved-form identity path. The
+# class stays a member of PENDING_PROPER_NOUN_CLASSES as a
+# fail-closed fallback only — the E3 branch in the invalid-unit
+# dispatch fires first for every token of this class.
+ENDASH_NAME_IDENTITY_CLASSES = frozenset({"PROPER_NAME_ENDASH"})
 PENDING_PROPER_NOUN_CLASSES = frozenset({
     "PROPER_NAME_ENDASH",
 })
@@ -1176,6 +1200,9 @@ class UnresolvedResolver:
 
         # ---- invalid units that are not markup/possessive --------------
         if not q10.is_unit_valid_english(working):
+            if cls in ENDASH_NAME_IDENTITY_CLASSES:
+                return self._resolve_endash_name_identity(
+                    working, disposition, note)
             if cls in PENDING_PROPER_NOUN_CLASSES:
                 disposition.update({
                     "status": "pending-proper-noun-policy",
@@ -1294,8 +1321,9 @@ class UnresolvedResolver:
         approved corpus-surface evidence gate (exact then case-fold,
         as everywhere else). A name that fails the gate abstains; it
         is never force-resolved. En-dash compound names are NOT in
-        this inventory — they remain deferred to the normalization
-        policy and never reach this mechanism."""
+        this inventory — they take the E3 preserved-form path
+        (``_resolve_endash_name_identity``, mechanism M4e) and never
+        reach this mechanism."""
         lower = working.lower()
         tier, evidence = self._attest(lower)
         disposition["chain"].append("M4")
@@ -1318,6 +1346,68 @@ class UnresolvedResolver:
             "attestation_tier": tier,
             "evidence": {"adjudication_note": note,
                          "self_attestation": evidence},
+        })
+        return disposition
+
+    def _resolve_endash_name_identity(self, working, disposition,
+                                      note):
+        """M4e — E3 en-dash name policy: preserved-form identity.
+
+        Owner assignment 2026-12-28 closed the M4 en-dash deferral.
+        The treatment is derived entirely from standing authorities,
+        not a new convention:
+
+        - Q10 (owner-selected, v9 decision 11): the en dash is
+          retained inside tokens; no internal splitting — so the
+          token stays whole and the dash is never split out;
+        - the M4 deferral's own boundary: the en dashes are "never
+          stripped, replaced, split, or normalized" — preserved-form
+          identity is the only treatment consistent with that
+          boundary;
+        - M4 Option A convention: a proper name's lemma is its own
+          lowercased surface under the corpus-surface evidence gate;
+        - the existing deterministic ID sanitizer
+          (``ids.sanitize_id_component``): non-alphanumeric
+          characters encode to ``.`` (the established encoding for
+          source-provided values with punctuation, as for the
+          Hebrew OSHB lemmas) — schema v0.2.0 identifiers stay
+          ASCII.
+
+        The lemma is the token's own lowercased surface with the en
+        dash preserved verbatim; the record preserves the original
+        surface and case. Components are never split into separate
+        lemmas (the compound name is the lexical unit; splitting
+        would destroy the source-marked element structure and merge
+        nothing). Gate failure abstains (``abstained-no-evidence``),
+        exactly as in M4 — a name is never force-resolved. En-dash
+        possessives reach this path through M6 delegation (the
+        possessive regexes admit U+2013 in the base, E3)."""
+        lower = working.lower()
+        tier, evidence = self._attest(lower)
+        disposition["chain"].append("M4e")
+        if tier is None:
+            disposition.update({
+                "status": "abstained-no-evidence",
+                "mechanism": "M4e",
+                "evidence": {"reason": "adjudicated en-dash name "
+                             "fails the corpus-surface evidence "
+                             "gate; never force-resolved",
+                             "note": note},
+            })
+            return disposition
+        disposition.update({
+            "status": "resolved",
+            "mechanism": "+".join(disposition["chain"]),
+            "rule": "identity-proper-name-endash",
+            "lemma_surface": lower,
+            "lemma_id": morphemes.lemma_id("eng", lower),
+            "attestation_tier": tier,
+            "evidence": {"adjudication_note": note,
+                         "self_attestation": evidence,
+                         "policy": "E3 preserved-form identity "
+                                   "(Q10 retention; M4 Option A "
+                                   "convention; en dash verbatim)",
+                         "source_form_preserved": True},
         })
         return disposition
 

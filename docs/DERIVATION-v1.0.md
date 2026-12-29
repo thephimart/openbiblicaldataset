@@ -753,3 +753,83 @@ archaic source variants — a permanent residual property of the
 scoped lexicon per the M3 decision). Closing any of those requires
 a new owner decision (en-dash policy, lexicon re-derivation), not
 more investigation.
+
+## Addendum — E3 en-dash name policy: preserved-form identity (M4e), 2026-12-29
+
+Implementation sprint for the E3 residual (254 tokens / 761
+occurrences, class `PROPER_NAME_ENDASH`). Isolated worktree branch
+`work/e3-endash-name-policy` from `fde21ae`; **uncommitted, pending
+owner approval** (no commit/push per the sprint boundary).
+
+### Policy (derived from standing authorities; no new convention)
+
+- **Q10** (owner-selected, v9 decision 11): the en dash is retained
+  inside tokens; no internal splitting — the token stays whole.
+- **M4 deferral boundary** (owner-approved 2026-12-27): the en
+  dashes are "never stripped, replaced, split, or normalized."
+  Preserved-form identity is the only treatment consistent with
+  that boundary.
+- **M4 Option A convention**: a proper name's lemma is its own
+  lowercased surface under the corpus-surface evidence gate.
+- **Existing ID sanitizer** (`ids.sanitize_id_component`):
+  non-alphanumeric characters encode to `.` (the established
+  encoding for source-provided punctuated values); schema v0.2.0
+  identifiers stay ASCII; Lemma.surface is UTF-8 (en dash legal).
+
+The lemma is the token's own lowercased surface **with the en dash
+preserved verbatim** (mechanism `M4e`, rule
+`identity-proper-name-endash`). Components are never split into
+separate lemmas; the source form is preserved in every record; the
+gate fails closed (`abstained-no-evidence`).
+
+### Source-form provenance (verified)
+
+The en dashes are the orthography of the authoritative CrossWire
+KJV module: they appear inside `<w savlm=...>` elements in the raw
+acquisition cache (e.g. 1SA "Ramathaim–zophim", DEU
+"Bashan–havoth"); the OBD ingest/normalize path contains no dash
+mapping. All 254 tokens carry U+2013 only (plus one U+2019
+possessive). Classification: Hebrew compound proper names with
+orthographically marked element boundaries (245 two-element, 8
+three-element, 1 four-element) — lexical/orthographic name-internal
+marking, not syntactic or editorial.
+
+### Possessives
+
+The M6 possessive regexes now admit U+2013 in the base character
+class (additive: only en-dash-containing tokens change behavior),
+so `I–chabod’s` parses as possessive morphology, delegates to its
+adjudicated base, and inherits the resolution (`M6+M4e`, lemma
+`i–chabod`) — exactly the M4 decision's possessive pattern.
+
+### Results
+
+- Full suite: 509 tests OK (16 new E3 tests; two pins updated: the
+  en-dash possessive now delegates; the M4 deferral pin superseded).
+- Full-population validation: reconciles 15,847 / 1,998; all eight
+  checks; resolved 15,421 / 1,909 (was 14,660 / 1,655);
+  `pending-proper-noun-policy` gone (PROPER_NAME_ENDASH: 761/761
+  resolved — M4e 760 + M6+M4e 1); all other populations unchanged
+  (protected 114, en-dash-free pending-normalization 13, lexicon
+  pending 80, abstentions 219).
+- Emission comparison: integrated 744,263 / 744,689 (was 743,502);
+  additive 28,633 (was 27,872, +761 exactly); honest nulls 426
+  (was 1,187); frozen-only 715,630 unchanged; deterministic.
+- Frozen invariants byte-identical: table `50e86e24…`, rules
+  `39fed9e9…`, lexicon `5619154f…`, tools/validate.py `85a3cc06…`,
+  adjudication asset `b6a00d82…` (unmodified), schema `138d1b97…`.
+  Conflict-2 disclosure untouched; M8/M2/M3 populations untouched;
+  hyphen `PUNCT_ARTIFACT` tokens (M5b, 13 occ) deliberately NOT
+  absorbed — they remain the separate normalization deferral.
+
+### Disclosed limitations
+
+- Source orthographic variants remain distinct lemma identities
+  (`beth–el` vs `bethel`): preservation, not a defect — merging
+  would be normalization, which the standing boundary forbids.
+- Dot-encoded IDs (`lemma.eng.beth.el`) are the existing
+  deterministic sanitizer encoding; verified collision-free within
+  the emitted set (eng bases cannot carry interior dots: Q10 strips
+  edge dots and interior-dot tokens fail unit validity).
+- The en-dash policy adoption itself is an owner act (E3 closure);
+  this implementation is ready for that approval.

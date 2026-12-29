@@ -115,9 +115,9 @@ class TestResolutionStack(unittest.TestCase):
                             "occurrences": 1, "note": "synthetic"}
         s = self.stack([rec(1, "Annas"),      # protected false friend
                         rec(2, "wandereth"),  # M7 scholarly judgment
-                        rec(3, "Beth–el")],   # deferred en-dash name
+                        rec(3, "God-ward")],  # M5b normalization pending
                        adjudications=adj)
-        for tok in ("Annas", "wandereth", "Beth–el"):
+        for tok in ("Annas", "wandereth", "God-ward"):
             self.assertNotIn(tok, s["by_token"], tok)
         # Every occurrence was dispositioned exactly once.
         mech = s["summary"]["mechanism_summary"]
@@ -125,8 +125,23 @@ class TestResolutionStack(unittest.TestCase):
         self.assertTrue(mech["reconciles"])
         self.assertEqual(mech["by_status"], {
             "excluded-false-friend": 1,
-            "pending-proper-noun-policy": 1,
+            "pending-normalization-policy": 1,
             "requires-scholarly-judgment": 1})
+
+    def test_endash_name_produces_mechanism_entry(self):
+        # E3 (2026-12-28): en-dash names now resolve through M4e and
+        # reach the mechanism tier with the en dash preserved. The
+        # gate is the corpus-surface evidence gate, so the surface
+        # set must attest the name (as the real corpus does).
+        s = unresolved.build_resolution_stack(
+            book([rec(1, "Beth–el")]), self.contract,
+            SURFACES | {"Beth–el"}, self.adj)
+        entry = s["by_token"].get("Beth–el")
+        self.assertIsNotNone(entry)
+        self.assertEqual(entry["tier"], "mechanism")
+        self.assertEqual(entry["mechanism"], "M4e")
+        self.assertEqual(entry["lemma_surface"], "beth–el")
+        self.assertEqual(entry["lemma_id"], lemma_id("eng", "beth–el"))
 
     # -- population definition ------------------------------------------
 

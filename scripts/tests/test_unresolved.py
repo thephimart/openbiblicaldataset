@@ -321,17 +321,27 @@ class TestM6PossessiveDelegation(MechanismTestBase):
         self.assertEqual(
             reason, "apostrophe-not-possessive-morphology")
 
-    def test_endash_possessive_falls_through_to_class(self):
-        # I–chabod’s: the en-dash (not the apostrophe) makes the unit
-        # invalid — the apostrophe is incidental; the token takes its
-        # class disposition (M4), never a possessive rejection.
-        r = self.resolver(adjudications={"I–chabod’s": {
-            "class": "PROPER_NAME_ENDASH", "occurrences": 1,
-            "note": "en-dash compound name"}})
+    def test_endash_possessive_delegates_through_m6(self):
+        # I–chabod’s: E3 (2026-12-28) — the en-dash base parses as
+        # possessive morphology (the M6 regexes admit U+2013), the
+        # base resolves through the E3 preserved-form path, and the
+        # possessive inherits the base's fate exactly like any other
+        # name's possessive (M4 decision: M6 delegation). Never a
+        # possessive rejection.
+        adj = {"I–chabod": {"class": "PROPER_NAME_ENDASH",
+                            "occurrences": 1,
+                            "note": "en-dash compound name"},
+               "I–chabod’s": {"class": "PROPER_NAME_ENDASH",
+                              "occurrences": 1,
+                              "note": "en-dash compound name"}}
+        r = self.resolver(surfaces=SURFACES | {"I–chabod"},
+                          adjudications=adj)
         d = r.resolve_token("I–chabod’s")
-        self.assertEqual(d["status"], "pending-proper-noun-policy")
-        self.assertEqual(d["mechanism"], "M4")
-        self.assertEqual(d["chain"], [])
+        self.assertEqual(d["status"], "resolved")
+        self.assertEqual(d["mechanism"], "M6+M4e")
+        self.assertEqual(d["lemma_surface"], "i–chabod")
+        self.assertEqual(d["evidence"]["base"], "I–chabod")
+        self.assertEqual(d["token"], "I–chabod’s")
 
     def test_base_in_population_resolves_through_pipeline(self):
         # Full-stack delegation: goodness’ -> base goodness, itself a
@@ -644,16 +654,19 @@ class TestDocumentedDispositions(MechanismTestBase):
                              "pending-external-lexicon", tok)
             self.assertEqual(d["mechanism"], "M3")
 
-    def test_m4_endash_deferral(self):
-        # En-dash proper names stay deferred to the normalization
-        # policy — never resolved, split, or normalized (owner
-        # decision 2026-12-27).
-        r = self.resolver(adjudications={"Beth–el": {
-            "class": "PROPER_NAME_ENDASH", "occurrences": 1,
-            "note": ""}})
+    def test_m4_endash_deferral_superseded_by_e3(self):
+        # The M4 deferral (2026-12-27) is closed by the E3 policy
+        # (owner assignment 2026-12-28): en-dash names take the M4e
+        # preserved-form identity path, never the pending status.
+        r = self.resolver(surfaces=SURFACES | {"Beth–el"},
+                          adjudications={"Beth–el": {
+                              "class": "PROPER_NAME_ENDASH",
+                              "occurrences": 1, "note": ""}})
         d = r.resolve_token("Beth–el")
-        self.assertEqual(d["status"], "pending-proper-noun-policy")
-        self.assertTrue(d["evidence"]["invalid_unit"])
+        self.assertEqual(d["status"], "resolved")
+        self.assertEqual(d["mechanism"], "M4e")
+        self.assertEqual(d["lemma_surface"], "Beth–el".lower())
+        self.assertNotIn("invalid_unit", d["evidence"])
 
     def test_m4_plain_name_identity(self):
         # Owner-approved Option A: adjudicated plain proper names
@@ -1082,6 +1095,7 @@ class TestAdjudicationAssetIntegrity(unittest.TestCase):
                  | unresolved.M1_CLASSES
                  | unresolved.PENDING_LEXICON_CLASSES
                  | unresolved.PROPER_NAME_IDENTITY_CLASSES
+                 | unresolved.ENDASH_NAME_IDENTITY_CLASSES
                  | unresolved.PENDING_PROPER_NOUN_CLASSES
                  | unresolved.JUDGMENT_CLASSES
                  | unresolved.PROTECTED_CLASSES
@@ -1489,6 +1503,206 @@ class TestM8ArchaicRecovery(MechanismTestBase):
         self.assertEqual(d["lemma_surface"], "terrify")
         self.assertEqual(d["attestation_tier"], "exact")
         self.assertNotIn("M8", d["mechanism"])
+
+
+# ----------------------------------------------------------------- E3/M4e
+
+class TestE3EndashNamePolicy(MechanismTestBase):
+    """E3 en-dash name policy (owner assignment 2026-12-28).
+
+    The M4 deferral is closed by preserved-form identity (M4e): the
+    lemma is the token's own lowercased surface with the en dash
+    preserved verbatim, under the M4 corpus-surface evidence gate
+    and the existing deterministic ID sanitizer. Derived entirely
+    from standing authorities: Q10 en-dash retention, the M4
+    deferral's own no-strip/no-replace/no-split/no-normalize
+    boundary, and the M4 Option A convention.
+    """
+
+    ADJ = {
+        # two-element compounds (representatives)
+        "Beth–el": {"class": "PROPER_NAME_ENDASH", "occurrences": 5,
+                    "note": "en-dash compound name"},
+        "Baal–gad": {"class": "PROPER_NAME_ENDASH", "occurrences": 2,
+                     "note": "en-dash compound name"},
+        # three-element compound
+        "Bashan–havoth–jair": {
+            "class": "PROPER_NAME_ENDASH", "occurrences": 1,
+            "note": "en-dash compound name"},
+        # four-element compound (three dashes)
+        "Abel–beth–maachah": {
+            "class": "PROPER_NAME_ENDASH", "occurrences": 1,
+            "note": "en-dash compound name"},
+        # possessive of an en-dash name (base adjudicated, as in the
+        # real asset: I–chabod and I–chabod’s are both tokens)
+        "I–chabod": {"class": "PROPER_NAME_ENDASH", "occurrences": 1,
+                     "note": "en-dash compound name"},
+        "I–chabod’s": {"class": "PROPER_NAME_ENDASH",
+                       "occurrences": 1,
+                       "note": "en-dash compound name"},
+        # boundaries that must NOT be absorbed by E3
+        "God-ward": {"class": "PUNCT_ARTIFACT", "occurrences": 3,
+                     "note": "hyphen compound"},
+        "Damascus": {"class": "PROPER_NAME", "occurrences": 60,
+                     "note": ""},
+        "wandereth": {"class": "AMBIGUOUS_JUDGMENT", "occurrences": 1,
+                      "note": "synthetic"},
+    }
+    SURFS = SURFACES | {"Beth–el", "Baal–gad", "Bashan–havoth–jair",
+                        "Abel–beth–maachah", "I–chabod", "Damascus"}
+
+    def resolver(self, **kw):
+        kw.setdefault("surfaces", self.SURFS)
+        kw.setdefault("adjudications", self.ADJ)
+        return super().resolver(**kw)
+
+    # -- resolution and source-form preservation ------------------------
+
+    def test_two_element_compound_identity(self):
+        r = self.resolver()
+        for tok, base in (("Beth–el", "beth–el"),
+                          ("Baal–gad", "baal–gad")):
+            d = r.resolve_token(tok)
+            self.assertEqual(d["status"], "resolved", tok)
+            self.assertEqual(d["mechanism"], "M4e", tok)
+            self.assertEqual(d["rule"], "identity-proper-name-endash")
+            self.assertEqual(d["lemma_surface"], base, tok)
+            self.assertEqual(d["lemma_id"], lemma_id("eng", base))
+            self.assertTrue(d["evidence"]["source_form_preserved"])
+            self.assertEqual(d["token"], tok)  # verbatim surface
+
+    def test_multi_element_compounds_preserved_whole(self):
+        r = self.resolver()
+        for tok in ("Bashan–havoth–jair", "Abel–beth–maachah"):
+            d = r.resolve_token(tok)
+            self.assertEqual(d["status"], "resolved", tok)
+            self.assertEqual(d["lemma_surface"], tok.lower(), tok)
+            # No splitting: the compound name is the lexical unit;
+            # components are never minted as separate lemmas here.
+            for component in tok.lower().split("–"):
+                self.assertNotEqual(d["lemma_surface"], component,
+                                    tok)
+
+    def test_components_are_not_collaterally_resolved(self):
+        # An element surface that is NOT independently attested in
+        # the surface set gains no lemma from a compound resolution:
+        # E3 never splits, so no component identity is created.
+        r = self.resolver()
+        d = r.resolve_token("Beth–el")
+        self.assertEqual(d["lemma_surface"], "beth–el")
+        # "el"/"beth" are not in this test's surface set and no
+        # mechanism ran for them; the resolver is token-scoped.
+
+    def test_possessive_delegates_and_inherits(self):
+        r = self.resolver()
+        d = r.resolve_token("I–chabod’s")
+        self.assertEqual(d["status"], "resolved")
+        self.assertEqual(d["mechanism"], "M6+M4e")
+        self.assertEqual(d["lemma_surface"], "i–chabod")
+        self.assertEqual(d["lemma_id"], lemma_id("eng", "i–chabod"))
+        self.assertEqual(d["evidence"]["base"], "I–chabod")
+        self.assertEqual(d["token"], "I–chabod’s")
+
+    # -- attestation gate (fail-closed) ----------------------------------
+
+    def test_gate_failure_abstains_never_force_resolves(self):
+        r = self.resolver(surfaces=SURFACES)  # name unattested
+        d = r.resolve_token("Beth–el")
+        self.assertEqual(d["status"], "abstained-no-evidence")
+        self.assertEqual(d["mechanism"], "M4e")
+        self.assertNotIn("lemma_surface", d)
+
+    def test_case_fold_attestation(self):
+        r = self.resolver(surfaces=SURFACES | {"BETH–EL"})
+        d = r.resolve_token("Beth–el")
+        self.assertEqual(d["status"], "resolved")
+        self.assertEqual(d["attestation_tier"], "case-fold")
+
+    # -- boundaries: what E3 must not absorb -----------------------------
+
+    def test_hyphen_punctuation_artifacts_stay_pending(self):
+        # Lexical-vs-editorial: the hyphen compounds are the separate
+        # M5b normalization deferral (PUNCT_ARTIFACT); E3 covers the
+        # en-dash name inventory only.
+        r = self.resolver()
+        d = r.resolve_token("God-ward")
+        self.assertEqual(d["status"], "pending-normalization-policy")
+        self.assertEqual(d["mechanism"], "M5b")
+
+    def test_plain_proper_names_unaffected(self):
+        r = self.resolver()
+        d = r.resolve_token("Damascus")
+        self.assertEqual(d["status"], "resolved")
+        self.assertEqual(d["mechanism"], "M4")
+        self.assertEqual(d["lemma_surface"], "damascus")
+
+    def test_unadjudicated_endash_token_is_unclassified(self):
+        # Proper-name status comes only from the census adjudication
+        # asset — never from the en dash itself.
+        r = self.resolver(surfaces=self.SURFS | {"Zed–schek"})
+        adj = dict(self.ADJ)
+        r.adjudications.pop("Zed–schek", None)
+        d = r.resolve_token("Zed–schek")
+        # No adjudication for the token: unclassified, loudly.
+        self.assertEqual(d["status"], "unclassified")
+        self.assertEqual(d["mechanism"], None)
+
+    def test_judgment_tokens_still_route_to_m7(self):
+        r = self.resolver()
+        d = r.resolve_token("wandereth")
+        self.assertEqual(d["status"], "requires-scholarly-judgment")
+        self.assertEqual(d["mechanism"], "M7")
+
+    # -- identifier contract ----------------------------------------------
+
+    def test_lemma_ids_are_ascii_dot_encoded_and_unique(self):
+        r = self.resolver()
+        ids = set()
+        for tok in ("Beth–el", "Baal–gad", "Bashan–havoth–jair",
+                    "Abel–beth–maachah", "I–chabod"):
+            d = r.resolve_token(tok)
+            lid = d["lemma_id"]
+            self.assertTrue(lid.isascii(), lid)
+            self.assertRegex(lid, r"^lemma\.eng\.[a-z0-9.]+$")
+            ids.add(lid)
+        self.assertEqual(len(ids), 5)  # no collisions in the sample
+
+    def test_en_dash_preserved_in_lemma_surface_encoding(self):
+        # The sanitizer is the existing deterministic contract
+        # (non-alphanumeric -> '.'); the lemma surface keeps U+2013.
+        from scripts.obd import ids as ids_mod
+        d = self.resolver().resolve_token("Beth–el")
+        self.assertEqual(ids_mod.sanitize_id_component("beth–el"),
+                         "beth.el")
+        self.assertIn("–", d["lemma_surface"])
+
+    # -- regressions and determinism ---------------------------------------
+
+    def test_m8_entries_unaffected(self):
+        r = self.resolver(
+            adjudications=unresolved.load_adjudications(ADJUDICATIONS))
+        for tok, base in (("partakest", "partake"),
+                          ("trimmest", "trim"), ("beeves", "beef")):
+            d = r.resolve_token(tok)
+            self.assertEqual(d["status"], "resolved", tok)
+            self.assertEqual(d["mechanism"], "M8", tok)
+            self.assertEqual(d["lemma_surface"], base, tok)
+
+    def test_determinism(self):
+        r1, r2 = self.resolver(), self.resolver()
+        for tok in sorted(self.ADJ):
+            self.assertEqual(
+                json.dumps(r1.resolve_token(tok), sort_keys=True),
+                json.dumps(r2.resolve_token(tok), sort_keys=True),
+                tok)
+
+    def test_repeated_occurrences_identical(self):
+        # The same token across occurrences is one adjudicated
+        # identity; the resolver is deterministic per token.
+        r = self.resolver()
+        first = r.resolve_token("Beth–el")
+        for _ in range(3):
+            self.assertEqual(r.resolve_token("Beth–el"), first)
 
 
 if __name__ == "__main__":
