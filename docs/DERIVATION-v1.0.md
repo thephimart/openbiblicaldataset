@@ -429,3 +429,172 @@ release, full S0–S5 execution, schema change, frozen-asset change,
 SBL integration, en-dash resolution, or automatic M7 resolution.
 Conflict 2 (reference validator vs contract-mandated null
 `lemma_id`) remains pinned and open.
+
+## Addendum — Conflict-2 disclosure policy and the M8 adjudicated archaic-recovery mechanism (2026-12-28)
+
+This addendum records two owner-directed workstreams completed on
+`full-build-v1.0`: (A) the Conflict-2 resolution at the
+validation-policy level, and (B) the autonomous resolution of the
+`requires-scholarly-judgment` residual (24 tokens / 115 occurrences)
+via a new bounded mechanism, M8.
+
+### Conflict 2 — disclosed baseline (Gate A Option 1)
+
+Conflict 2 (reference validator `tools/validate.py` rejects the
+contract-mandated null `lemma_id` in `kjv1769/morphemes.json`) is
+resolved at the validation-policy level, not by any artifact change:
+
+- The reference validator runs unmodified (pin verified:
+  `85a3cc06c2c316310da780dba819b0ee15a7f229033bc7e2be7d3315212abb9e`).
+- `scripts/obd/validate.py` classifies its output three ways:
+  **PASS** (exit 0, no errors); **DISCLOSED** (every error line
+  matches the exact Conflict-2 signature —
+  `ERROR: texts/eng/kjv1769/morphemes.json: morpheme lemma_id
+  missing None` — the count equals the emitted null-lemma population
+  read back from the emitted file, and the validator hash equals the
+  pin); **FAIL** (anything else: unrelated errors, count
+  mismatch, changed signature, tampered validator). DISCLOSED is
+  never reported as PASS; FAIL aborts the build.
+- When DISCLOSED, a human-readable
+  `spec-validation-disclosure.md` is written into the run directory
+  and the machine-readable report carries the classification.
+- Conflict 1 (chapters.json canonical core) was resolved 2026-12-25
+  (`6e982b3`): no disclosure signature; chapter-class errors remain
+  hard FAILs. Pinned by `test_conflict_2_disclosed_not_passed` and
+  `scripts/tests/test_spec_disclosure.py` (10 tests).
+
+The disclosure policy changes no schema, no validator, no frozen
+asset, and no resolution output. The Dec-25 lesson's "disclosed
+baseline" option (schema revision and unauthorized downstream
+extension were the alternatives) is the owner-approved path; this
+assignment is the owner approval.
+
+### M8 — adjudicated archaic/variant base recovery
+
+The M7 residual (115 occurrences across 24 tokens
+adjudicated `ARCHAIC_FORMS` / `AMBIGUOUS_JUDGMENT`, plus the
+`dureth` carve-out inside the `-eth` ladder) was investigated
+autonomously (owner assignment 2026-12-28) and 22 of the 24 tokens
+(104 occurrences) are resolved by a new mechanism, M8
+(`scripts/obd/unresolved.py`, `ARCH_RECOVERY_MAP`).
+
+Design constraints (all enforced by tests):
+
+- **Explicit bounded per-token inventory** — the ORDINAL_MAP /
+  VES_MAP pattern; never a general suffix-stripping rule. A token
+  outside the inventory keeps its M7 honest null.
+- **Class gating** — entries fire only where the token's adjudicated
+  class routes to judgment (the `JUDGMENT_CLASSES` fall-through, or
+  the `-eth` ladder ahead of the `M1_JUDGMENT` carve-out). Protected
+  false friends, identity classes, and proper names never reach M8.
+- **Shape guards, fail-closed** — every entry carries a mechanical
+  guard (2sg `-est` stem match with gemination handling and a
+  superlative-exclusion re-check; 3sg `-eth` stem match;
+  `-ied → -ish` variant equation; `f→ves` irregular equation;
+  identity self-equation). A malformed or tampered entry falls
+  through to M7; it never resolves.
+- **Honest attestation tiers, recorded never manufactured** — each
+  entry records its tier (`corpus-surface`,
+  `lexicon-pinned-direct`, `lexicon-pinned-headword`,
+  `wiktextract-headword`, `wiktextract-preserved-source`,
+  `derivation-only`, `self-attested`), the full linguistic analysis,
+  the alternatives considered, and whether the base is corpus-
+  attested (most are not — that is why the tokens were in the
+  residual population). The adjudication, not the corpus gate, is
+  the authority for resolution.
+- **Evidence sources** — production S1 IR verse contexts with
+  Strong's numbers; the preserved Wiktionary/Kaikki dump (Archivum-
+  assets pin `3f7fb3a`, `kaikki-m3/raw-wiktextract-data.jsonl.gz`,
+  two full headword scans recorded under
+  `/tmp/opencode/obd-judgment-investigation/`); the pinned M3
+  lexicon; corpus surface counts.
+
+Governance note: the M3 restriction "the lexicon never fires on
+judgment-routed tokens" governs the M3 *mechanism* (the automatic
+tier). Citing the pinned lexicon as *evidence inside an explicitly
+adjudicated per-token M8 entry* is a different, documented governance
+act: the map entry — not an automatic lookup — is the authority, and
+the citation is recorded verbatim in the disposition evidence.
+
+### Dispositions (all 24 tokens; before → after)
+
+Resolved via M8 (22 tokens / 104 occurrences; tier in parentheses):
+
+- `partakest → partake` (wiktextract-headword), `scarest → scare`
+  (wiktextract-headword), `trimmest → trim`
+  (lexicon-pinned-headword) — the M2-B trio; archaic 2sg present
+  `-est` (stem + e-restoration; `trimmest` gemination reduction);
+  Job 7:14 coordinate `terrifiest` is decisive internal evidence for
+  `scarest`; Rom 11:17 and Jer 2:33 supply the thou contexts.
+- `dureth → dure` (wiktextract-preserved-source) — supersedes the
+  M1_JUDGMENT carve-out: the preserved source attests archaic `dure`
+  ("to last, continue, endure"), exactly the period-lexicon evidence
+  the carve-out recorded as missing.
+- `astonied → astonish` (lexicon-pinned-headword; corpus-parallel
+  `astonished` 34x), `dyed → dye` (lexicon-pinned-direct; textile
+  contexts), `hungred → hungry` (corpus-surface, 30x; obsolete
+  equation; the `an-/on-` prefix construction), `prised → prize`
+  (corpus-surface, 2x; appraisal context).
+- `bolled → boll` (wiktextract-preserved-source; flax "went to
+  seed"), `grisled → grizzled` (direct variant equation),
+  `broided → braid` (form-of chain; hair context),
+  `cieled → ceil` (form-of chain via `ciel`; corroborates the
+  census metathesis analysis), `hoised → hoise` (period base
+  retained; modern `hoist` disclosed), `pilled → pill` (obsolete
+  peel sense; corpus-parallel `peeled` 3x),
+  `strowed → strew` (form-of chain), `pransing → prance`
+  (derivation-only), `sodering → solder` (smith context excludes
+  the `soda` relation), `tabering → tabor` (verb senses; the corpus
+  `tabor` place-name homograph disclosed, not treated as
+  attestation).
+- Identity lemmas (citation forms, self-attested): `downsitting`,
+  `leasing` (both independent archaic headwords in the preserved
+  source; the frozen `-ing` rule had correctly abstained),
+  `ourselves` (reflexive pronoun; the frozen guard-list precedent
+  for `themselves`/`yourselves` plus standard pronoun
+  lexicography; `ourself` is corpus-unattested and proscribed).
+- `beeves → beef` (wiktextract-preserved-source; irregular
+  f↔ves alternation, M1c family; the naive `bee` reading is wrong).
+
+Honest nulls preserved (2 tokens / 11 occurrences; autonomous
+evidence dispositions recorded in `JUDGMENT_DISPOSITIONS` and in the
+disposition evidence — no owner/annotator escalation):
+
+- `liers` (10 occ; PROVISIONAL, candidate `lier`) — all occurrences
+  are the set phrase "liers in wait"; the morphological singular
+  exists but no permitted source attests the ambush sense; `liar`
+  is contextually excluded. The null is preserved rather than
+  forced.
+- `Chemarims` (1 occ; INSUFFICIENT-EVIDENCE, candidate `chemarim`)
+  — no permitted source attests any base (two full preserved-source
+  scans carry no chemar- headword; the corpus is unattested),
+  unlike the Lubims→lubim precedent whose base was corpus-attested.
+  The mechanical strip would lack the attestation gate the project's
+  own precedent had.
+
+### Regression and verification
+
+- Full suite: 491 tests OK (10 new M8 tests; six pins updated: the
+  three M2-B corrected tokens and `dureth` now resolve via M8;
+  the M7 class-gating tests use tokens outside the bounded map).
+- Full-population validation (15,847 occ / 1,998 tokens): all eight
+  checks pass; resolved 14,649 (was 14,545, +104);
+  `requires-scholarly-judgment` 11 (was 115); classes agree with the
+  census; deterministic reruns byte-identical.
+- Emission comparison: integrated resolved 743,491 (was 743,387,
+  +104); frozen-resolved morphemes byte-identical; additive entries
+  only fill previously null slots; honest nulls 1,198 (was 1,302).
+- M1b positive control `terrifiest` unchanged (M1b, exact tier);
+  superlative false friends (`holiest`, `goodliest`, `mightiest`)
+  unreachable by M8 (exclusion list re-checked in the guard, and
+  absent from the map); en-dash names untouched; protected
+  false friends still excluded; M2/M3/M4/M6 populations unchanged.
+
+### Boundary confirmation
+
+No schema, validator, frozen-asset, lexicon-pin, M4-policy, or
+SBL-worktree change. No release, no S0–S5 full build, no
+fabricated attestation. M8 is an adjudicated inventory under the
+same governance as the census and M2 corrections: its evidence,
+tiers, and alternatives are recorded per token in the code and in
+the disposition output.

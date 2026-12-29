@@ -62,7 +62,7 @@ from scripts import derive_external_lexicon
 from scripts.obd import (external_lexicon, morphemes, q10, resolution,
                          unresolved)
 from scripts.obd.external_lexicon import ExternalLexicon, LexiconAssetError
-from scripts.obd.morphemes import EnglishLemmaContract
+from scripts.obd.morphemes import EnglishLemmaContract, lemma_id
 
 REPO = Path(__file__).resolve().parents[2]
 TABLE = REPO / "scripts/obd/assets/proposed-table.json"
@@ -526,13 +526,18 @@ class TestM1ArchaicInflections(MechanismTestBase):
             self.assertEqual(d["lemma_surface"], base, tok)
             self.assertEqual(d["mechanism"], "M1x")
 
-    def test_dureth_routes_to_judgment(self):
+    def test_dureth_resolves_via_m8(self):
+        # M8 (owner assignment 2026-12-28): the preserved-source
+        # evidence for 'dure' (archaic 'to last, continue, endure')
+        # supersedes the M1_JUDGMENT carve-out.
         r = self.resolver(adjudications=self.adj("dureth",
                                                  "INFLECT_ETH"))
         d = r.resolve_token("dureth")
-        self.assertEqual(d["status"], "requires-scholarly-judgment")
-        self.assertEqual(d["mechanism"], "M7")
-        self.assertIn("dure", d["evidence"]["reason"])
+        self.assertEqual(d["status"], "resolved")
+        self.assertEqual(d["mechanism"], "M8")
+        self.assertEqual(d["lemma_surface"], "dure")
+        self.assertEqual(d["rule"], "m8-adjudicated(inflectional-3sg-eth)")
+        self.assertIn("dure", d["evidence"]["analysis"])
 
     def test_proper_name_never_reaches_m1(self):
         # Class gating: a proper name adjudicated PROPER_NAME cannot
@@ -685,8 +690,10 @@ class TestDocumentedDispositions(MechanismTestBase):
         self.assertEqual(d["status"], "pending-normalization-policy")
 
     def test_m7_judgment_classes(self):
-        for tok, cls in (("ourselves", "AMBIGUOUS_JUDGMENT"),
-                         ("astonied", "ARCHAIC_FORMS")):
+        # Tokens outside the M8 adjudicated inventory keep the M7
+        # honest null (the map is bounded, never a general rule).
+        for tok, cls in (("wandereth", "AMBIGUOUS_JUDGMENT"),
+                         ("gadded", "ARCHAIC_FORMS")):
             r = self.resolver(adjudications={tok: {
                 "class": cls, "occurrences": 1, "note": "rationale"}})
             d = r.resolve_token(tok)
@@ -801,11 +808,11 @@ class TestExternalLexiconTier(MechanismTestBase):
         r = self.resolver(lexicon=lex, adjudications={
             "shed": {"class": "EXCLUDED_FALSE_FRIEND",
                      "occurrences": 1, "note": ""},
-            "astonied": {"class": "ARCHAIC_FORMS", "occurrences": 1,
-                         "note": "archaic past"}})
+            "wandereth": {"class": "ARCHAIC_FORMS", "occurrences": 1,
+                          "note": "archaic 3sg"}})
         d = r.resolve_token("shed")
         self.assertEqual(d["status"], "excluded-false-friend")
-        d = r.resolve_token("astonied")
+        d = r.resolve_token("wandereth")
         self.assertEqual(d["status"], "requires-scholarly-judgment")
 
     def test_lexicon_never_fires_on_proper_name(self):
@@ -1120,8 +1127,11 @@ class TestM2CorrectionAndNoteGate(unittest.TestCase):
     M2-B: the three defective census adjudications (partakest,
     scarest, trimmest — archaic 2sg verbs misfiled as BASE_FORM_EST
     with empty notes) are corrected to ARCHAIC_FORMS with full
-    historical-morphological, corpus-evidence, and provenance notes,
-    routing them to M7 scholarly judgment (the dureth precedent).
+    historical-morphological, corpus-evidence, and provenance notes.
+    As of the M8 mechanism (owner assignment 2026-12-28) the
+    corrected tokens resolve through the bounded adjudicated
+    archaic-2sg map; before M8 they routed to M7 scholarly judgment
+    (the dureth precedent, itself superseded by M8).
     M2-C: the note-required safeguard makes an empty or meaningless
     adjudicated-identity note a fail-closed load error (defense in
     depth; deliberately narrow — only ADJUDICATED_IDENTITY_CLASSES).
@@ -1159,16 +1169,20 @@ class TestM2CorrectionAndNoteGate(unittest.TestCase):
                          "2026-12-27")
         self.assertIn("input_sha256", self.asset["provenance"])
 
-    def test_corrected_tokens_route_to_m7_judgment(self):
+    def test_corrected_tokens_resolve_via_m8(self):
+        # M8 (owner assignment 2026-12-28): the three corrected M2-B
+        # tokens resolve through the bounded adjudicated archaic-2sg
+        # map to the bases the M2-B notes recorded.
         r = resolver_for(self.contract, adjudications=self.adj)
-        for tok in self.CORRECTED:
+        for tok, base in self.CORRECTED.items():
             d = r.resolve_token(tok)
-            self.assertEqual(d["status"],
-                             "requires-scholarly-judgment", tok)
-            self.assertEqual(d["mechanism"], "M7", tok)
-            self.assertNotIn("lemma_surface", d, tok)
-            self.assertNotEqual(d.get("rule", ""),
-                                "identity-adjudicated", tok)
+            self.assertEqual(d["status"], "resolved", tok)
+            self.assertEqual(d["mechanism"], "M8", tok)
+            self.assertEqual(d["lemma_surface"], base, tok)
+            self.assertEqual(d["rule"],
+                             "m8-adjudicated(inflectional-2sg-est)",
+                             tok)
+            self.assertTrue(d["attestation_tier"], tok)
             self.assertEqual(d["evidence"]["note"],
                              self.adj[tok]["note"], tok)
 
@@ -1186,10 +1200,13 @@ class TestM2CorrectionAndNoteGate(unittest.TestCase):
             self.assertEqual(d["status"], "resolved", tok)
             self.assertEqual(d["lemma_surface"], tok.lower(), tok)
 
-    def test_dureth_precedent_unchanged(self):
+    def test_dureth_superseded_by_m8(self):
+        # The dureth carve-out precedent is superseded 2026-12-28:
+        # the preserved Wiktionary source attests the base 'dure'.
         d = resolver_for(self.contract,
                          adjudications=self.adj).resolve_token("dureth")
-        self.assertEqual(d["status"], "requires-scholarly-judgment")
+        self.assertEqual(d["status"], "resolved")
+        self.assertEqual(d["lemma_surface"], "dure")
 
     # -- M2-C: the note-required safeguard ------------------------------
 
@@ -1249,6 +1266,188 @@ class TestM2CorrectionAndNoteGate(unittest.TestCase):
             path.write_text(json.dumps(asset), encoding="utf-8")
             with self.assertRaises(ValueError):
                 unresolved.load_adjudications(path)
+
+
+# ------------------------------------------------------------------ M8
+
+class TestM8ArchaicRecovery(MechanismTestBase):
+    """M8 — adjudicated archaic/variant base recovery (owner
+    assignment 2026-12-28).
+
+    An explicit bounded per-token inventory (ARCH_RECOVERY_MAP), the
+    ORDINAL_MAP / VES_MAP pattern — never a general suffix rule.
+    Class-gated at the judgment fall-through and the -eth ladder's
+    M1_JUDGMENT carve-out; shape-guarded fail-closed to M7; honest
+    attestation tiers recorded verbatim, never manufactured.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.adj = unresolved.load_adjudications(ADJUDICATIONS)
+
+    # -- the real asset sweep ------------------------------------------
+
+    EXPECTED_M8 = {
+        "astonied": "astonish", "beeves": "beef", "bolled": "boll",
+        "broided": "braid", "cieled": "ceil", "downsitting":
+        "downsitting", "dureth": "dure", "dyed": "dye",
+        "grisled": "grizzled", "hoised": "hoise", "hungred": "hungry",
+        "leasing": "leasing", "ourselves": "ourselves",
+        "partakest": "partake", "pilled": "pill", "pransing": "prance",
+        "prised": "prize", "scarest": "scare", "sodering": "solder",
+        "strowed": "strew", "tabering": "tabor", "trimmest": "trim",
+    }
+    EXPECTED_HONEST_NULLS = {"liers", "Chemarims"}
+
+    def test_real_asset_sweep(self):
+        r = resolver_for(self.contract, adjudications=self.adj)
+        resolved = {}
+        for tok in self.EXPECTED_M8:
+            d = r.resolve_token(tok)
+            self.assertEqual(d["status"], "resolved", tok)
+            self.assertEqual(d["mechanism"], "M8", tok)
+            self.assertEqual(d["lemma_surface"],
+                             self.EXPECTED_M8[tok], tok)
+            self.assertEqual(d["lemma_id"],
+                             lemma_id("eng", self.EXPECTED_M8[tok]),
+                             tok)
+            self.assertTrue(d["attestation_tier"], tok)
+            resolved[tok] = d
+        self.assertEqual(sorted(resolved),
+                         sorted(self.EXPECTED_M8))
+        # Every M8-resolved entry carries the full adjudication
+        # evidence: analysis, alternatives, attestation note.
+        for tok, d in resolved.items():
+            entry = unresolved.ARCH_RECOVERY_MAP[tok.lower()]
+            self.assertEqual(d["evidence"]["analysis"],
+                             entry["analysis"], tok)
+            self.assertEqual(d["evidence"]["alternatives"],
+                             entry["alternatives"], tok)
+            self.assertEqual(d["attestation_tier"],
+                             entry["attestation"], tok)
+
+    def test_honest_nulls_keep_m7_with_autonomous_disposition(self):
+        r = resolver_for(self.contract, adjudications=self.adj)
+        for tok in self.EXPECTED_HONEST_NULLS:
+            d = r.resolve_token(tok)
+            self.assertEqual(d["status"],
+                             "requires-scholarly-judgment", tok)
+            self.assertEqual(d["mechanism"], "M7", tok)
+            self.assertNotIn("lemma_surface", d, tok)
+            recorded = d["evidence"].get("autonomous_disposition")
+            self.assertIsNotNone(recorded, tok)
+            self.assertIn(recorded["disposition"],
+                          ("PROVISIONAL", "INSUFFICIENT-EVIDENCE",
+                           "AMBIGUOUS-GENUINE", "RESOLVED",
+                           "LIMITATION"), tok)
+            self.assertTrue(recorded["why_null"].strip(), tok)
+
+    def test_map_covers_exactly_the_adjudicated_residuals(self):
+        # The map's tokens are all judgment-routed classes in the
+        # real asset, and every residual the investigation resolved
+        # is in the map or in the honest-null register.
+        registered = (set(unresolved.ARCH_RECOVERY_MAP)
+                      | set(unresolved.JUDGMENT_DISPOSITIONS))
+        for tok in registered:
+            entry = self.adj.get(tok) or self.adj.get(tok.capitalize())
+            self.assertIsNotNone(entry, tok)
+            self.assertIn(entry["class"],
+                          ("ARCHAIC_FORMS", "AMBIGUOUS_JUDGMENT",
+                           "INFLECT_ETH"), tok)
+
+    # -- class gating and fail-closed guards -----------------------------
+
+    def test_class_gating_non_judgment_never_resolves(self):
+        # A protected false friend that happens to be in the map
+        # stays excluded: the class gate precedes the map.
+        tok = "ourselves"
+        r = self.resolver(adjudications={
+            tok: {"class": "EXCLUDED_FALSE_FRIEND",
+                  "occurrences": 1, "note": ""}})
+        d = r.resolve_token(tok)
+        self.assertEqual(d["status"], "excluded-false-friend")
+        self.assertNotIn("lemma_surface", d)
+
+    def test_guard_fail_closed_to_m7(self):
+        # A tampered or malformed entry (base that does not match
+        # the token's shape) never resolves — M7 keeps the null.
+        original = unresolved.ARCH_RECOVERY_MAP["scarest"]
+        try:
+            unresolved.ARCH_RECOVERY_MAP["scarest"] = {
+                "base": "unrelated-word", "rule": "adjudicated",
+                "analysis": "tampered", "attestation": "none",
+                "attestation_note": "", "alternatives": ""}
+            r = resolver_for(self.contract, adjudications=self.adj)
+            d = r.resolve_token("scarest")
+            self.assertEqual(d["status"],
+                             "requires-scholarly-judgment")
+            self.assertNotIn("lemma_surface", d)
+        finally:
+            unresolved.ARCH_RECOVERY_MAP["scarest"] = original
+
+    def test_two_sg_guard_checks_the_stem_shape(self):
+        entry = {"base": "partake", "rule": "inflectional-2sg-est",
+                 "analysis": "", "attestation": "",
+                 "attestation_note": "", "alternatives": ""}
+        self.assertTrue(unresolved._m8_guard(entry, "partakest"))
+        self.assertTrue(unresolved._m8_guard(
+            dict(entry, base="trim"), "trimmest"))
+        # Wrong stem, superlative false friend, wrong suffix: all
+        # refused.
+        self.assertFalse(unresolved._m8_guard(
+            dict(entry, base="take"), "partakest"))
+        for tok in unresolved.IEST_SUPERLATIVE_EXCLUSIONS:
+            self.assertFalse(
+                unresolved._m8_guard(entry, tok), tok)
+        self.assertFalse(unresolved._m8_guard(
+            dict(entry, rule="inflectional-3sg-eth"), "partakest"))
+
+    def test_superlative_false_friends_never_in_the_map(self):
+        for tok in unresolved.IEST_SUPERLATIVE_EXCLUSIONS:
+            self.assertNotIn(tok, unresolved.ARCH_RECOVERY_MAP)
+
+    # -- attestation honesty ----------------------------------------------
+
+    def test_corpus_attestation_flag_is_recorded_not_manufactured(self):
+        r = resolver_for(self.contract,
+                         surfaces=SURFACES | {"hungry", "prize"},
+                         adjudications=self.adj)
+        d = r.resolve_token("hungred")
+        self.assertTrue(d["evidence"]["base_corpus_attested"])
+        self.assertEqual(d["attestation_tier"], "corpus-surface")
+        r2 = resolver_for(self.contract, adjudications=self.adj)
+        d2 = r2.resolve_token("hungred")
+        self.assertFalse(d2["evidence"]["base_corpus_attested"])
+        # The lemma is still recorded — the adjudication is the
+        # authority — but the evidence shows the base is
+        # corpus-unattested under this surface set.
+        self.assertEqual(d2["lemma_surface"], "hungry")
+
+    def test_determinism(self):
+        r1 = resolver_for(self.contract, adjudications=self.adj)
+        r2 = resolver_for(self.contract, adjudications=self.adj)
+        for tok in sorted(set(self.EXPECTED_M8)
+                          | self.EXPECTED_HONEST_NULLS):
+            self.assertEqual(
+                json.dumps(r1.resolve_token(tok), sort_keys=True),
+                json.dumps(r2.resolve_token(tok), sort_keys=True),
+                tok)
+
+    # -- regressions --------------------------------------------------------
+
+    def test_terrifiest_m1b_regression(self):
+        # The M1b-resolved 2sg positive control is untouched by M8:
+        # same verse evidence (Job 7:14), same mechanism, exact tier.
+        r = self.resolver(surfaces=SURFACES | {"terrify"},
+                          adjudications={"terrifiest": {
+                              "class": "ARCH_2SG_IEST",
+                              "occurrences": 1, "note": ""}})
+        d = r.resolve_token("terrifiest")
+        self.assertEqual(d["status"], "resolved")
+        self.assertEqual(d["lemma_surface"], "terrify")
+        self.assertEqual(d["attestation_tier"], "exact")
+        self.assertNotIn("M8", d["mechanism"])
 
 
 if __name__ == "__main__":

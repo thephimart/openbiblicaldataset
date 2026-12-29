@@ -269,6 +269,525 @@ M1_JUDGMENT = {
               "requires a period lexicon or scholarly judgment",
 }
 
+# ---------------------------------------------------------------------------
+# M8 — adjudicated archaic/variant base recovery (owner assignment
+# 2026-12-28: autonomous resolution of the scholarly-judgment
+# residuals; no routine owner/third-party escalation).
+#
+# An explicit, bounded, per-token inventory — the ORDINAL_MAP /
+# VES_MAP / YING_MAP pattern, never a general suffix-stripping rule.
+# Every entry records the linguistic analysis, the evidence sources
+# (production IR context + Strong's, the preserved Wiktionary/Kaikki
+# source at Archivum-assets 3f7fb3a, the pinned M3 lexicon, corpus
+# surface counts), the honest attestation tier, and the alternatives
+# considered. Gate: the token's adjudicated class must route to
+# judgment (ARCHAIC_FORMS / AMBIGUOUS_JUDGMENT, or the M1_JUDGMENT
+# carve-out inside the -eth ladder); the entry's shape guard must
+# hold (fail-closed to M7 otherwise). Attestation is recorded, never
+# manufactured: a justified morphological derivation is distinguished
+# from an independently attested lexical form in every entry.
+#
+# Base-selection rule (documented 2026-12-28): the base is the
+# morphological base of the inflected token; where the preserved
+# Wiktionary source gives a pure form-of/alt-of redirect and the
+# corpus context supports the redirect target's senses, the target
+# is the base; where the morphological base is an independent
+# headword, it is retained with the modern equivalent disclosed.
+# Superlative false friends can never reach M8 (their census class
+# is BASE_FORM_EST identity, and the 2sg guard re-checks
+# IEST_SUPERLATIVE_EXCLUSIONS as defence in depth).
+# ---------------------------------------------------------------------------
+
+ARCH_RECOVERY_MAP = {
+    # -- archaic second-person singular present (-est), the M2-B trio --
+    "partakest": {
+        "base": "partake",
+        "rule": "inflectional-2sg-est",
+        "analysis": "archaic 2sg present indicative -est on stem "
+                    "partak- + e-restoration (EME); thou-subject "
+                    "coordination (Rom 11:17, Strong's G4791: 'with "
+                    "them partakest of the root and fatness'); the "
+                    "coordinate 2sg 'scarest'/'terrifiest' in Job "
+                    "7:14 confirms the inflection class.",
+        "attestation": "wiktextract-headword",
+        "attestation_note": "base 'partake' is an independent "
+                            "Wiktionary headword (formal verb) in the "
+                            "preserved source; corpus-unattested as a "
+                            "standalone KJV surface and absent from "
+                            "the pinned M3 lexicon (scoped derivation) "
+                            "— a justified morphological derivation, "
+                            "not an attested lexical form.",
+        "alternatives": "none competing (the census BASE_FORM_EST "
+                        "misfile is corrected by M2-B).",
+    },
+    "scarest": {
+        "base": "scare",
+        "rule": "inflectional-2sg-est",
+        "analysis": "archaic 2sg present -est on stem scar- + "
+                    "e-restoration (EME); Job 7:14 (Strong's H02865: "
+                    "'Then thou scarest me with dreams, and "
+                    "terrifiest me with visions') — the coordinate "
+                    "M1b-resolved 2sg 'terrifiest' in the same verse "
+                    "is decisive internal syntactic evidence.",
+        "attestation": "wiktextract-headword",
+        "attestation_note": "base 'scare' is an independent "
+                            "Wiktionary headword whose primary verb "
+                            "sense ('to frighten, terrify, startle') "
+                            "matches the KJV usage exactly; "
+                            "corpus-unattested and absent from the "
+                            "pinned M3 lexicon — derivation, not "
+                            "attestation.",
+        "alternatives": "the modern bird-driving sense is a later "
+                        "development of the same orthographic base; "
+                        "no competing base.",
+    },
+    "trimmest": {
+        "base": "trim",
+        "rule": "inflectional-2sg-est",
+        "analysis": "archaic 2sg present -est with geminate reduction "
+                    "(trimm- < trim + -est; EME thou-subject "
+                    "interrogative, Jer 2:33, Strong's H03190: 'Why "
+                    "trimmest thou thy way to seek love?').",
+        "attestation": "lexicon-pinned-headword",
+        "attestation_note": "the headword 'trim' (verb) is present "
+                            "in the pinned M3 lexicon (via its "
+                            "inflected forms trimmed/trimming/trims); "
+                            "corpus-unattested as a standalone "
+                            "surface.",
+        "alternatives": "none competing.",
+    },
+    # -- archaic 3sg -eth (the M1_JUDGMENT carve-out, now resolved) --
+    "dureth": {
+        "base": "dure",
+        "rule": "inflectional-3sg-eth",
+        "analysis": "archaic 3sg present -eth on stem dur- + "
+                    "e-restoration (Mat 13:21 'but dureth for a "
+                    "while'); the preserved Wiktionary source attests "
+                    "'dure' as an archaic intransitive verb 'to last, "
+                    "continue, endure' — the exact sense, and exactly "
+                    "the period-lexicon evidence the M1_JUDGMENT "
+                    "carve-out recorded as missing. This entry "
+                    "supersedes that carve-out (2026-12-28).",
+        "attestation": "wiktextract-preserved-source",
+        "attestation_note": "headword 'dure' (archaic verb) in the "
+                            "preserved source; corpus- and "
+                            "pinned-lexicon-unattested.",
+        "alternatives": "none competing.",
+    },
+    # -- archaic participial variants --
+    "astonied": {
+        "base": "astonish",
+        "rule": "archaic-participle-variant",
+        "analysis": "archaic past/participle variant -ied for -ish "
+                    "(DAN 3:24, 4:19, 5:9, EZK, etc.); the preserved "
+                    "source routes 'astonied' via 'astony' (obsolete "
+                    "'to astound; to stun'), the same lexeme as "
+                    "'astonish'; the corpus-parallel 'astonished' "
+                    "(34 occurrences) and the pinned lexicon headword "
+                    "'astonish' (via 'astonished') fix the base.",
+        "attestation": "lexicon-pinned-headword",
+        "attestation_note": "headword 'astonish' present in the "
+                            "pinned M3 lexicon; corpus-parallel "
+                            "'astonished' attested 34x.",
+        "alternatives": "'astony' (the obsolete intermediate) is not "
+                        "the base lemma; 'astonied' identity is "
+                        "excluded by the documented variant relation.",
+    },
+    "bolled": {
+        "base": "boll",
+        "rule": "adjudicated",
+        "analysis": "EXO 9:31 'the flax bolled' — the flax had "
+                    "formed bolls; the preserved source attests "
+                    "'boll' as an independent headword with the verb "
+                    "sense 'to form a boll or seed vessel; to go to "
+                    "seed' and 'bolled' as its past participle; the "
+                    "verse's parallelism ('the barley in the ear') "
+                    "confirms the reading. Supersedes the census "
+                    "'base unclear' note with preserved-source "
+                    "evidence.",
+        "attestation": "wiktextract-preserved-source",
+        "attestation_note": "independent headword + direct form-of "
+                            "relation in the preserved source; "
+                            "corpus-unattested base.",
+        "alternatives": "'bolted' (a different KJV word) considered "
+                        "and excluded by the flax/boll context.",
+    },
+    "grisled": {
+        "base": "grizzled",
+        "rule": "adjudicated",
+        "analysis": "z/s orthographic variant of 'grizzled' "
+                    "(GEN 31:10, 31:12; ZEC 6:3, 6:6 — coordinate "
+                    "adjectives 'ringstraked speckled and grisled'); "
+                    "the preserved source: 'grisled' is an obsolete "
+                    "form of 'grizzled' (adjective 'greyed, old').",
+        "attestation": "wiktextract-preserved-source",
+        "attestation_note": "direct variant equation in the "
+                            "preserved source; 'grizzled' and "
+                            "'grizzle' corpus-unattested.",
+        "alternatives": "the verb root 'grizzle' disclosed; the "
+                        "adjectival lemma 'grizzled' is the direct "
+                        "equation target.",
+    },
+    "hungred": {
+        "base": "hungry",
+        "rule": "adjudicated",
+        "analysis": "archaic form of 'hungry' (LUK 6:3; MAT 12:1, "
+                    "12:3; MAT 25:35 etc., 'was an hungred' — the "
+                    "old 'an-/on-' prefix construction); the "
+                    "preserved source equates 'hungred' (obsolete) "
+                    "with 'hungry' directly; the corpus attests "
+                    "'hungry' 30x.",
+        "attestation": "corpus-surface",
+        "attestation_note": "base 'hungry' attested 30x as KJV "
+                            "surface; direct obsolete equation in the "
+                            "preserved source.",
+        "alternatives": "the census verb analysis ('spelling of "
+                        "hungered'; base 'hunger', corpus 24x) "
+                        "recorded; the preserved-source equation and "
+                        "the adjectival syntax select 'hungry'. "
+                        "'hungered' occurs 2x as a finite verb "
+                        "(LUK 4:2; MAT 21:18) — a distinct form.",
+    },
+    # -- regular -ed past of retained period headwords --
+    "broided": {
+        "base": "braid",
+        "rule": "adjudicated",
+        "analysis": "1TI 2:9 'broided hair'; the preserved source: "
+                    "'broided' is the past participle of 'broid', "
+                    "itself an obsolete form of 'braid'; the context "
+                    "(hair) supports the redirect target's sense "
+                    "('to arrange hair in braids').",
+        "attestation": "wiktextract-preserved-source",
+        "attestation_note": "form-of chain in the preserved source; "
+                            "'braid' and 'broid' corpus-unattested.",
+        "alternatives": "an 'embroidered' gloss exists in some "
+                        "commentary traditions (corpus 'embroider' "
+                        "1x, tabernacle-curtain context, unrelated); "
+                        "the preserved-source chain selects 'braid'.",
+    },
+    "cieled": {
+        "base": "ceil",
+        "rule": "adjudicated",
+        "analysis": "2CH 3:5, EZK 41:16, HAG 1:4, JER 22:14 — the "
+                    "preserved source: 'cieled' is the past participle "
+                    "of 'ciel', itself an alternative form of 'ceil' "
+                    "('to line or finish a surface with boards'); the "
+                    "census analysis (metathesis of ceiled; base "
+                    "ceil) is corroborated; the pinned lexicon "
+                    "headword 'ciel' is itself this redirect.",
+        "attestation": "wiktextract-preserved-source",
+        "attestation_note": "form-of chain in the preserved source; "
+                            "pinned-lexicon headword 'ciel' disclosed "
+                            "as an alt-of redirect to 'ceil'; "
+                            "corpus-unattested base.",
+        "alternatives": "'ciel' (the redirect) disclosed; 'ceiled' "
+                        "identity excluded (the -ing/-ed rules "
+                        "correctly abstained: remainder unattested).",
+    },
+    "hoised": {
+        "base": "hoise",
+        "rule": "adjudicated",
+        "analysis": "ACT 27:40 'hoised up the mainsail'; the "
+                    "preserved source attests 'hoise' as an "
+                    "independent headword (transitive 'to hoist') "
+                    "with 'hoised' as its past participle; the "
+                    "period base is retained with the modern "
+                    "equivalent disclosed.",
+        "attestation": "wiktextract-preserved-source",
+        "attestation_note": "independent headword in the preserved "
+                            "source; 'hoise'/'hoist' corpus-unattested.",
+        "alternatives": "modern equivalent 'hoist' disclosed.",
+    },
+    "pilled": {
+        "base": "pill",
+        "rule": "adjudicated",
+        "analysis": "GEN 30:37-38 (Jacob's peeled rods); the "
+                    "preserved source attests 'pill' as an "
+                    "independent headword with the obsolete sense "
+                    "'to peel; to remove the outer layer of ... "
+                    "bark' and 'pilled' as its past participle; the "
+                    "corpus-parallel 'peeled' (3x) corroborates.",
+        "attestation": "wiktextract-preserved-source",
+        "attestation_note": "independent headword (obsolete peel "
+                            "sense) in the preserved source; "
+                            "corpus-parallel 'peeled' 3x; base "
+                            "itself corpus-unattested.",
+        "alternatives": "modern equivalent 'peel' disclosed; the "
+                        "modern 'pill' senses (medicated pill; "
+                        "fabric pilling) are unrelated later "
+                        "developments of the headword.",
+    },
+    "strowed": {
+        "base": "strew",
+        "rule": "adjudicated",
+        "analysis": "2CH 34:4 'brake ... and strowed upon the "
+                    "graves'; the preserved source: 'strowed' is the "
+                    "simple past of 'strow', an obsolete form of "
+                    "'strew'; the context (scatter upon graves) "
+                    "supports the redirect target's senses.",
+        "attestation": "wiktextract-preserved-source",
+        "attestation_note": "form-of chain in the preserved source; "
+                            "'strow'/'strew' corpus-unattested.",
+        "alternatives": "period base 'strow' retained as the "
+                        "intermediate; 'strew' selected per the "
+                        "base-selection rule.",
+    },
+    # -- regular -ing forms --
+    "pransing": {
+        "base": "prance",
+        "rule": "adjudicated",
+        "analysis": "NAM 3:2 'the pransing horses' (coordinate with "
+                    "'the jumping chariots'); an archaic spelling of "
+                    "'prancing' (present participle of 'prance'); the "
+                    "preserved source's primary sense ('to spring "
+                    "forward on the hind legs', of horses) matches "
+                    "exactly.",
+        "attestation": "derivation-only",
+        "attestation_note": "no headword 'pransing' in any source; "
+                            "base 'prance' is a standard headword "
+                            "outside the pinned scope; corpus "
+                            "unattested — a justified morphological "
+                            "derivation.",
+        "alternatives": "none competing.",
+    },
+    "sodering": {
+        "base": "solder",
+        "rule": "adjudicated",
+        "analysis": "ISA 41:7 'ready for the sodering' (the smith "
+                    "context); the preserved source: 'soder' is an "
+                    "obsolete form of 'solder' and 'sodering' its "
+                    "present participle/gerund.",
+        "attestation": "wiktextract-preserved-source",
+        "attestation_note": "form-of chain in the preserved source; "
+                            "'solder' corpus-unattested.",
+        "alternatives": "the pronunciation-spelling 'soda' relation "
+                        "of 'soder' excluded by the smith context.",
+    },
+    "tabering": {
+        "base": "tabor",
+        "rule": "adjudicated",
+        "analysis": "NAM 2:7 'tabering upon their breasts'; the "
+                    "preserved source: 'tabering' is the present "
+                    "participle of 'taber', an obsolete spelling of "
+                    "'tabor', which carries the verb senses 'to make "
+                    "(a sound) with a tabor; to strike lightly and "
+                    "frequently' — the exact usage.",
+        "attestation": "wiktextract-preserved-source",
+        "attestation_note": "form-of chain + verb senses in the "
+                            "preserved source; the corpus 'tabor' "
+                            "(10x) is the place-name homograph "
+                            "(Tabor) — disclosed, not treated as "
+                            "attestation; the KJV instrument noun "
+                            "'tabret' (4x) is a distinct form.",
+        "alternatives": "period base 'taber' (pure redirect) "
+                        "disclosed; 'tabret' identity excluded by "
+                        "the -ing morphology.",
+    },
+    # -- lexicon-direct attestation --
+    "dyed": {
+        "base": "dye",
+        "rule": "adjudicated",
+        "analysis": "EXO 25:5, 26:14, 35:7 etc. ('rams' skins dyed "
+                    "red' — the textile-colour context); the pinned "
+                    "M3 lexicon attests 'dyed' directly as the past "
+                    "participle of headword 'dye'; the preserved "
+                    "source agrees.",
+        "attestation": "lexicon-pinned-direct",
+        "attestation_note": "the pinned M3 lexicon resolves 'dyed' "
+                            "to headword 'dye' (past/participle); "
+                            "'dye' corpus-unattested as a surface.",
+        "alternatives": "the preserved source also records 'dyed' as "
+                        "an obsolete spelling of 'died'; the textile "
+                        "context (colours) selects 'dye'.",
+    },
+    "prised": {
+        "base": "prize",
+        "rule": "adjudicated",
+        "analysis": "ZEC 11:13 'a goodly price that I was prised at "
+                    "of them' (the thirty-shekel appraisal context); "
+                    "the preserved source: 'prised' is the past "
+                    "participle of 'prise', an obsolete form of "
+                    "'prize' ('to set or estimate the value of; to "
+                    "appraise'); the corpus attests 'prize' 2x.",
+        "attestation": "corpus-surface",
+        "attestation_note": "base 'prize' attested 2x as KJV "
+                            "surface; form-of chain in the preserved "
+                            "source.",
+        "alternatives": "the independent 'prise' lexeme ('to pry "
+                        "with a lever') excluded by the price/"
+                        "appraise context.",
+    },
+    # -- identity lemmas (citation-form nouns/pronouns) --
+    "downsitting": {
+        "base": "downsitting",
+        "rule": "identity",
+        "analysis": "PSA 139:2 'my downsitting and mine uprising' — "
+                    "coordinate nouns; the preserved source attests "
+                    "'downsitting' as an independent archaic headword "
+                    "('the act of sitting down; repose'); the frozen "
+                    "-ing rule correctly abstained (remainder "
+                    "'downsitt' unattested), so the token reached the "
+                    "residual population; the lemma is the citation "
+                    "form under the frozen default convention.",
+        "attestation": "wiktextract-preserved-source",
+        "attestation_note": "independent headword in the preserved "
+                            "source; self-attested as a corpus "
+                            "surface (1x).",
+        "alternatives": "a 'sitting' base was considered and "
+                        "excluded: the token is a simplex compound "
+                        "noun, not an inflection of 'sitting'.",
+    },
+    "leasing": {
+        "base": "leasing",
+        "rule": "identity",
+        "analysis": "PSA 4:2 'seek after leasing', PSA 5:6 'speak "
+                    "leasing' — object positions; the preserved "
+                    "source attests 'leasing' as an independent "
+                    "archaic headword ('a lie; the act of lying, "
+                    "falsehood'); the frozen -ing rule correctly "
+                    "abstained (remainder 'leas' unattested); the "
+                    "lemma is the citation form.",
+        "attestation": "wiktextract-preserved-source",
+        "attestation_note": "independent archaic noun headword in "
+                            "the preserved source; self-attested as "
+                            "a corpus surface (2x).",
+        "alternatives": "a 'lease' (verb, dialectal 'to tell lies') "
+                        "gerund analysis disclosed; the modern "
+                        "renting sense is a false friend excluded by "
+                        "context.",
+    },
+    "ourselves": {
+        "base": "ourselves",
+        "rule": "identity",
+        "analysis": "reflexive pronoun (46 occurrences); the frozen "
+                    "guard list covers 'themselves'/'yourselves' "
+                    "(which therefore default to identity) but not "
+                    "'ourselves', so the -s rule fired and correctly "
+                    "abstained (remainder 'ourself' unattested); "
+                    "pronouns are their own lemmas (the preserved "
+                    "source carries 'ourselves' as an independent "
+                    "reflexive-pronoun headword; 'ourself' is marked "
+                    "proscribed/colloquial); the frozen guard-class "
+                    "precedent and standard pronoun lexicography "
+                    "select identity.",
+        "attestation": "self-attested",
+        "attestation_note": "the token surface is attested 46x as a "
+                            "KJV surface (the identity lemma's own "
+                            "attestation).",
+        "alternatives": "base 'ourself' (the census M1c hesitation) "
+                        "excluded: reflexive pronouns do not carry a "
+                        "singular lemma in this use, and 'ourself' "
+                        "is corpus-unattested and lexicographically "
+                        "proscribed.",
+    },
+    # -- irregular plural (M1c family) --
+    "beeves": {
+        "base": "beef",
+        "rule": "irregular-ves-alternation",
+        "analysis": "LEV 22:19, 22:21; NUM 31:28 etc. — the live "
+                    "cattle sense ('of the beeves, of the sheep, or "
+                    "of the goats'); the irregular f/v special plural "
+                    "in the M1c family (cf. loaves/loaf, sheaves/"
+                    "sheaf); the preserved source: 'beeves' is the "
+                    "(archaic) plural of 'beef' ('cows, bulls, or "
+                    "steers').",
+        "attestation": "wiktextract-preserved-source",
+        "attestation_note": "direct plural equation in the preserved "
+                            "source; 'beef' corpus-unattested; the "
+                            "frozen -s rule's remainder 'beeve' is "
+                            "correctly refused (and the naive "
+                            "'bee' reading is wrong — census note).",
+        "alternatives": "'bee' excluded (census: base 'bee' wrong).",
+    },
+}
+
+# Shape guards for the mechanically checkable rules (fail-closed: a
+# malformed or tampered entry falls through to M7, never resolves).
+
+def _m8_guard(entry, token):
+    lower = token.lower()
+    base = entry.get("base", "")
+    rule = entry.get("rule", "")
+    if not isinstance(base, str) or len(base) < 3:
+        return False
+    if not q10.is_unit_valid_english(base):
+        return False
+    if rule == "inflectional-2sg-est":
+        if not lower.endswith("est") or lower in IEST_SUPERLATIVE_EXCLUSIONS:
+            return False
+        stem = lower[:-3]
+        return base in (stem, stem + "e") or (
+            len(stem) > 2 and stem[-1] == stem[-2]
+            and base in (stem[:-1], stem[:-1] + "e"))
+    if rule == "inflectional-3sg-eth":
+        if not lower.endswith("eth"):
+            return False
+        stem = lower[:-3]
+        return base in (stem, stem + "e")
+    if rule == "archaic-participle-variant":
+        if not lower.endswith("ied"):
+            return False
+        return base == lower[:-3] + "ish"
+    if rule == "irregular-ves-alternation":
+        if not lower.endswith("ves") or not base.endswith("f"):
+            return False
+        return lower[:-3] == base[:-1]
+    if rule == "identity":
+        return base == lower
+    if rule == "adjudicated":
+        # The explicit map entry is the guard (VES_MAP / YING_MAP /
+        # ORDINAL_MAP precedent: adjudicated inventory + class gate +
+        # recorded attestation); the minimal checks above apply.
+        return base != lower
+    return False
+
+
+# Autonomous evidence dispositions for judgment tokens that M8 does
+# NOT resolve (owner assignment 2026-12-28: these are evidence
+# dispositions, not requests for external adjudication). The pipeline
+# status stays ``requires-scholarly-judgment`` (the mechanism fact: no
+# deterministic mechanism emits a lemma) and the honest null is
+# preserved; this register records that the case was investigated and
+# closed autonomously.
+JUDGMENT_DISPOSITIONS = {
+    "liers": {
+        "disposition": "PROVISIONAL",
+        "candidate": "lier",
+        "analysis": "all 10 occurrences are the set phrase 'liers in "
+                    "wait' (JDG 16:12; JDG 20:29-38; JDG 9:25; JOS "
+                    "8:13-14 — ambush contexts). The morphological "
+                    "singular is 'lier' (regular plural); the "
+                    "preserved source carries 'lier' as a headword "
+                    "('a person or thing that lies').",
+        "why_null": "the attested senses of 'lier' (horizontal "
+                    "posture; lie-abed; obsolete spelling of 'liar') "
+                    "do not cover the ambush usage, and 'liar' is "
+                    "semantically excluded by context; no permitted "
+                    "source attests the 'one who lies in wait' "
+                    "sense. A defensible candidate exists with a "
+                    "documented evidence limitation — the honest null "
+                    "is preserved rather than forced.",
+    },
+    "chemarims": {
+        "disposition": "INSUFFICIENT-EVIDENCE",
+        "candidate": "chemarim",
+        "analysis": "ZEP 1:4 'the name of the Chemarims with the "
+                    "priests' (Strong's H3649); Semitic -ims plural "
+                    "morphology (cf. the kept Lubims→lubim precedent, "
+                    "whose base 'lubim' IS corpus-attested, NAM "
+                    "3:9).",
+        "why_null": "no permitted source attests any base: the "
+                    "preserved Wiktionary source carries no chemar/"
+                    "chemarim/chemarims headword (verified by two "
+                    "full scans), the pinned lexicon is scoped "
+                    "elsewhere, and the corpus is unattested — "
+                    "unlike the Lubims precedent. The mechanical "
+                    "strip would lack the attestation gate the "
+                    "project's own precedent had; the honest null is "
+                    "preserved.",
+    },
+}
+
 
 def eth_ladder_candidates(token):
     """M1a candidate bases for a 3sg -eth form, most-specific first.
@@ -652,10 +1171,17 @@ class UnresolvedResolver:
             })
             return disposition
         if cls in JUDGMENT_CLASSES:
+            m8 = self._try_m8(disposition, token, working, note)
+            if m8 is not None:
+                return m8
+            evidence = {"note": note}
+            recorded = JUDGMENT_DISPOSITIONS.get(working.lower())
+            if recorded is not None:
+                evidence["autonomous_disposition"] = recorded
             disposition.update({
                 "status": "requires-scholarly-judgment",
                 "mechanism": "M7",
-                "evidence": {"note": note},
+                "evidence": evidence,
             })
             return disposition
         if cls in PROTECTED_CLASSES:
@@ -935,6 +1461,9 @@ class UnresolvedResolver:
                 })
                 return disposition
             cands = eth_ladder_candidates(working)
+            m8 = self._try_m8(disposition, token, working, note)
+            if m8 is not None:
+                return m8
             if lower in M1_JUDGMENT:
                 disposition.update({
                     "status": "requires-scholarly-judgment",
@@ -1055,6 +1584,54 @@ class UnresolvedResolver:
                              reason="no corpus/table-attested base; "
                              "the pinned external lexicon carries no "
                              "unambiguous evidence"),
+        })
+        return disposition
+
+    def _try_m8(self, disposition, token, working, note):
+        """M8 — adjudicated archaic/variant base recovery (owner
+        assignment 2026-12-28).
+
+        An explicit bounded per-token inventory (``ARCH_RECOVERY_MAP``
+        — the ORDINAL_MAP / VES_MAP pattern, never a general suffix
+        rule). Fires only at class-gated call sites (the judgment
+        fall-through and the -eth ladder's M1_JUDGMENT carve-out) and
+        only when the entry's shape guard holds; otherwise returns
+        None and the caller continues its documented path (fail-closed
+        to M7 / the ladder — never a forced resolution).
+
+        The adjudication, not the corpus gate, is the authority: the
+        base does not have to be corpus-attested (most are not — that
+        is why the tokens are in the residual population). Corpus
+        attestation of the base, when it exists, is recorded in the
+        evidence; the honest attestation tier (corpus / pinned-lexicon
+        / preserved-source / derivation-only) is recorded verbatim
+        from the adjudicated entry and never manufactured."""
+        lower = working.lower()
+        entry = ARCH_RECOVERY_MAP.get(lower)
+        if entry is None:
+            return None
+        if not _m8_guard(entry, token):
+            return None
+        base = entry["base"]
+        tier, corpus_evidence = self._attest(base)
+        disposition["chain"].append("M8")
+        disposition.update({
+            "status": "resolved",
+            "mechanism": "+".join(disposition["chain"]),
+            "rule": f"m8-adjudicated({entry['rule']})",
+            "lemma_surface": base,
+            "lemma_id": morphemes.lemma_id("eng", base),
+            "attestation_tier": entry["attestation"],
+            "evidence": {
+                "candidate": base,
+                "analysis": entry["analysis"],
+                "attestation": entry["attestation"],
+                "attestation_note": entry["attestation_note"],
+                "alternatives": entry["alternatives"],
+                "base_corpus_attested": tier is not None,
+                "base_corpus_attestation_evidence": corpus_evidence,
+                "note": note,
+            },
         })
         return disposition
 

@@ -107,9 +107,9 @@ class TestResolutionStack(unittest.TestCase):
 
     def test_protected_pending_judgment_produce_no_entry(self):
         s = self.stack([rec(1, "Annas"),     # protected false friend
-                        rec(2, "dureth"),    # M7 scholarly judgment
+                        rec(2, "liers"),     # M7 scholarly judgment
                         rec(3, "Beth–el")])  # deferred en-dash name
-        for tok in ("Annas", "dureth", "Beth–el"):
+        for tok in ("Annas", "liers", "Beth–el"):
             self.assertNotIn(tok, s["by_token"], tok)
         # Every occurrence was dispositioned exactly once.
         mech = s["summary"]["mechanism_summary"]
