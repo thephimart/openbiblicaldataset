@@ -6,6 +6,10 @@
    "category": "corruption",
    "evidence": "->accord (16); according (793) is a lexicalized preposition/adverb; the rule would merge it into the verb; guard realizes the U1 default; resolved from owner decision"
   },
+  "always": {
+   "category": "corruption",
+   "evidence": "->alway (23); always (61) is the dominant KJV adverb; the rule would merge the dominant headword into the archaic variant; guard realizes the U1 default; resolved from owner judgment"
+  },
   "ammonitess": {
    "category": "corruption",
    "evidence": "->ammonites (4)"
@@ -257,7 +261,7 @@
  },
  "rules": {
   "s": {
-   "guards_rationale": "35 guards in three categories (per-surface evidence in guard_categories). Corruption (remainder attested; rule would corrupt): ass->as (3520), pass->pas (1CH 11:13), hiss->his (8578), yes->ye (3985), news->new, princess->princes, ammonitess->ammonites (4), moabitess->moabites (6), canaanitess->canaanites (1). Decision-2 examples: his, this. Reconciliation 2026-12 removed two guards: is (table entry is->be preempts at step 4; guard unreachable) and less (table entry less->little preempts; the earlier unknown-prevention annotation was wrong - the guard could never fire). Leave-one-out verification confirmed each removal changes no corpus derivation. Unknown-prevention (unambiguous base forms / proper nouns, remainder unattested; guard realizes the U1 default): bless (127), darkness (162), nevertheless (97), possess (106), precious (76), righteous (238), righteousness (306), themselves (409), trespass (82), wilderness (314), witness (135), wickedness (127), yourselves (191), thus (737), glass (9), grass (62), brass (126), cross (28), loss (10), proper nouns moses (863), jesus (984), amos (8), thomas (12), barabbas (11). Not needed: as->a, us->u blocked by min_remainder=2; gas, shears unattested words. Inflected -s tokens with unattested remainders (chaldees, corinthians, thessalonians, galatians, colossians, suburbs, branches, riches, asses, loins) become unknown per the contract and are disclosed, not guardable.",
+   "guards_rationale": "36 guards in three categories (per-surface evidence in guard_categories). Corruption (remainder attested; rule would corrupt): ass->as (3520), pass->pas (1CH 11:13), hiss->his (8578), yes->ye (3985), news->new, princess->princes, ammonitess->ammonites (4), moabitess->moabites (6), canaanitess->canaanites (1), always->alway (23; dominant headword 61; resolved from owner judgment). Decision-2 examples: his, this. Reconciliation 2026-12 removed two guards: is (table entry is->be preempts at step 4; guard unreachable) and less (table entry less->little preempts; the earlier unknown-prevention annotation was wrong - the guard could never fire). Leave-one-out verification confirmed each removal changes no corpus derivation. Unknown-prevention (unambiguous base forms / proper nouns, remainder unattested; guard realizes the U1 default): bless (127), darkness (162), nevertheless (97), possess (106), precious (76), righteous (238), righteousness (306), themselves (409), trespass (82), wilderness (314), witness (135), wickedness (127), yourselves (191), thus (737), glass (9), grass (62), brass (126), cross (28), loss (10), proper nouns moses (863), jesus (984), amos (8), thomas (12), barabbas (11). Not needed: as->a, us->u blocked by min_remainder=2; gas, shears unattested words. Inflected -s tokens with unattested remainders (chaldees, corinthians, thessalonians, galatians, colossians, suburbs, branches, riches, asses, loins) become unknown per the contract and are disclosed, not guardable.",
    "min_remainder_rationale": "2: blocks degenerate 1-char remainders (is->i, as->a, us->u); no attested true derivation has a 1-char remainder (checked over all 2259 -s tokens)."
   },
   "ed": {

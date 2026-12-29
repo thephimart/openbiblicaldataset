@@ -2,6 +2,7 @@
  {
   "suffix": "s",
   "guards": [
+   "always",
    "ass",
    "ammonitess",
    "amos",

@@ -92,9 +92,9 @@ from the generated dataset output under `data/`.
 | Asset | Path | SHA-256 |
 | --- | --- | --- |
 | Irregular table (235 entries) | `scripts/obd/assets/proposed-table.json` | `50e86e2476e2f4a06bb9853aa585a6d6280874b202a6c0a943a08640ae168974` |
-| Suffix rules + guard lists | `scripts/obd/assets/proposed-rules.json` | `39fed9e939af288cc102902411c591663953ce932479b1049bf98b5ad2957959` |
+| Suffix rules + guard lists | `scripts/obd/assets/proposed-rules.json` | `a23b21d85edfc065c98568d185eb419f5f8710d0ab6859da89c38cc24441bd31` |
 | Table annotations (evidence) | `scripts/obd/assets/proposed-table-annotations.json` | `4f8598b6ba74ca296f84e774b4ddfd6bf2a61ffc764f0e84ff47c552d1be40aa` |
-| Rules annotations (evidence) | `scripts/obd/assets/proposed-rules-annotations.json` | `5c811df5c8b4b84348897de0fe5aee62684db7294909b319dfa875bff52c3ee5` |
+| Rules annotations (evidence) | `scripts/obd/assets/proposed-rules-annotations.json` | `e684483de4f79d75d587437fe5d2771cd7b838dd98bd10da4503189f4516d270` |
 | Owner decisions (8 unresolved cases) | `scripts/obd/assets/proposed-table-owner-decisions.json` | `5c78ab42e8ee37fe62a5fbd3f803ad9de4378de36442b816b21edb654666ea81` |
 
 Provenance: preserved baseline
@@ -108,14 +108,25 @@ owner-decision files are evidence artifacts accompanying the contract
 and are not loader inputs. The assets are frozen: corrections proceed
 only through a documented, owner-approved revision.
 
+**Revision 1 (2026-12-29, owner-approved):** the `always` guard
+amendment — one guard added to the `-s` rule (rules asset
+`39fed9e9…2957959` → `a23b21d8…441bd31`; rules annotations
+`5c811df5…c3ee5` → `e684483d…16d270`). Every other asset is
+byte-identical to the frozen baseline. Decision record:
+Archivum-data `knowledge/decisions/always-lexical-form-decision.md`;
+addendum below. The preserved baseline directory and the
+owner-decisions asset (`5c78ab42…`, historical record of the
+proposal-phase cases) are unchanged.
+
 ### Frozen contract content
 
 - **Table**: 235 entries (lowercased surface → base form): 25 seed +
   118 reconciliation additions + 92 pre-reconciliation entries;
   `beest` removed per the owner disposition recorded in the annotations.
 - **Rules**: five guarded suffix rules, uniform `min_remainder: 2`,
-  63 guards total:
-  - `s` — 35 guards (e.g. `amos`, `righteous`, `themselves`, `yes`)
+  64 guards total (63 at freeze; +1 per revision 1, 2026-12-29):
+  - `s` — 36 guards (e.g. `amos`, `righteous`, `themselves`, `yes`,
+    `always`)
   - `ed` — 12 guards (e.g. `beloved`, `hundred`, `need`, `wicked`)
   - `ing` — 13 guards (e.g. `according`, `evening`, `bring`, `nothing`)
   - `eth` — 0 guards
@@ -835,3 +846,91 @@ adjudicated base, and inherits the resolution (`M6+M4e`, lemma
   edge dots and interior-dot tokens fail unit validity).
 - The en-dash policy adoption itself is an owner act (E3 closure);
   this implementation is ready for that approval.
+
+## Addendum — `always` lexical-form guard (Decision-2 asset revision 1), 2026-12-29
+
+Decision: **approved and executed 2026-12-29** by the owner
+("Resolve the `always → alway` lexical issue before Act C full
+build"; approval of the prepared amendment). Decision record:
+Archivum-data `knowledge/decisions/always-lexical-form-decision.md`.
+This is the first revision of the frozen Decision-2 contract, made
+through the documented owner-approved revision path recorded above.
+
+### The issue and the adopted treatment
+
+The frozen `-s` rule derived `always` → `alway`
+(`rule+attestation`): the dominant KJV adverb (61 occurrences in
+the production corpus) merged into the archaic variant (23). The
+investigation (CASES.md Case 2, verification-passed) establishes
+`always`/`alway` as orthographic variants of one adverb lexeme
+(*alway* older, OE *ealneġ/ealne weġ*; *always* the adverbial -s
+extension); the frozen owner-decisions asset had flagged the case
+(`owner-judgment`) recommending the guard. Adopted: `always` is
+guarded in the `-s` rule — a guard-class lexicalized token — so it
+retains its lexical form via the U1 default (`always` → `always`).
+The status-quo unification was also linguistically defensible; the
+guard follows the contract's own guard philosophy (the `according`
+precedent), the frozen asset's recommendation, and headword
+dominance. The other seven Decision-2 owner-judgment cases are
+untouched; their dispositions are unchanged.
+
+### The change (asset revision 1)
+
+- `proposed-rules.json`: one guard added (`always`, `-s` rule;
+  35 → 36; 63 → 64 total). `39fed9e9…2957959` → `a23b21d8…441bd31`.
+- `proposed-rules-annotations.json`: evidence consistency
+  (`guard_categories.always`, corruption class; rationale 35 → 36).
+  `5c811df5…c3ee5` → `e684483d…16d270`.
+- No code change (the guard mechanism pre-exists and is tested).
+  Test pins updated in `test_resolution_extension.py` and
+  `test_unresolved.py`; regression class `TestAlwaysGuardAmendment`
+  added to `test_morphemes.py`. The owner-decisions asset
+  (`5c78ab42…`) is a historical proposal-phase record and is
+  deliberately not edited; the preserved baseline directory is
+  untouched.
+
+### Population and verification (2026-12-29, real outputs)
+
+- Production population: `always` ×61 (59 + 2 `Always`;
+  `alwayes` ×0), `alway` ×23. The recorded 62 from the
+  proposal-phase baseline includes Job 32:9, whose `always` sits
+  inside `<transChange type="added">` — outside the element model
+  per the disclosed coverage characteristic; 61 is the
+  production-authoritative count.
+- Full-corpus derivation diff (all 744,689 Q10 tokens, current vs
+  amended assets): exactly 61 tokens change
+  (`alway (rule+attestation)` → `always (default)`); every other
+  token byte-identical; no unintended lemma mergers; attestation
+  gate, extension stack, and all other populations untouched.
+  Lemma `alway` 84 → 23; lemma `always` 0 → 61.
+- Targeted check (`runs/always-guard-impact/`): all 61 occurrences
+  derive `always (default)`; `alway` ×23 `alway (default)`; PASS.
+- Full suite: 513 tests OK (4 new).
+- Full-population validation (`runs/always-guard-population/`):
+  reconciles 15,847 / 1,998; all checks true; the extension
+  reproduction gate verifies the approved delta exactly
+  (`frozen_mechanisms`: default +61, rule+attestation −61; every
+  other field identical to the published summary); resolved
+  15,421 / 1,909 unchanged; judgment 0; deterministic.
+- Emission comparison (`runs/always-guard-emission/`): integrated
+  744,263 / 744,689; frozen-only 715,630; additive 28,633; honest
+  nulls 426; deterministic — all counts identical to the E3-era
+  baseline (the amendment moves lemma values, not counts; `always`
+  was already resolved under the frozen contract).
+- Frozen-asset checksum comparison before/after: only the two
+  approved assets changed; table `50e86e24…`, table annotations
+  `4f8598b6…`, owner-decisions `5c78ab42…`, adjudications
+  `b6a00d82…`, lexicon `5619154f…`, schema `138d1b97…`,
+  tools/validate.py `85a3cc06…`, translit `4b60148f…` all
+  byte-identical.
+
+### Disclosed limitations
+
+- The amendment adjudicates one owner-judgment case only. `sometimes
+  → sometime` is the same guard-class question and is deliberately
+  not addressed here (separate future owner decision if desired).
+- The pre-amendment published extension summary
+  (`pilot-output/s1-verify/extension_final.json`) is preserved
+  evidence of the freeze-era baseline; the population runner's
+  gate now encodes the approved delta against it rather than
+  rewriting it.

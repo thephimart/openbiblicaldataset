@@ -346,5 +346,65 @@ class TestKjvAdditiveStack(unittest.TestCase):
         self.assertIsNone(dont["lemma_id"])
 
 
+class TestAlwaysGuardAmendment(unittest.TestCase):
+    """Owner decision (always lemma): 'always' is guarded in the -s
+    rule, so the dominant KJV adverb keeps its lexical form via the
+    U1 default instead of merging into the archaic variant 'alway'
+    (approved 2026-12-29; asset version 39fed9e9... -> a23b21d8...).
+    Neighboring derivations are pinned unchanged."""
+
+    @classmethod
+    def setUpClass(cls):
+        repo = Path(__file__).resolve().parents[2]
+        cls.contract = morphemes.EnglishLemmaContract.load(
+            repo / "scripts/obd/assets/proposed-table.json",
+            repo / "scripts/obd/assets/proposed-rules.json")
+
+    def test_always_retains_lexical_form(self):
+        # The exact failure this amendment corrects: before the
+        # guard, always -> ('alway', 'rule+attestation'). After:
+        # guard hit -> default (U1 option i: lowercased surface).
+        # 'alway' stays attested by its own 23 corpus occurrences.
+        attested = {"alway"}
+        self.assertEqual(
+            self.contract.derive("always", attested),
+            ("always", "default"))
+        self.assertEqual(
+            self.contract.derive("Always", attested),
+            ("always", "default"))  # step 3 case folding
+
+    def test_alway_unchanged(self):
+        # The archaic variant keeps its own default derivation.
+        self.assertEqual(
+            self.contract.derive("alway", {"alway"}),
+            ("alway", "default"))
+        self.assertEqual(
+            self.contract.derive("Alway", {"alway"}),
+            ("alway", "default"))
+
+    def test_neighboring_guarded_forms_unchanged(self):
+        # Existing guards keep realizing the U1 default.
+        for token in ("thus", "yes", "news", "themselves",
+                      "according", "righteousness", "witness"):
+            self.assertEqual(self.contract.derive(token, set()),
+                             (token, "default"), token)
+
+    def test_s_rule_still_derives_inflected_tokens(self):
+        # Guard membership is per-token: adding 'always' must not
+        # affect the rule's behavior on other tokens (verified
+        # 2026-12-29 over the full corpus: exactly the 61
+        # always/Always tokens change, nothing else).
+        self.assertEqual(
+            self.contract.derive("hymns", {"hymn"}),
+            ("hymn", "rule+attestation"))
+        self.assertEqual(
+            self.contract.derive("psalms", {"psalm"}),
+            ("psalm", "rule+attestation"))
+        # Attestation-gate failure remains unknown, never forced.
+        self.assertEqual(
+            self.contract.derive("hymns", set()),
+            (None, "unknown"))
+
+
 if __name__ == "__main__":
     unittest.main()

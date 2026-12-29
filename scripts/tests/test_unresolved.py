@@ -72,7 +72,10 @@ ADJUDICATIONS = (REPO / "scripts/obd/assets"
 
 # Pinned frozen hashes — restated exactly as in
 # test_resolution_extension.py (single source of truth): the mechanism
-# stage must leave every frozen path byte-identical.
+# stage must leave every frozen path byte-identical. 2026-12-29: the
+# rules pin reflects the owner-approved `always` guard amendment
+# (asset version 39fed9e9... -> a23b21d8...); all other pins
+# unchanged.
 FROZEN_HASHES = {
     "spec/schema.md":
         "138d1b973864864622a3112b1e12fea7a9c64f8055e977d60f3f2c5f6b391d43",
@@ -83,7 +86,7 @@ FROZEN_HASHES = {
     "scripts/obd/assets/proposed-table.json":
         "50e86e2476e2f4a06bb9853aa585a6d6280874b202a6c0a943a08640ae168974",
     "scripts/obd/assets/proposed-rules.json":
-        "39fed9e939af288cc102902411c591663953ce932479b1049bf98b5ad2957959",
+        "a23b21d85edfc065c98568d185eb419f5f8710d0ab6859da89c38cc24441bd31",
 }
 
 # Synthetic attestation surfaces for the mechanism tests.
