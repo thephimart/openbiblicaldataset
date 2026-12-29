@@ -505,8 +505,10 @@ Design constraints (all enforced by tests):
 - **Evidence sources** — production S1 IR verse contexts with
   Strong's numbers; the preserved Wiktionary/Kaikki dump (Archivum-
   assets pin `3f7fb3a`, `kaikki-m3/raw-wiktextract-data.jsonl.gz`,
-  two full headword scans recorded under
-  `/tmp/opencode/obd-judgment-investigation/`); the pinned M3
+  two full headword scans preserved in the OBD working-data area
+  (`~/.local/share/openbiblicaldataset/archives/obd-judgment-investigation/`,
+  migration map in `MIGRATION.md` there; `/tmp` is not an OBD
+  working location as of 2026-12-29); the pinned M3
   lexicon; corpus surface counts.
 
 Governance note: the M3 restriction "the lexicon never fires on
