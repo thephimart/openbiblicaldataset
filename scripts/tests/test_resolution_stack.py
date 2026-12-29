@@ -106,10 +106,18 @@ class TestResolutionStack(unittest.TestCase):
         self.assertEqual(entry["adjudication_class"], "BASE_FORM_NESS")
 
     def test_protected_pending_judgment_produce_no_entry(self):
-        s = self.stack([rec(1, "Annas"),     # protected false friend
-                        rec(2, "liers"),     # M7 scholarly judgment
-                        rec(3, "Beth–el")])  # deferred en-dash name
-        for tok in ("Annas", "liers", "Beth–el"):
+        # "wandereth": a judgment-class token outside the bounded M8
+        # inventory (the real asset's judgment residual was fully
+        # dispositioned 2026-12-28; this pins the M7 no-entry
+        # contract for tokens M8 does not cover).
+        adj = dict(self.adj)
+        adj["wandereth"] = {"class": "AMBIGUOUS_JUDGMENT",
+                            "occurrences": 1, "note": "synthetic"}
+        s = self.stack([rec(1, "Annas"),      # protected false friend
+                        rec(2, "wandereth"),  # M7 scholarly judgment
+                        rec(3, "Beth–el")],   # deferred en-dash name
+                       adjudications=adj)
+        for tok in ("Annas", "wandereth", "Beth–el"):
             self.assertNotIn(tok, s["by_token"], tok)
         # Every occurrence was dispositioned exactly once.
         mech = s["summary"]["mechanism_summary"]

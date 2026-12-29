@@ -1290,15 +1290,15 @@ class TestM8ArchaicRecovery(MechanismTestBase):
 
     EXPECTED_M8 = {
         "astonied": "astonish", "beeves": "beef", "bolled": "boll",
-        "broided": "braid", "cieled": "ceil", "downsitting":
-        "downsitting", "dureth": "dure", "dyed": "dye",
+        "broided": "braid", "cieled": "ceil", "Chemarims": "chemarim",
+        "downsitting": "downsitting", "dureth": "dure", "dyed": "dye",
         "grisled": "grizzled", "hoised": "hoise", "hungred": "hungry",
-        "leasing": "leasing", "ourselves": "ourselves",
-        "partakest": "partake", "pilled": "pill", "pransing": "prance",
-        "prised": "prize", "scarest": "scare", "sodering": "solder",
-        "strowed": "strew", "tabering": "tabor", "trimmest": "trim",
+        "leasing": "leasing", "liers": "lier", "ourselves":
+        "ourselves", "partakest": "partake", "pilled": "pill",
+        "pransing": "prance", "prised": "prize", "scarest": "scare",
+        "sodering": "solder", "strowed": "strew", "tabering": "tabor",
+        "trimmest": "trim",
     }
-    EXPECTED_HONEST_NULLS = {"liers", "Chemarims"}
 
     def test_real_asset_sweep(self):
         r = resolver_for(self.contract, adjudications=self.adj)
@@ -1327,21 +1327,63 @@ class TestM8ArchaicRecovery(MechanismTestBase):
             self.assertEqual(d["attestation_tier"],
                              entry["attestation"], tok)
 
-    def test_honest_nulls_keep_m7_with_autonomous_disposition(self):
+    def test_judgment_residual_fully_dispositioned(self):
+        # The 2026-12-28 residual-closure assignment resolved the
+        # last two honest nulls (liers, Chemarims) into M8; every
+        # judgment-class token in the real asset now resolves and
+        # the honest-null register stands empty.
+        self.assertEqual(unresolved.JUDGMENT_DISPOSITIONS, {})
         r = resolver_for(self.contract, adjudications=self.adj)
-        for tok in self.EXPECTED_HONEST_NULLS:
+        judgment = [t for t, e in self.adj.items()
+                    if e["class"] in
+                    ("ARCHAIC_FORMS", "AMBIGUOUS_JUDGMENT")]
+        self.assertEqual(len(judgment), 23)  # + dureth (INFLECT_ETH)
+        for tok in judgment + ["dureth"]:
             d = r.resolve_token(tok)
-            self.assertEqual(d["status"],
-                             "requires-scholarly-judgment", tok)
-            self.assertEqual(d["mechanism"], "M7", tok)
-            self.assertNotIn("lemma_surface", d, tok)
-            recorded = d["evidence"].get("autonomous_disposition")
-            self.assertIsNotNone(recorded, tok)
-            self.assertIn(recorded["disposition"],
-                          ("PROVISIONAL", "INSUFFICIENT-EVIDENCE",
-                           "AMBIGUOUS-GENUINE", "RESOLVED",
-                           "LIMITATION"), tok)
-            self.assertTrue(recorded["why_null"].strip(), tok)
+            self.assertEqual(d["status"], "resolved", tok)
+            self.assertEqual(d["mechanism"], "M8", tok)
+
+    def test_liers_false_alternatives_excluded(self):
+        r = resolver_for(self.contract, adjudications=self.adj)
+        d = r.resolve_token("liers")
+        self.assertEqual(d["lemma_surface"], "lier")
+        alts = d["evidence"]["alternatives"]
+        for rejected in ("liar", "lie", "lay"):
+            self.assertIn(rejected, alts)
+        # The lemma is the orthographic singular base, never the
+        # distinct lexeme 'liar' nor a part-of-speech normalization.
+        self.assertNotEqual(d["lemma_surface"], "liar")
+        self.assertNotEqual(d["lemma_surface"], "lie")
+        self.assertNotEqual(d["lemma_surface"], "lay")
+        # Surface spelling and case are preserved verbatim.
+        self.assertEqual(d["token"], "liers")
+
+    def test_chemarims_not_proper_name_not_fabricated_singular(self):
+        # Capitalization is not proper-name evidence: the token's
+        # adjudicated class is AMBIGUOUS_JUDGMENT and it resolves to
+        # the transliterated plural headword base, lowercased.
+        self.assertEqual(self.adj["Chemarims"]["class"],
+                         "AMBIGUOUS_JUDGMENT")
+        r = resolver_for(self.contract, adjudications=self.adj)
+        d = r.resolve_token("Chemarims")
+        self.assertEqual(d["status"], "resolved")
+        self.assertEqual(d["lemma_surface"], "chemarim")
+        self.assertEqual(d["lemma_id"], lemma_id("eng", "chemarim"))
+        self.assertEqual(d["token"], "Chemarims")  # verbatim surface
+        self.assertEqual(d["attestation_tier"],
+                         "hebrew-lexicon-reference")
+        # No fabricated English singular: the Hebrew lexical
+        # singular is explicitly considered and rejected on
+        # convention grounds in the recorded alternatives.
+        alts = d["evidence"]["alternatives"]
+        self.assertIn("komer", alts)
+        self.assertIn("chemarims", alts)
+        # Class gating: a proper-name adjudication would take the
+        # M4 path, never M8 — the map cannot promote it.
+        r2 = self.resolver(adjudications={"Chemarims": {
+            "class": "PROPER_NAME", "occurrences": 1, "note": ""}})
+        d2 = r2.resolve_token("Chemarims")
+        self.assertNotEqual(d2.get("mechanism"), "M8")
 
     def test_map_covers_exactly_the_adjudicated_residuals(self):
         # The map's tokens are all judgment-routed classes in the
@@ -1427,8 +1469,7 @@ class TestM8ArchaicRecovery(MechanismTestBase):
     def test_determinism(self):
         r1 = resolver_for(self.contract, adjudications=self.adj)
         r2 = resolver_for(self.contract, adjudications=self.adj)
-        for tok in sorted(set(self.EXPECTED_M8)
-                          | self.EXPECTED_HONEST_NULLS):
+        for tok in sorted(self.EXPECTED_M8):
             self.assertEqual(
                 json.dumps(r1.resolve_token(tok), sort_keys=True),
                 json.dumps(r2.resolve_token(tok), sort_keys=True),

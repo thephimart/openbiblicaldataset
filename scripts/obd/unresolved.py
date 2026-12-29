@@ -77,7 +77,9 @@ For each unresolved occurrence, in order:
    (corpus surface set or table bases; exact then case-fold tier, as
    in ``resolution.py``). A base with no attested candidate stays
    unresolved (``pending-external-lexicon`` — the M3 source decision);
-   adjudicated judgment tokens (dureth) route to M7.
+   judgment-routed tokens route to M8 (the adjudicated archaic/
+   variant recovery inventory, 2026-12-28) and only tokens M8 does
+   not cover fall through to M7 (``requires-scholarly-judgment``).
 5. **M2 identity** — the token IS the base word:
    - M2-mechanical: census-adjudicated BASE_FORM_NESS/-OUS/-SS
      families; guards: the final ``s`` is part of a derivational
@@ -328,7 +330,9 @@ ARCH_RECOVERY_MAP = {
                     "'Then thou scarest me with dreams, and "
                     "terrifiest me with visions') — the coordinate "
                     "M1b-resolved 2sg 'terrifiest' in the same verse "
-                    "is decisive internal syntactic evidence.",
+                    "is internal syntactic corroboration (not the "
+                    "sole lexical proof: the lexical proof is the "
+                    "base's own headword sense, below).",
         "attestation": "wiktextract-headword",
         "attestation_note": "base 'scare' is an independent "
                             "Wiktionary headword whose primary verb "
@@ -680,6 +684,102 @@ ARCH_RECOVERY_MAP = {
                         "is corpus-unattested and lexicographically "
                         "proscribed.",
     },
+    # -- regular plural of a historical agent noun (2026-12-28
+    # residual-closure assignment: supersedes the PROVISIONAL
+    # honest-null disposition) --
+    "liers": {
+        "base": "lier",
+        "rule": "adjudicated",
+        "analysis": "regular plural of the historical English agent "
+                    "noun 'lier' (Middle English 'lier', lie + -er; "
+                    "cognate formation with ligger/lidger/ledger per "
+                    "the preserved source's etymology). All 10 "
+                    "occurrences are the set phrase 'liers in wait' "
+                    "(JDG 9:25; JDG 16:12; JDG 20:29-38; JOS 8:13-14) "
+                    "— agent noun plus adverbial, 'those who lie in "
+                    "wait' (ambushers). Structural precedent: the "
+                    "frozen s-rule derives exactly this base "
+                    "('liers' - s = 'lier'); only the step-6 "
+                    "attestation gate abstains, because 'lier' is "
+                    "not a KJV surface. Public-domain historical "
+                    "Hebrew lexicography translates the underlying "
+                    "substantivized Hebrew participial form as "
+                    "'lier-in-wait'/'liers in wait, lurkers' "
+                    "(Gesenius; Hark's Students' Hebrew and Chaldee "
+                    "dictionary) — headword-equation citation, not "
+                    "incorporated text.",
+        "attestation": "wiktextract-headword",
+        "attestation_note": "'lier' is an independent Wiktionary "
+                            "headword in the preserved source (ME "
+                            "etymology recorded); corpus-unattested "
+                            "(the frozen gate's exact blocker) and "
+                            "absent from the scoped M3 asset — a "
+                            "headword-attested base with a "
+                            "documented derivational relationship, "
+                            "not a corpus attestation.",
+        "alternatives": "'liar' excluded (a distinct lexeme; the "
+                        "ambush contexts are not false-speaking); "
+                        "'lie' rejected (part-of-speech normalization "
+                        "to the verb is not the Decision-2 lemma "
+                        "convention — lemmas are orthographic "
+                        "inflectional bases, and the regular-plural "
+                        "convention yields the singular base); 'lay' "
+                        "rejected (a past-tense form; not the "
+                        "grammatical form of the token).",
+    },
+    # -- transliterated Semitic plural (2026-12-28 residual-closure
+    # assignment: supersedes the INSUFFICIENT-EVIDENCE honest-null
+    # disposition; Lubims->lubim precedent base-shape logic) --
+    "chemarims": {
+        "base": "chemarim",
+        "rule": "adjudicated",
+        "analysis": "ZEP 1:4 'the name of the Chemarims with the "
+                    "priests' (Strong's H3649). Hebrew הַכְּמָרִים "
+                    "(ha-kemariM): definite article + masculine "
+                    "plural; the preserved in-repo public-domain "
+                    "Strong's Hebrew lexicon (source_texts/"
+                    "strongshebrew, SHA-256 51bd1f67...) records "
+                    "H3649 'kamar' as 'an ascetic ... i.e. an "
+                    "idolatrous priest (only in plural): --Chemarims "
+                    "(idolatrous) priests', from root H3648. The "
+                    "word is a common-noun title (idolatrous "
+                    "priests), never a proper name; the KJV "
+                    "capitalization is conventional and is not "
+                    "evidence of proper-name status. The KJV form "
+                    "is the transliterated Semitic plural plus an "
+                    "English -s overlay; the base-shape logic "
+                    "follows the corpus's own Lubims->lubim "
+                    "precedent (transliterated Semitic plural with "
+                    "the English -s stripped).",
+        "attestation": "hebrew-lexicon-reference",
+        "attestation_note": "base 'chemarim' is not corpus-attested, "
+                            "not in the preserved English Wiktionary "
+                            "source, and not in the scoped M3 asset. "
+                            "The transliterated headword form is "
+                            "established in the preserved public-"
+                            "domain Strong's Hebrew lexicon (KJV "
+                            "rendering 'Chemarims'; lexical form "
+                            "'kamar', plural-only) and in biblical "
+                            "reference headword usage ('Chemarim'). "
+                            "Recorded as reference-lexicographic "
+                            "support with the Lubims precedent — "
+                            "not a corpus or English-lexicon "
+                            "attestation.",
+        "alternatives": "'komer'/'kamar' (the Hebrew lexical "
+                        "singular) rejected: eng-layer lemmas are "
+                        "English orthographic surface forms; "
+                        "source-language lemmas belong to the "
+                        "Hebrew layer, so a Hebrew orthography is "
+                        "not consistent with the Decision-2 lemma "
+                        "convention. 'chemarims' identity "
+                        "(plurale-tantum style) rejected: the -s is "
+                        "an English pluralization overlay on a "
+                        "transliterated borrowing, which the Lubims "
+                        "precedent strips rather than retains. "
+                        "Proper-name treatment rejected (common-"
+                        "noun title; capitalization is not "
+                        "evidence).",
+    },
     # -- irregular plural (M1c family) --
     "beeves": {
         "base": "beef",
@@ -749,44 +849,15 @@ def _m8_guard(entry, token):
 # deterministic mechanism emits a lemma) and the honest null is
 # preserved; this register records that the case was investigated and
 # closed autonomously.
-JUDGMENT_DISPOSITIONS = {
-    "liers": {
-        "disposition": "PROVISIONAL",
-        "candidate": "lier",
-        "analysis": "all 10 occurrences are the set phrase 'liers in "
-                    "wait' (JDG 16:12; JDG 20:29-38; JDG 9:25; JOS "
-                    "8:13-14 — ambush contexts). The morphological "
-                    "singular is 'lier' (regular plural); the "
-                    "preserved source carries 'lier' as a headword "
-                    "('a person or thing that lies').",
-        "why_null": "the attested senses of 'lier' (horizontal "
-                    "posture; lie-abed; obsolete spelling of 'liar') "
-                    "do not cover the ambush usage, and 'liar' is "
-                    "semantically excluded by context; no permitted "
-                    "source attests the 'one who lies in wait' "
-                    "sense. A defensible candidate exists with a "
-                    "documented evidence limitation — the honest null "
-                    "is preserved rather than forced.",
-    },
-    "chemarims": {
-        "disposition": "INSUFFICIENT-EVIDENCE",
-        "candidate": "chemarim",
-        "analysis": "ZEP 1:4 'the name of the Chemarims with the "
-                    "priests' (Strong's H3649); Semitic -ims plural "
-                    "morphology (cf. the kept Lubims→lubim precedent, "
-                    "whose base 'lubim' IS corpus-attested, NAM "
-                    "3:9).",
-        "why_null": "no permitted source attests any base: the "
-                    "preserved Wiktionary source carries no chemar/"
-                    "chemarim/chemarims headword (verified by two "
-                    "full scans), the pinned lexicon is scoped "
-                    "elsewhere, and the corpus is unattested — "
-                    "unlike the Lubims precedent. The mechanical "
-                    "strip would lack the attestation gate the "
-                    "project's own precedent had; the honest null is "
-                    "preserved.",
-    },
-}
+#
+# History: the 2026-12-28 residual-closure assignment superseded both
+# former entries — 'liers' (then PROVISIONAL) and 'chemarims' (then
+# INSUFFICIENT-EVIDENCE) are resolved in ARCH_RECOVERY_MAP above on
+# headword/precedent/hebrew-lexicon evidence (see the M8 decision
+# record). The register remains as the standing infrastructure for
+# any future honest null; it is empty because the judgment residual
+# is fully dispositioned.
+JUDGMENT_DISPOSITIONS = {}
 
 
 def eth_ladder_candidates(token):

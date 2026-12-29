@@ -598,3 +598,158 @@ fabricated attestation. M8 is an adjudicated inventory under the
 same governance as the census and M2 corrections: its evidence,
 tiers, and alternatives are recorded per token in the code and in
 the disposition output.
+
+## Addendum — residual closure: `liers`, `Chemarims`, and the M8 audit (2026-12-28)
+
+The 2026-12-28 residual-closure assignment resolved the last two
+honest-null judgment tokens and audited the full M8 inventory. The
+English lemma judgment residual is now **zero**: 24 tokens / 115
+occurrences, all resolved through M8.
+
+### `liers → lier` (10 occurrences)
+
+- Analysis: regular plural of the historical English agent noun
+  `lier` (ME `lier`, `lie + -er`; the preserved source records the
+  etymology with the `ligger`/`lidger`/`ledger` cognate formation).
+  All 10 occurrences are "liers in wait" (JDG/JOS ambush contexts) —
+  agent noun plus adverbial.
+- Structural precedent: the frozen s-rule derives exactly this base
+  (`liers` − s = `lier`); only the step-6 attestation gate abstains,
+  because `lier` is not a KJV surface. M8 reproduces the frozen
+  mechanism's intended output on adjudicated evidence.
+- Convention: the Decision-2 lemma convention retains the
+  orthographic inflectional base (regular-plural → singular base,
+  as in the INFLECT_PLURAL family); it does not normalize a
+  substantivized use to the verb `lie`, and `lay` is a past-tense
+  form, not the token's grammatical form.
+- Corroboration: public-domain historical Hebrew lexicography
+  (Gesenius; Hark's Students' Hebrew and Chaldee dictionary) renders
+  the underlying substantivized Hebrew participial form as
+  "lier-in-wait" / "liers in wait, lurkers" — headword-equation
+  citation, not incorporated text.
+- Attestation (tier `wiktextract-headword`): independent headword in
+  the preserved source with recorded ME etymology; corpus-unattested
+  (the frozen gate's exact blocker); absent from the scoped M3 asset.
+  False alternatives excluded and recorded: `liar` (distinct lexeme),
+  `lie` (part-of-speech normalization), `lay` (wrong form).
+
+### `Chemarims → chemarim` (1 occurrence)
+
+- Hebrew evidence: ZEP 1:4 הַכְּמָרִים (ha-kemariM) — definite
+  article + masculine plural. The preserved in-repo public-domain
+  Strong's Hebrew lexicon (`source_texts/strongshebrew`, SHA-256
+  `51bd1f67…`, Strong 1890/CrossWire encoding) records H3649
+  `kamar`: "an ascetic … i.e. an idolatrous priest (only in plural):
+  --Chemarims (idolatrous) priests", from root H3648. The word is a
+  common-noun title, not a proper name; the KJV capitalization is
+  conventional and is not evidence of proper-name status (pinned by
+  test: a PROPER_NAME adjudication takes the M4 path, never M8).
+- Lemma decision: `chemarim` — the transliterated Semitic plural
+  headword with the English -s overlay stripped, following the
+  corpus's own Lubims→lubim precedent base-shape logic (that
+  precedent resolves through the extension tier's case-fold
+  attestation; `chemarim` is unattested, so M8 supplies the
+  adjudicated base). `komer`/`kamar` (the Hebrew lexical singular)
+  was considered and rejected: eng-layer lemmas are English
+  orthographic surface forms; source-language lemmas belong to the
+  Hebrew layer. `chemarims` identity (plurale-tantum style) was
+  rejected: the -s is an English pluralization overlay on a
+  transliterated borrowing.
+- Attestation (tier `hebrew-lexicon-reference`): base not
+  corpus-attested, not in the preserved English Wiktionary source,
+  not in the scoped M3 asset; the headword form is established in
+  the preserved public-domain Strong's lexicon and biblical
+  reference usage. Recorded as reference-lexicographic support, not
+  as a corpus or English-lexicon attestation. The prior
+  INSUFFICIENT-EVIDENCE null was too conservative: it demanded an
+  English-lexicon attestation the project's own precedent does not
+  require for transliterated Semitic plurals.
+
+### M8 audit (all 24 entries)
+
+Every entry was re-verified against the evidence artifacts (two full
+preserved-source headword scans, corpus surface counts, pinned-lexicon
+probes, production IR contexts + Strong's):
+
+- All recorded analyses, equations, and sense matches confirmed
+  verbatim against the preserved source (e.g. `pill` obsolete
+  "to peel; to remove the outer layer of hair, skin, or bark";
+  `strow` "obsolete form of strew"; `grisled` "obsolete form of
+  grizzled"; `dure` archaic "to last, continue, endure"; `boll`
+  "to form a boll or seed vessel; to go to seed"; `soder` "obsolete
+  form of solder"; `taber` "obsolete spelling of tabor" with the
+  tabor verb senses; `hungred` obsolete = "hungry"; `prise` "obsolete
+  form of prize"; `ourself` tagged proscribed, one sense literally
+  "reflexive of we: ourselves").
+- One wording correction: the `scarest` entry's same-verse
+  `terrifiest` comparison is recorded as internal syntactic
+  **corroboration**, not the sole lexical proof (the lexical proof
+  is `scare`'s own headword sense "to frighten, terrify, startle").
+- `partakest` tier distinguished as required: `partake` is an
+  independently attested Wiktionary headword (formal verb senses
+  matching Rom 11:17) and is absent from the scoped derived asset —
+  the two facts are recorded separately.
+- No entry was found resting on a false attestation claim; no
+  corpus-attestation flag overstates its evidence.
+
+### Generalization analysis
+
+- **Productive patterns — already deterministic elsewhere; no new
+  mechanism justified.** The 2sg `-est` / 3sg `-eth` patterns with
+  corpus-attested bases already resolve through the M1 ladder
+  (`terrifiest`→terrify, M1b, exact tier — regression-pinned);
+  regular plurals and -s forms with attested bases resolve through
+  the frozen s-rule / extension (Lubims→lubim). M8's scope is
+  precisely the complement: bases the attestation gates refuse.
+  A new general suffix rule would either duplicate the ladder or
+  become indiscriminate stripping; neither is defensible.
+- **Historical spelling transformations (12 entries)** — hungred,
+  cieled, grisled, sodering, pransing, broided, strowed, tabering,
+  bolled, pilled, hoised, astonied: each is a one-off period
+  orthography with a distinct correspondence; no productive rule
+  covers them without false positives. Adjudicated inventory is the
+  correct form.
+- **Irregular lexical relationships (5 entries)** — beeves (f↔ves,
+  M1c family semantics), dyed (lexeme dye), prised (z↔s),
+  partakest/scarest (e-restoration 2sg): each mirrors an existing
+  mechanism's semantics with an adjudicated unattested base.
+- **Explicit lexical exceptions (5 entries)** — trimmest (geminate
+  reduction), ourselves (pronoun identity; frozen guard-list gap),
+  downsitting/leasing (citation-form nouns), liers (agent-noun
+  plural), Chemarims (transliterated Semitic plural).
+- The inventory is preserved and additive: restructuring was not
+  warranted; the map entries name the mechanism family each mirrors,
+  which is the auditable generalization record.
+
+### Verification
+
+- Full suite: 493 tests OK (2 new residual-closure tests; the M8
+  sweep now covers 24 tokens; the stack no-entry test pins the M7
+  contract with a synthetic out-of-map judgment token).
+- Full-population validation: population reconciles 15,847 / 1,998;
+  all eight checks true; resolved **14,660 / 1,655** (was 14,649 /
+  1,631 pre-M8); `requires-scholarly-judgment` **0** (was 115 / 24;
+  11 / 2 after the first M8 pass); M8 carries all 115 occurrences.
+- Emission comparison: integrated resolved **743,502 / 744,689**
+  (was 743,387 pre-M8); honest nulls **1,187** (was 1,302);
+  frozen-resolved morphemes byte-identical; deterministic.
+- Frozen invariants byte-identical: table `50e86e24…`, rules
+  `39fed9e9…`, lexicon `5619154f…`, tools/validate.py `85a3cc06…`,
+  adjudication asset `b6a00d82…` (unchanged — no asset edit was
+  needed), schema v0.2.0 untouched. Conflict-2 disclosure policy
+  untouched (still DISCLOSED, never PASS). En-dash deferral
+  untouched. Protected false friends, M2/M3/M4/M6 populations
+  unchanged.
+
+### Remaining English lemma residual
+
+The judgment residual is irreducibly **zero** under the current
+evidence and conventions. The remaining null lemmas in the dataset
+are by-design populations, not open questions: protected false
+friends (114 occ), en-dash proper names pending the deferred
+normalization policy (761 occ), abstained-ambiguous (203 occ),
+base abstentions (16 occ), and pending-external-lexicon (80 occ,
+archaic source variants — a permanent residual property of the
+scoped lexicon per the M3 decision). Closing any of those requires
+a new owner decision (en-dash policy, lexicon re-derivation), not
+more investigation.
