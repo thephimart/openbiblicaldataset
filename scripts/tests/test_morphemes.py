@@ -6,8 +6,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.obd import ingest_kjv, ingest_morphgnt, ingest_oshb, \
-    morphemes
+from scripts.obd import ids, ingest_kjv, ingest_morphgnt, \
+    ingest_oshb, morphemes, translit
 from scripts.tests import fixtures
 
 REG = fixtures.registry()
@@ -404,6 +404,78 @@ class TestAlwaysGuardAmendment(unittest.TestCase):
         self.assertEqual(
             self.contract.derive("hymns", set()),
             (None, "unknown"))
+
+
+class TestHebrewLemmaTypeEncoding(unittest.TestCase):
+    """Owner-approved 2026-12-29 (decision ``heb-lemma-type-encoding``):
+    OSHB lemma-type markers — the source's trailing '+' convention and
+    the letter suffixes — are source-retained distinctions (upstream
+    morphhb classifies both as strippable lemma types). Hebrew lemma
+    ids apply the documented charset rule (non-alphanumeric runs -> a
+    single '.') without the leading/trailing-dot trim, so '6914+' and
+    '6914' stay distinct. The Act C build-A S3 hard stop (188
+    colliding ids) is thereby resolved. Every other identity path —
+    Greek, English (including the E3 preserved-form identity), the
+    shared sanitizer default, the transliteration field — is pinned
+    unchanged."""
+
+    # -- the corrected behavior -------------------------------------------
+
+    def test_plus_suffixed_lemma_is_distinct(self):
+        # The exact Act C build-A failure: both attributes encoded to
+        # lemma.heb.6914 and the S3 lemma merge hard-stopped.
+        self.assertEqual(morphemes.lemma_id("heb", "6914"),
+                         "lemma.heb.6914")
+        self.assertEqual(morphemes.lemma_id("heb", "6914+"),
+                         "lemma.heb.6914.")
+        self.assertNotEqual(morphemes.lemma_id("heb", "6914"),
+                            morphemes.lemma_id("heb", "6914+"))
+
+    def test_plus_suffixed_prefixed_lemma_is_distinct(self):
+        # Prefixed forms (conjunction/preverb composition) keep the
+        # same distinction (measured collisions: c/6214, l/4648,
+        # m/6307).
+        self.assertEqual(morphemes.lemma_id("heb", "c/b/6914+"),
+                         "lemma.heb.c.b.6914.")
+        self.assertNotEqual(morphemes.lemma_id("heb", "c/b/6914"),
+                            morphemes.lemma_id("heb", "c/b/6914+"))
+
+    # -- unchanged behavior (pinned) --------------------------------------
+
+    def test_letter_type_interior_dot_unchanged(self):
+        # The source's letter-type convention already received an
+        # interior dot; it must not change.
+        self.assertEqual(morphemes.lemma_id("heb", "1254 a"),
+                         "lemma.heb.1254.a")
+        self.assertEqual(morphemes.lemma_id("heb", "3588 a"),
+                         "lemma.heb.3588.a")
+
+    def test_plain_and_prefixed_unchanged(self):
+        self.assertEqual(morphemes.lemma_id("heb", "430"),
+                         "lemma.heb.430")
+        self.assertEqual(morphemes.lemma_id("heb", "b/7225"),
+                         "lemma.heb.b.7225")
+
+    def test_english_path_unchanged(self):
+        # Decision-2 lowercased base form; the E3 preserved-form
+        # identity (en dash retained verbatim in the lemma identity)
+        # relies on the existing sanitizer and must not change.
+        self.assertEqual(morphemes.lemma_id("eng", "always"),
+                         "lemma.eng.always")
+        self.assertEqual(morphemes.lemma_id("eng", "beth\u2013el"),
+                         "lemma.eng.beth.el")
+
+    def test_shared_sanitizer_default_unchanged(self):
+        # trim stays the default for every existing caller.
+        self.assertEqual(ids.sanitize_id_component("6914+"), "6914")
+        self.assertEqual(ids.sanitize_id_component("  x  y "), "x.y")
+        self.assertEqual(ids.sanitize_id_component("a..b"), "a.b")
+
+    def test_greek_path_unchanged(self):
+        # The frozen transliterator's outputs encode as before.
+        lid = morphemes.greek_lemma_id("λόγος",
+                                       translit.greek_transliterate)
+        self.assertEqual(lid, "lemma.grc.logos")
 
 
 if __name__ == "__main__":

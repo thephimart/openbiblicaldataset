@@ -934,3 +934,107 @@ untouched; their dispositions are unchanged.
   evidence of the freeze-era baseline; the population runner's
   gate now encodes the approved delta against it rather than
   rewriting it.
+
+## Addendum — Hebrew lemma-type encoding (OSHB trailing `+`), 2026-12-29
+
+Decision: **approved and executed 2026-12-29** by the owner
+assignment "Execute Act C — Full OBD production build" (investigation
+direction + approval of the prepared amendment; decision record:
+Archivum-data `knowledge/decisions/heb-lemma-type-encoding-decision.md`).
+This is an identity-encoding correction on the Hebrew lemma-id path
+only; no frozen asset, schema, source input, or other linguistic
+disposition changed.
+
+### The issue (found by the Act C full build, S3 hard stop)
+
+The first full-corpus build (S0–S2 green; all filed reconciliations)
+hard-stopped at S3: `lemma.heb.6914 diverges across books ('6914+'
+vs '6914')`. The admitted OSHB v2.2 carries 348 distinct Hebrew lemma
+attribute values ending in `+` (800 occurrences across the OT). The
+implementation's `sanitize_id_component` trimmed leading/trailing
+dots after the documented charset mapping, so `6914+` encoded to
+component `6914` — identical to the distinct attribute `6914`. 188
+lemma_ids collided (all of the `N`/`N+` form, including prefixed
+`c/6214`, `l/4648`, `m/6307`); the S3 lemma-merge hard stop fired
+exactly as the frozen contract prescribes ("collisions are a
+build-time hard stop, never a repair").
+
+### Upstream evidence (what `+` is)
+
+The source project's own documentation (morphhb README +
+`morphhbXML-to-JSON.pl`, consulted 2026-12-29 for interpretation
+only) classifies `+` together with the letter suffixes (` a`–` f`)
+as **lemma types**: type apparatus on the augmented Strong's numbers
+that the project's dictionary-targeted conversion optionally strips.
+The source XML retains them; OBD ingests the XML directly and already
+preserves the attribute verbatim — and already keeps the letter-type
+distinctions (`1254 a` → `1254.a`, interior dot). Strong's 1890
+(admitted module) confirms the semantics at the corpus example: H6914
+is the compound place-name *Qibroth-hattaavah* ("graves of the
+longing", from 6913 + 8378); Num 11:34 tags the first element
+`6914+` and the second `6914`. The `+` is a source-retained
+distinction, not noise. The trim step existed only in the
+implementation docstring — no approved document records it; the
+documented rule everywhere is "non-alphanumeric runs → a single `.`".
+
+### The adopted encoding
+
+Hebrew lemma-id components apply the documented charset rule
+**without** the leading/trailing-dot trim:
+
+- `6914+` → `lemma.heb.6914.` (distinct from `lemma.heb.6914`)
+- `c/b/6914+` → `lemma.heb.c.b.6914.`
+- `1254 a` → `lemma.heb.1254.a` (unchanged)
+
+Schema compatibility: the frozen schema's ID rules prohibit nothing
+relevant (ASCII, deterministic, human readable, unique); the frozen
+`tools/validate.py` `ID_RE` (`^[A-Za-z0-9._-]+$`) accepts trailing
+dots; no consumer parses lemma_id structure.
+
+### The change
+
+- `scripts/obd/ids.py`: `sanitize_id_component(value, trim=True)` —
+  optional keyword; the default preserves the behavior of every
+  existing caller byte-for-byte (Greek ids, English ids, the
+  transliteration field).
+- `scripts/obd/morphemes.py`: `lemma_id` passes `trim=False` only
+  when `language == "heb"`. The English path (13 call sites,
+  including the E3 preserved-form identity), the Greek path, and the
+  transliteration field are unchanged.
+- Regression class `TestHebrewLemmaTypeEncoding` (7 tests) in
+  `scripts/tests/test_morphemes.py`: the `N`/`N+` distinction (bare
+  and prefixed), the unchanged letter-type interior behavior, the
+  unchanged English path (incl. `beth–el` → `lemma.eng.beth.el`),
+  the unchanged shared-sanitizer default, the unchanged Greek path.
+- Suite: 520 tests OK (513 + 7).
+
+### Measured impact (complete population, not just the collisions)
+
+Over the preserved build-A S1 IR — all 305,507 Hebrew word records
+(`verify-encoding-impact.py`, workspace
+`working/heb-lemma-plus-encoding-proposal/`):
+
+- Exact bijection: 21,026 distinct raw attributes ↔ 21,026 lemma_ids
+  (was 20,838 ids with 188 collisions); **zero collisions**.
+- Exactly 800 token ids change (the `+`-suffixed occurrences);
+  304,707 unchanged; no other identity changes (zero
+  leading-punctuation values exist in the population).
+- Simulated S3 merge: zero cross-book surface divergences — the hard
+  stop is resolved without weakening it.
+- Frozen-asset checksum comparison before/after: only `ids.py`,
+  `morphemes.py`, and the test file changed; all frozen assets
+  byte-identical.
+
+### Disclosed limitations
+
+- The lemma entity's `transliteration` field for `+`-suffixed lemmas
+  remains the trimmed encoding (`6914+` → `6914`): a display field;
+  the surface carries the honest attribute and the id carries the
+  distinction (owner-approved scope).
+- The encoding is a population-level bijection (measured); the
+  charset rule's run-collapsing is not generally injective (as it
+  never was — `6914+`/`6914-`/`6914.` would still meet), and the
+  build-time uniqueness hard stop remains the standing guarantee.
+- `sometimes → sometime` and the other Decision-2 owner-judgment
+  cases remain untouched; Hebrew transliteration scope (OD-3) is
+  unchanged.

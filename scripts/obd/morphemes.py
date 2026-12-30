@@ -87,10 +87,19 @@ def lemma_id(language, value):
     """Deterministic lemma ID from a source-provided value whose ID
     component is already resolved (Hebrew: the sanitized OSHB lemma
     attribute, design §8.2; English: the lowercased base form,
-    decision 2)."""
+    decision 2).
+
+    Hebrew components apply the documented charset rule without the
+    leading/trailing-dot trim (owner-approved 2026-12-29, decision
+    ``heb-lemma-type-encoding``): the source's lemma-type markers —
+    the trailing '+' convention and the letter suffixes — remain
+    distinct ('6914+' -> ``lemma.heb.6914.``, '1254 a' ->
+    ``lemma.heb.1254.a``). The English path, the Greek path, and the
+    shared sanitizer default are unchanged."""
     if value is None:
         return None
-    component = ids.sanitize_id_component(value)
+    component = ids.sanitize_id_component(value,
+                                          trim=(language != "heb"))
     if not component:
         raise MorphemeError(
             f"lemma value {value!r} encodes to an empty ID component")

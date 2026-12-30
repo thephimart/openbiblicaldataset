@@ -81,13 +81,22 @@ def assert_identifier(value):
     return value
 
 
-def sanitize_id_component(value):
+def sanitize_id_component(value, trim=True):
     """Deterministic sanitization of a source-provided value into an
     ID-charset component (non [a-zA-Z0-9] characters become '.';
-    runs collapse; leading/trailing '.' trimmed). Used for the
-    source-provided Hebrew lemma identity (design §9.2: the anchor's
-    lemma_id is honestly the word's OSHB lemma attribute; the charset
-    rule forces deterministic encoding, never semantic invention)."""
+    runs collapse; leading/trailing '.' trimmed when ``trim``). Used
+    for the source-provided Hebrew lemma identity (design §9.2: the
+    anchor's lemma_id is honestly the word's OSHB lemma attribute;
+    the charset rule forces deterministic encoding, never semantic
+    invention).
+
+    ``trim`` defaults to true for every existing caller (Greek,
+    English, the transliteration field). The Hebrew lemma-id path
+    passes ``trim=False`` (owner-approved 2026-12-29, decision
+    ``heb-lemma-type-encoding``): the documented charset rule then
+    applies as written, so the source's trailing '+' lemma-type
+    markers ('6914+') stay distinct from base values ('6914')
+    instead of collapsing onto them. See docs/DERIVATION-v1.0.md."""
     out = []
     prev_dot = False
     for ch in value:
@@ -97,4 +106,5 @@ def sanitize_id_component(value):
         elif not prev_dot:
             out.append(".")
             prev_dot = True
-    return "".join(out).strip(".")
+    result = "".join(out)
+    return result.strip(".") if trim else result
