@@ -1134,3 +1134,143 @@ Greek surface outside the transliterator's fold under one id — the
 exception never partially accepts); the hard-stop message format.
 Suite: 530 tests OK (520 + 10: `TestLemmaMergeOd1`, 8 unit tests;
 `TestLemmaMergeReporting`, 2 integration tests).
+
+## Addendum — kjv1769 alignment target-space correction and the
+## build-time binding reconciliation gate, 2026-12-29
+
+Decision: **approved and executed 2026-12-29** by the owner
+assignment "Execute Act C — Full OBD production build" (owner
+approval of the recommended correction after the defect was
+presented with complete measurements; decision record: Archivum-data
+`knowledge/decisions/kjv-alignment-target-space-correction-decision.md`).
+Source ingestion, alignment IR, source surfaces, morpheme IDs, lemma
+identities, and the frozen schema are unchanged. The original design
+text is preserved verbatim — this addendum and the decision record
+distinguish the original contract from its implementation correction.
+
+### The issue (found by the Act C build od1-build-a, S3 hard stop)
+
+The fresh build (post OD-1) passed S0–S2, passed both lemma merges,
+and emitted the full `wlc-kjv1769.json` alignment family — then
+hard-stopped emitting `sblgnt-kjv1769`:
+`alignment align.MAT.1.13.sblgnt-kjv1769.0010 has an empty entity
+mapping side`. KJV MAT.1.13 carries three leading empty elements
+(kind-2 source facts); element 15 ("Azor", G107) therefore occupies
+contiguous morpheme position 12, and the target lookup for element
+position 15 found nothing.
+
+### Root cause
+
+`stage_s3._target_entity_map` keyed the kjv1769 derived morphemes by
+the **contiguous morpheme-ID counter** (`m["position"]`, design §9.2
+item 5 — an identifier scheme) while `emit_alignments` looks up
+**ingestion element positions** (design §3.5; §9.2 item 3: "alignment
+IR records' `target_refs` point to ingestion element records; S3 maps
+(element position + word ordinal) → derived morpheme entity ID
+deterministically"). The spaces coincide only in verses with no empty
+elements and no multi-token Q10 splits before the referenced element.
+The production map was also structurally incapable of the contract:
+contiguous positions are unique per verse, so a lookup returned at
+most one morpheme — multi-token element spans could never expand
+(§9.3 T2 "one entity per target-side morpheme entity";
+`expand_alignment`: "the derived morpheme entity IDs for the chunk
+element (element position ascending, then word ordinal ascending)",
+"full-span refs"; O-1 owner-approved cardinality: "full-span source
+and target references").
+
+The correct mapping already existed in the test harness
+(`test_end_to_end._pipeline` keys by element position parsed from the
+`word_id` pointer and asserts the full-span T2 expansion). The
+production map was a divergent re-implementation introduced by the
+Act C orchestration (`fff064a`, 2026-12-25) — the same pattern as
+OD-1: Act C code contradicting previously validated behavior,
+invisible to the fixture suite (the fixture KJV texts contain no
+empty elements; the E2E test validates the emitter with its own
+correct map; no build had ever reached alignment emission on the real
+corpus before).
+
+### Measured impact (complete confirmed population; preserved IR)
+
+| family | tier | records | correct | span-truncated | mis-bound | hard-stop class |
+|---|---|---|---|---|---|---|
+| sblgnt-kjv1769 | T1 | 50,394 | 10,526 | 0 | 39,817 | 51 |
+| sblgnt-kjv1769 | T2 | 24,770 | 183 | 6,601 | 17,984 | 2 |
+| wlc-kjv1769 | T1 | 33,706 | 2,429 | 0 | 31,277 | 0 |
+| wlc-kjv1769 | T2 | 137,678 | 27 | 18,050 | 119,601 | 0 |
+| **total** | | **246,548** | **13,165 (5.3%)** | **24,651** | **208,679** | **53** |
+
+The emitted `wlc-kjv1769.json` of the aborted build was corrupt
+(verified example: IR record `align.1CH.1.5.wlc-kjv1769.0003`, T1,
+"Gomer" H01586 element 3, emitted with target `m3` = "of" — element
+2's token; design-correct target `m5` "Gomer"). The corrupt tree is
+preserved as audit evidence — never reused as build input. Source-side
+maps were unaffected (WLC/SBLGNT morphemes are 1:1 with words and
+inherit word positions; every source lookup resolved).
+
+### The correction
+
+- `_target_entity_map` keys ingestion **element positions**, recovered
+  through each derived morpheme's `word_id` traceability pointer
+  (`_element_position_from_word_id`; the E2E-harness parse — never
+  inferred from the contiguous counter), with each element's
+  **complete span** ordered by `position_in_word` (§9.3 / O-1
+  full-span cardinality). Malformed pointers fail closed.
+- `_reconcile_target_bindings` — the **build-time binding
+  reconciliation hard stop** (owner spec item 2): for every confirmed
+  T1/T2 record of every family, each target ref must resolve, via the
+  map, to the referenced element's complete span in word-ordinal
+  order — expected spans computed independently from the emitted
+  morpheme population's pointers. Empty/incomplete mappings,
+  cross-element bindings, and ordering violations are hard stops
+  naming the exact record, the element, and expected versus actual.
+  The gate runs **before any alignment emission** — corrupt output
+  can never be accepted as complete. Existing hard stops are
+  unchanged. (The reference validator cannot see this class: a
+  mis-bound reference exists and resolves.)
+- Tests (12): `TestTargetEntityMapCorrection` (leading empties;
+  combined empty + multi-token shifts; full span ordered by word
+  ordinal under shuffled input; E2E-harness parity; malformed pointer
+  fails closed), `TestAlignmentBindingReconciliation` (confirmed
+  records pass; T3 skipped; empty/incomplete/cross-element rejection
+  with record-naming messages; end-to-end expansion asserting actual
+  target entity identities and element membership; determinism),
+  `TestTargetSpaceGateInProductionPath` (the defect's counter-keyed
+  map restored under mock fails closed in a real fixture build).
+  Suite: 542 tests OK (530 + 12).
+
+### Design tension disclosed (owner spec item 4)
+
+Design §9.2 item 6 says every `target_refs` element "maps to exactly
+one derived morpheme"; §9.3 T2 says "one entity per target-side
+morpheme entity"; O-1 (owner-approved cardinality) says "full-span
+source and target references"; `expand_alignment`'s contract and
+error message say the target side is the element's span ("full-span
+refs; §9.3"). **Full-span resolution is required** by the combined
+design and emitter contracts: it is the only reading consistent with
+the approved O-1 cardinality, the §9.3 expansion rule, and the
+emitter's own contract; item 6 reads as the dangling-reference
+prohibition in its reconciliation framing ("every traceability
+pointer resolves"). The original design text is preserved verbatim
+(approved documents are immutable history); this addendum and the
+decision record carry the reconciliation. If the owner later reads
+item 6 as anchor-only resolution, that is a design revision requiring
+its own approval — the full-span implementation would change, not
+silently.
+
+### Verification (2026-12-29, real outputs; workspace
+`runs/act-c-final-build/target-space-correction-verification.txt`)
+
+Running the corrected production functions over the preserved
+od1-build-a artifacts: all 246,548 confirmed records of both families
+resolve to the referenced element's complete span in word-ordinal
+order — **zero mis-bound, zero span-truncated, zero hard-stop**
+(entity-level membership and order checked per record, not aggregate
+counts); all 53 former hard-stop-class records resolve (zero
+unexplained — the abort case resolves to "Azor", matching G107/Ἀζώρ);
+the production reconciliation gate passes over both families; all
+248,798 source refs resolve through the unchanged source maps; the
+map is deterministic under reversed input order. Emitted populations
+reconcile the filed baselines exactly (kjv1769 744,689 morphemes =
+Q10 tokens; wlc 305,507; sblgnt 137,554; confirmed 171,384 + 75,164).
+Frozen-asset and lemma/token/transliteration code checksums
+unchanged; suite 542 OK.

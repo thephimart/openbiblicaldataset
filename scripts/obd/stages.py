@@ -891,15 +891,128 @@ def _source_entity_map(morphemes_out):
     return table
 
 
+def _element_position_from_word_id(word_id):
+    """The KJV ingestion element position encoded in a derived
+    morpheme's traceability pointer (design §9.2 item 3: every
+    derived morpheme retains its source ingestion record —
+    (source_id, verse_id, element position, word ordinal); the
+    pointer's form is ``ids.word_id(verse_id, "kjv1769", element
+    position)`` = ``<verse_id>.kjv1769.w<element position>``).
+
+    The same parse the established E2E harness uses: the element
+    position is recovered through the pointer, never inferred from
+    the contiguous morpheme-ID counter (design §9.2 item 5: the
+    counter is an identifier scheme that empty elements and
+    multi-token Q10 splits shift away from element positions)."""
+    head, sep, tail = word_id.rpartition(".")
+    if not sep or not tail.startswith("w") or not tail[1:].isdigit():
+        raise StageError(
+            "S3 derived morpheme word_id pointer is not of the "
+            "ingestion-element form <verse>.kjv1769.w<element "
+            f"position>: {word_id!r}")
+    return int(tail[1:])
+
+
 def _target_entity_map(morphemes_out):
-    """(verse_id, element position) -> ordered derived morpheme ids
-    (element position ascending, then word ordinal ascending)."""
+    """(verse_id, ingestion element position) -> the element's
+    complete derived morpheme entity IDs, ordered by word ordinal.
+
+    Design §9.2 item 3: alignment IR records' ``target_refs`` point
+    to ingestion element records; S3 maps (element position + word
+    ordinal) -> derived morpheme entity ID. Design §9.3 / O-1
+    (owner-approved cardinality): the target side of an expanded
+    alignment is the element's FULL span — the E2E harness mapping
+    semantics, reused here unchanged.
+
+    Element position is recovered through each morpheme's
+    traceability pointer (``word_id``), never from the contiguous
+    morpheme-ID counter: keying by the counter was the Act C
+    target-space defect (owner-approved correction 2026-12-29) — it
+    mis-bound 208,679 of 246,548 confirmed alignment records and
+    truncated 24,651 spans on the real corpus. The source-side maps
+    are unaffected: WLC and SBLGNT morphemes are 1:1 with words and
+    inherit word positions."""
     table = {}
     for m in morphemes_out:
-        table.setdefault((m["verse_id"], m["position"]), []).append(m)
+        element = _element_position_from_word_id(m["word_id"])
+        table.setdefault((m["verse_id"], element), []).append(m)
     return {key: [m["morpheme_id"] for m in
                   sorted(val, key=lambda m: m["position_in_word"])]
             for key, val in table.items()}
+
+
+def _reconcile_target_bindings(family, ir_records, target_map,
+                               kjv_morphemes):
+    """The build-time binding reconciliation (owner-approved
+    2026-12-29, Act C target-space defect correction).
+
+    For every confirmed (T1/T2) alignment record: each target ref
+    must resolve, via the element-position map, to the referenced
+    ingestion element's COMPLETE derived morpheme span, in
+    word-ordinal order — the expected spans are computed
+    independently, from the emitted morpheme population's
+    traceability pointers. Empty or incomplete mappings, cross-
+    element bindings, and ordering violations are hard stops naming
+    the exact record, the element, and expected versus actual. The
+    reconciliation fails closed BEFORE any alignment emission can
+    accept corrupt output as complete (the reference validator
+    cannot see this class: a mis-bound reference exists and
+    resolves). Existing hard stops are unchanged."""
+    by_id = {m["morpheme_id"]: m for m in kjv_morphemes}
+    expected = {}
+    for m in kjv_morphemes:
+        element = _element_position_from_word_id(m["word_id"])
+        expected.setdefault((m["verse_id"], element), []).append(m)
+    for members in expected.values():
+        members.sort(key=lambda m: m["position_in_word"])
+    expected_ids = {key: [m["morpheme_id"] for m in members]
+                    for key, members in expected.items()}
+
+    for rec in ir_records:
+        if rec["tier"] not in ("T1", "T2"):
+            continue   # T3 is never emitted — no output to reconcile
+        verse = rec["verse_id"]
+        for ref in rec["target_refs"]:
+            element = ref["position"]
+            key = (verse, element)
+            actual = target_map.get(key)
+            want = expected_ids.get(key)
+            if not actual:
+                raise StageError(
+                    f"S3 alignment {rec['alignment_id']} ({family}) "
+                    f"target element {key} resolves to no derived "
+                    f"morpheme — a confirmed alignment requires the "
+                    f"element's full span")
+            if want is None or actual != want:
+                raise StageError(
+                    f"S3 alignment {rec['alignment_id']} ({family}) "
+                    f"target element {key} does not resolve to the "
+                    f"element's complete derived morpheme span: "
+                    f"expected {want!r}, actual {actual!r}")
+            ords = []
+            for mid in actual:
+                m = by_id.get(mid)
+                if m is None:
+                    raise StageError(
+                        f"S3 alignment {rec['alignment_id']} "
+                        f"({family}) target morpheme {mid} does not "
+                        f"exist in the emitted kjv1769 morpheme "
+                        f"population")
+                owner_element = _element_position_from_word_id(
+                    m["word_id"])
+                if owner_element != element:
+                    raise StageError(
+                        f"S3 alignment {rec['alignment_id']} "
+                        f"({family}) cross-element binding: target "
+                        f"morpheme {mid} belongs to element "
+                        f"{owner_element}, not the referenced "
+                        f"element {element}")
+                ords.append(m["position_in_word"])
+            if ords != sorted(ords):
+                raise StageError(
+                    f"S3 alignment {rec['alignment_id']} ({family}) "
+                    f"target span for element {key} is not in "
+                    f"word-ordinal order: {ords!r}")
 
 
 def stage_s3(repo_root, asset_root, ir, alignment_bundles, registry,
@@ -1086,6 +1199,16 @@ def stage_s3(repo_root, asset_root, ir, alignment_bundles, registry,
         "sblgnt-kjv1769": _source_entity_map(out_morphemes["sblgnt"]),
     }
     target_map = _target_entity_map(out_morphemes["kjv1769"])
+    # Build-time binding reconciliation (owner-approved 2026-12-29,
+    # Act C target-space defect correction): fail closed BEFORE any
+    # alignment emission can accept a corrupt binding — every
+    # confirmed record's target refs must resolve, via the
+    # element-position map, to the referenced ingestion element's
+    # complete derived morpheme span in word-ordinal order.
+    for family, bundle in alignment_bundles.items():
+        _reconcile_target_bindings(family, bundle["records"],
+                                   target_map,
+                                   out_morphemes["kjv1769"])
     alignment_counts = {}
     for family, bundle in alignment_bundles.items():
         maps = {"source_entity":

@@ -24,7 +24,7 @@ import zipfile
 from pathlib import Path
 from unittest import mock
 
-from scripts.obd import harness, ingest_kjv, ingest_lexicon, \
+from scripts.obd import emit, harness, ingest_kjv, ingest_lexicon, \
     ingest_morphgnt, ingest_oshb, stages, translit, validate
 from scripts.tests import fixtures
 
@@ -881,6 +881,316 @@ class TestLemmaMergeReporting(StagesFixture):
         # The disclosure list carries the honest statement.
         self.assertTrue(any(d.startswith("lemma merge disclosure:")
                             for d in cov["disclosures"]))
+
+
+def _kjv_population(verse, elements):
+    """Synthetic kjv1769 derived morpheme records in the exact
+    production shape ``_build_kjv`` emits: the per-verse contiguous
+    morpheme-ID counter (design §9.2 item 5 — an identifier scheme),
+    ``word_id`` traceability pointers to the ingestion elements
+    (design §9.2 item 3), and ``position_in_word`` ordinals.
+    ``elements``: ordered ``(element_position, [token, ...])`` pairs;
+    an element with an empty token list supplies no morphemes (the
+    empty/kind-2 shape)."""
+    recs = []
+    n = 0
+    for epos, tokens in elements:
+        for ordinal, token in enumerate(tokens, start=1):
+            n += 1
+            recs.append({
+                "morpheme_id": f"{verse}.kjv1769.m{n}",
+                "word_id": f"{verse}.kjv1769.w{epos}",
+                "verse_id": verse,
+                "text_id": "kjv1769",
+                "position": n,
+                "position_in_word": ordinal,
+                "surface": token,
+                "lemma_id": None,
+                "type": None,
+                "pos": None,
+            })
+    return recs
+
+
+class TestTargetEntityMapCorrection(unittest.TestCase):
+    """The owner-approved 2026-12-29 correction of the kjv1769
+    alignment target mapping (Act C target-space defect): the map
+    keys ingestion ELEMENT positions recovered through each derived
+    morpheme's ``word_id`` traceability pointer (design §9.2 item 3),
+    with the element's COMPLETE span ordered by word ordinal
+    (§9.3 / O-1 full-span cardinality; the established E2E-harness
+    mapping semantics) — never the contiguous morpheme-ID counter
+    (§9.2 item 5), which empty elements and multi-token Q10 splits
+    shift away from element positions."""
+
+    def test_leading_empty_elements_do_not_shift(self):
+        # The MAT.1.13 shape: three leading empty elements, then
+        # single-token elements. Element 5's span is contiguous m2;
+        # the old counter-keyed map had no key 5 at all (the abort
+        # class) and mis-bound every shifted reference.
+        recs = _kjv_population("TSA.1.1", [
+            (1, []), (2, []), (3, []),
+            (4, ["And"]), (5, ["Zorobabel"]), (6, ["begat"])])
+        target = stages._target_entity_map(recs)
+        self.assertEqual(target[("TSA.1.1", 4)],
+                         ["TSA.1.1.kjv1769.m1"])
+        self.assertEqual(target[("TSA.1.1", 5)],
+                         ["TSA.1.1.kjv1769.m2"])
+        self.assertEqual(target[("TSA.1.1", 6)],
+                         ["TSA.1.1.kjv1769.m3"])
+        for empty in (1, 2, 3):
+            self.assertNotIn(("TSA.1.1", empty), target)
+
+    def test_combined_empty_and_multitoken_shifts(self):
+        # Empty elements before AND between a multi-token element:
+        # element 5 resolves to m4 — not the counter-5 morpheme m5,
+        # which belongs to element 6.
+        recs = _kjv_population("TSA.1.2", [
+            (1, ["In"]), (2, []), (3, ["the", "beginning"]),
+            (4, []), (5, ["God"]), (6, ["said"])])
+        target = stages._target_entity_map(recs)
+        self.assertEqual(target[("TSA.1.2", 1)],
+                         ["TSA.1.2.kjv1769.m1"])
+        self.assertEqual(target[("TSA.1.2", 3)],
+                         ["TSA.1.2.kjv1769.m2",
+                          "TSA.1.2.kjv1769.m3"])
+        self.assertEqual(target[("TSA.1.2", 5)],
+                         ["TSA.1.2.kjv1769.m4"])
+        self.assertEqual(target[("TSA.1.2", 6)],
+                         ["TSA.1.2.kjv1769.m5"])
+        self.assertNotIn(("TSA.1.2", 2), target)
+        self.assertNotIn(("TSA.1.2", 4), target)
+
+    def test_multitoken_span_full_and_word_ordinal_ordered(self):
+        # A three-token element: the full span, ordered by word
+        # ordinal regardless of the input record order.
+        recs = _kjv_population("TSA.1.3", [(1, ["a", "b", "c"]),
+                                           (2, ["d"])])
+        shuffled = [recs[3], recs[1], recs[0], recs[2]]
+        target = stages._target_entity_map(shuffled)
+        self.assertEqual(target[("TSA.1.3", 1)],
+                         ["TSA.1.3.kjv1769.m1",
+                          "TSA.1.3.kjv1769.m2",
+                          "TSA.1.3.kjv1769.m3"])
+        self.assertEqual(target[("TSA.1.3", 2)],
+                         ["TSA.1.3.kjv1769.m4"])
+
+    def test_e2e_harness_parity(self):
+        # The production map and the established E2E harness mapping
+        # (element position parsed from the word_id pointer) agree
+        # exactly on production-shaped output — same keys, same full
+        # spans, same order.
+        recs = _kjv_population("TSA.1.4", [
+            (1, ["In"]), (2, []), (3, ["the", "beginning"]),
+            (4, ["God", "said", "unto"])])
+        harness_map = {}
+        for m in recs:
+            parts = m["word_id"].split(".")
+            wnum = int(parts[-1][1:])
+            vid = ".".join(parts[:-2])
+            harness_map.setdefault((vid, wnum), []).append(
+                m["morpheme_id"])
+        self.assertEqual(stages._target_entity_map(recs), harness_map)
+
+    def test_malformed_pointer_fails_closed(self):
+        recs = _kjv_population("TSA.1.5", [(1, ["In"])])
+        recs[0]["word_id"] = "TSA.1.5.kjv1769.x1"
+        with self.assertRaises(stages.StageError):
+            stages._target_entity_map(recs)
+
+
+class TestAlignmentBindingReconciliation(unittest.TestCase):
+    """The build-time binding reconciliation (owner-approved
+    2026-12-29): every confirmed record's target refs must resolve,
+    via the element-position map, to the referenced ingestion
+    element's COMPLETE span in word-ordinal order. Empty or
+    incomplete mappings and cross-element bindings are hard stops
+    naming the exact record, the element, and expected versus actual
+    — fail-closed before any corrupt alignment output can be
+    accepted as complete. (A cross-element binding can never equal
+    the independently computed expected span, so the span-mismatch
+    rejection IS the cross-element rejection.) T3 records are never
+    emitted and never reconciled."""
+
+    VERSE = "TSA.1.1"
+
+    def setUp(self):
+        # The MAT.1.13 shape (leading empties) + a multi-token
+        # element: e1, e2 empty; e3 = two tokens (m1, m2); e4 = m3;
+        # e5 = m4.
+        self.recs = _kjv_population(self.VERSE, [
+            (1, []), (2, []), (3, ["the", "beginning"]),
+            (4, ["God"]), (5, ["said"])])
+        self.target = stages._target_entity_map(self.recs)
+
+    def _record(self, alignment_id, tier, element, sources,
+                group=None):
+        return {
+            "alignment_id": alignment_id,
+            "verse_id": self.VERSE,
+            "family": "wlc-kjv1769",
+            "source_text_id": "wlc",
+            "target_text_id": "kjv1769",
+            "tier": tier,
+            "alignment_group_id": group,
+            "source_refs": [{"source_id": "wlc", "position": p}
+                            for p in sources],
+            "target_refs": [{"source_id": "kjv1769",
+                             "position": element}],
+            "chunk_anchor": {"source_id": "kjv1769",
+                             "position": element},
+            "confidence": 1.0,
+            "alignment_type": "translation",
+        }
+
+    def test_confirmed_records_reconcile(self):
+        ir = [self._record("align.x.01", "T1", 4, [1]),
+              self._record("align.x.02", "T2", 3, [2, 5], group="g1"),
+              self._record("align.x.03", "T3", 99, [1])]
+        # No raise; the T3 record (element 99 would fail closed) is
+        # skipped — never emitted, never reconciled.
+        stages._reconcile_target_bindings("wlc-kjv1769", ir,
+                                          self.target, self.recs)
+
+    def test_empty_mapping_rejected(self):
+        rec = self._record("align.TSA.1.1.x.01", "T1", 1, [1])
+        with self.assertRaises(stages.StageError) as ctx:
+            stages._reconcile_target_bindings("wlc-kjv1769", [rec],
+                                              self.target, self.recs)
+        msg = str(ctx.exception)
+        self.assertIn("resolves to no derived morpheme", msg)
+        self.assertIn("align.TSA.1.1.x.01", msg)
+
+    def test_incomplete_span_rejected(self):
+        # The truncation class: element 3's span is [m1, m2]; a map
+        # carrying only the first morpheme is rejected, naming the
+        # record, the element, expected, and actual.
+        broken = dict(self.target)
+        broken[(self.VERSE, 3)] = ["TSA.1.1.kjv1769.m1"]
+        rec = self._record("align.x.02", "T2", 3, [1], group="g")
+        with self.assertRaises(stages.StageError) as ctx:
+            stages._reconcile_target_bindings("wlc-kjv1769", [rec],
+                                              broken, self.recs)
+        msg = str(ctx.exception)
+        self.assertIn("align.x.02", msg)
+        self.assertIn("complete derived morpheme span", msg)
+        self.assertIn("expected "
+                      "['TSA.1.1.kjv1769.m1', 'TSA.1.1.kjv1769.m2']",
+                      msg)
+        self.assertIn("actual ['TSA.1.1.kjv1769.m1']", msg)
+
+    def test_cross_element_binding_rejected(self):
+        # The mis-binding class: element 4's reference bound to
+        # element 5's morpheme (m4) — rejected as an incomplete/
+        # wrong span, naming expected versus actual.
+        broken = dict(self.target)
+        broken[(self.VERSE, 4)] = ["TSA.1.1.kjv1769.m4"]
+        rec = self._record("align.x.03", "T1", 4, [1])
+        with self.assertRaises(stages.StageError) as ctx:
+            stages._reconcile_target_bindings("wlc-kjv1769", [rec],
+                                              broken, self.recs)
+        msg = str(ctx.exception)
+        self.assertIn("complete derived morpheme span", msg)
+        self.assertIn("expected ['TSA.1.1.kjv1769.m3']", msg)
+        self.assertIn("actual ['TSA.1.1.kjv1769.m4']", msg)
+
+    def test_emitted_entities_carry_full_spans_and_membership(self):
+        # End-to-end expansion through emit_alignments with the
+        # corrected map: the T2 record (element 3, "the beginning",
+        # span m1+m2, two source refs) emits one entity per
+        # target-span × source-ref pair sharing one group (4); the
+        # T1 record (element 4) emits one. Assert the ACTUAL target
+        # entity identities and their source-element membership
+        # through the word_id pointers — not counts.
+        with tempfile.TemporaryDirectory() as tmp:
+            maps = {
+                "source_entity": lambda v, p: f"{v}.wlc.m{p}",
+                "target_entities":
+                    lambda v, p: self.target.get((v, p), []),
+            }
+            ir = [self._record("align.x.02", "T2", 3, [2, 5],
+                               group="g1"),
+                  self._record("align.x.01", "T1", 4, [1])]
+            path, count = emit.emit_alignments(
+                Path(tmp), "wlc-kjv1769", ir, maps, fixtures.registry())
+            aligns = json.loads(Path(path).read_text(encoding="utf-8"))
+            self.assertEqual(count, 5)   # T2: 2 span x 2 sources; T1: 1
+            morphemes_by_id = {m["morpheme_id"]: m for m in self.recs}
+            grouped = [a for a in aligns if a["alignment_group_id"]]
+            self.assertEqual(len(grouped), 4)
+            self.assertEqual(
+                {g["alignment_group_id"] for g in grouped},
+                {grouped[0]["alignment_group_id"]})
+            self.assertEqual(
+                {g["target_morpheme_id"] for g in grouped},
+                {"TSA.1.1.kjv1769.m1", "TSA.1.1.kjv1769.m2"})
+            for g in grouped:
+                m = morphemes_by_id[g["target_morpheme_id"]]
+                self.assertEqual(m["word_id"],
+                                 "TSA.1.1.kjv1769.w3")
+            singles = [a for a in aligns if not a["alignment_group_id"]]
+            self.assertEqual(len(singles), 1)
+            self.assertEqual(singles[0]["target_morpheme_id"],
+                             "TSA.1.1.kjv1769.m3")
+            self.assertEqual(
+                morphemes_by_id[singles[0]["target_morpheme_id"]]
+                ["word_id"], "TSA.1.1.kjv1769.w4")
+
+    def test_reconciliation_deterministic_and_emit_stable(self):
+        # Same input -> same outcome; a failing input raises the
+        # identical message every run; two emissions of the same
+        # input are byte-identical.
+        ok = [self._record("align.x.01", "T1", 4, [1])]
+        for _ in range(2):
+            stages._reconcile_target_bindings("wlc-kjv1769", ok,
+                                              self.target, self.recs)
+        broken = dict(self.target)
+        broken[(self.VERSE, 4)] = ["TSA.1.1.kjv1769.m4"]
+        msgs = []
+        for _ in range(2):
+            with self.assertRaises(stages.StageError) as ctx:
+                stages._reconcile_target_bindings("wlc-kjv1769", ok,
+                                                  broken, self.recs)
+            msgs.append(str(ctx.exception))
+        self.assertEqual(msgs[0], msgs[1])
+        blobs = []
+        for _ in range(2):
+            with tempfile.TemporaryDirectory() as tmp:
+                path, _count = emit.emit_alignments(
+                    Path(tmp), "wlc-kjv1769", ok,
+                    {"source_entity": lambda v, p: f"{v}.wlc.m{p}",
+                     "target_entities":
+                         lambda v, p: self.target.get((v, p), [])},
+                    fixtures.registry())
+                blobs.append(Path(path).read_bytes())
+        self.assertEqual(blobs[0], blobs[1])
+
+
+class TestTargetSpaceGateInProductionPath(StagesFixture):
+    """The reconciliation gate is active in the production
+    orchestration: with the defect's counter-keyed map restored
+    (mock), the fixture build fails closed at reconciliation —
+    naming the record and the element — instead of emitting corrupt
+    bindings. The fixture's T2 record (the two-token "the
+    beginning" element) is exactly the span-truncation class."""
+
+    def test_counter_keyed_map_fails_closed_in_a_real_build(self):
+        def old_counter_keyed_map(morphemes_out):
+            table = {}
+            for m in morphemes_out:
+                table.setdefault((m["verse_id"], m["position"]),
+                                 []).append(m)
+            return {key: [m["morpheme_id"] for m in
+                          sorted(val, key=lambda m: m["position_in_word"])]
+                    for key, val in table.items()}
+
+        with mock.patch.object(stages, "_target_entity_map",
+                               old_counter_keyed_map):
+            with self.assertRaises(stages.StageError) as ctx:
+                self.run_build()
+        msg = str(ctx.exception)
+        self.assertIn("S3 alignment", msg)
+        self.assertIn("target element", msg)
 
 
 if __name__ == "__main__":
