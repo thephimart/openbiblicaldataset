@@ -25,7 +25,7 @@ from pathlib import Path
 from unittest import mock
 
 from scripts.obd import harness, ingest_kjv, ingest_lexicon, \
-    ingest_morphgnt, ingest_oshb, stages, validate
+    ingest_morphgnt, ingest_oshb, stages, translit, validate
 from scripts.tests import fixtures
 
 REPO = Path(__file__).resolve().parents[2]
@@ -654,6 +654,233 @@ class TestCliWiring(unittest.TestCase):
         with mock.patch.object(obd_build, "cmd_repro") as m:
             obd_build.main(args)
         m.assert_called_once()
+
+
+class TestLemmaMergeOd1(unittest.TestCase):
+    """OD-1 v1 at the S3 merge layer (owner decision 2026-12-24, U2
+    freeze record docs/TRANSLITERATION-freeze.md — accept the frozen
+    transliterator's documented collision merges with disclosure; the
+    hard-stop alternative was presented and not chosen. Production
+    application owner-approved 2026-12-29, Act C final-build
+    assignment).
+
+    These tests pin the contract: the exception is precisely scoped
+    (only divergences demonstrably caused by the frozen transliterator's
+    documented collision behavior), surface selection is deterministic
+    (first occurrence in canonical book-registry order — the list order
+    stage_s3 fills — never filesystem, dictionary, or JSON key
+    ordering), the complete merge inventory is recorded, and the
+    general hard stop stands for everything else (including the
+    Hebrew and English paths, which pass no transliterator)."""
+
+    @staticmethod
+    def _lemma(surface, lid=None):
+        """A Greek lemma entity in the production shape, with the
+        transliteration field exactly as ``_build_sblgnt`` fills it."""
+        return {
+            "lemma_id": lid or f"lemma.grc.{translit.greek_transliterate(surface)}",
+            "language_id": "grc",
+            "surface": surface,
+            "transliteration": translit.greek_transliterate(surface),
+        }
+
+    # -- the approved class -------------------------------------------------
+
+    def test_od1_class_accepted_first_wins_and_inventoried(self):
+        # The Act C final-build-A hard-stop case: ὅμοιος (adjective)
+        # and ὁμοίως (adverb) both transliterate to lemma.grc.homoios.
+        # The merge accepts it, retains the first-seen surface
+        # (canonical book-registry order), and records the merge.
+        inv = []
+        merged = stages._merge_lemmas(
+            "grc", [[self._lemma("ὅμοιος")], [self._lemma("ὁμοίως")]],
+            transliterator=translit.greek_transliterate,
+            book_ids=["MAT", "MRK"], od1_inventory=inv)
+        self.assertEqual(len(merged), 1)
+        self.assertEqual(merged[0]["surface"], "ὅμοιος")
+        self.assertEqual(len(inv), 1)
+        entry = inv[0]
+        self.assertEqual(entry["lemma_id"], "lemma.grc.homoios")
+        self.assertEqual(entry["component"], "homoios")
+        self.assertEqual(entry["surface_count"], 2)
+        self.assertEqual(entry["surfaces"],
+                         sorted(["ὅμοιος", "ὁμοίως"]))
+        self.assertEqual(entry["retained_surface"], "ὅμοιος")
+        self.assertEqual(entry["retained_transliteration"], "homoios")
+        self.assertEqual(entry["retained_book"], "MAT")
+
+    def test_selection_follows_canonical_list_order(self):
+        # The same pair supplied in the opposite canonical order
+        # retains the opposite surface: selection follows the list
+        # order (canonical book-registry order), never any incidental
+        # ordering. The retained book is named in the inventory.
+        inv = []
+        merged = stages._merge_lemmas(
+            "grc", [[self._lemma("ὁμοίως")], [self._lemma("ὅμοιος")]],
+            transliterator=translit.greek_transliterate,
+            book_ids=["MRK", "MAT"], od1_inventory=inv)
+        self.assertEqual(merged[0]["surface"], "ὁμοίως")
+        self.assertEqual(inv[0]["retained_book"], "MRK")
+        # The inventory's surface list is sorted — identical in both
+        # orders (deterministic content).
+        self.assertEqual(inv[0]["surfaces"], sorted(["ὅμοιος",
+                                                     "ὁμοίως"]))
+
+    def test_repeated_surface_is_not_a_divergence(self):
+        # Ordinary repetition (same surface under one id across and
+        # within books) merges silently, exactly as before.
+        a = self._lemma("λόγος")
+        merged = stages._merge_lemmas(
+            "grc", [[a, dict(a)], [dict(a)]],
+            transliterator=translit.greek_transliterate,
+            od1_inventory=[])
+        self.assertEqual(len(merged), 1)
+        self.assertEqual(merged[0]["surface"], "λόγος")
+
+    def test_clean_multi_language_merge_unchanged(self):
+        # Collision-free populations merge exactly as before: sorted
+        # output, no inventory entries.
+        inv = []
+        merged = stages._merge_lemmas(
+            "grc", [[self._lemma("λόγος")], [self._lemma("ὁμοίως")]],
+            transliterator=translit.greek_transliterate,
+            od1_inventory=inv)
+        self.assertEqual([m["lemma_id"] for m in merged],
+                         ["lemma.grc.homoios", "lemma.grc.logos"])
+        self.assertEqual(inv, [])
+
+    # -- the general hard stop stands (precise scoping) --------------------
+
+    def test_surface_outside_transliterator_fold_hard_stops(self):
+        # A Greek id whose variant surface does not transliterate to
+        # the encoded component is outside the approved class — even
+        # though both surfaces are Greek.
+        bogus = self._lemma("ὁμοίως", lid="lemma.grc.logos")
+        with self.assertRaises(stages.StageError) as ctx:
+            stages._merge_lemmas(
+                "grc", [[self._lemma("λόγος")], [bogus]],
+                transliterator=translit.greek_transliterate)
+        # The hard-stop message format is unchanged.
+        self.assertEqual(
+            str(ctx.exception),
+            "S3 lemma lemma.grc.logos diverges across books "
+            "('λόγος' vs 'ὁμοίως')")
+
+    def test_one_variant_outside_class_never_partially_accepts(self):
+        # Three variants under one id, the third outside the
+        # transliterator's fold: the whole divergence hard-stops; no
+        # partial acceptance is inventoried.
+        inv = []
+        outside = self._lemma("λόγος", lid="lemma.grc.homoios")
+        with self.assertRaises(stages.StageError):
+            stages._merge_lemmas(
+                "grc", [[self._lemma("ὅμοιος")], [self._lemma("ὁμοίως")],
+                        [outside]],
+                transliterator=translit.greek_transliterate,
+                od1_inventory=inv)
+        self.assertEqual(inv, [])
+
+    def test_exception_is_greek_only(self):
+        # The Hebrew and English paths pass no transliterator and
+        # keep the unchanged hard stop — even when a transliterator
+        # is supplied, a non-Greek id is outside the approved class.
+        heb_a = {"lemma_id": "lemma.heb.430", "language_id": "heb",
+                 "surface": "א", "transliteration": "a"}
+        heb_b = {"lemma_id": "lemma.heb.430", "language_id": "heb",
+                 "surface": "ב", "transliteration": "b"}
+        with self.assertRaises(stages.StageError):
+            stages._merge_lemmas("heb", [[heb_a], [heb_b]],
+                                 transliterator=translit.greek_transliterate)
+        with self.assertRaises(stages.StageError):
+            stages._merge_lemmas("heb", [[heb_a], [heb_b]])
+
+    def test_transliteration_field_divergence_hard_stops(self):
+        # Same surface, divergent transliteration field under one id:
+        # outside the approved class (the recorded fields do not both
+        # equal the encoded component) — hard stop, as before.
+        a = self._lemma("λόγος")
+        b = dict(a, transliteration="LOGOS")
+        with self.assertRaises(stages.StageError):
+            stages._merge_lemmas(
+                "grc", [[a], [b]],
+                transliterator=translit.greek_transliterate)
+
+
+class TestLemmaMergeReporting(StagesFixture):
+    """The OD-1 v1 recording chain end to end: the merge summary in
+    the manifest, the merge inventory as a validation artifact (zero
+    merges recorded as zero — the fixture Greek population has no
+    collisions), the emitted-entity reconciliation, and the S4
+    coverage-report disclosure."""
+
+    def test_manifest_block_and_inventory_artifact(self):
+        self.use_clean_fixtures()
+        summary = self.run_build()
+        manifest = json.loads(Path(summary["manifest"]).read_text(
+            encoding="utf-8"))
+        lm = manifest["lemma_merges"]
+        self.assertEqual(lm["policy"], stages.OD1_POLICY)
+        self.assertEqual(lm["surface_selection"],
+                         stages.OD1_SURFACE_SELECTION)
+        self.assertEqual(lm["inventory_artifact"],
+                         stages.OD1_INVENTORY_ARTIFACT)
+        # The fixture Greek population is collision-free: the merge
+        # counts are zero, and the emitted entity count reconciles
+        # with the emitted lemma file exactly.
+        grc = lm["by_language"]["grc"]
+        self.assertEqual(grc["merged_components"], 0)
+        self.assertEqual(grc["surfaces_merged_away"], 0)
+        lemmas = json.loads((Path(summary["output_root"]) / "lemmas"
+                             / "lemmas_grc.json")
+                            .read_text(encoding="utf-8"))
+        self.assertEqual(grc["emitted_entities"], len(lemmas))
+        for lang in ("heb", "eng"):
+            self.assertEqual(lm["by_language"][lang]["merged_components"],
+                             0)
+        # The corpus-wide reconciliation (CF-1 measurement basis) is
+        # present and exact: emitted + absorbed == distinct source
+        # surfaces; the fixture population has no collisions.
+        recon = lm["greek_corpus_wide_reconciliation"]
+        self.assertEqual(
+            recon["emitted_entities"] + recon["surfaces_absorbed"],
+            recon["distinct_source_surfaces"])
+        self.assertEqual(recon["emitted_entities"],
+                         grc["emitted_entities"])
+        self.assertEqual(recon["colliding_components"], 0)
+        self.assertEqual(recon["surfaces_absorbed"], 0)
+        self.assertEqual(recon["absorbed_within_book_surfaces"], 0)
+        # The inventory artifact exists, records zero merges honestly,
+        # and carries the policy record.
+        inv = json.loads((self.build / "validation"
+                          / "od1-lemma-merge-inventory.json")
+                         .read_text(encoding="utf-8"))
+        self.assertEqual(inv["stage"], "s3-lemma-merge")
+        self.assertEqual(inv["policy"], stages.OD1_POLICY)
+        self.assertEqual(inv["summary"],
+                         {"merged_components": 0,
+                          "surfaces_merged_away": 0})
+        self.assertEqual(inv["corpus_wide_reconciliation"], recon)
+        self.assertEqual(inv["merges"], [])
+
+    def test_coverage_report_discloses_lemma_merges(self):
+        self.use_clean_fixtures()
+        summary = self.run_build()
+        cov = json.loads((self.build / "reports" / "coverage-report.json")
+                         .read_text(encoding="utf-8"))
+        disclosure = cov["lemma_merge_disclosure"]
+        self.assertIsNotNone(disclosure)
+        self.assertEqual(disclosure["policy"], stages.OD1_POLICY)
+        self.assertEqual(disclosure["inventory_artifact"],
+                         stages.OD1_INVENTORY_ARTIFACT)
+        recon = disclosure["greek_corpus_wide_reconciliation"]
+        # The honest statement carries the corpus-wide figures.
+        self.assertIn(str(recon["distinct_source_surfaces"]),
+                      disclosure["statement"])
+        self.assertIn(str(recon["emitted_entities"]),
+                      disclosure["statement"])
+        # The disclosure list carries the honest statement.
+        self.assertTrue(any(d.startswith("lemma merge disclosure:")
+                            for d in cov["disclosures"]))
 
 
 if __name__ == "__main__":

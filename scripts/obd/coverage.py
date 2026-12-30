@@ -18,10 +18,12 @@ classification reports — into the two S4 run artifacts:
 2. The **coverage report** (design §10.3): corpus completeness against
    the pinned source inventories; alignment coverage ratios per verse
    and per book; designed absences (registry) separated from gaps;
-   every ratio declares its denominator — and states which layer's
-   morpheme count the denominator uses (§8.2 cost iii) — and the
-   excluded categories are listed, so Hebrew and Greek behavior
-   compare without misleading ratios.
+   the OD-1 v1 lemma-merge disclosure (the owner-approved
+   transliteration-derived Greek merges, recorded by S3 and reported
+   honestly here); every ratio declares its denominator — and states
+   which layer's morpheme count the denominator uses (§8.2 cost iii) —
+   and the excluded categories are listed, so Hebrew and Greek
+   behavior compare without misleading ratios.
 
 Inputs are read, never recomputed from source assets: the IR is the
 persisted tree S1/S2 wrote (frozen at S2 completion, design §3.1),
@@ -495,6 +497,55 @@ def build_coverage_report(repo_root, ir_root, manifest,
     gaps = {family: cov["totals"]["unaccounted_elements"]
             for family, cov in families.items()}
 
+    # OD-1 v1 lemma-merge disclosure (owner decision 2026-12-24, U2
+    # freeze record; production application owner-approved
+    # 2026-12-29): S3 records the merge summary in the manifest; S4
+    # reports it honestly — the merged lemma entities and this
+    # disclosure are the accepted limitation of the frozen
+    # transliterator's documented collision behavior. The counts
+    # reconcile exactly: emitted entities plus merged-away surfaces
+    # equal the distinct source lemma population.
+    lemma_merges = manifest.get("lemma_merges")
+    merge_disclosure = None
+    disclosures = [
+        Q8_DISCLOSURE,
+        "the S3 structural tier and its members are the S3 "
+        "gate's recorded results; S4 reports coverage, it does "
+        "not re-run or re-adjudicate the S3 gate",
+    ]
+    if lemma_merges is not None:
+        recon = lemma_merges["greek_corpus_wide_reconciliation"]
+        merge_disclosure = {
+            "policy": lemma_merges["policy"],
+            "surface_selection": lemma_merges["surface_selection"],
+            "by_language": lemma_merges["by_language"],
+            "greek_corpus_wide_reconciliation": recon,
+            "inventory_artifact":
+                lemma_merges.get("inventory_artifact"),
+            "statement": (
+                "Greek lemma identity: "
+                f"{recon['colliding_components']} transliteration-"
+                "derived collision components absorb "
+                f"{recon['surfaces_absorbed']} distinct source lemma "
+                f"surfaces under the owner-approved OD-1 v1 "
+                f"merge-with-disclosure policy: "
+                f"{recon['distinct_source_surfaces']} distinct source "
+                f"surfaces emit {recon['emitted_entities']} Greek "
+                f"lemma entities. "
+                f"{recon['absorbed_at_merge_layer_components']} "
+                "components are accepted at the S3 merge layer "
+                "(inventoried); the remainder collapse within book "
+                "family construction (the existing per-book "
+                "first-wins; the same accepted mapping behavior "
+                "OD-1 covers). The retained surface is the first "
+                "occurrence in canonical book-registry order. "
+                "Token-level surfaces, morpheme identities, and "
+                "alignments are unchanged; the merged lemma entities "
+                "are the disclosed limitation."),
+        }
+        disclosures.append("lemma merge disclosure: "
+                           + merge_disclosure["statement"])
+
     return {
         "artifact": "s4-coverage-report",
         "corpus_completeness": {
@@ -514,12 +565,8 @@ def build_coverage_report(repo_root, ir_root, manifest,
                               "registered designed absence; reported "
                               "here, never silently dropped"),
         },
-        "disclosures": [
-            Q8_DISCLOSURE,
-            "the S3 structural tier and its members are the S3 "
-            "gate's recorded results; S4 reports coverage, it does "
-            "not re-run or re-adjudicate the S3 gate",
-        ],
+        "lemma_merge_disclosure": merge_disclosure,
+        "disclosures": disclosures,
         "named_future_decisions": [
             "Q1-B — an independent pinned KJV OT verse reference "
             "(preserved as a named future decision, never silently "

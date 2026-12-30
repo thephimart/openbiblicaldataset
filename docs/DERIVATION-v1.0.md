@@ -1038,3 +1038,99 @@ Over the preserved build-A S1 IR — all 305,507 Hebrew word records
 - `sometimes → sometime` and the other Decision-2 owner-judgment
   cases remain untouched; Hebrew transliteration scope (OD-3) is
   unchanged.
+
+## Addendum — OD-1 v1 Greek lemma-collision policy applied at the
+## production merge layer, 2026-12-29
+
+Decision: **approved and executed 2026-12-29** by the owner
+assignment "Execute Act C — Full OBD production build" (owner
+approval of option 1 — implement the pre-decided OD-1 v1 policy at
+the production layer; decision record: Archivum-data
+`knowledge/decisions/od1-lemma-merge-production-application-decision.md`).
+No frozen asset, schema, source input, or the frozen transliterator
+changed.
+
+### The issue (found by the Act C final build A, S3 hard stop)
+
+The fresh build at the Hebrew-corrected state (`54d7efb`) passed
+S0–S2, passed the Hebrew lemma merge (the `heb-lemma-type-encoding`
+correction works), and hard-stopped at the Greek lemma merge:
+`lemma.grc.homoios diverges across books ('ὅμοιος' vs 'ὁμοίως')`.
+The frozen transliterator's ASCII-lowercase instantiation folds
+length marks: ὁμοίως → `homoios`, identical to ὅμοιος.
+
+### The governance conflict
+
+This is the **OD-1 class the owner already decided on 2026-12-24**
+(U2 freeze record, `docs/TRANSLITERATION-freeze.md`): option (b) —
+accept the measured collision merges with explicit disclosure — was
+chosen; option (c) — hard stop — was presented and **not** chosen.
+The measured inventory matches this build's IR exactly: 5,461
+distinct Greek lemma surfaces, 89 colliding components, 91 surfaces
+absorbed. The decisive timeline fact: the `_merge_lemmas` cross-book
+divergence hard stop was introduced 2026-12-25 in `fff064a` (Act C
+stage orchestration) — the day **after** the decision. The review's
+OD-1 facts ("no such detection exists for merges … first surface
+silently wins") described the code as it stood at decision time; the
+orchestration layer's hard stop therefore conflicted with the
+owner-approved policy it postdates. The owner was presented the
+conflict (failure analysis preserved at workspace
+`runs/act-c-final-build/`) and approved implementing the pre-decided
+policy at the production layer.
+
+### The change
+
+- `scripts/obd/stages.py` — `_merge_lemmas` is now two-phase: it
+  collects the first entity per id and every distinct variant in
+  first-seen order, then adjudicates every divergent id. The single
+  scoped exception (`_od1_merge_accepted`): a Greek id whose every
+  divergent variant surface transliterates, under the frozen
+  transliterator, to the component already encoded in the id, with
+  every recorded transliteration field equal to that component.
+  Accepted merges retain the first-seen entity and are recorded in
+  the merge inventory; **every other divergence remains the hard
+  stop** (message format unchanged). The Hebrew and English merges
+  pass no transliterator: unchanged hard-stop behavior.
+- Surface selection is deterministic: first occurrence in canonical
+  book-registry order (the order `stage_s3` fills the per-book lists),
+  then per-book reading order — independent of filesystem,
+  dictionary, and JSON key ordering.
+- Recording chain: the manifest carries a `lemma_merges` block
+  (policy, selection rule, per-language emitted/merged counts, and
+  the corpus-wide reconciliation); the complete merge inventory is a
+  validation artifact
+  (`validation/od1-lemma-merge-inventory.json` — zero merges recorded
+  as zero); S4's coverage report discloses the merges honestly from
+  the manifest (`lemma_merge_disclosure` + disclosure-list entry).
+- A reconciliation hard stop guards the disclosure integrity:
+  emitted entities + absorbed surfaces must equal the distinct source
+  lemma surfaces (computed from the persisted IR against the frozen
+  transliterator — the CF-1 measurement basis).
+
+### The two-layer reality (measured, not assumed)
+
+The merge layer only ever sees **cross-book** collisions: 64
+components / 64 surfaces absorbed there. The remaining 25 components
+/ 27 surfaces are **within-book** collapses, absorbed by the family
+construction's per-book first-wins before the merge (existing
+behavior; the same accepted mapping behavior OD-1 covers — the
+review's "first surface silently wins"). The corpus-wide
+reconciliation matches the filed record exactly: **5,461 distinct
+source surfaces → 5,370 emitted Greek lemma entities; 89 colliding
+components absorb 91 surfaces** (64 + 27). Pre-build verification
+over the preserved build IR (all 27 books through the production
+path): zero hard stops, exact reconciliation, deterministic
+byte-identical re-run, retained-book invariant (workspace
+`runs/act-c-final-build/od1-merge-preverification.txt`).
+
+### Unchanged by construction (pinned by tests)
+
+The frozen transliterator; all frozen assets (checksum-identical);
+token-level surfaces, morpheme identities, and alignments (every
+morpheme keeps its own token surface — only the merged lemma entity's
+single surface and the disclosure carry the limitation); the Hebrew
+and English merge paths; out-of-class Greek divergences (including a
+Greek surface outside the transliterator's fold under one id — the
+exception never partially accepts); the hard-stop message format.
+Suite: 530 tests OK (520 + 10: `TestLemmaMergeOd1`, 8 unit tests;
+`TestLemmaMergeReporting`, 2 integration tests).

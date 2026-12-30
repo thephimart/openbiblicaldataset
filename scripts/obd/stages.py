@@ -766,25 +766,116 @@ def stage_s2(ir, registry, ir_root, manifest, q9_record_path,
 # S3 — dataset output generation
 # ---------------------------------------------------------------------------
 
-def _merge_lemmas(lang, per_book_lists):
+# OD-1 v1 — the owner-approved lemma collision policy (U2 freeze
+# record docs/TRANSLITERATION-freeze.md, owner decision 2026-12-24:
+# accept the frozen transliterator's measured collision merges with
+# explicit disclosure; the hard-stop alternative was presented and
+# not chosen). Production application owner-approved 2026-12-29
+# (Act C final-build assignment; decision record
+# od1-lemma-merge-production-application): the scoped exception
+# below implements that policy at the merge layer. The exception is
+# precisely scoped — only divergences demonstrably caused by the
+# frozen transliterator's documented collision behavior are accepted;
+# the general lemma-merge integrity check is not weakened.
+OD1_POLICY = ("OD-1 v1 — accept transliteration-derived lemma merges "
+              "with disclosure (U2 freeze record "
+              "docs/TRANSLITERATION-freeze.md, owner decision "
+              "2026-12-24; production application owner-approved "
+              "2026-12-29)")
+
+OD1_SURFACE_SELECTION = ("first occurrence in canonical book-registry "
+                         "order, then per-book reading order; "
+                         "independent of filesystem, dictionary, and "
+                         "JSON key ordering")
+
+OD1_INVENTORY_ARTIFACT = "validation/od1-lemma-merge-inventory.json"
+
+
+def _od1_merge_accepted(lid, variants, transliterator):
+    """The precisely scoped OD-1 v1 exception test.
+
+    A divergence under one lemma id is accepted only when it is
+    demonstrably the frozen Greek transliterator's documented
+    collision behavior: a Greek id whose every divergent variant
+    surface transliterates, under the frozen transliterator, to the
+    component already encoded in the id, with every variant's
+    recorded transliteration field equal to that component. Anything
+    else — any other language, any surface outside the
+    transliterator's fold — is rejected and the general hard stop
+    stands."""
+    if transliterator is None or not lid.startswith("lemma.grc."):
+        return False
+    component = lid[len("lemma.grc."):]
+    for surface, recorded_tr in variants:
+        if recorded_tr != component:
+            return False
+        try:
+            if transliterator(surface) != component:
+                return False
+        except translit.TransliterationError:
+            return False
+    return True
+
+
+def _merge_lemmas(lang, per_book_lists, transliterator=None,
+                  book_ids=None, od1_inventory=None):
     """Merge per-book lemma lists for one language. The same lemma_id
     across books is the same entity by contract; a divergent surface
     or transliteration under one id is a hard stop, never a silent
-    first-wins."""
+    first-wins.
+
+    The single scoped exception (owner-approved OD-1 v1, 2026-12-24;
+    production application 2026-12-29): Greek divergences that are
+    demonstrably the frozen transliterator's documented collision
+    behavior (``_od1_merge_accepted``) are accepted merges — the
+    first-seen entity is retained (``per_book_lists`` arrives in
+    canonical book-registry order, then each book's reading order, so
+    selection never depends on filesystem, dictionary, or JSON key
+    ordering) and the merge is recorded in ``od1_inventory``.
+    ``book_ids`` (parallel to ``per_book_lists``) names the retaining
+    book in the inventory. Divergences outside the approved class
+    remain hard stops; the Hebrew and English paths pass no
+    transliterator and keep the unchanged hard-stop behavior."""
+    # Phase 1: the first entity per id and every distinct variant in
+    # first-seen order (deterministic; no set or dict iteration).
     merged = {}
-    for lemmas in per_book_lists:
+    variants = {}
+    first_book = {}
+    for i, lemmas in enumerate(per_book_lists):
+        bid = book_ids[i] if book_ids is not None else None
         for lem in lemmas:
             lid = lem["lemma_id"]
-            if lid in merged:
-                prev = merged[lid]
-                if (prev["surface"] != lem["surface"]
-                        or prev.get("transliteration")
-                        != lem.get("transliteration")):
-                    raise StageError(
-                        f"S3 lemma {lid} diverges across books "
-                        f"({prev['surface']!r} vs {lem['surface']!r})")
-                continue
-            merged[lid] = lem
+            variant = (lem["surface"], lem.get("transliteration"))
+            if lid not in merged:
+                merged[lid] = lem
+                first_book[lid] = bid
+                variants[lid] = [variant]
+            elif variant not in variants[lid]:
+                variants[lid].append(variant)
+
+    # Phase 2: every id carrying more than one variant diverges. The
+    # OD-1 v1 class is accepted and inventoried; every other divergence
+    # is the hard stop, reported exactly as before (the first variant
+    # versus the first divergent variant).
+    for lid in sorted(variants):
+        if len(variants[lid]) < 2:
+            continue
+        if _od1_merge_accepted(lid, variants[lid], transliterator):
+            if od1_inventory is not None:
+                od1_inventory.append({
+                    "lemma_id": lid,
+                    "component": lid[len("lemma.grc."):],
+                    "surface_count": len(variants[lid]),
+                    "surfaces": sorted(s for s, _t in variants[lid]),
+                    "retained_surface": merged[lid]["surface"],
+                    "retained_transliteration":
+                        merged[lid].get("transliteration"),
+                    "retained_book": first_book[lid],
+                })
+            continue
+        raise StageError(
+            f"S3 lemma {lid} diverges across books "
+            f"({variants[lid][0][0]!r} vs {variants[lid][1][0]!r})")
     return [merged[lid] for lid in sorted(merged)]
 
 
@@ -817,9 +908,14 @@ def stage_s3(repo_root, asset_root, ir, alignment_bundles, registry,
     run the structural-tier gate over the full dataset root.
 
     The frozen Greek transliterator is wired here — the only
-    production consumption point (U2 freeze record). The Hebrew
-    transliterator is never consumed (OD-3); Hebrew lemma identity
-    stays on the §8.2 OSHB-attribute path inside ``morphemes``.
+    production consumption points (U2 freeze record): the lemma-id
+    derivation in ``morphemes``, and the lemma merge layer, which
+    applies the owner-approved OD-1 v1 collision policy (only the
+    transliterator's documented collision class is accepted, with
+    disclosure and a recorded merge inventory; every other divergence
+    remains a hard stop). The Hebrew transliterator is never consumed
+    (OD-3); Hebrew lemma identity stays on the §8.2 OSHB-attribute
+    path inside ``morphemes``.
     """
     repo_root = Path(repo_root)
     out_root = Path(out_root)
@@ -829,6 +925,9 @@ def stage_s3(repo_root, asset_root, ir, alignment_bundles, registry,
 
     families_out = {}   # text_id -> list of (book_id, words, morphemes)
     lemma_lists = {"heb": [], "grc": [], "eng": []}
+    # Parallel book-id lists (canonical registry order): the merge
+    # inventory names the book retaining each merged lemma surface.
+    lemma_book_ids = {"heb": [], "grc": [], "eng": []}
 
     # -- wlc family ------------------------------------------------------
     partitions = []
@@ -842,6 +941,7 @@ def stage_s3(repo_root, asset_root, ir, alignment_bundles, registry,
             ir["wlc"]["morphemes"][book_id], aligns_by_verse)
         partitions.append((book_id, words, morphs))
         lemma_lists["heb"].append(lemmas)
+        lemma_book_ids["heb"].append(book_id)
     families_out["wlc"] = partitions
     emit.emit_family(out_root, "wlc", partitions)
 
@@ -854,6 +954,7 @@ def stage_s3(repo_root, asset_root, ir, alignment_bundles, registry,
             transliterator=translit.greek_transliterate)
         partitions.append((book_id, words, morphs))
         lemma_lists["grc"].append(lemmas)
+        lemma_book_ids["grc"].append(book_id)
     families_out["sblgnt"] = partitions
     emit.emit_family(out_root, "sblgnt", partitions)
 
@@ -883,16 +984,97 @@ def stage_s3(repo_root, asset_root, ir, alignment_bundles, registry,
             additive_stack=stack)
         partitions.append((book_id, words, morphs))
         lemma_lists["eng"].append(lemmas)
+        lemma_book_ids["eng"].append(book_id)
     families_out["kjv1769"] = partitions
     emit.emit_family(out_root, "kjv1769", partitions)
 
     # -- lemmas ------------------------------------------------------------
-    emit.emit_lemmas(out_root, "heb",
-                     _merge_lemmas("heb", lemma_lists["heb"]))
-    emit.emit_lemmas(out_root, "grc",
-                     _merge_lemmas("grc", lemma_lists["grc"]))
-    emit.emit_lemmas(out_root, "eng",
-                     _merge_lemmas("eng", lemma_lists["eng"]))
+    # OD-1 v1 (owner decision 2026-12-24; production application
+    # owner-approved 2026-12-29): the Greek merge accepts only the
+    # frozen transliterator's documented collision class, with the
+    # complete merge inventory recorded as a validation artifact;
+    # every other divergence remains a hard stop. The Hebrew and
+    # English merges pass no transliterator: unchanged hard-stop
+    # behavior (the Hebrew lemma-type encoding correction — decision
+    # heb-lemma-type-encoding, 2026-12-29 — made that path
+    # collision-free at the source-attribute layer).
+    od1_inventory = []
+    merged_lemmas = {
+        "heb": _merge_lemmas("heb", lemma_lists["heb"],
+                             book_ids=lemma_book_ids["heb"]),
+        "grc": _merge_lemmas("grc", lemma_lists["grc"],
+                             transliterator=translit.greek_transliterate,
+                             book_ids=lemma_book_ids["grc"],
+                             od1_inventory=od1_inventory),
+        "eng": _merge_lemmas("eng", lemma_lists["eng"],
+                             book_ids=lemma_book_ids["eng"]),
+    }
+    for lang in ("heb", "grc", "eng"):
+        emit.emit_lemmas(out_root, lang, merged_lemmas[lang])
+
+    # The merge disclosure block: S4 reports it honestly from the
+    # manifest (the persisted S3→S4 carrier, design §10.1 pattern).
+    # The reconciliation is corpus-wide and exact — the CF-1/OD-1
+    # measurement basis (distinct source lemma surfaces against the
+    # frozen transliterator's components), not just the merge-layer
+    # view: the merge layer only ever sees cross-book collisions,
+    # because within-book collisions are collapsed by the family
+    # construction's per-book first-wins (existing behavior; the same
+    # accepted mapping behavior OD-1 covers — the review's
+    # "first surface silently wins").
+    #
+    #   distinct source surfaces
+    #     = emitted entities + absorbed surfaces
+    #   absorbed = absorbed at the merge layer (inventoried below)
+    #            + absorbed within book (family construction)
+    merged_surfaces_away = sum(entry["surface_count"] - 1
+                               for entry in od1_inventory)
+    grc_components = {}
+    for book in registry.nt_books():
+        for w in ir["sblgnt"]["books"][book["book_id"]]:
+            lem = w["lemma"]
+            comp = translit.greek_transliterate(lem)
+            bucket = grc_components.setdefault(comp, [])
+            if lem not in bucket:
+                bucket.append(lem)
+    grc_distinct = sum(len(v) for v in grc_components.values())
+    grc_colliding = sum(1 for v in grc_components.values()
+                        if len(v) > 1)
+    grc_absorbed = sum(len(v) - 1 for v in grc_components.values()
+                       if len(v) > 1)
+    if len(merged_lemmas["grc"]) + grc_absorbed != grc_distinct:
+        raise StageError(
+            "S3 Greek lemma merge reconciliation failed: emitted "
+            f"{len(merged_lemmas['grc'])} + absorbed {grc_absorbed} "
+            f"!= distinct source surfaces {grc_distinct}")
+    manifest["lemma_merges"] = {
+        "policy": OD1_POLICY,
+        "surface_selection": OD1_SURFACE_SELECTION,
+        "by_language": {
+            lang: {
+                "emitted_entities": len(merged_lemmas[lang]),
+                "merged_components": (len(od1_inventory)
+                                      if lang == "grc" else 0),
+                "surfaces_merged_away": (merged_surfaces_away
+                                         if lang == "grc" else 0),
+            }
+            for lang in ("heb", "grc", "eng")
+        },
+        "greek_corpus_wide_reconciliation": {
+            "distinct_source_surfaces": grc_distinct,
+            "emitted_entities": len(merged_lemmas["grc"]),
+            "colliding_components": grc_colliding,
+            "surfaces_absorbed": grc_absorbed,
+            "absorbed_at_merge_layer_components": len(od1_inventory),
+            "absorbed_at_merge_layer_surfaces": merged_surfaces_away,
+            "absorbed_within_book_surfaces":
+                grc_absorbed - merged_surfaces_away,
+            "measurement_basis": "S1/S2-persisted IR surfaces against "
+                                 "the frozen transliterator's "
+                                 "components (the CF-1 measurement "
+                                 "basis); deterministic, no clock",
+        },
+    }
 
     # -- alignments (entity maps from the emitted morpheme population) -----
     out_morphemes = {}
@@ -947,6 +1129,34 @@ def stage_s3(repo_root, asset_root, ir, alignment_bundles, registry,
                                    ensure_ascii=False,
                                    sort_keys=True) + "\n",
                         encoding="utf-8")
+
+        # -- OD-1 v1 lemma-merge inventory (validation artifact;
+        # deterministic, no clock; zero merges is recorded as zero) --
+        inventory_doc = {
+            "stage": "s3-lemma-merge",
+            "policy": OD1_POLICY,
+            "surface_selection": OD1_SURFACE_SELECTION,
+            "summary": {
+                "merged_components": len(od1_inventory),
+                "surfaces_merged_away": merged_surfaces_away,
+            },
+            # The corpus-wide reconciliation (CF-1/OD-1 measurement
+            # basis): the merge-layer view above only covers
+            # cross-book collisions; within-book collapses happen at
+            # family construction and are disclosed here too.
+            "corpus_wide_reconciliation":
+                manifest["lemma_merges"]
+                ["greek_corpus_wide_reconciliation"],
+            # Sorted by lemma_id (phase 2 iterates sorted ids).
+            "merges": od1_inventory,
+        }
+        (Path(validation_dir) / "od1-lemma-merge-inventory.json") \
+            .write_text(json.dumps(inventory_doc, indent=1,
+                                   ensure_ascii=False,
+                                   sort_keys=True) + "\n",
+                        encoding="utf-8")
+        manifest["lemma_merges"]["inventory_artifact"] = \
+            OD1_INVENTORY_ARTIFACT
 
     # -- structural-tier gate (plan S3 validation) ---------------------------
     docs = stage_s3_structural_tier(repo_root, asset_root, ir,
