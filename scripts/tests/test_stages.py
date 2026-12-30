@@ -15,7 +15,9 @@ mechanism is what is under test here; ingester correctness is
 pinned by the ingestion suite).
 """
 
+import contextlib
 import hashlib
+import io
 import json
 import shutil
 import tempfile
@@ -24,6 +26,7 @@ import zipfile
 from pathlib import Path
 from unittest import mock
 
+from scripts import obd_build
 from scripts.obd import emit, harness, ingest_kjv, ingest_lexicon, \
     ingest_morphgnt, ingest_oshb, stages, translit, validate
 from scripts.tests import fixtures
@@ -1191,6 +1194,126 @@ class TestTargetSpaceGateInProductionPath(StagesFixture):
         msg = str(ctx.exception)
         self.assertIn("S3 alignment", msg)
         self.assertIn("target element", msg)
+
+
+class TestReproCliManifestWiring(StagesFixture):
+    """The owner-approved 2026-12-30 correction of the ``repro`` CLI
+    wiring: ``--manifest-a``/``--manifest-b`` are loaded at the CLI
+    boundary into the JSON objects the harness contract requires
+    (the path pass-through crashed ``_manifest_pin_diff`` before any
+    comparison ran — ``AttributeError: 'str' object has no attribute
+    'get'``). These tests exercise the CLI entry itself and verify
+    the manifest-pins comparison layer actually executes — not merely
+    that the CLI exits successfully."""
+
+    INSTANTS = ("2026-12-30T00:00:00Z", "2026-12-30T00:00:01Z")
+
+    def _two_builds(self):
+        self.use_clean_fixtures()
+        s1 = self.run_build("data1",
+                            manifest_path=self.build / "manifest-a.json")
+        s2 = self.run_build("data2",
+                            manifest_path=self.build / "manifest-b.json")
+        return s1, s2
+
+    def _run_cli(self, s1, s2, ma, mb):
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), \
+                contextlib.redirect_stderr(err):
+            rc = obd_build.main([
+                "repro",
+                "--a", s1["output_root"], "--b", s2["output_root"],
+                "--instant-a", self.INSTANTS[0],
+                "--instant-b", self.INSTANTS[1],
+                "--manifest-a", str(ma), "--manifest-b", str(mb)])
+        return rc, out.getvalue(), err.getvalue()
+
+    def _manifest_b_variant(self, name, mutate):
+        mb = json.loads(
+            (self.build / "manifest-b.json").read_text(encoding="utf-8"))
+        mutate(mb)
+        path = self.build / name
+        path.write_text(json.dumps(mb, ensure_ascii=False),
+                        encoding="utf-8")
+        return path
+
+    def test_identical_builds_with_manifests_pass(self):
+        s1, s2 = self._two_builds()
+        rc, out, _err = self._run_cli(
+            s1, s2, self.build / "manifest-a.json",
+            self.build / "manifest-b.json")
+        self.assertEqual(rc, 0)
+        self.assertIn("S5 comparison: PASS", out)
+
+    def test_manifest_pins_layer_actually_executes(self):
+        # Corrupt one manifest's pinned `configuration` section: the
+        # comparison must FAIL with the manifest-pins layer
+        # localizing the section. If the loaded manifests never
+        # reached the pin diff (the wiring bug), this would pass.
+        s1, s2 = self._two_builds()
+        corrupt = self._manifest_b_variant(
+            "manifest-b-corrupt.json",
+            lambda mb: mb["configuration"].update(probe="cli-wiring"))
+        rc, out, _err = self._run_cli(
+            s1, s2, self.build / "manifest-a.json", corrupt)
+        self.assertEqual(rc, 1)
+        self.assertIn("S5 comparison: FAIL", out)
+        self.assertIn("[manifest-pins]", out)
+        self.assertIn("configuration", out)
+
+    def test_unpinned_manifest_sections_do_not_fail(self):
+        # The pin diff compares the four pinned sections only: a
+        # manifest differing solely outside them still passes.
+        s1, s2 = self._two_builds()
+        extra = self._manifest_b_variant(
+            "manifest-b-extra.json",
+            lambda mb: mb.update(probe_note="outside the pinned ones"))
+        rc, out, _err = self._run_cli(
+            s1, s2, self.build / "manifest-a.json", extra)
+        self.assertEqual(rc, 0)
+        self.assertIn("S5 comparison: PASS", out)
+
+    def test_missing_manifest_file_clear_error(self):
+        s1, s2 = self._two_builds()
+        missing = self.build / "does-not-exist.json"
+        rc, _out, err = self._run_cli(s1, s2, missing,
+                                      self.build / "manifest-b.json")
+        self.assertEqual(rc, 1)
+        self.assertIn("--manifest-a", err)
+        self.assertIn("not found", err)
+        self.assertIn("does-not-exist.json", err)
+
+    def test_unreadable_manifest_file_clear_error(self):
+        # The OSError branch: a directory path is unreadable.
+        s1, s2 = self._two_builds()
+        d = self.build / "manifest-dir"
+        d.mkdir()
+        rc, _out, err = self._run_cli(
+            s1, s2, self.build / "manifest-a.json", d)
+        self.assertEqual(rc, 1)
+        self.assertIn("--manifest-b", err)
+        self.assertIn("cannot read", err)
+
+    def test_malformed_manifest_file_clear_error(self):
+        s1, s2 = self._two_builds()
+        bad = self.build / "manifest-bad.json"
+        bad.write_text("{not valid json", encoding="utf-8")
+        rc, _out, err = self._run_cli(
+            s1, s2, self.build / "manifest-a.json", bad)
+        self.assertEqual(rc, 1)
+        self.assertIn("--manifest-b", err)
+        self.assertIn("not valid JSON", err)
+        self.assertIn("manifest-bad.json", err)
+
+    def test_non_object_manifest_file_clear_error(self):
+        s1, s2 = self._two_builds()
+        arr = self.build / "manifest-array.json"
+        arr.write_text("[1, 2]", encoding="utf-8")
+        rc, _out, err = self._run_cli(
+            s1, s2, self.build / "manifest-a.json", arr)
+        self.assertEqual(rc, 1)
+        self.assertIn("--manifest-b", err)
+        self.assertIn("JSON object", err)
 
 
 if __name__ == "__main__":

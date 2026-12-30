@@ -1546,7 +1546,11 @@ def compare_two_builds(build_a_root, build_b_root, clock_instants,
     """S5 entry: the double-build comparison (plan S5). Two full
     builds at distinct representable clock instants; the comparison
     table is ``repro.compare_builds`` — a mismatch fails, never
-    tunes."""
+    tunes.
+
+    ``manifest_a``/``manifest_b`` are loaded build-manifest JSON
+    objects (or None) — the CLI boundary (``obd_build.cmd_repro``)
+    loads the manifest files; paths are never passed through."""
     from . import repro
     return repro.compare_builds(build_a_root, build_b_root,
                                 clock_instants,

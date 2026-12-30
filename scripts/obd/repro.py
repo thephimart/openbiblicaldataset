@@ -49,6 +49,11 @@ def compare_builds(build_a_root, build_b_root, clock_instants,
     actual clock instants (distinct representable instants required —
     same-resolution builds raise ReproError: test-execution error).
 
+    ``manifest_a``/``manifest_b`` are loaded build-manifest dicts (or
+    None); when both are present the pin diff compares their
+    ``sources`` / ``generated_by`` / ``configuration`` /
+    ``book_registry`` sections and localizes any changed layer.
+
     Returns ``(passed, findings)`` — findings localize any mismatch by
     layer via the manifest diff (source / parser / configuration).
     """

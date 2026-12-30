@@ -193,14 +193,64 @@ def cmd_build(args):
     return 0
 
 
+def _load_manifest_for_repro(path, flag):
+    """Load a build manifest at the CLI boundary.
+
+    ``repro.compare_builds`` consumes the manifest's pinned sections
+    as loaded JSON objects (the contract pinned by
+    ``test_manifest_pin_diff_localizes_layer``); the argparse layer
+    hands over paths, so the load happens here, with clear actionable
+    errors for every failure mode (missing, unreadable, malformed).
+    """
+    from scripts.obd.repro import ReproError
+    p = Path(path)
+    if not p.exists():
+        raise ReproError(
+            f"{flag}: build manifest file not found: {p} — pass the "
+            f"path of the manifest the build wrote "
+            f"(build-manifest.json; printed as 'manifest:' when the "
+            f"build completes)")
+    try:
+        text = p.read_text(encoding="utf-8")
+    except OSError as exc:
+        raise ReproError(
+            f"{flag}: cannot read build manifest {p}: {exc} — check "
+            f"the path and the file permissions") from exc
+    try:
+        manifest = json.loads(text)
+    except json.JSONDecodeError as exc:
+        raise ReproError(
+            f"{flag}: build manifest {p} is not valid JSON: {exc} — "
+            f"the file must contain the manifest object the build "
+            f"wrote") from exc
+    if not isinstance(manifest, dict):
+        raise ReproError(
+            f"{flag}: build manifest {p} must contain a JSON object "
+            f"(the build manifest), got {type(manifest).__name__}")
+    return manifest
+
+
 def cmd_repro(args):
     """S5 entry: double-build comparison (stages.compare_two_builds).
-    A mismatch fails the test; it is never tuned to pass."""
+    A mismatch fails the test; it is never tuned to pass.
+
+    ``--manifest-a``/``--manifest-b`` are paths to the two builds'
+    manifest files. They are loaded here, at the CLI boundary, into
+    the JSON objects ``stages.compare_two_builds`` and
+    ``repro.compare_builds`` consume — the manifest contract is
+    loaded dicts (or None); paths are never passed through.
+    """
     from scripts.obd import repro as _repro, stages
     try:
+        manifest_a = (_load_manifest_for_repro(
+            args.manifest_a, "--manifest-a")
+            if args.manifest_a else None)
+        manifest_b = (_load_manifest_for_repro(
+            args.manifest_b, "--manifest-b")
+            if args.manifest_b else None)
         passed, findings = stages.compare_two_builds(
             args.a, args.b, (args.instant_a, args.instant_b),
-            manifest_a=args.manifest_a, manifest_b=args.manifest_b)
+            manifest_a=manifest_a, manifest_b=manifest_b)
     except (_repro.ReproError, stages.StageError) as exc:
         print(f"S5 ERROR: {exc}", file=sys.stderr)
         return 1
