@@ -115,3 +115,49 @@ This dataset incorporates material from the following third-party sources.
   XML representation of Strong’s Greek dictionary. The underlying lexical
   content is derived from Strong’s 1890 concordance, which is in the public
   domain due to age.
+
+---
+
+## External English Lexicon (M3) — derived from English Wiktionary
+
+- Owner/Editor: Wiktionary contributors (English Wiktionary)
+- License: Creative Commons Attribution-ShareAlike 4.0 International
+  (CC BY-SA 4.0); some legacy content carries GFDL history. The OBD reuse
+  election for this derived asset is CC BY-SA 4.0.
+- Source URL: https://kaikki.org/dictionary/raw-wiktextract-data.jsonl.gz
+  (Kaikki.org raw Wiktextract data, English Wiktionary edition)
+- Upstream dump: `enwiktionary-20261001-pages-articles.xml.bz2`
+  (SHA-1 `f9ed426c69c6b21d026613bd0f200c2aaa1145e9`; Wikimedia publishes
+  md5/sha1 only)
+- Extraction tooling: wiktextract commit
+  `19f9a3006a405fb7bfb40193dca41c7117a009a5`; wikitextprocessor commit
+  `6f96ddf5f3466707f1869fe6618390fd77dfd109`. The extraction tooling is a
+  separately licensed work; only its data output is used here.
+- Retrieval date: 2026-12-28 (the mutable Kaikki URL is pinned by
+  retrieval timestamp, byte size, and SHA-256 of the exact bytes
+  retrieved, verified fail-closed at derivation time)
+- Checksum (SHA-256):
+  - Retrieved Kaikki bytes (3,082,476,978 compressed):
+    `5ff2c072f8099f2d2ce484bd6957bf179f046d2ad37bc36555edf8bb84cb5291`
+  - Derived asset `scripts/obd/assets/external-lexicon-en-v1.json`:
+    `5619154fc00d982a870356d9285b0afa0d6d99fb66733bd20a8cc2464aef4ae1`
+- Required attribution text:
+
+  "Derived from English Wiktionary (en.wiktionary.org), (c) Wiktionary
+  contributors, licensed under CC BY-SA 4.0."
+
+- Citation:
+  Tatu Ylonen: Wiktextract: Wiktionary as Machine-Readable Structured
+  Data. Proceedings of LREC 2022.
+- License URL: https://creativecommons.org/licenses/by-sa/4.0/
+- Notes:
+  Derived asset scoped to the 609 census-adjudicated M3-class tokens;
+  English entries are kept with headword, part of speech, and (form,
+  tags) only. Glosses, definitions, examples, quotations, translations,
+  etymologies, sounds, links, categories, and all other non-headword /
+  non-inflection content are excluded from the derivation. Used by the M3
+  resolution mechanism for English lemma assignment (1,546 occurrences
+  across 501 tokens resolved; 80 remain pending-external-lexicon); the
+  resolver is local-first and consumes only this pinned asset. Full
+  derivation contract: `docs/DERIVATION-v1.0.md` (M3 addendum); asset
+  provenance: asset store `openbiblicaldataset/external-lexicon-m3/`.
