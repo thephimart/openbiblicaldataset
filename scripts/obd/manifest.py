@@ -13,6 +13,14 @@ import copy
 
 RUNTIME = "<RUNTIME>"
 
+# Dataset license election (license-model decision 2026-08-07): the
+# repository code is MIT; the derived structural dataset is released
+# under CC BY-SA 4.0. Declared in BOTH the builder descriptor (this
+# manifest) and the emitted dataset descriptor (core/dataset.json, via
+# emit.finalize_dataset) so the dataset self-declares its license
+# in-band. Single source of truth for the election.
+DATASET_LICENSE = "CC BY-SA 4.0"
+
 # Filed baselines (design Appendix M; asset-store pins).
 BASELINES = {
     "ir_representation_version": "obd-ir-1",
@@ -69,6 +77,7 @@ def manifest_skeleton(script_paths=None, morphgnt_files=None):
     morphgnt_files = morphgnt_files or []
     return {
         "ir_representation_version": BASELINES["ir_representation_version"],
+        "dataset_license": DATASET_LICENSE,
         "generated_by": {
             "project_repo_commit": "<RUNTIME-40hex-of-clean-checkout>",
             "branch": "full-build-v1.0",
@@ -221,6 +230,7 @@ def manifest_skeleton(script_paths=None, morphgnt_files=None):
 # is present and structurally complete").
 _REQUIRED_PATHS = [
     "ir_representation_version",
+    "dataset_license",
     "generated_by.project_repo_commit", "generated_by.branch",
     "generated_by.version_file", "generated_by.scripts",
     "generated_by.python", "generated_by.diatheke", "generated_by.sword",

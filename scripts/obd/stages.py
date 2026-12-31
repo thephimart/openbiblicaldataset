@@ -1232,7 +1232,13 @@ def stage_s3(repo_root, asset_root, ir, alignment_bundles, registry,
     emit.emit_core_tables(out_root, registry, SOURCES_RECORDS,
                           verse_ids, ir["lexical"]["records"])
     emit.emit_dataset_metadata(out_root)
-    ds_path, digest = emit.finalize_dataset(out_root)
+    # In-band license declaration (license-model decision 2026-08-07):
+    # the emitted dataset descriptor carries dataset_license so the
+    # dataset self-declares CC BY-SA 4.0. dataset.json is excluded from
+    # content_digest, so this adds no linguistic content and does not
+    # move the digest.
+    ds_path, digest = emit.finalize_dataset(
+        out_root, dataset_license=manifest_mod.DATASET_LICENSE)
 
     # -- resolution-stack audit report (validation artifact, never
     # into the IR; deterministic, no clock) --------------------------------

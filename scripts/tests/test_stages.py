@@ -477,6 +477,31 @@ class TestRunBuild(StagesFixture):
         self.assertEqual(tiers[0]["status"], validate.PASS,
                          tiers[0]["evidence"])
 
+    def test_dataset_license_declared_in_band(self):
+        """F-1 (license-model decision 2026-08-07): the emitted
+        dataset self-declares its license in BOTH required locations —
+        the dataset descriptor (core/dataset.json) and the builder
+        descriptor (build-manifest.json). dataset.json is excluded from
+        content_digest, so the in-band declaration is content-neutral:
+        it adds no linguistic content and does not move the digest."""
+        from scripts.obd import manifest as manifest_mod
+        self.use_clean_fixtures()
+        summary = self.run_build()
+        out = Path(summary["output_root"])
+        ds = json.loads((out / "core" / "dataset.json")
+                        .read_text(encoding="utf-8"))
+        self.assertEqual(ds["dataset_license"], "CC BY-SA 4.0")
+        self.assertEqual(ds["dataset_license"],
+                         manifest_mod.DATASET_LICENSE)
+        manifest = json.loads(Path(summary["manifest"]).read_text(
+            encoding="utf-8"))
+        self.assertEqual(manifest["dataset_license"], "CC BY-SA 4.0")
+        self.assertEqual(manifest["dataset_license"],
+                         manifest_mod.DATASET_LICENSE)
+        # Content-neutral: the digest is computed over the tree
+        # EXCLUDING dataset.json, so the license field cannot move it.
+        self.assertEqual(ds["content_digest"], emit.content_digest(out))
+
     def test_conflict_1_resolved_chapters_emitted(self):
         """Conflict 1 (owner direction 2026-12-25: ACCEPTED) — the
         chapter-reference conflict is RESOLVED by generating
