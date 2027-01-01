@@ -69,7 +69,12 @@ TRADITION_TABLE = {
                                   "tradition"},
 }
 
-DATASET_VERSION = "1.0.0"
+# Dataset version (owner direction 2027-01-01, final-audit follow-up):
+# the 0.1.0 line is the development baseline. The completed release
+# candidate built as 1.0.0 (content digest 4c2aee95…) is preserved
+# unchanged as historical evidence; its version/provenance are never
+# rewritten. Schema version is independent (SCHEMA_VERSION below).
+DATASET_VERSION = "0.1.0"
 SCHEMA_VERSION = "0.2.0"
 
 
@@ -376,7 +381,8 @@ def finalize_dataset(output_root, dataset_name=None,
     Fresh UUIDv4 ``dataset_id`` (never reused, even on matching
     content); ``build_timestamp`` actual UTC with fractional-second
     precision; ``content_digest`` as the documented Extension-Policy
-    field; ``dataset_version`` 1.0.0; ``schema_version`` 0.2.0.
+    field; ``dataset_version`` 0.1.0 (development baseline; owner
+    direction 2027-01-01); ``schema_version`` 0.2.0.
     Volatile identity fields exist only here — outside the IR and
     outside content comparison (S5).
     """

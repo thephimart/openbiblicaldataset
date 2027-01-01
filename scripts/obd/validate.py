@@ -58,6 +58,7 @@ import sys
 import unicodedata
 from pathlib import Path
 
+from . import manifest as manifest_mod
 from . import morphemes
 from . import serialize
 
@@ -78,15 +79,31 @@ def result(check_id, description, status, scope, evidence):
 
 # -- 1. manifest verification ------------------------------------------------
 
-def check_manifest_verification(manifest, asset_root, verify_fn):
-    """Re-verify every filed source checksum against the asset store.
-    A mismatch aborts before parsing (hard-stop class 4)."""
+def check_manifest_verification(manifest, asset_root, verify_fn,
+                                repo_root=None):
+    """Re-verify every filed checksum pin against its declared root.
+    Bare keys resolve against the asset store; ``repo:``-prefixed keys
+    (repo-local build inputs, final-audit F-3) resolve against the
+    project repo. A pin whose declared root is unavailable, or a
+    checksum mismatch, aborts before parsing (hard-stop class 4) —
+    never a silent skip."""
     evidence = []
     ok = True
     pins = manifest.get("_verification_pins", {})
     for relpath, expected in pins.items():
+        if relpath.startswith(manifest_mod.REPO_PIN_PREFIX):
+            if repo_root is None:
+                ok = False
+                evidence.append({"path": relpath, "status": "mismatch",
+                                 "detail": "repo root not declared"})
+                continue
+            base = Path(repo_root)
+            rel = relpath[len(manifest_mod.REPO_PIN_PREFIX):]
+        else:
+            base = Path(asset_root)
+            rel = relpath
         try:
-            verify_fn(Path(asset_root) / relpath, expected, relpath)
+            verify_fn(base / rel, expected, relpath)
             evidence.append({"path": relpath, "status": "verified"})
         except Exception as exc:  # VerificationError and IO errors
             ok = False

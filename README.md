@@ -72,10 +72,12 @@ This project tracks three independent version axes.
 | Component  | Current Version      | Scope                        | Changes When                         |
 | ---------- | -------------------- | ---------------------------- | ------------------------------------ |
 | Schema     | 0.2.0                | Data structure specification | Structure or validation rules change |
-| Dataset    | — (not yet released) | Corpus content               | Data is added, corrected, or rebuilt |
+| Dataset    | 0.1.0 (development baseline) | Corpus content     | Data is added, corrected, or rebuilt |
 | Repository | 0.2.0                | Documentation and tooling    | Project files change                 |
 
 Datasets declare the schema version they conform to. These evolve independently and should not be assumed to move in lockstep.
+
+The 0.1.0 dataset line is the development baseline (owner direction 2027-01-01). The earlier release-candidate build was emitted under dataset version 1.0.0 and is preserved unchanged as historical evidence; its version and provenance are never rewritten.
 
 ⚠️ No official dataset release is currently included in this repository.
 Validated example outputs are provided in `/examples/`.

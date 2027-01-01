@@ -200,7 +200,12 @@ class TestEmit(unittest.TestCase):
                                                  dataset_name="Fixture",
                                                  dataset_license="FIXTURE")
             data = json.loads(path.read_text())
-            self.assertEqual(data["dataset_version"], "1.0.0")
+            # Owner-directed requirement change 2027-01-01 (final-
+            # audit follow-up): the dataset version line is the 0.1.0
+            # development baseline; the prior 1.0.0 pin recorded the
+            # release-candidate line whose build is preserved as
+            # historical evidence.
+            self.assertEqual(data["dataset_version"], "0.1.0")
             self.assertEqual(data["schema_version"], "0.2.0")
             self.assertEqual(data["content_digest"], digest)
             # Fresh UUID per call.

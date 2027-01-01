@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""OpenBiblicalDataset full-build v1.0 — thin documented entry point.
+"""OpenBiblicalDataset full build — thin documented entry point.
 
 Production code location per the finalized component names (delegated
 specifications §3): a single package ``scripts/obd/`` with this thin
@@ -24,6 +24,10 @@ an Act C operation under separate authorization):
   repro       S5 double-build comparison of two build roots
   coverage    S4 designed-absence registry + coverage report from
               a build's persisted artifacts
+  package     assemble the self-contained dataset distribution
+              (dataset licence + attributions + source notices +
+              published-file SHA-256 manifest; final-audit F-1/F-3),
+              or verify an existing distribution's checksum manifest
 
 The ``build``/``repro``/``coverage`` commands are the Act C execution
 entry points (``scripts/obd/stages.py``). Providing them is
@@ -292,6 +296,34 @@ def cmd_coverage(args):
     return 0
 
 
+def cmd_package(args):
+    """Distribution packaging (final-audit F-1/F-3): assemble the
+    self-contained dataset distribution, or verify an existing one's
+    published-file checksum manifest."""
+    from scripts.obd import package as _pkg
+    try:
+        if args.verify:
+            findings = _pkg.verify_distribution(args.verify)
+            for f in findings:
+                print(f"  {f}")
+            print("distribution verification:",
+                  "PASS" if not findings else "FAIL")
+            return 0 if not findings else 1
+        if not args.data or not args.out:
+            print("package: --data and --out are required (or use "
+                  "--verify <dist root>)", file=sys.stderr)
+            return 2
+        summary = _pkg.build_distribution(
+            args.data, args.out, _repo_root())
+    except (_pkg.PackageError, OSError) as exc:
+        print(f"PACKAGE ERROR: {exc}", file=sys.stderr)
+        return 1
+    print(f"distribution: {summary['dist_root']}")
+    print(f"  files:    {summary['files']}")
+    print(f"  checksums: {summary['checksum_manifest']}")
+    return 0
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest="command", required=True)
@@ -363,6 +395,20 @@ def main(argv=None):
                    help="S4 run-artifact directory (default: "
                         "<build root>/reports)")
     p.set_defaults(fn=cmd_coverage)
+
+    p = sub.add_parser(
+        "package", help="assemble the self-contained dataset "
+                        "distribution (licence + attributions + "
+                        "checksum manifest), or verify an existing "
+                        "one")
+    p.add_argument("--data", help="built dataset root (carries "
+                                  "core/dataset.json)")
+    p.add_argument("--out", help="distribution root to create (must "
+                                 "not exist or be empty)")
+    p.add_argument("--verify", metavar="DIST_ROOT",
+                   help="verify an existing distribution's "
+                        "SHA256SUMS.txt instead of assembling")
+    p.set_defaults(fn=cmd_package)
 
     args = parser.parse_args(argv)
     rc = args.fn(args)

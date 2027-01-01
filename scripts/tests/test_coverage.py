@@ -13,10 +13,12 @@ the standalone-from-persisted-artifacts entry.
 """
 
 import json
+import tempfile
 import unittest
 import unittest.mock
 from pathlib import Path
 
+from scripts.obd import books as books_mod
 from scripts.obd import coverage, stages, validate
 from scripts.tests.test_stages import StagesFixture
 
@@ -207,6 +209,158 @@ class TestS4Run(StagesFixture):
         # decision, never silently assumed.
         self.assertIn("Q8", joined)
         self.assertIn("Q1-B", joined)
+
+
+class TestDesignedAbsenceBookScoping(unittest.TestCase):
+    """F-4 regression (final-audit 2027-01-01): designed-absence
+    keys are family-wide in the registry, but a book's verse loop
+    must only count the designed absences that belong to that book.
+    The fixture build has one OT + one NT book, so it cannot expose
+    the cross-book leak; this scenario uses two OT books with a
+    designed absence in each. Under the pre-fix union, every book
+    re-counted the other book's designed absences against kj_total
+    0 (negative unaccounted residuals, inflated designed totals,
+    foreign verse documents)."""
+
+    BOOKS = [
+        {"book_id": "TSA", "name": "Test Alpha", "abbreviation": "Tsa",
+         "canonical_name": None, "canon_order": 1,
+         "testament": "OT"},
+        {"book_id": "TSC", "name": "Test Gamma", "abbreviation": "Tsc",
+         "canonical_name": None, "canon_order": 2,
+         "testament": "OT"},
+        {"book_id": "TSB", "name": "Test Beta", "abbreviation": "Tsb",
+         "canonical_name": None, "canon_order": 3,
+         "testament": "NT"},
+    ]
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        root = Path(self._tmp.name)
+        # Repo root with the three-book registry (S4 loads books.json
+        # from repo_root/data/core).
+        (root / "repo" / "data" / "core").mkdir(parents=True)
+        (root / "repo" / "data" / "core" / "books.json").write_text(
+            json.dumps(self.BOOKS), encoding="utf-8")
+        self.repo = root / "repo"
+        self.ir = root / "ir"
+
+        def w(relpath, doc):
+            p = self.ir / relpath
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(json.dumps(doc), encoding="utf-8")
+
+        # WLC source: TSA has two verses (1.1 aligned, 1.2 with an
+        # empty KJV counterpart); TSC has one verse whose only KJV
+        # element is an empty slot (designed absence).
+        w("wlc/TSA.words.json", [
+            {"verse_id": "TSA.1.1", "position": 1},
+            {"verse_id": "TSA.1.1", "position": 2},
+            {"verse_id": "TSA.1.2", "position": 1},
+        ])
+        w("wlc/TSA.morphemes.json", [
+            {"verse_id": "TSA.1.1", "word_position": 1},
+            {"verse_id": "TSA.1.1", "word_position": 1},
+            {"verse_id": "TSA.1.2", "word_position": 1},
+        ])
+        w("wlc/TSC.words.json", [
+            {"verse_id": "TSC.1.1", "position": 1},
+        ])
+        w("wlc/TSC.morphemes.json", [
+            {"verse_id": "TSC.1.1", "word_position": 1},
+        ])
+        # KJV elements: TSA.1.1 two tagged (both aligned T1),
+        # TSA.1.2 one empty slot, TSC.1.1 one empty slot.
+        w("kjv1769/TSA.json", [
+            {"verse_id": "TSA.1.1", "position": 1, "empty": False,
+             "strongs": ["G1"]},
+            {"verse_id": "TSA.1.1", "position": 2, "empty": False,
+             "strongs": ["G2"]},
+            {"verse_id": "TSA.1.2", "position": 1, "empty": True,
+             "strongs": []},
+        ])
+        w("kjv1769/TSC.json", [
+            {"verse_id": "TSC.1.1", "position": 1, "empty": True,
+             "strongs": []},
+        ])
+        # Alignments: TSA.1.1 fully covered T1; TSC has none.
+        w("alignments/wlc-kjv1769/TSA.json", [
+            {"verse_id": "TSA.1.1", "tier": "T1",
+             "source_refs": [{"position": 1}, {"position": 2}],
+             "target_refs": [{"position": 1}, {"position": 2}]},
+        ])
+        w("alignments/wlc-kjv1769/TSC.json", [])
+
+        # The S2 classification reports → registry document (one
+        # designed absence per book, different reasons).
+        registry_doc = coverage.build_registry({"wlc-kjv1769": [
+            {"verse_id": "TSA.1.2", "position": 1,
+             "kind": "no_candidate", "reason": "empty_slot"},
+            {"verse_id": "TSC.1.1", "position": 1,
+             "kind": "no_candidate", "reason": "zero_join"},
+        ]})
+        self.registry_doc = registry_doc
+
+    def _coverage(self):
+        registry = books_mod.BookRegistry.load(
+            self.repo / "data" / "core" / "books.json")
+        return coverage._coverage_for_family(
+            "wlc-kjv1769", registry, self.ir, self.registry_doc)
+
+    def test_designed_absences_counted_once_per_book(self):
+        cov = self._coverage()
+        # Each designed absence belongs to exactly one book: the
+        # family total equals the registry count (2), not the
+        # registry count times the number of OT books.
+        self.assertEqual(cov["totals"]["designed_absences"], 2)
+        self.assertEqual(cov["books"]["TSA"]["totals"]
+                         ["designed_absences"], 1)
+        self.assertEqual(cov["books"]["TSC"]["totals"]
+                         ["designed_absences"], 1)
+
+    def test_unaccounted_never_negative_and_identity_holds(self):
+        cov = self._coverage()
+        # No negative residuals anywhere (the pre-fix defect).
+        for scope in [cov["totals"]] + [b["totals"]
+                                        for b in cov["books"].values()]:
+            self.assertGreaterEqual(scope["unaccounted_elements"], 0)
+            self.assertEqual(
+                scope["kjv_elements_covered"]
+                + scope["kjv_elements_t3_candidate_only"]
+                + scope["designed_absences"]
+                + scope["unaccounted_elements"],
+                scope["kjv_elements"])
+        # The true accounting: 4 KJV elements = 2 covered + 0 T3
+        # + 2 designed + 0 gaps.
+        self.assertEqual(cov["totals"]["kjv_elements"], 4)
+        self.assertEqual(cov["totals"]["kjv_elements_covered"], 2)
+        self.assertEqual(cov["totals"]["unaccounted_elements"], 0)
+
+    def test_no_foreign_verse_documents(self):
+        cov = self._coverage()
+        # Every verse document carries its own book's figures:
+        # TSA.1.2 keeps its KJV element (pre-fix, TSC's loop
+        # overwrote it with kj_total 0), TSC.1.1 keeps its own.
+        self.assertEqual(cov["verses"]["TSA.1.2"]["kjv_elements"]
+                         ["total"], 1)
+        self.assertEqual(cov["verses"]["TSA.1.2"]["kjv_elements"]
+                         ["designed_absences"], 1)
+        self.assertEqual(cov["verses"]["TSC.1.1"]["kjv_elements"]
+                         ["total"], 1)
+        self.assertEqual(cov["verses"]["TSC.1.1"]["kjv_elements"]
+                         ["unaccounted"], 0)
+        # And no verse document appears under a foreign book's
+        # aggregation: the union of all verse ids equals the union
+        # of the books' own verse documents.
+        own = set()
+        for book_id, book in cov["books"].items():
+            for verse_id in book["verses"]:
+                self.assertTrue(
+                    verse_id.startswith(book_id + "."),
+                    f"{verse_id} under foreign book {book_id}")
+                own.add(verse_id)
+        self.assertEqual(own, set(cov["verses"]))
 
 
 class TestCliWiring(unittest.TestCase):

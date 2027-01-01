@@ -13,6 +13,14 @@ import copy
 
 RUNTIME = "<RUNTIME>"
 
+# Verification-pin namespaces (final-audit F-3): ``_verification_pins``
+# keys are declared-root-relative. Bare keys resolve against the
+# asset store (corpus inputs); ``repo:``-prefixed keys resolve against
+# the project repo (repo-local build inputs, e.g. the M3 external
+# lexicon). The namespace is explicit in the manifest — a pin never
+# guesses its root.
+REPO_PIN_PREFIX = "repo:"
+
 # Dataset license election (license-model decision 2026-08-07): the
 # repository code is MIT; the derived structural dataset is released
 # under CC BY-SA 4.0. Declared in BOTH the builder descriptor (this

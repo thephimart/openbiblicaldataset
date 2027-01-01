@@ -277,10 +277,20 @@ def _coverage_for_family(family, registry, ir_root, registry_doc):
             verse_m[m["word_position"]] = \
                 verse_m.get(m["word_position"], 0) + 1
 
+        # Book scoping (F-4, final-audit 2027-01-01): a book's verse
+        # loop may only iterate designed absences that belong to that
+        # book. The registry is family-wide; unioning its keys into
+        # every book re-counted every other book's designed absences
+        # against that book's kj_total (zero KJV elements for foreign
+        # verses), producing negative unaccounted residuals and
+        # foreign verse documents.
+        designed_book = {v: p for v, p in designed_by_verse.items()
+                         if v.startswith(book_id + ".")}
+
         verses = sorted(set(src_by_verse)
                         | {rec["verse_id"] for rec in kjv_elements}
                         | set(t12_src_v) | set(t3_src_v)
-                        | set(designed_by_verse),
+                        | set(designed_book),
                         key=registry.verse_sort_key)
 
         book_agg = {k: 0 for k in totals}
@@ -301,7 +311,7 @@ def _coverage_for_family(family, registry, ir_root, registry_doc):
             kj_t3 = len(t3_tgt_v.get(verse_id, set())
                         - t12_tgt_v.get(verse_id, set()))
             kj_tagged = tagged_by_verse.get(verse_id, 0)
-            designed = designed_by_verse.get(verse_id, set())
+            designed = designed_book.get(verse_id, set())
             designed_n = len(designed)
             accounted = (t12_tgt_v.get(verse_id, set())
                          | t3_tgt_v.get(verse_id, set()) | designed)

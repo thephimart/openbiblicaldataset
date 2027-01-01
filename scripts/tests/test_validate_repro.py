@@ -29,6 +29,46 @@ class TestValidatorChecks(unittest.TestCase):
                 lambda path, exp, label: _verify(path, exp))
             self.assertEqual(doc["status"], "FAIL")
 
+    def test_manifest_verification_repo_pin_namespace(self):
+        # Final-audit F-3: ``repo:``-prefixed pins (repo-local build
+        # inputs, e.g. the M3 external lexicon) resolve against the
+        # project repo; bare keys resolve against the asset store. A
+        # pin whose declared root is unavailable fails closed — never
+        # a silent skip.
+        import hashlib
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            assets = root / "assets"
+            repo = root / "repo"
+            assets.mkdir()
+            (assets / "corpus.bin").write_bytes(b"corpus")
+            (repo / "scripts" / "obd" / "assets").mkdir(parents=True)
+            (repo / "scripts" / "obd" / "assets"
+             / "lex.json").write_bytes(b"lex")
+            manifest = {"_verification_pins": {
+                "corpus.bin": hashlib.sha256(b"corpus").hexdigest(),
+                "repo:scripts/obd/assets/lex.json":
+                    hashlib.sha256(b"lex").hexdigest(),
+            }}
+            doc = validate.check_manifest_verification(
+                manifest, assets,
+                lambda path, exp, label: _verify(path, exp),
+                repo_root=repo)
+            self.assertEqual(doc["status"], "PASS")
+            # Repo root undeclared: FAIL (fail-closed).
+            doc = validate.check_manifest_verification(
+                manifest, assets,
+                lambda path, exp, label: _verify(path, exp))
+            self.assertEqual(doc["status"], "FAIL")
+            # Tampered repo-local input: FAIL.
+            (repo / "scripts" / "obd" / "assets"
+             / "lex.json").write_bytes(b"tampered")
+            doc = validate.check_manifest_verification(
+                manifest, assets,
+                lambda path, exp, label: _verify(path, exp),
+                repo_root=repo)
+            self.assertEqual(doc["status"], "FAIL")
+
     def test_record_counts_runtime_tolerance(self):
         manifest = {"record_counts": {"wlc": {"books": "<RUNTIME>",
                                               "words": 4}}}

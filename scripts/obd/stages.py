@@ -261,6 +261,28 @@ def _asset_pins():
     }
 
 
+def _repo_pins():
+    """Repo-local build inputs pinned in the manifest (final-audit
+    F-3), under the ``repo:`` namespace (manifest.REPO_PIN_PREFIX):
+    the M3 external lexicon. The load-time enforcement
+    (``external_lexicon.ExternalLexicon.load`` fail-closed against
+    ``EXTERNAL_LEXICON_SHA256``) already hard-stops on a mismatch;
+    this pin makes the build-input provenance explicit in the
+    manifest and re-verifies the same checksum at S0 against the
+    project repo — distinct from the published-file integrity
+    mechanism (the distribution checksum manifest)."""
+    return {
+        f"{manifest_mod.REPO_PIN_PREFIX}"
+        f"{EXTERNAL_LEXICON.as_posix()}": EXTERNAL_LEXICON_SHA256,
+    }
+
+
+def _default_pins():
+    """Every build input pinned at S0: asset-store corpus pins plus
+    the repo-local input pins."""
+    return {**_asset_pins(), **_repo_pins()}
+
+
 def stage_s0(repo_root, asset_root, *, pins=None, registry_sha256=None,
              tool_probe=None, sword_path=None, require_clean=True):
     """S0: verify every filed input checksum against the asset store
@@ -274,7 +296,7 @@ def stage_s0(repo_root, asset_root, *, pins=None, registry_sha256=None,
     """
     repo_root = Path(repo_root)
     asset_root = Path(asset_root)
-    pins = dict(_asset_pins() if pins is None else pins)
+    pins = dict(_default_pins() if pins is None else pins)
 
     if require_clean and _git(repo_root, "status", "--porcelain"):
         raise StageError(
@@ -288,9 +310,17 @@ def stage_s0(repo_root, asset_root, *, pins=None, registry_sha256=None,
     harness.verify_against(registry_path, expected_registry,
                            "data/core/books.json")
 
-    # Asset-store pins.
+    # Input pins: asset-store files resolve against the asset store;
+    # ``repo:``-prefixed pins (repo-local build inputs) resolve
+    # against the project repo. Same checksum, declared root — a pin
+    # never guesses (manifest.REPO_PIN_PREFIX).
     for relpath, expected in sorted(pins.items()):
-        harness.verify_against(asset_root / relpath, expected, relpath)
+        if relpath.startswith(manifest_mod.REPO_PIN_PREFIX):
+            rel = relpath[len(manifest_mod.REPO_PIN_PREFIX):]
+            harness.verify_against(repo_root / rel, expected, relpath)
+        else:
+            harness.verify_against(asset_root / relpath, expected,
+                                   relpath)
 
     # MorphGNT per-file checksums, verified against the pinned
     # SHA256SUMS file (S0: asset-store manifest checksums re-checked).
@@ -1377,7 +1407,8 @@ def stage_s3_structural_tier(repo_root, asset_root, ir,
     }
     checks = [
         lambda: validate.check_manifest_verification(
-            manifest, asset_root, harness.verify_against),
+            manifest, asset_root, harness.verify_against,
+            repo_root=repo_root),
         lambda: validate.check_record_counts(actual_counts, manifest),
         lambda: validate.check_referential_integrity(
             ir_books, {"alignments": {

@@ -6,6 +6,44 @@ The format loosely follows Keep a Changelog principles.
 
 ## Unreleased
 
+### Changed
+
+- Final-audit findings F-1..F-4 addressed; dataset version 0.1.0
+  development baseline (2027-01-01, branch `full-build-v1.0`;
+  additive — no frozen asset, schema v0.2.0, linguistic decision, or
+  source-data change):
+  **F-4** coverage-accounting fix: designed-absence registry keys are
+  now scoped to the current book in the S4 coverage report. The
+  family-wide key union previously leaked into every book's verse
+  loop, re-counting each book's designed absences against the other
+  books' (zero) KJV element totals — negative `unaccounted_elements`
+  residuals (wlc -610,052 / sblgnt -337,324), inflated designed
+  totals, and foreign verse documents. Dataset content, verse
+  identities, and coverage identities are unchanged; the fix is
+  verified against the full RC corpus (designed totals match the
+  registry: wlc 16,054 / sblgnt 12,974; zero residuals; every
+  accounting identity holds). Regression tests in `test_coverage.py`
+  fail pre-fix and pass post-fix.
+  **F-3** build-input provenance: the M3 external lexicon is pinned
+  in the manifest `_verification_pins` under the `repo:` namespace
+  (resolved against the project repo; re-verified at S0 and at the
+  manifest-verification gate, fail-closed). New published-file
+  integrity mechanism: `SHA256SUMS.txt` in the distribution root
+  checksums every published file except itself — deliberately
+  distinct from build-input provenance.
+  **F-1** self-contained distribution: new `package` command
+  (`scripts/obd/package.py`) assembles the dataset distribution —
+  byte-identical `data/`, the CC BY-SA 4.0 legal code
+  (`licenses/CC-BY-SA-4.0.txt`, vendored from creativecommons.org),
+  `ATTRIBUTION.md`, per-source `SOURCE.md` records, a generated
+  README, and the checksum manifest. The MIT (software) vs
+  CC BY-SA 4.0 (dataset) distinction is stated in-band.
+  **Version**: `dataset_version` is now `0.1.0` (development
+  baseline; owner direction 2027-01-01). The completed release-
+  candidate build (version 1.0.0, content digest `4c2aee95…`) is
+  preserved unchanged as historical evidence; its version and
+  provenance are never rewritten. Schema version remains 0.2.0.
+
 ### Added
 
 - Approved M3/M4 owner-decision implementation (2026-12-28, branch

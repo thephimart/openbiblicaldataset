@@ -306,6 +306,40 @@ class TestStageS0(StagesFixture):
                             tool_probe=failing_probe,
                             require_clean=False)
 
+    def test_default_pins_include_repo_lexicon(self):
+        # Final-audit F-3: the M3 external lexicon is a pinned build
+        # input under the ``repo:`` namespace, alongside the
+        # asset-store corpus pins.
+        pins = stages._default_pins()
+        repo_pin_key = f"repo:{stages.EXTERNAL_LEXICON.as_posix()}"
+        self.assertEqual(set(pins),
+                         set(stages._asset_pins()) | {repo_pin_key})
+        self.assertEqual(pins[repo_pin_key],
+                         stages.EXTERNAL_LEXICON_SHA256)
+
+    def test_repo_pin_verified_against_repo_root(self):
+        # The ``repo:`` pin resolves against the project repo (the
+        # fixture repo carries the real lexicon asset); a tampered
+        # repo-local input aborts S0 fail-closed.
+        repo_pin_key = f"repo:{stages.EXTERNAL_LEXICON.as_posix()}"
+        pins = {**self.pins, repo_pin_key: stages.EXTERNAL_LEXICON_SHA256}
+        manifest, _ctx = stages.stage_s0(
+            self.repo, self.store, pins=pins,
+            registry_sha256=self.registry_sha,
+            tool_probe=self.tool_probe, require_clean=False)
+        self.assertIn(repo_pin_key, manifest["_verification_pins"])
+        lex = self.repo / stages.EXTERNAL_LEXICON
+        backup = lex.read_bytes()
+        lex.write_bytes(backup + b" ")
+        try:
+            with self.assertRaises(harness.VerificationError):
+                stages.stage_s0(
+                    self.repo, self.store, pins=pins,
+                    registry_sha256=self.registry_sha,
+                    tool_probe=self.tool_probe, require_clean=False)
+        finally:
+            lex.write_bytes(backup)
+
 
 def manifest_mod_missing(manifest):
     from scripts.obd import manifest as manifest_mod
