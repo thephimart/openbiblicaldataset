@@ -99,10 +99,12 @@ class StagesFixture(unittest.TestCase):
         shutil.copy(REPO / "tools" / "validate.py",
                     self.repo / "tools" / "validate.py")
         (self.repo / "data" / "core" / "books.json").write_text(
-            json.dumps(fixtures.BOOKS, ensure_ascii=False),
+            json.dumps(fixtures.BOOKS, ensure_ascii=False) + "\n",
             encoding="utf-8")
         # Maintained sources.json (production dataset roots carry the
         # maintained core files; the build reads, never writes, them).
+        # Trailing newline: the serialization tier requires it (the
+        # production maintained files carry it).
         (self.repo / "data" / "core" / "sources.json").write_text(
             json.dumps([
                 {"text_id": "wlc", "name": "Fixture Alpha",
@@ -114,7 +116,7 @@ class StagesFixture(unittest.TestCase):
                 {"text_id": "kjv1769", "name": "Fixture KJV",
                  "abbreviation": "KJV", "language_id": "eng",
                  "tradition_id": "king_james"},
-            ], ensure_ascii=False), encoding="utf-8")
+            ], ensure_ascii=False) + "\n", encoding="utf-8")
 
         # -- mini asset store ------------------------------------------
         mg = self.store / "morphgnt"
@@ -227,12 +229,12 @@ class StagesFixture(unittest.TestCase):
         # core files (books.json, sources.json); the build regenerates
         # the build-generated core tables around them (chapters.json
         # is build-generated since the 2026-12-25 chapter correction).
+        # Seeding is a byte-identical copy of the maintained files —
+        # run_build's entry gate checksum-gates the registry copy.
         (out / "core").mkdir(parents=True, exist_ok=True)
         for name in ("books.json", "sources.json"):
-            (out / "core" / name).write_text(
-                (self.repo / "data" / "core" / name)
-                .read_text(encoding="utf-8").rstrip("\n") + "\n",
-                encoding="utf-8", newline="\n")
+            shutil.copy2(self.repo / "data" / "core" / name,
+                         out / "core" / name)
         kwargs.setdefault("ir_root", self.build / "ir")
         kwargs.setdefault("manifest_path",
                           self.build / "build-manifest.json")
@@ -535,6 +537,43 @@ class TestRunBuild(StagesFixture):
         # Content-neutral: the digest is computed over the tree
         # EXCLUDING dataset.json, so the license field cannot move it.
         self.assertEqual(ds["content_digest"], emit.content_digest(out))
+
+    def test_unseeded_dataset_root_aborts_at_entry(self):
+        """Seeded-root contract (enforced at entry, 2027-01-01): an
+        unseeded dataset root aborts before any acquisition work —
+        never after the full pipeline, at the final spec tier."""
+        out = self.build / "unseeded"
+        out.mkdir(parents=True)
+        with self.assertRaises(stages.StageError) as cm:
+            stages.run_build(self.repo, self.store, out,
+                             q9_record_path=str(self.q9),
+                             fetch=self.fetch,
+                             tool_probe=self.tool_probe,
+                             pins=dict(self.pins),
+                             baselines=dict(self.baselines),
+                             registry_sha256=self.registry_sha,
+                             require_clean=False)
+        self.assertIn("maintained file", str(cm.exception))
+        self.assertIn("core/books.json", str(cm.exception))
+
+    def test_drifted_seeded_books_json_aborts_at_entry(self):
+        """The dataset root's registry copy is checksum-gated: a
+        drifted copy is a hard stop, never silently absorbed."""
+        out = self.build / "drifted"
+        (out / "core").mkdir(parents=True)
+        (out / "core" / "books.json").write_text("[]",
+                                                 encoding="utf-8")
+        (out / "core" / "sources.json").write_text("[]",
+                                                   encoding="utf-8")
+        with self.assertRaises(harness.VerificationError):
+            stages.run_build(self.repo, self.store, out,
+                             q9_record_path=str(self.q9),
+                             fetch=self.fetch,
+                             tool_probe=self.tool_probe,
+                             pins=dict(self.pins),
+                             baselines=dict(self.baselines),
+                             registry_sha256=self.registry_sha,
+                             require_clean=False)
 
     def test_conflict_1_resolved_chapters_emitted(self):
         """Conflict 1 (owner direction 2026-12-25: ACCEPTED) — the

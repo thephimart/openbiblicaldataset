@@ -1501,8 +1501,10 @@ def run_build(repo_root, asset_root, out_root, *, ir_root=None,
     carry the maintained core files (``core/books.json``,
     ``core/sources.json``) — in production the dataset root is
     ``data/``, where they are maintained; the build reads, never
-    writes, maintained files. Returns the S3 summary with the
-    manifest attached.
+    writes, maintained files. The contract is enforced at entry
+    (2027-01-01 build-abort lesson: an unseeded root aborted only at
+    the final spec-validation tier, after the full acquisition).
+    Returns the S3 summary with the manifest attached.
     """
     repo_root = Path(repo_root)
     out_root = Path(out_root)
@@ -1510,6 +1512,22 @@ def run_build(repo_root, asset_root, out_root, *, ir_root=None,
     ir_root = Path(ir_root) if ir_root else build_root / "ir"
     manifest_path = Path(manifest_path) if manifest_path else \
         build_root / "build-manifest.json"
+
+    # Seeded-root contract, enforced at entry: the maintained core
+    # files must be present before any acquisition work, and the
+    # dataset root's registry copy must carry the pinned checksum —
+    # a drifted copy is a hard stop, never silently absorbed.
+    for maintained in ("core/books.json", "core/sources.json"):
+        if not (out_root / maintained).is_file():
+            raise StageError(
+                f"dataset root {out_root} is missing maintained file "
+                f"{maintained} — seed the dataset root from the "
+                f"repository's data/core/ before building")
+    harness.verify_against(
+        out_root / "core" / "books.json",
+        registry_sha256 or
+        manifest_mod.BASELINES["book_registry"]["sha256"],
+        "data/core/books.json (dataset root copy)")
 
     manifest, context = stage_s0(
         repo_root, asset_root, pins=pins, registry_sha256=registry_sha256,
